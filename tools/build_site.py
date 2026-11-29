@@ -103,7 +103,7 @@ def content(reg, sens):
                           status=c["outcome"]["status"], summary=c["outcome"]["summary"], lessons=c.get("lessons", ""), verification=c["verification"],
                           evidence=c.get("evidence_ids", []), promise=max(sc.values()) if sc else None))
     return dict(issues=issues, playbooks=reg.playbooks, projects=reg.projects, traditions=reg.traditions, cases=cases, evidence=ev, topics=topics,
-                practices=reg.practices, leads_count=len(reg.leads))
+                practices=reg.practices)
 
 
 def params(reg):

@@ -5,7 +5,7 @@
 - BMTC GTFS (Vonter/bmtc-gtfs, 2026) + DataMeet ward maps -> ward-level transit access (precomputed by engine.adapters.access.ward_coverage)
 - Comprehensive Mobility Plan 2020 (final report) and the geo-referenced project list (anirudhgovind/bangalore-cmp-2020)
 - CAG audits (BMTC, disaster management, PDS, public health, 73rd amendment, KRIDL, IPDS, primary education, monuments, RPWD; Odisha and UP waste)
-- Transport and accessibility literature; AI-generated reading lists kept as unverified leads
+- Transport and accessibility literature
 Raw files are copied to data_raw/ so this batch rebuilds from them."""
 import csv, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -110,13 +110,13 @@ EVIDENCE = [
     "Open tool converting GTFS into spatiotemporal networks for isochrones and travel-time variability; journey times within ~12% MAPE of Google Maps.", "Method for time-based access in Bengaluru.",
     url="https://doi.org/10.3390/info16010024", peer=True, topics=["transport_traffic"], place="Nashville"),
  EV("prakash2025_water", "Building Bengaluru's water future: identifying challenges and a strategic blueprint for sustainable management", "Prakash A", 2025, "paper", "descriptive",
-    "Bengaluru water challenges and a strategic blueprint (Water Policy).", "Verified from the AI-generated list (title differs slightly); fetch full text.",
+    "Bengaluru water challenges and a strategic blueprint (Water Policy).", "Found in a reading list (title differs slightly); fetch the full text.",
     url="https://doi.org/10.2166/wp.2025.086", peer=True, topics=["water_supply"], place="Bengaluru"),
  EV("cag_ngo_chennai_swm", "Solid Waste Management programme (Citizen consumer and civic Action Group, Chennai)", "CAG (Chennai NGO; not the auditor)", 2026, "website", "expert_opinion",
     "Advocacy for decentralised zero-waste, waste-picker inclusion, EPR and the plastics treaty; opposes incineration.", "NGO perspective; different organisation from the Comptroller and Auditor General.",
     url="https://www.cag.org.in", topics=["solid_waste"], place="Chennai"),
  EV("auditindia_index", "AuditIndia: index of CAG reports", "AuditIndia (third-party site)", 2026, "website", "news",
-    "Index of CAG reports with summaries; 72 opened and page-cited, 1,391 records marked imported and unverified.", "Use only to find reports; cite the CAG originals (cag.gov.in). Some summaries look machine-generated.",
+    "Index of CAG reports with summaries; 72 opened and page-cited, 1,391 records marked imported and unverified.", "Use only to find reports; cite the CAG originals (cag.gov.in).",
     local_file=U + "a0d9e5e4-attachment.txt", topics=["governance_data"], place="India"),
 ]
 
@@ -244,9 +244,5 @@ def _M():
                  evidence_ids=["vonter_bmtc_gtfs", "datameet_wards"], batch=BATCH)]
 METHODS = _M()
 
-LEADS = [dict(title=t, ai_summary=s, source="Google AI Mode list pasted by the student (AI-generated)", status="unverified",
-              note="Spot check (27 Nov 2026): 1 of 4 sampled titles found (with different wording); treat every title as a search lead")
-         for t, s in json.load(open(os.path.join(RAW, "docs", "ai_generated_paper_leads.json")))]
-LEADS += json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "leads_extra.json")))
 EXTRA_FILES = {"cities/bengaluru/budget_function_variance.json": FUNCTION_VARIANCE, "cities/bengaluru/data/dog_census_2023_zones.json": DOG_ZONES,
-               "cities/bengaluru/data/ward_transit_access.json": ACCESS, "registry/leads.json": LEADS}
+               "cities/bengaluru/data/ward_transit_access.json": ACCESS}

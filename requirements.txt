@@ -1,4 +1,4 @@
-# Core (the twin runs with these)
+# Core (the simulator runs with these)
 jsonschema>=4.20
 numpy>=1.26
 scipy>=1.11

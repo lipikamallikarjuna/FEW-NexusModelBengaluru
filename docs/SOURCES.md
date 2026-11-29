@@ -4,13 +4,13 @@ All 41 sources are in `registry/evidence.json` with `batch = 2026-11-27-nexus-li
 
 ## Peer-reviewed: use as evidence
 
-| Source | What it gives the twin |
+| Source | What it gives the simulator |
 |---|---|
 | Nisal et al. 2022, PLoS ONE (GGSM) | Compartment food web plus price-setting economy; policy levers solved by optimal control; Fisher information as an objective. Seven global models added as methods. |
 | Shah 2023, Cambridge Prisms: Water | Groundwater sub-economy typology; 16 country cases (Iran, Saudi Arabia, Mexico, China, Bangladesh, Indian states), many of them failures; the "realpolitik" critique |
 | D'Odorico et al. 2018, Reviews of Geophysics | Virtual water; a quarter of food lost or wasted; demand-side water savings of 10–24% |
 | Leck et al. 2015, Geography Compass | Why nexus agendas stall: politics and institutions. Supports coding preconditions |
-| Wicaksono et al. 2017, Water Policy | Model gaps (feedback, optimisation, visualisation) that the twin addresses |
+| Wicaksono et al. 2017, Water Policy | Model gaps (feedback, optimisation, visualisation) that the simulator addresses |
 | Shahbaz et al. 2022, IJERPH | 35 household practices; who adopts them. Basis of the practice library |
 | Vetter et al. 2017; Green et al. 2018 | Indian farm-gate food emission factors; diet-pattern totals for checking |
 | Poore & Nemecek 2018, Science | Life-cycle food factors (values still to load) |
@@ -33,7 +33,7 @@ FAO, IWMI, Future Earth, the EU WEFE pages, Cornell WRI, the Webber group, UMD a
 ## Lessons for the manuscript from these sources
 1. **GGSM's peer review** called its headline result obvious (more consumption depletes resources) and asked for numbers and policy recommendations. Our paper should lead with specific, testable outputs: transfer scores, warnings, and budget against need, not general conclusions.
 2. **Shah and Leck et al.** both say nexus work ignores politics and institutions. Coding preconditions, capabilities and failures is a direct answer to that critique, so say so explicitly.
-3. **Wicaksono et al.** list feedback, optimisation and visualisation as gaps. The twin has the first, has the second catalogued (`to_couple`), and the frontend will supply the third.
+3. **Wicaksono et al.** list feedback, optimisation and visualisation as gaps. The simulator has the first, has the second catalogued (`to_couple`), and the frontend will supply the third.
 
 
 ## Batch 2026-11-27d (documents shared in the evening)
@@ -71,7 +71,6 @@ FAO, IWMI, Future Earth, the EU WEFE pages, Cornell WRI, the Webber group, UMD a
    Ward coverage is weakly lower where the SC/ST share is higher (r ≈ −0.2). Peripheral wards are worst: Mallasandra, Varthuru, Ramamurthy Nagar and Horamavu.
 4. **CMP 2020 (base year 2015):** public transport carried 48% of motorised peak-hour trips. Under business as usual this falls to 36% by 2031. The CAG audit shows BMTC ridership already falling between 2017 and 2020.
 
-**Caution on AI-generated lists:** from the pasted Google AI Mode lists, 1 of 4 spot-checked titles was found. All 190 are kept as `unverified` leads, not evidence.
 
 
 ## Batch 2026-11-28 (power, household, factors)
@@ -99,4 +98,4 @@ The GBA's own budget is ₹1,768 crore. It is separate from the corporations and
 
 **Rainfall:** from 1 Oct to 27 Nov 2026, 25 of Karnataka's 31 districts were deficient or large deficient (IMD).
 
-**Metro audit:** CAG Report No. 7 of 2026 is confirmed from CAG's press release. The Smart Cities, JJM and Yettinahole figures came via AI summaries and are leads until checked in the PDFs.
+**Metro audit:** CAG Report No. 7 of 2026 is confirmed from CAG's press release. The Smart Cities, JJM and Yettinahole figures are leads until checked in the report PDFs.

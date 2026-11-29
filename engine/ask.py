@@ -1,10 +1,10 @@
-"""Answer plain-language questions from the registries, models and data, without a language model.
+"""Answer plain-language questions from the registries, models and data.
 
 Every answer is assembled from records, so each statement carries an id that can be traced to a source.
 Usage:  python3 -m engine.ask "how do we clear the landfills?"
         python3 -m engine.ask "what can I do about water?"
 
-The same answer object is what a frontend (or a language model wrapper) would render; nothing here generates text the registry does not contain."""
+The same answer object is what a frontend renders; nothing here produces text the registry does not contain."""
 import re, sys
 from . import transfer, scenario
 from .modules import household as H, budget as BU

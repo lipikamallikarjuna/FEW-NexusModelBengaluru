@@ -1,4 +1,4 @@
-# Adding to the twin
+# Adding to the simulator
 
 1. Copy a template from `templates/`, rename it `<entity>__<your-label>.csv` (keep the double underscore), fill rows, and put it in `inbox/`.
 2. Add the source first (`evidence__...csv`); other rows cite it by `id` in `evidence_ids` or `source`.

@@ -1,6 +1,6 @@
-# Contributing to the Bengaluru city twin
+# Contributing to the Bengaluru city simulator
 
-The twin is a public place for sustainable solutions: what is wrong, what Bengaluru is doing, what worked or failed elsewhere, how to do it step by step, and who can act. It grows from suggestions.
+The simulator is a public place for sustainable solutions: what is wrong, what Bengaluru is doing, what worked or failed elsewhere, how to do it step by step, and who can act. It grows from suggestions.
 
 ## Ways to contribute (no coding needed)
 Open an issue and pick a template:
@@ -13,8 +13,8 @@ Open an issue and pick a template:
 
 A maintainer turns accepted suggestions into records. Each record says who suggested it, unless you ask to stay anonymous.
 
-## Rules for everything in the twin
-1. **Every number needs a source.** Official documents and peer-reviewed papers come first, then reports and news. AI-generated summaries are leads, not sources (see `registry/leads.json`).
+## Rules for everything in the simulator
+1. **Every number needs a source.** Official documents and peer-reviewed papers come first, then reports and news. Summaries without the original document are leads, not sources: link the original.
 2. **New entries start as `to_verify`.** They become `verified` once checked against a primary or strong secondary source.
 3. **Show downsides.** Every solution lists its risks and who might lose out.
 4. **Mind who can act.** Household actions show how feasible they are for lower-, middle- and higher-income households. Don't present a privileged option as the default.

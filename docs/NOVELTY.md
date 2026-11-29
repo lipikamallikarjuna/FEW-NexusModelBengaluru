@@ -10,7 +10,7 @@ Three bodies of work exist, and none joins the other two:
 | **Urban digital twins** | 3D/sensor models of infrastructure | Mostly single-domain and technical; social issues (poverty, informal work, animals, budgets) largely absent, as recent reviews note |
 | **Policy-transfer research** | Theory of why policies travel or fail | Mostly qualitative; no reusable scoring of context fit |
 
-## The contribution: an open "what worked where" scenario twin
+## The contribution: an open "what worked where" scenario simulator
 
 1. **A knowledge graph that records outcomes honestly.** Every intervention case carries an outcome status: *worked, mixed, failed, ongoing, new, revived*. Failures and abandoned practices are first-class data, and so are traditional practices brought back (lake cascades, community wells).
 2. **Transparent transferability scoring.** Each case records the context it worked or failed in (income, climate, density, governance capacity, informality, fiscal capacity, water stress, and more). The engine scores how similar that context is to the target city. It also flags which preconditions are missing, which turns a qualitative step into an explainable number.
@@ -33,13 +33,13 @@ Three bodies of work exist, and none joins the other two:
 - **Coding reliability:** two people should code the same case to the same outcome status and context values. Report inter-coder agreement, for example Cohen's kappa.
 - **Validation of transferability scores:** do high scores predict success in known transfers? Backtest on documented transfers (for example, bus rapid transit from Curitiba and Bogotá to other cities).
 - **Evidence grading:** every case is linked to a source, with an evidence grade (randomised trial, quasi-experimental, before–after, descriptive, news).
-- **Transparency:** an open repository with a DOI, versioned data, and an AI-use statement.
+- **Transparency:** an open repository with a DOI, versioned data and a methods statement.
 
 
 ## Added in v0.3
 
-- **Person-to-city coupling.** Household practices, with their costs and the barriers that differ by income, feed the city models. This makes "what can I do?" answerable in city units (MLD, tonnes, peak speed), and it shows that responsibility scales with consumption. We found no urban twin that does this.
-- **Budget against need.** Line budgets are tagged to the same topics as the cases and models, so the twin can put a model's needs next to what the city actually allocates.
+- **Person-to-city coupling.** Household practices, with their costs and the barriers that differ by income, feed the city models. This makes "what can I do?" answerable in city units (MLD, tonnes, peak speed), and it shows that responsibility scales with consumption. We found no urban simulator that does this.
+- **Budget against need.** Line budgets are tagged to the same topics as the cases and models, so the simulator can put a model's needs next to what the city actually allocates.
 - **Answerable with provenance.** Every answer lists its records, its sources (flagged peer-reviewed or not) and the share of placeholder parameters behind it.
 - **A living registry.** Research batches and validated contributions carry versions, a changelog and parameter histories. This suits a data paper (Scientific Data) or a software paper (JOSS) that can be updated.
 - **Responding to the literature's critiques.** Leck et al. (2015) and Shah (2023) both say nexus work ignores politics and institutions; GGSM's reviewers asked for concrete numbers and policy recommendations. Coded preconditions, failures and the transfer score respond to both.

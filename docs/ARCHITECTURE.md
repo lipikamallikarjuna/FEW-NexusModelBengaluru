@@ -1,4 +1,4 @@
-# City twin backend: architecture
+# City simulator backend: architecture
 
 The backend is plain data and a small Python engine, so another city can fork it by changing one folder.
 

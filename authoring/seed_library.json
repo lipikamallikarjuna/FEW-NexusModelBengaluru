@@ -1,0 +1,707 @@
+{
+ "models": [
+  {
+   "name": "Bengaluru water balance",
+   "domain": "water",
+   "developer": "This project",
+   "method": "Supply-demand accounting by source with pumping energy",
+   "scale": "City",
+   "access": "Open",
+   "twin": "In twin",
+   "karnataka": "Gap, groundwater overdraft and electricity cost under Cauvery, reuse and conservation levers"
+  },
+  {
+   "name": "Udupi dry-season simulator",
+   "domain": "water",
+   "developer": "This project",
+   "method": "Daily reservoir balance with a Markov chain for pre-monsoon showers and a random monsoon onset",
+   "scale": "Town",
+   "access": "Open",
+   "twin": "In twin",
+   "karnataka": "Risk of the Baje reservoir running dry before the monsoon"
+  },
+  {
+   "name": "24-hour power dispatch",
+   "domain": "energy",
+   "developer": "This project",
+   "method": "Merit-order dispatch with storage, hydro energy limits and imports",
+   "scale": "State grid",
+   "access": "Open",
+   "twin": "In twin",
+   "karnataka": "Evening shortfalls despite high renewable capacity"
+  },
+  {
+   "name": "Land and fuel per hectare",
+   "domain": "nexus",
+   "developer": "This project",
+   "method": "Per-hectare energy, mobility and water accounting",
+   "scale": "Field",
+   "access": "Open",
+   "twin": "In twin",
+   "karnataka": "Cane ethanol vs solar-powered EVs; Cauvery-basin crop switching to ragi"
+  },
+  {
+   "name": "NW India FEW scenario model v0.1",
+   "domain": "nexus",
+   "developer": "This project (Python)",
+   "method": "Groundwater bucket, pumping physics, IPCC Tier 1 rice CH4, Markov crop and monsoon chains, Monte Carlo",
+   "scale": "Region",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Template for a Cauvery-basin version"
+  },
+  {
+   "name": "MODFLOW",
+   "domain": "water",
+   "developer": "US Geological Survey",
+   "method": "Finite-difference groundwater flow",
+   "scale": "Aquifer to region",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Bengaluru's hard-rock aquifers and borewell depletion"
+  },
+  {
+   "name": "WEAP",
+   "domain": "water",
+   "developer": "Stockholm Environment Institute",
+   "method": "Water allocation and planning by demand priority",
+   "scale": "Basin or city",
+   "access": "Licence (free for many developing-country users)",
+   "twin": "Catalogued",
+   "karnataka": "Cauvery allocation between Mandya irrigation and Bengaluru"
+  },
+  {
+   "name": "SWAT",
+   "domain": "water",
+   "developer": "Texas A&M AgriLife / USDA-ARS",
+   "method": "Watershed hydrology, sediment and nutrients",
+   "scale": "Catchment",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Swarna and Varahi catchment flows; Arkavathy basin"
+  },
+  {
+   "name": "EPANET",
+   "domain": "water",
+   "developer": "US EPA",
+   "method": "Pipe-network hydraulics and water quality",
+   "scale": "Distribution network",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "BWSSB leakage zones; Udupi 24x7 network design"
+  },
+  {
+   "name": "SWMM",
+   "domain": "water",
+   "developer": "US EPA",
+   "method": "Urban stormwater, drainage and flooding",
+   "scale": "City drainage",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Bengaluru storm drains (rajakaluves) and lake overflows"
+  },
+  {
+   "name": "HEC-RAS",
+   "domain": "water",
+   "developer": "US Army Corps of Engineers",
+   "method": "River hydraulics and flood mapping",
+   "scale": "River reach",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Coastal river floods around Udupi"
+  },
+  {
+   "name": "VIC",
+   "domain": "water",
+   "developer": "University of Washington / Princeton",
+   "method": "Macro-scale land-surface hydrology",
+   "scale": "Basin grid",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Cauvery basin flows under climate change"
+  },
+  {
+   "name": "AquaCrop",
+   "domain": "crops",
+   "developer": "FAO",
+   "method": "Water-driven crop yield response",
+   "scale": "Field",
+   "access": "Open",
+   "twin": "To couple",
+   "karnataka": "Yield of paddy, ragi and cane under deficit irrigation"
+  },
+  {
+   "name": "CROPWAT",
+   "domain": "crops",
+   "developer": "FAO",
+   "method": "Crop water and irrigation requirements",
+   "scale": "Field or scheme",
+   "access": "Open",
+   "twin": "To couple",
+   "karnataka": "Replace placeholder irrigation depths for cane, paddy and ragi"
+  },
+  {
+   "name": "DSSAT",
+   "domain": "crops",
+   "developer": "DSSAT Foundation",
+   "method": "Process-based crop simulation",
+   "scale": "Field",
+   "access": "Open (registration)",
+   "twin": "Catalogued",
+   "karnataka": "Climate impacts on Karnataka staples"
+  },
+  {
+   "name": "APSIM",
+   "domain": "crops",
+   "developer": "APSIM Initiative (CSIRO and partners)",
+   "method": "Farming-systems simulation",
+   "scale": "Field to farm",
+   "access": "Open for research",
+   "twin": "Catalogued",
+   "karnataka": "Rotations and soil water in dryland Karnataka"
+  },
+  {
+   "name": "InfoCrop",
+   "domain": "crops",
+   "developer": "ICAR-IARI, India",
+   "method": "Crop growth and climate impact for Indian crops",
+   "scale": "Field to district",
+   "access": "Check access",
+   "twin": "Catalogued",
+   "karnataka": "Indian-calibrated yields for paddy and millets"
+  },
+  {
+   "name": "WOFOST",
+   "domain": "crops",
+   "developer": "Wageningen University & Research",
+   "method": "Crop growth simulation",
+   "scale": "Field to region",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Regional yield gap analysis"
+  },
+  {
+   "name": "IMPACT",
+   "domain": "food",
+   "developer": "IFPRI",
+   "method": "Global multimarket food supply and demand",
+   "scale": "Global, country",
+   "access": "Results open",
+   "twin": "Catalogued",
+   "karnataka": "India food demand and prices to 2050"
+  },
+  {
+   "name": "GLOBIOM",
+   "domain": "food",
+   "developer": "IIASA",
+   "method": "Land-use partial equilibrium",
+   "scale": "Global",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Land competition between food, bioenergy and forests"
+  },
+  {
+   "name": "MAgPIE",
+   "domain": "food",
+   "developer": "Potsdam Institute for Climate Impact Research",
+   "method": "Land-use optimisation",
+   "scale": "Global",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Diet and land-use scenarios"
+  },
+  {
+   "name": "GTAP",
+   "domain": "economy",
+   "developer": "Purdue University",
+   "method": "Computable general equilibrium trade model",
+   "scale": "Global",
+   "access": "Licence",
+   "twin": "Catalogued",
+   "karnataka": "Trade effects of rice export or fertiliser policy"
+  },
+  {
+   "name": "EXIOBASE",
+   "domain": "economy",
+   "developer": "EXIOBASE consortium",
+   "method": "Multi-regional input-output with environmental accounts",
+   "scale": "Global",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Water and carbon footprints of Karnataka's exports"
+  },
+  {
+   "name": "LEAP",
+   "domain": "energy",
+   "developer": "Stockholm Environment Institute",
+   "method": "Energy demand and supply scenarios",
+   "scale": "State or nation",
+   "access": "Licence (free for many developing-country users)",
+   "twin": "Catalogued",
+   "karnataka": "A Karnataka energy plan to 2050"
+  },
+  {
+   "name": "OSeMOSYS",
+   "domain": "energy",
+   "developer": "Open community (origin: KTH)",
+   "method": "Energy-system cost optimisation",
+   "scale": "Nation or state",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Least-cost capacity expansion"
+  },
+  {
+   "name": "TIMES",
+   "domain": "energy",
+   "developer": "IEA-ETSAP",
+   "method": "Energy-system optimisation",
+   "scale": "Nation to global",
+   "access": "Licence",
+   "twin": "Catalogued",
+   "karnataka": "Long-term decarbonisation pathways"
+  },
+  {
+   "name": "PyPSA",
+   "domain": "energy",
+   "developer": "Open community",
+   "method": "Power-system optimisation with hourly dispatch and networks",
+   "scale": "Grid",
+   "access": "Open",
+   "twin": "To couple",
+   "karnataka": "Replace the twin's illustrative dispatch with a real hourly model"
+  },
+  {
+   "name": "SAM (System Advisor Model)",
+   "domain": "energy",
+   "developer": "NREL",
+   "method": "Solar and wind project performance and finance",
+   "scale": "Project",
+   "access": "Open",
+   "twin": "To couple",
+   "karnataka": "Rooftop and Pavagada yields; capacity factors"
+  },
+  {
+   "name": "HOMER",
+   "domain": "energy",
+   "developer": "HOMER Energy (UL)",
+   "method": "Microgrid design and optimisation",
+   "scale": "Community",
+   "access": "Licence",
+   "twin": "Catalogued",
+   "karnataka": "Coastal and remote microgrids"
+  },
+  {
+   "name": "CLEWs",
+   "domain": "nexus",
+   "developer": "KTH / UN DESA",
+   "method": "Climate, land, energy and water integrated planning",
+   "scale": "Nation",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "A Karnataka CLEWs as a full nexus benchmark"
+  },
+  {
+   "name": "WEF Nexus Tool 2.0",
+   "domain": "nexus",
+   "developer": "Texas A&M (Mohtar, Daher)",
+   "method": "Water-energy-food scenario accounting",
+   "scale": "Nation",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Quick nexus accounting for Karnataka scenarios"
+  },
+  {
+   "name": "GCAM",
+   "domain": "nexus",
+   "developer": "PNNL Joint Global Change Research Institute",
+   "method": "Integrated assessment with an India region",
+   "scale": "Global, regional",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Consistent national boundary conditions to 2050"
+  },
+  {
+   "name": "MuSIASEM",
+   "domain": "nexus",
+   "developer": "Autonomous University of Barcelona",
+   "method": "Multi-scale societal metabolism accounting",
+   "scale": "Multi-scale",
+   "access": "Method",
+   "twin": "Catalogued",
+   "karnataka": "City-state metabolism of Bengaluru"
+  },
+  {
+   "name": "WRF",
+   "domain": "weather",
+   "developer": "NCAR",
+   "method": "Regional weather and climate modelling",
+   "scale": "Mesoscale",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Heat and rainfall extremes over Bengaluru"
+  },
+  {
+   "name": "CMIP6 / CORDEX South Asia",
+   "domain": "weather",
+   "developer": "WCRP",
+   "method": "Climate projections",
+   "scale": "Global and regional",
+   "access": "Open data",
+   "twin": "To couple",
+   "karnataka": "2050 rainfall and temperature for Karnataka districts"
+  },
+  {
+   "name": "IMD gridded rainfall and temperature",
+   "domain": "weather",
+   "developer": "India Meteorological Department, Pune",
+   "method": "Observed gridded climate data",
+   "scale": "0.25 degree grid",
+   "access": "Open data",
+   "twin": "To couple",
+   "karnataka": "Fit the monsoon Markov chains and onset dates"
+  },
+  {
+   "name": "NASA POWER",
+   "domain": "weather",
+   "developer": "NASA",
+   "method": "Solar radiation and meteorology",
+   "scale": "Global grid",
+   "access": "Open data",
+   "twin": "To couple",
+   "karnataka": "Solar capacity factors by season"
+  },
+  {
+   "name": "IPCC 2019 Refinement, Tier 1",
+   "domain": "emissions",
+   "developer": "IPCC Task Force on Inventories",
+   "method": "Inventory equations (rice CH4, livestock, soils)",
+   "scale": "Any",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Rice and livestock methane for Karnataka"
+  },
+  {
+   "name": "Cool Farm Tool",
+   "domain": "emissions",
+   "developer": "Cool Farm Alliance",
+   "method": "Farm greenhouse-gas calculator",
+   "scale": "Farm",
+   "access": "Free",
+   "twin": "Catalogued",
+   "karnataka": "Farm-level emissions of cane, paddy and ragi"
+  },
+  {
+   "name": "InVEST",
+   "domain": "urban",
+   "developer": "Natural Capital Project (Stanford)",
+   "method": "Ecosystem-service mapping",
+   "scale": "Landscape",
+   "access": "Open",
+   "twin": "Catalogued",
+   "karnataka": "Value of Bengaluru's lakes for recharge, flood control and cooling"
+  }
+ ],
+ "policies": [
+  {
+   "name": "Three Red Lines",
+   "place": "China",
+   "year": "2012",
+   "aspect": "water",
+   "what": "Caps on total water use, use efficiency and pollution loads, with officials accountable",
+   "evidence": "Zhang et al. 2023, J Environ Manage (from course lectures)",
+   "karnataka": "Taluk-level groundwater caps tied to community water budgets"
+  },
+  {
+   "name": "Four National Taps",
+   "place": "Singapore",
+   "year": "2000s",
+   "aspect": "water",
+   "what": "Diversified supply: local catchment, imports, NEWater reuse, desalination",
+   "evidence": "NEWater about 40% of demand (course lecture); desalination 3.5 kWh/m3 (PUB)",
+   "karnataka": "Scale up tertiary reuse in Bengaluru; keep desalination for the coast"
+  },
+  {
+   "name": "Day Zero demand management",
+   "place": "Cape Town, South Africa",
+   "year": "2018",
+   "aspect": "water",
+   "what": "Steep tariffs, per-person limits and a public consumption dashboard",
+   "evidence": "Use fell by about 60% per person (course lecture)",
+   "karnataka": "Summer block tariffs and ward-level public dashboards in Bengaluru"
+  },
+  {
+   "name": "Utility turnaround",
+   "place": "Phnom Penh, Cambodia",
+   "year": "1993-2008",
+   "aspect": "water",
+   "what": "Metering, autonomy and anti-corruption reform",
+   "evidence": "Non-revenue water 72% to 6% (course lecture)",
+   "karnataka": "BWSSB leakage and metering programme"
+  },
+  {
+   "name": "Groundwater Replenishment System",
+   "place": "Orange County, USA",
+   "year": "2008",
+   "aspect": "water",
+   "what": "Advanced treatment of wastewater to recharge the aquifer",
+   "evidence": "130 MGD (course lecture)",
+   "karnataka": "Recharge Bengaluru aquifers and lakes with tertiary-treated water"
+  },
+  {
+   "name": "Zero Liquid Discharge with common treatment",
+   "place": "Tirupur, India",
+   "year": "2011",
+   "aspect": "industry",
+   "what": "Court-mandated ZLD with shared treatment plants for small firms",
+   "evidence": "Ended river discharge; high energy and salt burden (course lecture)",
+   "karnataka": "Industrial clusters such as Peenya"
+  },
+  {
+   "name": "Rainwater harvesting mandate",
+   "place": "Tamil Nadu, India",
+   "year": "2003",
+   "aspect": "water",
+   "what": "Mandatory rainwater harvesting on buildings",
+   "evidence": "Check: groundwater recovery claims need a source",
+   "karnataka": "Enforce and audit BWSSB rainwater rules"
+  },
+  {
+   "name": "Atal Bhujal Yojana",
+   "place": "India (Karnataka participates)",
+   "year": "2020",
+   "aspect": "water",
+   "what": "Community water budgets and demand-side groundwater management",
+   "evidence": "Impact assessment released July 2026 (PIB)",
+   "karnataka": "Extend budgets to peri-urban Bengaluru taluks"
+  },
+  {
+   "name": "Locally designed pumping fee",
+   "place": "San Luis Valley, Colorado, USA",
+   "year": "2010s",
+   "aspect": "water",
+   "what": "Farmers set a fee on groundwater pumping, revenue returned to conservation",
+   "evidence": "About 32% less extraction (Debate 1 sources)",
+   "karnataka": "Fees on commercial tanker extraction above a free allowance"
+  },
+  {
+   "name": "Suryashakti Kisan Yojana (solar buyback)",
+   "place": "Gujarat, India",
+   "year": "2018",
+   "aspect": "energy-water",
+   "what": "Solarised farm feeders; farmers sell surplus power",
+   "evidence": "Varshney et al. 2026, Energy Policy 210:114999",
+   "karnataka": "Pair Karnataka's feeder solarisation with buyback tariffs"
+  },
+  {
+   "name": "Jyotigram feeder separation",
+   "place": "Gujarat, India",
+   "year": "2003",
+   "aspect": "energy-water",
+   "what": "Separate farm feeders with rationed, reliable power",
+   "evidence": "Shah et al. 2008, Agricultural Water Management",
+   "karnataka": "Rationed daytime solar supply to farm feeders"
+  },
+  {
+   "name": "APER law, parking-lot solar",
+   "place": "France",
+   "year": "2023",
+   "aspect": "energy",
+   "what": "Outdoor car parks over 1,500 m2 must cover 50% with solar canopies",
+   "evidence": "Implementing decree 2024-1023",
+   "karnataka": "Malls, tech parks, metro depots and stations in Bengaluru"
+  },
+  {
+   "name": "Feed-in tariffs (EEG)",
+   "place": "Germany",
+   "year": "2000",
+   "aspect": "energy",
+   "what": "Guaranteed tariffs for renewable generation",
+   "evidence": "Drove early solar and wind growth",
+   "karnataka": "Rooftop net metering design"
+  },
+  {
+   "name": "Community-owned wind",
+   "place": "Denmark",
+   "year": "1980s-",
+   "aspect": "energy",
+   "what": "Local co-ownership of wind turbines",
+   "evidence": "Higher local acceptance",
+   "karnataka": "Benefit sharing in Gadag and other wind corridors"
+  },
+  {
+   "name": "Proálcool and flex-fuel vehicles",
+   "place": "Brazil",
+   "year": "1975",
+   "aspect": "fuel",
+   "what": "Cane ethanol programme with flex-fuel cars",
+   "evidence": "Large ethanol share of light-vehicle fuel",
+   "karnataka": "Karnataka cane ethanol, with water and food limits (de Gorter lecture)"
+  },
+  {
+   "name": "Biological nitrogen fixation",
+   "place": "Brazil",
+   "year": "1990s-",
+   "aspect": "food",
+   "what": "Bacterial inoculants replace synthetic nitrogen in soybeans",
+   "evidence": "US$2-3/ha; World Food Prize 2025 (Hungria)",
+   "karnataka": "Pulses and soybean in north Karnataka"
+  },
+  {
+   "name": "Odisha Millets Mission",
+   "place": "Odisha, India",
+   "year": "2017",
+   "aspect": "food",
+   "what": "Procurement, processing and PDS inclusion of millets",
+   "evidence": "Check evaluations",
+   "karnataka": "Strengthen ragi in Karnataka's PDS and school meals"
+  },
+  {
+   "name": "Eggs in school meals",
+   "place": "Karnataka, India",
+   "year": "2020s",
+   "aspect": "food",
+   "what": "Eggs added to the midday meal",
+   "evidence": "Debate 6 materials",
+   "karnataka": "Already Karnataka practice; extend and evaluate"
+  },
+  {
+   "name": "Beehive and tin-can fences",
+   "place": "Kenya",
+   "year": "2010s",
+   "aspect": "food-wildlife",
+   "what": "Low-cost fences that deter crop-raiding elephants",
+   "evidence": "King et al. 2017, Conservation Biology (about 80% of approaches deterred)",
+   "karnataka": "Human-elephant conflict in Kodagu and Hassan"
+  },
+  {
+   "name": "Wastewater irrigation",
+   "place": "Mezquital Valley, Mexico",
+   "year": "1900s-",
+   "aspect": "water-food",
+   "what": "Untreated wastewater irrigates crops",
+   "evidence": "Nutrient gains but health risks (Espira et al. 2024)",
+   "karnataka": "Caution for peri-urban Bengaluru farms using sewage"
+  },
+  {
+   "name": "Room for the River",
+   "place": "Netherlands",
+   "year": "2006",
+   "aspect": "floods",
+   "what": "Give rivers space instead of higher dikes",
+   "evidence": "Programme completed 2019",
+   "karnataka": "Udupi coastal rivers; Bengaluru's lakes and storm drains"
+  }
+ ],
+ "evidence": [
+  {
+   "title": "Bengaluru falling short by 500 MLD water: CM",
+   "authors": "Deccan Herald",
+   "year": "2025",
+   "type": "news",
+   "aspect": "water",
+   "place": "Bengaluru",
+   "numbers": "Demand 2,600 MLD; Cauvery 1,450 MLD; borewells 650 MLD; shortfall 500 MLD",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-falling-short-by-500-mld-water-cm-2942294",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "Promise of Cauvery Stage V",
+   "authors": "Citizen Matters",
+   "year": "2025",
+   "type": "news",
+   "aspect": "water",
+   "place": "Bengaluru",
+   "numbers": "Stage V 775 MLD, inaugurated 16 Oct 2024; demand 150-200 lpcd vs supply 100-125 lpcd (2021)",
+   "url": "https://citizenmatters.in/promise-of-cauvery-stage-v-bengalureans-to-be-worry-free/",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "What's causing Bengaluru's water crisis (WELL Labs urban water balance)",
+   "authors": "The Wire",
+   "year": "2024",
+   "type": "news",
+   "aspect": "water",
+   "place": "Bengaluru",
+   "numbers": "Groundwater use 1,372 MLD; Cauvery 1,460 MLD; domestic demand 1,890 MLD",
+   "url": "https://thewire.in/environment/whats-causing-bengalurus-water-crisis",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "BWSSB to upgrade three Cauvery pumping stations",
+   "authors": "Deccan Herald",
+   "year": "2019",
+   "type": "news",
+   "aspect": "water-energy",
+   "place": "Bengaluru",
+   "numbers": "Cauvery water pumped up to 450 m from TK Halli",
+   "url": "https://www.deccanherald.com/city/bwssb-to-upgrade-three-cauvery-pumping-stations-762674.html",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "Should Bengalureans worry about the Cauvery water tariff hike?",
+   "authors": "Citizen Matters",
+   "year": "2025",
+   "type": "news",
+   "aspect": "water-energy",
+   "place": "Bengaluru",
+   "numbers": "BWSSB spends about Rs 90 crore a month on electricity",
+   "url": "https://citizenmatters.in/?p=84384",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "Udupi to get 24x7 water supply",
+   "authors": "Deccan Herald",
+   "year": "2019",
+   "type": "news",
+   "aspect": "water",
+   "place": "Udupi",
+   "numbers": "Varahi 40 MLD; existing WTP 27.24 MLD; Swarna inflow stops by late January",
+   "url": "https://www.deccanherald.com/udupi-get-24x7-water-supply-709459.html",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "Green Surge: Renewables dominate Karnataka's power mix",
+   "authors": "Renewable Watch",
+   "year": "2026",
+   "type": "news",
+   "aspect": "energy",
+   "place": "Karnataka",
+   "numbers": "37,876.82 MW installed (Feb 2026): thermal 10,815; nuclear 698; solar 11,030; wind 8,501; large hydro 3,689; bio 1,917; small hydro 1,285",
+   "url": "https://renewablewatch.in/2026/04/21/green-surge-renewables-dominate-karnatakas-power-mix/",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "Karnataka's renewable surge meets a reliability wall",
+   "authors": "Down To Earth",
+   "year": "2026",
+   "type": "news",
+   "aspect": "energy",
+   "place": "Karnataka",
+   "numbers": "About 500 hours of shortage despite high renewable capacity; evening peak mismatch",
+   "url": "https://www.downtoearth.org.in/energy/karnatakas-renewable-surge-meets-a-reliability-wall-why-a-power-rich-state-still-faces-500-hours-of-shortage",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "Karnataka targets 66 GW power capacity by 2030",
+   "authors": "Tribune India",
+   "year": "2026",
+   "type": "news",
+   "aspect": "energy",
+   "place": "Karnataka",
+   "numbers": "From over 39 GW to 66 GW by 2030, mostly clean energy",
+   "url": "https://www.tribuneindia.com/news/business/karnataka-targets-66-gw-power-capacity-by-2030-energy-department-additional-chief-secretary-gaurav-gupta/",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  },
+  {
+   "title": "Reducing carbon emissions through energy efficiency (desalination)",
+   "authors": "PUB Singapore",
+   "year": "n.d.",
+   "type": "report",
+   "aspect": "water-energy",
+   "place": "Singapore",
+   "numbers": "Desalination about 3.5 kWh/m3 today; target 2.0 kWh/m3",
+   "url": "https://pub.gov.sg/Public/WaterLoop/Sustainability/3Rs",
+   "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible."
+  }
+ ]
+}

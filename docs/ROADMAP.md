@@ -9,7 +9,7 @@
   - who can act;
   - step-by-step solutions;
   - traditional practices;
-  - a solution package tested in the twin;
+  - a solution package tested in the simulator;
   - how sure we are.
 - Registries: cases, methods, evidence, projects, playbooks, traditions, household practices, factors and budgets.
 
@@ -17,7 +17,7 @@
 - [ ] **Repository:** create it (owner decides the name and organisation), push, and turn on Issues and Discussions. The issue templates are in `.github/`.
 - [ ] **Licences:** choose one for the code (for example MIT or Apache-2.0) and one for the data. DataMeet ward maps are CC BY-SA, which may require share-alike for derived ward data. OWID and Open-Meteo are CC BY.
 - [ ] **Frontend:** one codebase reading `dist/bundle.json`, with briefs, maps, the household calculator and live weather.
-- [ ] **Namma Kuteera:** decide how the twin sits inside it (a section, a linked site or a shared repo).
+- [ ] **Namma Kuteera:** decide how the simulator sits inside it (a section, a linked site or a shared repo).
 
 ## Phase: animal law and enforcement
 - **Laws and rules:**
@@ -47,5 +47,5 @@ Purpose: link each place and issue to the people and bodies responsible, so resi
   - no private individuals.
 
 ## Phase: manuscript
-- Framing A (solutions paper) or B (paper about the twin itself); see `MANUSCRIPT_OUTLINE.md`.
-- Before submission: a second coder rates the context codes, a practitioner reviews the playbooks, and an independent agent checks the facts.
+- Framing A (solutions paper) or B (paper about the simulator itself); see `MANUSCRIPT_OUTLINE.md`.
+- Before submission: a second coder rates the context codes, a practitioner reviews the playbooks, and someone outside the project checks the facts.

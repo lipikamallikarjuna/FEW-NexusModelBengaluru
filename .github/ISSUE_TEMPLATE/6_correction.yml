@@ -4,7 +4,7 @@ labels: ["correction", "needs-review"]
 body:
   - type: markdown
     attributes:
-      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+      value: "Thank you. Everything is reviewed before it is added; new entries are marked 'to verify' until checked. Please do not post personal details of private individuals."
   - type: input
     id: where
     attributes:

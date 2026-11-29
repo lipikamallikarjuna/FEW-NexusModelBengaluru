@@ -1815,7 +1815,7 @@
   "peer_reviewed": true,
   "evidence_grade": "descriptive",
   "key_points": "Bengaluru water challenges and a strategic blueprint (Water Policy).",
-  "use_note": "Verified from the AI-generated list (title differs slightly); fetch full text.",
+  "use_note": "Found in a reading list (title differs slightly); fetch the full text.",
   "topics": [
    "water_supply"
   ],
@@ -1851,7 +1851,7 @@
   "peer_reviewed": false,
   "evidence_grade": "news",
   "key_points": "Index of CAG reports with summaries; 72 opened and page-cited, 1,391 records marked imported and unverified.",
-  "use_note": "Use only to find reports; cite the CAG originals (cag.gov.in). Some summaries look machine-generated.",
+  "use_note": "Use only to find reports; cite the CAG originals (cag.gov.in).",
   "topics": [
    "governance_data"
   ],
@@ -2147,7 +2147,7 @@
   "peer_reviewed": false,
   "evidence_grade": "descriptive",
   "key_points": "Karnataka 28 Nov 2026 05:45: demand 12,294 MW, coal 65.8% of modelled in-state mix, 675 gCO2/kWh, importing about 5,450 MW. Free and student keys allow 100 calls a day.",
-  "use_note": "Third-party aggregator of SLDC and CEA data; cite primary sources where possible. Could be connected to Claude as a custom connector.",
+  "use_note": "Third-party aggregator of SLDC and CEA data with a public API; cite primary sources where possible.",
   "topics": [
    "energy_power"
   ],

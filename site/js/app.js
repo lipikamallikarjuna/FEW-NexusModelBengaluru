@@ -80,8 +80,8 @@ const MODELS = { water: M.water, waste: M.waste, traffic: M.traffic, dogs: M.dog
 
 function simulator(host, cfg, pastFor) {
   const base = vals(cfg.module), state = { ...base };
-  host.innerHTML = `<div class="grid-sim"><div><h3>Choose</h3><p class="small muted">Green tags are choices someone can make; purple are facts about today we are unsure of. Ranges are what the twin tested.</p><div class="sl"></div><button class="reset">Reset to today</button></div>
-    <div><div class="out"></div><div class="tabs"></div><div class="ch"></div><p class="small muted">Dashed: if nothing changes. Solid: your choices. Model: <code>${cfg.module}</code> (same code as the twin, checked against it).</p></div></div>`;
+  host.innerHTML = `<div class="grid-sim"><div><h3>Choose</h3><p class="small muted">Green tags are choices someone can make; purple are facts about today we are unsure of. Ranges are what the simulator tested.</p><div class="sl"></div><button class="reset">Reset to today</button></div>
+    <div><div class="out"></div><div class="tabs"></div><div class="ch"></div><p class="small muted">Dashed: if nothing changes. Solid: your choices. Model: <code>${cfg.module}</code> (checked against the Python model).</p></div></div>`;
   let current = cfg.outputs[0].k;
   const tabs = $(".tabs", host);
   cfg.outputs.forEach((o) => { const b = node(`<button>${esc(o.l)}</button>`); b.onclick = () => { current = o.k; draw(); }; tabs.appendChild(b); });
@@ -142,13 +142,13 @@ function spendBlock(host, b) {
 // ---------------------------------------------------------------- pages
 function setNav(key) { document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === key)); }
 function topicNav() { $("#topicnav").innerHTML = TOPICS.map((t) => `<a href="#/topic/${t.id}" data-nav="topic-${t.id}">${t.name}</a>`).join(""); }
-const banner = `<div class="banner">Working draft for review. Numbers carry their source; anything marked <b>to verify</b> is a draft. <a href="${REPO}/issues/new/choose" target="_blank">Suggest a change</a>.</div>`;
+const banner = `<div class="banner">Numbers carry their source; anything marked <b>to verify</b> is still being checked. <a href="${REPO}/issues/new/choose" target="_blank">Suggest a change</a>.</div>`;
 
 function pageHome(app) {
   setNav("");
   const dogs = D.city.dog_zones.find((z) => z.zone === "TOTAL");
   app.innerHTML = `${banner}<h1>Bengaluru: problems, what is being done, and what could work</h1>
-    <p class="muted">An open twin of the city: data, current projects, cases from around the world, step-by-step solutions and simulators you can play with, from the whole city down to a ward, a bus stop and a home.</p>
+    <p class="muted">An open simulator of the city: data, current projects, cases from around the world, step-by-step solutions and simulators you can play with, from the whole city down to a ward, a bus stop and a home.</p>
     <div class="tl"></div><h2>Start with a level</h2><div class="choice">
       <a href="#/city"><b>City</b><span>All issues and city-wide simulators</span></a>
       <a href="#/constituencies"><b>Constituencies (MLA areas)</b><span>28 assembly constituencies</span></a>
@@ -452,9 +452,9 @@ function pageGuide(app, id) {
 
 function pageAbout(app) {
   setNav("");
-  app.innerHTML = `${banner}<h1>About this twin</h1><div class="card"><h2>What it is</h2><p>An open, evidence-linked model of Bengaluru's food, energy and water nexus and related problems (waste, traffic, roads, animals, poverty, heat, buildings, weather, budgets). It is built as a registry of sources, cases, methods, projects, guides and traditional practices, plus simulators that use the same code as the twin's Python models.</p>
-    <p>It started as a Cornell FEW Nexus course project and is hosted for Namma Kuteera. It is a working draft: anything marked <b>to verify</b> is not yet checked against a primary source.</p></div>
-    <div class="grid2"><div class="card"><h2>In numbers</h2><ul><li>${D.content.cases.length} cases (worked, failed, mixed, new)</li><li>${D.content.playbooks.length} step-by-step guides</li><li>${D.content.projects.length} current Bengaluru projects</li><li>${D.content.traditions.length} traditional practices</li><li>${Object.keys(D.content.evidence).length} sources, plus ${D.content.leads_count} unverified reading leads</li></ul></div>
+  app.innerHTML = `${banner}<h1>About this simulator</h1><div class="card"><h2>What it is</h2><p>An open, evidence-linked model of Bengaluru's food, energy and water nexus and related problems (waste, traffic, roads, animals, poverty, heat, buildings, weather, budgets). It combines a library of sources, cases, methods, projects, guides and traditional practices with simulators whose equations match the project's Python models.</p>
+    <p>It started as a Cornell FEW Nexus course project and is hosted for Namma Kuteera. Anything marked <b>to verify</b> is still being checked against a primary source. Suggestions come in through GitHub and are added in regular updates.</p></div>
+    <div class="grid2"><div class="card"><h2>In numbers</h2><ul><li>${D.content.cases.length} cases (worked, failed, mixed, new)</li><li>${D.content.playbooks.length} step-by-step guides</li><li>${D.content.projects.length} current Bengaluru projects</li><li>${D.content.traditions.length} traditional practices</li><li>${Object.keys(D.content.evidence).length} sources</li></ul></div>
     <div class="card"><h2>Limits</h2><ul><li>Ward map: 2012 delimitation (198 wards) with Census 2011 population; the 2025 GBA map is next.</li><li>Many model inputs are placeholders; each topic shows which ones matter most.</li><li>Distances to bus stops are straight-line.</li><li>Flood model is a screening method, not a drainage network model.</li></ul></div></div>
     <div class="card"><h2>Contribute</h2><p>Anyone can suggest a case, improve a guide, add a traditional practice, update a project, share data or report an error: <a href="${REPO}/issues/new/choose" target="_blank">open a suggestion on GitHub</a>. Code: <a href="${REPO}" target="_blank">${REPO.replace("https://", "")}</a> (MIT licence).</p></div>`;
 }
@@ -470,4 +470,4 @@ function route() {
 $("#theme").onclick = () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark ? "light" : "dark"; route(); };
 $("#suggest").href = `${REPO}/issues/new/choose`;
 topicNav();
-load().then(() => { window.addEventListener("hashchange", route); route(); }).catch((e) => { $("#app").innerHTML = `<p>Could not load the twin's data (${esc(e.message)}).</p>`; });
+load().then(() => { window.addEventListener("hashchange", route); route(); }).catch((e) => { $("#app").innerHTML = `<p>Could not load the simulator's data (${esc(e.message)}).</p>`; });

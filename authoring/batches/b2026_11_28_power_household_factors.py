@@ -6,7 +6,7 @@
 - CEA CO2 Baseline Database v22 (grid factor 2025-26), India GHG Program transport factors (road, rail, air), OWID food footprints
 - MoSPI HCES 2023-24 final report: Karnataka urban MPCE fractiles, deciles, category breakdown, cereal quantities
 - KPTCL/SLDC snapshot (28 Nov 2026 07:48), KPTCL procedures (FTC, FSDSM, AMR metering), IMD post-monsoon district rainfall
-- CAG Report No. 7 of 2026 (Bangalore Metro, confirmed from the CAG press release); AI-summarised CAG reports on Smart Cities, JJM and Yettinahole kept as leads
+- CAG Report No. 7 of 2026 (Bangalore Metro, confirmed from the CAG press release)
 """
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -75,7 +75,7 @@ EVIDENCE = [
     url="https://cag.gov.in/en/audit-report/details/125921", topics=["transport_traffic", "municipal_finance"], place="Bengaluru"),
  EV("energy_atlas", "India Energy Atlas (energymap.in): live state demand, fuel mix, IEX prices; API and MCP connector", "India Energy Atlas (private)", 2026, "website", "descriptive",
     "Karnataka 28 Nov 2026 05:45: demand 12,294 MW, coal 65.8% of modelled in-state mix, 675 gCO2/kWh, importing about 5,450 MW. Free and student keys allow 100 calls a day.",
-    "Third-party aggregator of SLDC and CEA data; cite primary sources where possible. Could be connected to Claude as a custom connector.",
+    "Third-party aggregator of SLDC and CEA data with a public API; cite primary sources where possible.",
     url="https://www.energymap.in/developer/mcp", topics=["energy_power"]),
 ]
 

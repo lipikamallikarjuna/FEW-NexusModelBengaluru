@@ -17,7 +17,7 @@ def slug(s):
 
 def seed_evidence():
     """Evidence entries carried over from the v0.1 site library."""
-    path = "/home/claude/twin/seed_library.json"
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_library.json")
     if not os.path.exists(path): return []
     TYPE_MAP = {"news": "news", "report": "report", "dataset": "dataset", "paper": "paper", "policy": "policy_document", "law": "law", "lecture": "lecture", "website": "website"}
     out = []

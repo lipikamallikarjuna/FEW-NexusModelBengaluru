@@ -4,7 +4,7 @@ labels: ["case", "needs-review"]
 body:
   - type: markdown
     attributes:
-      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+      value: "Thank you. Everything is reviewed before it is added; new entries are marked 'to verify' until checked. Please do not post personal details of private individuals."
   - type: input
     id: title
     attributes:
@@ -35,7 +35,7 @@ body:
   - type: textarea
     id: sources
     attributes:
-      label: "Sources (links to reports, papers, news). AI summaries are not sources."
+      label: "Sources (links to the original reports, papers or news)"
     validations:
       required: true
   - type: textarea

@@ -2,10 +2,10 @@
 
 Both use the same twin. They differ in what the paper claims as its contribution.
 
-## A. Solutions paper: "What would work for Bengaluru, tested in a data-driven twin"
-The contribution is the recommendations. The twin is the method that grounds them.
+## A. Solutions paper: "What would work for Bengaluru, tested in a data-driven simulator"
+The contribution is the recommendations. The simulator is the method that grounds them.
 1. **Introduction:** Bengaluru's linked water, food, energy, waste and mobility problems; why one-off fixes fail.
-2. **Data and twin:**
+2. **Data and simulator:**
    - city data (budgets, census, GTFS, HCES, audits);
    - the case registry and transfer scoring;
    - the models and their limits.
@@ -13,7 +13,7 @@ The contribution is the recommendations. The twin is the method that grounds the
    - the problem;
    - current spending and how much of it is actually spent;
    - what worked and failed elsewhere;
-   - a suggested package tested in the twin;
+   - a suggested package tested in the simulator;
    - who can act, including households by income group.
 4. **Cross-cutting findings:**
    - budgets announced but not spent (social welfare −81%);
@@ -23,8 +23,8 @@ The contribution is the recommendations. The twin is the method that grounds the
 5. **Uncertainty:** the sensitivity ranking, separating facts we need from choices the city can make.
 6. **Discussion:** transferability, governance preconditions, privilege-aware household action, limits.
 
-## B. Methods/tool paper: "An open, evidence-traceable city sustainability twin"
-The contribution is the twin itself. Bengaluru is the demonstration.
+## B. Methods/tool paper: "An open, evidence-traceable city sustainability simulator"
+The contribution is the simulator itself. Bengaluru is the demonstration.
 1. Gap: dashboards show data but not solutions; twins model physics but ignore governance and transferability.
 2. Design:
    - registries (cases, methods, evidence, factors);
