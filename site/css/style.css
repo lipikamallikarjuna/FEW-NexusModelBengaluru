@@ -198,7 +198,7 @@ button.tchip { cursor: pointer; } button.tchip.on { border-color: var(--ink); fo
 .pli li div { display: flex; flex-direction: column; } .pli a { color: var(--text); font-size: 13.5px; font-weight: 600; } .pli span { font-size: 12.5px; color: var(--ink); }
 .x { border: none; background: transparent; font-size: 18px; color: var(--text-2); padding: 0 4px; }
 .tot { display: grid; gap: 6px; margin: 8px 0; } .tot div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; } .tot span { color: var(--text-2); font-size: 13px; }
-.bud { font-size: 12.5px; color: var(--text-2); margin: 10px 0; } .bud .bar { height: 10px; background: var(--surface-3); border-radius: 5px; overflow: hidden; margin: 6px 0 2px; } .bud .bar i { display: block; height: 100%; background: var(--accent); }
+.bud { font-size: 12.5px; color: var(--text-2); margin: 10px 0; } .bud .bbar { height: 10px; background: var(--surface-3); border-radius: 5px; overflow: hidden; margin: 6px 0 2px; } .bud .bbar i { display: block; height: 100%; background: var(--accent); }
 .bud b { color: var(--text); font-size: 16px; } .by { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
 .pla { display: flex; gap: 6px; flex-wrap: wrap; }
 
