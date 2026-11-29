@@ -62,7 +62,8 @@
   }
  ],
  "playbooks": [
-  "rooftop_solar_home"
+  "rooftop_solar_home",
+  "home_energy_efficiency"
  ],
  "traditions": [],
  "issue": {

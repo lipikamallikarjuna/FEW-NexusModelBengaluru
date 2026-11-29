@@ -101,7 +101,22 @@
    "rwh_compliance_news"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per house",
+   "low": 15000,
+   "high": 60000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Gutters, filter, sump or recharge well",
+   "param": 0.1,
+   "param_label": "share of homes that add RWH"
+  },
+  "economic": [
+   "Payback is slow where tanker prices are low",
+   "Poorer homes on small plots cannot afford it without help"
+  ]
  },
  {
   "id": "rwh_apartment_campus",
@@ -201,7 +216,21 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per home (shared in the building)",
+   "low": 2000,
+   "high": 20000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Rs 1-10 lakh per apartment block of about 50 homes",
+   "param": 0.3,
+   "param_label": "share of homes in apartments that add RWH"
+  },
+  "economic": [
+   "Needs agreement and a shared fund in the RWA"
+  ]
  },
  {
   "id": "recharge_wells_community",
@@ -279,7 +308,20 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per km² of ward",
+   "low": 400000.0,
+   "high": 800000.0,
+   "rule": "area_rate",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "About 20 wells per km² at Rs 20,000-40,000 each"
+  },
+  "economic": [
+   "Well diggers' safety gear and fair pay add cost",
+   "Silt traps need cleaning money every year"
+  ]
  },
  {
   "id": "lake_restoration_wetland",
@@ -381,7 +423,22 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per lake",
+   "low": 50000000.0,
+   "high": 500000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Desilting, sewage diversion, wetland and fencing (Rs 5-50 crore)",
+   "param": 1,
+   "param_label": "lakes"
+  },
+  "economic": [
+   "Large public cost; benefits are spread and slow",
+   "Real-estate value gains near lakes can push out poorer residents"
+  ]
  },
  {
   "id": "decentralised_stp_reuse",
@@ -478,7 +535,22 @@
    "dh_bwssb_reuse_2029"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per MLD of treatment",
+   "low": 20000000.0,
+   "high": 40000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "A 1 MLD decentralised plant with reuse lines",
+   "param": 1,
+   "param_label": "MLD"
+  },
+  "economic": [
+   "Electricity and operator costs every month",
+   "Reuse needs separate pipes or tanker transport"
+  ]
  },
  {
   "id": "nrw_reduction",
@@ -564,7 +636,22 @@
    "cw_bwssb_ufw"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per connection",
+   "low": 1000,
+   "high": 3000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "District meters, leak detection and pipe repairs",
+   "param": 1.0,
+   "param_label": "share of connections covered"
+  },
+  "economic": [
+   "Upfront cost is high; savings come over years",
+   "Tariff reform alongside it is unpopular"
+  ]
  },
  {
   "id": "water_quality_testing",
@@ -650,7 +737,19 @@
    "cm_water_testing_guide"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per year",
+   "low": 200000.0,
+   "high": 500000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "200-500 samples a year at Rs 500-1,000 each"
+  },
+  "economic": [
+   "Testing without funds to fix contaminated sources frustrates residents"
+  ]
  },
  {
   "id": "traditional_water_revival",
@@ -742,7 +841,21 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per structure",
+   "low": 1000000.0,
+   "high": 5000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Desilting and restoring one kalyani or tank",
+   "param": 1,
+   "param_label": "structures"
+  },
+  "economic": [
+   "Upkeep money often runs out after the inauguration"
+  ]
  },
  {
   "id": "sponge_neighbourhood",
@@ -848,7 +961,20 @@
    "wb_kwsrp_pid"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per km² of ward",
+   "low": 5000000.0,
+   "high": 20000000.0,
+   "rule": "area_rate",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Swales, permeable paving, recharge and small detention ponds"
+  },
+  "economic": [
+   "Competes for road and park space",
+   "Costs fall if built into regular road works"
+  ]
  },
  {
   "id": "source_segregation_ward",
@@ -947,7 +1073,22 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per household a year",
+   "low": 300,
+   "high": 800,
+   "rule": "households_share",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Bins, awareness, collection and monitoring",
+   "param": 1.0,
+   "param_label": "share of households"
+  },
+  "economic": [
+   "User fees are unpopular",
+   "Pays back through lower landfill and transport costs"
+  ]
  },
  {
   "id": "home_composting",
@@ -1016,7 +1157,21 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per home",
+   "low": 1500,
+   "high": 4000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Composter and training",
+   "param": 0.2,
+   "param_label": "share of homes"
+  },
+  "economic": [
+   "Little saving for households themselves"
+  ]
  },
  {
   "id": "biogas_wet_waste",
@@ -1109,7 +1264,22 @@
    "dh_gba_biogas_2026"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per tonne a day of capacity",
+   "low": 2000000.0,
+   "high": 4000000.0,
+   "rule": "waste_tpd_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Biomethanation plant",
+   "param": 0.2,
+   "param_label": "share of the ward's waste"
+  },
+  "economic": [
+   "Gas or power sales rarely cover running costs",
+   "Fails with mixed waste"
+  ]
  },
  {
   "id": "wte_incineration",
@@ -1189,14 +1359,30 @@
    "dh_bidadi_wte"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per tonne a day of capacity",
+   "low": 4500000.0,
+   "high": 6000000.0,
+   "rule": "waste_tpd_share",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "Bidadi: Rs 314.74 crore for 600 t/day",
+   "param": 1.0,
+   "param_label": "share of waste"
+  },
+  "economic": [
+   "High tipping fees for decades",
+   "Burns recyclables and can lock the city into waste supply"
+  ]
  },
  {
   "id": "bus_priority",
   "title": "Rebuilding the bus system: priority lanes, frequency and fares",
   "topics": [
    "transport_traffic",
-   "air_quality"
+   "air_quality",
+   "womens_safety"
   ],
   "problem": "Buses are stuck in car traffic, ridership fell even before COVID, and the city plans more roads.",
   "scale": [
@@ -1286,14 +1472,30 @@
    "cag_bmtc_pa"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per km of bus lane",
+   "low": 10000000.0,
+   "high": 50000000.0,
+   "rule": "road_km_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Lane marking, bollards, enforcement and stop upgrades",
+   "param": 0.05,
+   "param_label": "share of ward roads with bus lanes"
+  },
+  "economic": [
+   "Needs more buses to fill the lane",
+   "Car users may oppose losing a lane"
+  ]
  },
  {
   "id": "adaptive_signals_junctions",
   "title": "Adaptive signals with safer junction design",
   "topics": [
    "transport_traffic",
-   "roads_infrastructure"
+   "roads_infrastructure",
+   "road_safety"
   ],
   "problem": "Junctions are the bottleneck and the most dangerous places for pedestrians.",
   "scale": [
@@ -1366,7 +1568,19 @@
    "btp_batcs_award"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per km² of ward",
+   "low": 450000.0,
+   "high": 1200000.0,
+   "rule": "area_rate",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "About 3 junctions per km² at Rs 15-40 lakh each"
+  },
+  "economic": [
+   "Maintenance contracts are often skipped and signals fail"
+  ]
  },
  {
   "id": "complete_streets",
@@ -1374,7 +1588,9 @@
   "topics": [
    "roads_infrastructure",
    "transport_traffic",
-   "heat_greening"
+   "heat_greening",
+   "road_safety",
+   "womens_safety"
   ],
   "problem": "Footpaths are broken or missing, utilities dig roads up repeatedly and trees are lost.",
   "scale": [
@@ -1450,7 +1666,22 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per km",
+   "low": 50000000.0,
+   "high": 150000000.0,
+   "rule": "road_km_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Footpaths, cycle tracks, utility ducts and drains (Rs 5-15 crore per km)",
+   "param": 0.02,
+   "param_label": "share of ward roads"
+  },
+  "economic": [
+   "Very expensive per km",
+   "Construction disrupts shops for months"
+  ]
  },
  {
   "id": "road_maintenance_performance",
@@ -1529,7 +1760,21 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per km a year",
+   "low": 300000.0,
+   "high": 800000.0,
+   "rule": "road_km_share",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Performance-based maintenance contract",
+   "param": 1.0,
+   "param_label": "share of ward roads"
+  },
+  "economic": [
+   "Long contracts need strong monitoring"
+  ]
  },
  {
   "id": "congestion_pricing_parking",
@@ -1600,7 +1845,20 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "setup",
+   "low": 2000000.0,
+   "high": 8000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Paid parking zones, signs and enforcement for a ward"
+  },
+  "economic": [
+   "Unpopular at first",
+   "Revenue must visibly go to buses and footpaths"
+  ]
  },
  {
   "id": "urban_forest",
@@ -1686,7 +1944,19 @@
    "dh_biodiversity_tree_cover"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per km² of ward",
+   "low": 300000.0,
+   "high": 1000000.0,
+   "rule": "area_rate",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "About 200 trees per km² at Rs 1,500-5,000 each including three years of care"
+  },
+  "economic": [
+   "Survival needs watering money for three years"
+  ]
  },
  {
   "id": "heat_action_cool_roofs",
@@ -1768,7 +2038,21 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per m² of roof",
+   "low": 50,
+   "high": 150,
+   "rule": "roof_m2_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Reflective paint or tiles",
+   "param": 0.2,
+   "param_label": "share of roof area"
+  },
+  "economic": [
+   "Repainting every 3-5 years"
+  ]
  },
  {
   "id": "green_building_large_projects",
@@ -1882,7 +2166,19 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per year",
+   "low": 1000000.0,
+   "high": 3000000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Plan checks and site inspections for large projects"
+  },
+  "economic": [
+   "Adds 1-5% to construction cost for developers (usually repaid by lower bills)"
+  ]
  },
  {
   "id": "wildlife_crossings",
@@ -1964,7 +2260,21 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per crossing",
+   "low": 50000000.0,
+   "high": 500000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "Underpass or overpass with fencing",
+   "param": 1,
+   "param_label": "crossings"
+  },
+  "economic": [
+   "Costly if added after a road is built; cheap if designed in"
+  ]
  },
  {
   "id": "rooftop_solar_home",
@@ -2047,7 +2357,22 @@
    "bescom_solar_2026"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per kW",
+   "low": 50000,
+   "high": 70000,
+   "rule": "solar_kw",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Before the PM Surya Ghar subsidy",
+   "param": 0.1,
+   "param_label": "share of homes adding 3 kW"
+  },
+  "economic": [
+   "Subsidy and net-metering rules can change",
+   "Not possible for renters or shaded roofs"
+  ]
  },
  {
   "id": "dog_population_rabies",
@@ -2153,7 +2478,20 @@
    "sc_stray_judgment_2026"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per dog",
+   "low": 1500,
+   "high": 2500,
+   "rule": "dogs_unneutered",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Sterilisation, vaccination and aftercare"
+  },
+  "economic": [
+   "Payments to NGOs are often delayed",
+   "Needs repeat vaccination every year"
+  ]
  },
  {
   "id": "stray_cattle_management",
@@ -2161,7 +2499,8 @@
   "topics": [
    "stray_animals_onehealth",
    "transport_traffic",
-   "farmer_welfare"
+   "farmer_welfare",
+   "road_safety"
   ],
   "problem": "Owned cattle are let out to graze on market and street waste, blocking roads and causing crashes; unproductive animals are abandoned.",
   "scale": [
@@ -2258,7 +2597,20 @@
    "sc_stray_order_2025"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per year",
+   "low": 2000000.0,
+   "high": 6000000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Pound or shelter share, fodder and transport"
+  },
+  "economic": [
+   "Shelters fill up and need land",
+   "Owners resist fines"
+  ]
  },
  {
   "id": "community_kitchens",
@@ -2350,7 +2702,21 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per meal",
+   "low": 25,
+   "high": 35,
+   "rule": "meals_per_day",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Subsidy per meal beyond the price charged",
+   "param": 20,
+   "param_label": "meals a day per 1,000 residents"
+  },
+  "economic": [
+   "Subsidy must rise with food prices or quality drops"
+  ]
  },
  {
   "id": "terrace_kitchen_gardens",
@@ -2434,7 +2800,21 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per home",
+   "low": 3000,
+   "high": 10000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Containers, soil, seeds and training",
+   "param": 0.05,
+   "param_label": "share of homes"
+  },
+  "economic": [
+   "Small cash saving; mostly health and learning benefits"
+  ]
  },
  {
   "id": "food_waste_redistribution",
@@ -2509,7 +2889,19 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per year",
+   "low": 500000.0,
+   "high": 1500000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Collection vehicle, cold box and coordinator"
+  },
+  "economic": [
+   "Food safety liability worries donors"
+  ]
  },
  {
   "id": "weather_early_warning",
@@ -2608,7 +3000,19 @@
    "cag_dm_2025"
   ],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per ward",
+   "low": 200000.0,
+   "high": 1000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Rain gauges, sirens or WhatsApp alerts and trained volunteers"
+  },
+  "economic": [
+   "Sensors need yearly maintenance"
+  ]
  },
  {
   "id": "ward_participatory_budget",
@@ -2692,7 +3096,19 @@
   ],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per year",
+   "low": 1000000.0,
+   "high": 3000000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Meetings, facilitation and tracking (the works money is separate)"
+  },
+  "economic": [
+   "Small budgets can disappoint if expectations are high"
+  ]
  },
  {
   "id": "urban_poor_graduation",
@@ -2779,6 +3195,1688 @@
   "rules": [],
   "evidence_ids": [],
   "verification": "to_verify",
-  "batch": "2026-11-28c-playbooks"
+  "batch": "2026-11-28c-playbooks",
+  "plan": {
+   "unit": "per household",
+   "low": 30000,
+   "high": 60000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Asset, stipend, coaching and savings over 18-24 months",
+   "param": 0.03,
+   "param_label": "share of ward households"
+  },
+  "economic": [
+   "Upfront cost per family is high; returns come over years"
+  ]
+ },
+ {
+  "id": "safe_streets_lighting",
+  "title": "Safe streets: lighting, sightlines and busy edges",
+  "topics": [
+   "womens_safety",
+   "public_safety",
+   "built_environment"
+  ],
+  "problem": "Dark, empty stretches near bus stops, underpasses and vacant plots feel and are unsafe, especially for women at night.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "Ward committee",
+   "GBA electrical wing",
+   "Police",
+   "Women's groups"
+  ],
+  "components": [
+   {
+    "item": "Safety audit",
+    "what": "Night walk or app audit by women residents"
+   },
+   {
+    "item": "LED street lights",
+    "what": "Working lights every 25-30 m on footpaths and bus stops"
+   },
+   {
+    "item": "Clear sightlines",
+    "what": "Trim hedges, remove blind walls, open up vacant plots"
+   },
+   {
+    "item": "Active edges",
+    "what": "Vendors, kiosks and lit shopfronts in the evening"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Audit",
+    "detail": "Walk the ward after dark with women, students and workers; mark dark spots, broken lights and isolated stretches.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Fix lights first",
+    "detail": "Repair and add lights at bus stops, metro exits, underpasses and lanes to colleges and hostels.",
+    "who": "GBA electrical"
+   },
+   {
+    "step": "Open the space",
+    "detail": "Trim, clean and light vacant plots; allow evening vendors at agreed spots.",
+    "who": "Ward office"
+   },
+   {
+    "step": "Re-audit",
+    "detail": "Repeat the audit after three months and publish the map.",
+    "who": "Women's groups"
+   }
+  ],
+  "cost": "About Rs 25,000-40,000 per new LED pole (indicative)",
+  "time": "1-3 months",
+  "upkeep": "Monthly light checks",
+  "benefits": [
+   "Safer evenings for everyone",
+   "More footfall for shops",
+   "Fewer road crashes at night"
+  ],
+  "downsides": [
+   "Lighting alone does not stop harassment indoors or online",
+   "Vendors need fair rules, not eviction"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "safetipin_audits",
+   "bengaluru_safe_city"
+  ],
+  "traditions": [],
+  "methods": [
+   "women_safety_audit",
+   "cpted"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Electricity and maintenance add a yearly bill (about Rs 3,000 per pole a year)",
+   "Poor-quality fittings fail early and waste money"
+  ],
+  "plan": {
+   "unit": "per km of road lit",
+   "low": 400000.0,
+   "high": 1000000.0,
+   "rule": "road_km_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "One LED pole every 30 m at Rs 25,000-40,000 including cabling",
+   "param": 0.15,
+   "param_label": "share of ward roads that need new lights"
+  }
+ },
+ {
+  "id": "safe_transport_women",
+  "title": "Safe buses, stops and last mile for women",
+  "topics": [
+   "womens_safety",
+   "transport_traffic"
+  ],
+  "problem": "Harassment on crowded buses and on the walk from the stop keeps women off public transport or makes trips costly.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "BMTC",
+   "Police",
+   "GBA"
+  ],
+  "components": [
+   {
+    "item": "Lit, visible stops",
+    "what": "Shelters with lights and a clear view of the street"
+   },
+   {
+    "item": "Panic button and CCTV on buses",
+    "what": "Linked to the control room"
+   },
+   {
+    "item": "Trained crews",
+    "what": "Conductors and drivers trained to respond"
+   },
+   {
+    "item": "Night feeder services",
+    "what": "Shared autos or minibuses from stops to homes"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map routes",
+    "detail": "Find stops used by women at night: hospitals, garment units, colleges, IT parks.",
+    "who": "BMTC"
+   },
+   {
+    "step": "Fix stops",
+    "detail": "Light, open and clean the worst stops; add a help point.",
+    "who": "GBA"
+   },
+   {
+    "step": "Train crews",
+    "detail": "Run short courses for crews; publish a complaint number in every bus.",
+    "who": "BMTC"
+   },
+   {
+    "step": "Respond",
+    "detail": "Track complaints to closure and publish monthly numbers.",
+    "who": "Police"
+   }
+  ],
+  "cost": "About Rs 2-5 lakh per upgraded stop (indicative)",
+  "time": "3-6 months",
+  "upkeep": "Crew training each year",
+  "benefits": [
+   "More women in paid work",
+   "Fewer private vehicle trips"
+  ],
+  "downsides": [
+   "Free travel (Shakti) raised crowding on some routes",
+   "Women-only buses can become an excuse for not fixing the rest"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "shakti_free_bus",
+   "mexico_city_women_transport",
+   "hyderabad_she_teams"
+  ],
+  "traditions": [],
+  "methods": [
+   "women_safety_audit"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Running costs for crews and feeder services need a fare or subsidy",
+   "Cameras need staff to watch and respond"
+  ],
+  "plan": {
+   "unit": "per bus stop upgraded",
+   "low": 200000.0,
+   "high": 500000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Light, shelter, help point and cleaning for about 10 stops in a ward",
+   "param": 10,
+   "param_label": "stops"
+  }
+ },
+ {
+  "id": "community_safety_policing",
+  "title": "Community safety: beat policing, response and support",
+  "topics": [
+   "public_safety",
+   "womens_safety"
+  ],
+  "problem": "Reported crime is rising, detection is uneven and residents do not know their beat officers.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "Police station",
+   "Ward committee",
+   "RWAs",
+   "NGOs"
+  ],
+  "components": [
+   {
+    "item": "Named beat officers",
+    "what": "Phone numbers shared with residents"
+   },
+   {
+    "item": "Monthly safety meeting",
+    "what": "Police, residents and ward staff"
+   },
+   {
+    "item": "Support desk",
+    "what": "Help for women, children and older people, with counsellors"
+   },
+   {
+    "item": "Open crime data",
+    "what": "Monthly counts by station, published"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Introduce beats",
+    "detail": "Publish beat officers and Hoysala patrol contacts for every ward.",
+    "who": "Police"
+   },
+   {
+    "step": "Meet monthly",
+    "detail": "Hold a safety meeting with RWAs, slum committees, shopkeepers and students.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Fix hotspots",
+    "detail": "Use hotspot maps to plan lights, patrols and youth programmes.",
+    "who": "Police"
+   },
+   {
+    "step": "Publish",
+    "detail": "Share monthly counts and actions taken.",
+    "who": "Police"
+   }
+  ],
+  "cost": "Mostly staff time; about Rs 2-5 lakh a year per ward for meetings and support desks (indicative)",
+  "time": "Ongoing",
+  "upkeep": "Monthly",
+  "benefits": [
+   "More reporting and trust",
+   "Faster response"
+  ],
+  "downsides": [
+   "Meetings can be dominated by better-off residents",
+   "Over-policing of poor areas and vendors is a real risk"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "hyderabad_she_teams",
+   "kerala_pink_police"
+  ],
+  "traditions": [],
+  "methods": [
+   "crime_hotspot_mapping",
+   "victimisation_survey"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Police staff are already stretched; new duties need posts",
+   "Counselling and legal aid need steady funding"
+  ],
+  "plan": {
+   "unit": "per year per ward",
+   "low": 200000.0,
+   "high": 500000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Support desk, meetings and outreach materials"
+  }
+ },
+ {
+  "id": "youth_livelihood_prevention",
+  "title": "Preventing crime through youth, skills and public space",
+  "topics": [
+   "public_safety",
+   "poverty_livelihoods"
+  ],
+  "problem": "Young people with no work, space or support are drawn into theft, drugs and gangs.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA",
+   "Skill missions",
+   "NGOs",
+   "Sports and library departments"
+  ],
+  "components": [
+   {
+    "item": "Open playgrounds and libraries",
+    "what": "Lit and open in the evening"
+   },
+   {
+    "item": "Skills and placement",
+    "what": "Short courses tied to local employers"
+   },
+   {
+    "item": "Mentors",
+    "what": "Trained youth workers in high-risk areas"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Find needs",
+    "detail": "Talk to young people in the ward; map open spaces and their hours.",
+    "who": "NGO"
+   },
+   {
+    "step": "Open spaces",
+    "detail": "Keep playgrounds and libraries open and lit till 9 pm.",
+    "who": "GBA"
+   },
+   {
+    "step": "Link to jobs",
+    "detail": "Run courses with placement targets.",
+    "who": "Skill mission"
+   },
+   {
+    "step": "Track",
+    "detail": "Follow participants for a year.",
+    "who": "NGO"
+   }
+  ],
+  "cost": "About Rs 10,000-25,000 per young person a year (indicative)",
+  "time": "1-3 years",
+  "upkeep": "Staff and space",
+  "benefits": [
+   "Livelihoods",
+   "Safer evenings",
+   "Less drug use"
+  ],
+  "downsides": [
+   "Results take years and are hard to attribute"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "medellin_social_urbanism",
+   "brac_graduation"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Needs funding for several years before results show"
+  ],
+  "plan": {
+   "unit": "per young person a year",
+   "low": 10000.0,
+   "high": 25000.0,
+   "rule": "people_share",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Courses, mentors and open spaces",
+   "param": 0.005,
+   "param_label": "share of residents enrolled"
+  }
+ },
+ {
+  "id": "black_spot_fixes",
+  "title": "Fixing accident black spots",
+  "topics": [
+   "road_safety",
+   "roads_infrastructure"
+  ],
+  "problem": "A few 500 m stretches account for many deaths: no crossings, fast traffic, broken footpaths and no lights.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "Traffic police",
+   "GBA roads",
+   "NHAI"
+  ],
+  "components": [
+   {
+    "item": "Crash map",
+    "what": "Fatal and serious crashes by location, three years"
+   },
+   {
+    "item": "Raised crossings and refuges",
+    "what": "Safe places to cross"
+   },
+   {
+    "item": "Rumble strips, signs, lights",
+    "what": "Warn and slow drivers"
+   },
+   {
+    "item": "Medians and closed gaps",
+    "what": "Stop dangerous U-turns"
+   }
+  ],
+  "steps": [
+   {
+    "step": "List",
+    "detail": "Take the traffic police black-spot list and walk each site with engineers.",
+    "who": "Traffic police"
+   },
+   {
+    "step": "Design",
+    "detail": "Choose fixes using crash modification factors; cheap fixes first.",
+    "who": "GBA roads"
+   },
+   {
+    "step": "Build",
+    "detail": "Install within weeks; no need to wait for big projects.",
+    "who": "GBA roads"
+   },
+   {
+    "step": "Check",
+    "detail": "Compare crashes for a year before and after; publish.",
+    "who": "Traffic police"
+   }
+  ],
+  "cost": "About Rs 5-25 lakh per black spot (indicative)",
+  "time": "Weeks",
+  "upkeep": "Repaint and repair yearly",
+  "benefits": [
+   "Deaths fall quickly",
+   "Very high value for money"
+  ],
+  "downsides": [
+   "Speed breakers built badly cause their own crashes",
+   "Fixes on highways need NHAI approval"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_blackspot_fixes",
+   "vision_zero"
+  ],
+  "traditions": [],
+  "methods": [
+   "black_spot_analysis",
+   "crash_modification_factors",
+   "irap_star_rating"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Small works are often delayed for want of a budget line",
+   "Maintenance is often skipped"
+  ],
+  "plan": {
+   "unit": "per black spot",
+   "low": 500000.0,
+   "high": 2500000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Crossings, refuges, signs, rumble strips and lights at one 500 m stretch",
+   "param": 1,
+   "param_label": "black spots"
+  }
+ },
+ {
+  "id": "speed_management",
+  "title": "Safer speeds near homes, schools and markets",
+  "topics": [
+   "road_safety",
+   "transport_traffic"
+  ],
+  "problem": "Nearly a third of vehicles drive above safe speeds; pedestrians are a third of those killed.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "Traffic police",
+   "GBA",
+   "Schools"
+  ],
+  "components": [
+   {
+    "item": "30 km/h zones",
+    "what": "Around schools, markets and residential streets"
+   },
+   {
+    "item": "Traffic calming",
+    "what": "Raised crossings, narrower lanes, chicanes"
+   },
+   {
+    "item": "Enforcement",
+    "what": "Speed cameras on fast corridors"
+   },
+   {
+    "item": "School zones",
+    "what": "Safe routes and drop-off rules"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Choose streets",
+    "detail": "Map schools, hospitals, markets and crash sites.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Calm",
+    "detail": "Build raised crossings and narrow lanes; paint and sign the zone.",
+    "who": "GBA"
+   },
+   {
+    "step": "Enforce",
+    "detail": "Cameras on arterial roads with fines published.",
+    "who": "Traffic police"
+   },
+   {
+    "step": "Review",
+    "detail": "Measure speeds and crashes after six months.",
+    "who": "Traffic police"
+   }
+  ],
+  "cost": "About Rs 10-30 lakh per zone (indicative)",
+  "time": "1-3 months",
+  "upkeep": "Signs and markings yearly",
+  "benefits": [
+   "Fewer deaths",
+   "Quieter, walkable streets"
+  ],
+  "downsides": [
+   "Drivers may divert to other streets",
+   "Opposition if seen as revenue-raising"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "wales_20mph",
+   "vision_zero"
+  ],
+  "traditions": [],
+  "methods": [
+   "safe_system"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Slower trips have a small time cost",
+   "Cameras need maintenance contracts"
+  ],
+  "plan": {
+   "unit": "per km of street calmed",
+   "low": 500000.0,
+   "high": 1500000.0,
+   "rule": "road_km_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Raised crossings and markings every 100-150 m",
+   "param": 0.1,
+   "param_label": "share of ward roads calmed"
+  }
+ },
+ {
+  "id": "safe_crossings_footpaths",
+  "title": "Safe crossings and continuous footpaths",
+  "topics": [
+   "road_safety",
+   "roads_infrastructure",
+   "transport_traffic"
+  ],
+  "problem": "People walk on the road because footpaths are broken or blocked, and cross where there is no crossing.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA roads",
+   "Traffic police"
+  ],
+  "components": [
+   {
+    "item": "At-grade crossings",
+    "what": "Zebra crossings with signals at busy junctions (instead of skywalks)"
+   },
+   {
+    "item": "Continuous footpaths",
+    "what": "Level, 1.8 m or wider, kerbs at entrances"
+   },
+   {
+    "item": "Bollards",
+    "what": "Keep vehicles off footpaths"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Audit",
+    "detail": "Walk main roads; mark gaps, blockages and crossing needs.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Fix",
+    "detail": "Repair footpaths and add crossings near bus stops and schools.",
+    "who": "GBA roads"
+   },
+   {
+    "step": "Keep clear",
+    "detail": "Remove parking and debris from footpaths.",
+    "who": "Traffic police"
+   }
+  ],
+  "cost": "About Rs 1-3 crore per km of footpath (indicative)",
+  "time": "3-12 months",
+  "upkeep": "Yearly repairs",
+  "benefits": [
+   "Fewer pedestrian deaths",
+   "More walking and bus use"
+  ],
+  "downsides": [
+   "Vendors need an agreed space, not eviction"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "tender_sure",
+   "bengaluru_blackspot_fixes"
+  ],
+  "traditions": [],
+  "methods": [
+   "irap_star_rating"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Expensive per km; prioritise near stops and schools",
+   "Utility digging can undo work"
+  ],
+  "plan": {
+   "unit": "per km of footpath",
+   "low": 10000000.0,
+   "high": 30000000.0,
+   "rule": "road_km_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Footpath rebuild with kerbs, drainage and crossings",
+   "param": 0.03,
+   "param_label": "share of ward roads"
+  }
+ },
+ {
+  "id": "trauma_care_response",
+  "title": "Faster help after a crash",
+  "topics": [
+   "road_safety",
+   "public_health"
+  ],
+  "problem": "Many crash victims die before reaching a hospital that can treat them.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "Health department",
+   "108 ambulance",
+   "Hospitals",
+   "Traffic police"
+  ],
+  "components": [
+   {
+    "item": "Ambulances placed by crash maps",
+    "what": "Near high-crash corridors"
+   },
+   {
+    "item": "Good Samaritan protection",
+    "what": "Bystanders helping without fear"
+   },
+   {
+    "item": "Trauma centres",
+    "what": "Linked by a single number"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map",
+    "detail": "Overlay crash sites and ambulance response times.",
+    "who": "Health department"
+   },
+   {
+    "step": "Place",
+    "detail": "Move ambulances to cut response times.",
+    "who": "108 service"
+   },
+   {
+    "step": "Train",
+    "detail": "First-aid training for traffic police, auto drivers and shopkeepers.",
+    "who": "Health department"
+   }
+  ],
+  "cost": "About Rs 25-40 lakh per equipped ambulance (indicative)",
+  "time": "Months",
+  "upkeep": "Staff and fuel",
+  "benefits": [
+   "Lives saved after crashes"
+  ],
+  "downsides": [
+   "Ambulance staffing and fuel costs"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "vision_zero"
+  ],
+  "traditions": [],
+  "methods": [
+   "safe_system"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Running costs of about Rs 20-30 lakh a year per ambulance"
+  ],
+  "plan": {
+   "unit": "per ambulance",
+   "low": 2500000.0,
+   "high": 4000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "Equipped ambulance placed by crash maps",
+   "param": 1,
+   "param_label": "ambulances"
+  }
+ },
+ {
+  "id": "dry_waste_centres",
+  "title": "Dry waste collection centres and fair work for waste pickers",
+  "topics": [
+   "solid_waste",
+   "poverty_livelihoods"
+  ],
+  "problem": "Plastic and paper end up in landfills or burnt, while informal waste pickers work without safety or pay.",
+  "scale": [
+   "ward"
+  ],
+  "actors": [
+   "GBA",
+   "Waste picker groups",
+   "Producers (EPR)"
+  ],
+  "components": [
+   {
+    "item": "Dry waste collection centre",
+    "what": "A shed for sorting and baling"
+   },
+   {
+    "item": "Waste picker IDs and contracts",
+    "what": "Pay per tonne, safety gear"
+   },
+   {
+    "item": "Buyers and EPR links",
+    "what": "Producers pay for hard-to-recycle plastics"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Find a site",
+    "detail": "Use a corporation plot or under-flyover space.",
+    "who": "Ward office"
+   },
+   {
+    "step": "Contract",
+    "detail": "Hand operation to a waste picker group.",
+    "who": "GBA"
+   },
+   {
+    "step": "Link",
+    "detail": "Sign buyers and producer responsibility agreements.",
+    "who": "Operator"
+   },
+   {
+    "step": "Report",
+    "detail": "Publish tonnes recovered monthly.",
+    "who": "Operator"
+   }
+  ],
+  "cost": "About Rs 20-50 lakh per centre (indicative)",
+  "time": "2-4 months",
+  "upkeep": "Operating support",
+  "benefits": [
+   "Less to landfill",
+   "Income for waste pickers"
+  ],
+  "downsides": [
+   "Low-value plastics still need a destination",
+   "Fire risk in stored material"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "hasiru_dala",
+   "pune_swach"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Recycled material prices swing; centres need a floor price or support",
+   "Producer payments are not yet reliable"
+  ],
+  "plan": {
+   "unit": "per centre",
+   "low": 2000000.0,
+   "high": 5000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Shed, baler, weighing scale and first-year support",
+   "param": 1,
+   "param_label": "centres"
+  }
+ },
+ {
+  "id": "legacy_landfill_biomining",
+  "title": "Clearing old dumps by biomining",
+  "topics": [
+   "solid_waste",
+   "public_health"
+  ],
+  "problem": "Old landfills like Mandur and Mavallipura leak leachate and methane long after closing.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "GBA / BSWML",
+   "KSPCB",
+   "Contractors"
+  ],
+  "components": [
+   {
+    "item": "Trommels and screens",
+    "what": "Separate soil, plastics and stones"
+   },
+   {
+    "item": "Leachate treatment",
+    "what": "Stop runoff to lakes and wells"
+   },
+   {
+    "item": "Use of outputs",
+    "what": "Soil to fill, plastics to cement kilns"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Survey",
+    "detail": "Measure the volume and test leachate and groundwater.",
+    "who": "KSPCB"
+   },
+   {
+    "step": "Contract",
+    "detail": "Pay per tonne cleared with quality checks.",
+    "who": "BSWML"
+   },
+   {
+    "step": "Clear",
+    "detail": "Excavate in phases with dust and odour control.",
+    "who": "Contractor"
+   },
+   {
+    "step": "Reuse land",
+    "detail": "Green or use the cleared land.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "About Rs 500-1,200 per tonne cleared (indicative)",
+  "time": "1-3 years",
+  "upkeep": "",
+  "benefits": [
+   "Land recovered",
+   "Less leachate"
+  ],
+  "downsides": [
+   "Dust and odour during digging",
+   "Fine material may be contaminated"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "indore_devguradia",
+   "mandur_landfill"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Refuse-derived fuel needs buyers",
+   "Cost overruns if waste is deeper than surveyed"
+  ],
+  "plan": {
+   "unit": "per tonne cleared",
+   "low": 500,
+   "high": 1200,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "Biomining of 1 lakh tonnes",
+   "param": 100000.0,
+   "param_label": "tonnes"
+  }
+ },
+ {
+  "id": "landfill_neighbours",
+  "title": "Fair deal for villages next to landfills",
+  "topics": [
+   "solid_waste",
+   "poverty_livelihoods",
+   "public_health"
+  ],
+  "problem": "Villages near Mittaganahalli, Kannur and Bellahalli live with smell, flies, leachate and truck traffic.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "GBA",
+   "Gram panchayats",
+   "KSPCB"
+  ],
+  "components": [
+   {
+    "item": "Health and water checks",
+    "what": "Free tests and clean drinking water"
+   },
+   {
+    "item": "Compensation fund",
+    "what": "Roads, schools and clinics for affected villages"
+   },
+   {
+    "item": "Buffer and cover",
+    "what": "Daily soil cover, green belt, covered trucks"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Listen",
+    "detail": "Joint committee with panchayats.",
+    "who": "GBA"
+   },
+   {
+    "step": "Test",
+    "detail": "Monthly air and water tests, published.",
+    "who": "KSPCB"
+   },
+   {
+    "step": "Pay",
+    "detail": "Fixed share of the waste budget to the villages.",
+    "who": "GBA"
+   },
+   {
+    "step": "Reduce",
+    "detail": "Cut what goes to landfill every year.",
+    "who": "Everyone"
+   }
+  ],
+  "cost": "Several crore a year (indicative)",
+  "time": "Ongoing",
+  "upkeep": "",
+  "benefits": [
+   "Fairer burden",
+   "Fewer blockades of waste trucks"
+  ],
+  "downsides": [
+   "Money can become a reason to keep dumping"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "mandur_landfill"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Recurring cost; best tied to reducing landfill tonnage"
+  ],
+  "plan": {
+   "unit": "per year",
+   "low": 10000000.0,
+   "high": 30000000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "city",
+   "basis": "Compensation and testing for one landfill's neighbours"
+  }
+ },
+ {
+  "id": "cnd_waste_recycling",
+  "title": "Recycling construction and demolition waste",
+  "topics": [
+   "solid_waste",
+   "built_environment"
+  ],
+  "problem": "Debris is dumped in lakes, drains and roadsides.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "GBA",
+   "Builders",
+   "Recyclers"
+  ],
+  "components": [
+   {
+    "item": "Collection points",
+    "what": "Where small builders can drop debris"
+   },
+   {
+    "item": "Recycling plant",
+    "what": "Crushes debris into aggregate and blocks"
+   },
+   {
+    "item": "Use mandate",
+    "what": "Public works use recycled material"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Set up points",
+    "detail": "One per ward or zone.",
+    "who": "GBA"
+   },
+   {
+    "step": "Contract a plant",
+    "detail": "Pay per tonne processed.",
+    "who": "GBA"
+   },
+   {
+    "step": "Mandate use",
+    "detail": "Recycled aggregate in footpaths and fills.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "About Rs 10-20 crore per 500 t/day plant (indicative)",
+  "time": "1 year",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Plant needs land away from homes"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "ahmedabad_tp"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Recycled material must be cheaper than quarry material to sell"
+  ],
+  "plan": {
+   "unit": "per plant",
+   "low": 100000000.0,
+   "high": 200000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "500 t/day recycling plant",
+   "param": 1,
+   "param_label": "plants"
+  }
+ },
+ {
+  "id": "home_energy_efficiency",
+  "title": "Cutting electricity bills at home",
+  "topics": [
+   "energy_power",
+   "built_environment"
+  ],
+  "problem": "Old fans, lights and fridges waste power and money.",
+  "scale": [
+   "household"
+  ],
+  "actors": [
+   "Household",
+   "BESCOM"
+  ],
+  "components": [
+   {
+    "item": "LED lights",
+    "what": "9 W instead of 40-60 W"
+   },
+   {
+    "item": "BLDC fans",
+    "what": "About 30 W instead of 75 W"
+   },
+   {
+    "item": "Efficient fridge and AC",
+    "what": "5-star rated"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Check bills",
+    "detail": "Find the biggest users.",
+    "who": "Household"
+   },
+   {
+    "step": "Replace",
+    "detail": "Start with lights and fans used most.",
+    "who": "Household"
+   }
+  ],
+  "cost": "About Rs 3,000-15,000 per home (indicative)",
+  "time": "Days",
+  "upkeep": "",
+  "benefits": [
+   "Lower bills",
+   "Less peak demand"
+  ],
+  "downsides": [
+   "Upfront cost for poorer homes"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "gruha_jyothi"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Savings are small where power is already free (Gruha Jyothi up to 200 units)"
+  ],
+  "plan": {
+   "unit": "per home",
+   "low": 3000,
+   "high": 15000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "LED lights and two efficient fans",
+   "param": 0.2,
+   "param_label": "share of homes"
+  }
+ },
+ {
+  "id": "pet_registration_adoption",
+  "title": "Pet registration, adoption and responsible ownership",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "problem": "Abandoned pets add to street dog numbers; unregistered pets miss vaccination.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA veterinary",
+   "Animal welfare groups"
+  ],
+  "components": [
+   {
+    "item": "Registration",
+    "what": "Simple online registration with vaccination record"
+   },
+   {
+    "item": "Adoption camps",
+    "what": "Monthly, with sterilised dogs"
+   },
+   {
+    "item": "Rules",
+    "what": "No abandonment; fines"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Launch registration",
+    "detail": "Free for a first period.",
+    "who": "GBA"
+   },
+   {
+    "step": "Adoption drives",
+    "detail": "With NGOs.",
+    "who": "NGOs"
+   },
+   {
+    "step": "Enforce",
+    "detail": "Act on abandonment complaints.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "About Rs 5-15 lakh a year per zone (indicative)",
+  "time": "Ongoing",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Low compliance without enforcement"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "netherlands_dogs"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Registration fees are unpopular"
+  ],
+  "plan": {
+   "unit": "per year",
+   "low": 500000.0,
+   "high": 1500000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Camps and registration drives"
+  }
+ },
+ {
+  "id": "street_vendor_zones",
+  "title": "Vending zones that work for vendors and walkers",
+  "topics": [
+   "poverty_livelihoods",
+   "roads_infrastructure",
+   "womens_safety"
+  ],
+  "problem": "Vendors are evicted or block footpaths; both sides lose.",
+  "scale": [
+   "ward"
+  ],
+  "actors": [
+   "Town vending committee",
+   "GBA",
+   "Vendor unions"
+  ],
+  "components": [
+   {
+    "item": "Vending survey and certificates",
+    "what": "Under the Street Vendors Act 2014"
+   },
+   {
+    "item": "Marked zones",
+    "what": "Where footpaths are wide enough"
+   },
+   {
+    "item": "Water, lights and toilets",
+    "what": "Basic services"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Survey",
+    "detail": "Count vendors with unions.",
+    "who": "Town vending committee"
+   },
+   {
+    "step": "Mark zones",
+    "detail": "Agree zones keeping 1.8 m walking space.",
+    "who": "GBA"
+   },
+   {
+    "step": "Serve",
+    "detail": "Add lights and water.",
+    "who": "GBA"
+   },
+   {
+    "step": "Credit",
+    "detail": "Link to PM SVANidhi loans.",
+    "who": "Banks"
+   }
+  ],
+  "cost": "About Rs 5-20 lakh per zone (indicative)",
+  "time": "3-6 months",
+  "upkeep": "",
+  "benefits": [
+   "Livelihoods",
+   "Busier, safer streets in the evening"
+  ],
+  "downsides": [
+   "Conflicts over prime spots"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "street_vendors_act",
+   "pm_svanidhi"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Vendor fees must stay affordable"
+  ],
+  "plan": {
+   "unit": "per zone",
+   "low": 500000.0,
+   "high": 2000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Marking, lights and water for one vending zone",
+   "param": 2,
+   "param_label": "zones"
+  }
+ },
+ {
+  "id": "in_situ_upgrading",
+  "title": "Upgrading informal settlements where they are",
+  "topics": [
+   "housing_informal",
+   "poverty_livelihoods",
+   "public_health"
+  ],
+  "problem": "Evictions push families far from work; settlements lack water, toilets and drains.",
+  "scale": [
+   "ward"
+  ],
+  "actors": [
+   "Slum board",
+   "GBA",
+   "Residents' committees"
+  ],
+  "components": [
+   {
+    "item": "Land tenure",
+    "what": "Secure rights for residents"
+   },
+   {
+    "item": "Water, toilets, drains",
+    "what": "Basic services first"
+   },
+   {
+    "item": "Housing improvement",
+    "what": "Loans and design help"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map with residents",
+    "detail": "Drone or walk survey.",
+    "who": "Residents"
+   },
+   {
+    "step": "Services",
+    "detail": "Water, sanitation and drains.",
+    "who": "GBA, BWSSB"
+   },
+   {
+    "step": "Tenure",
+    "detail": "Issue rights.",
+    "who": "State"
+   }
+  ],
+  "cost": "About Rs 1-3 lakh per household (indicative)",
+  "time": "1-3 years",
+  "upkeep": "",
+  "benefits": [
+   "Health",
+   "Stability",
+   "Less displacement"
+  ],
+  "downsides": [
+   "Land disputes",
+   "Pressure from real estate"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "jaga_mission",
+   "baan_mankong"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "High upfront public cost",
+   "Rising values can push renters out"
+  ],
+  "plan": {
+   "unit": "per household",
+   "low": 100000.0,
+   "high": 300000.0,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Services and housing support",
+   "param": 0.05,
+   "param_label": "share of ward households in informal settlements"
+  }
+ },
+ {
+  "id": "pocket_parks",
+  "title": "Pocket parks and shade on every street",
+  "topics": [
+   "heat_greening"
+  ],
+  "problem": "Dense wards have little green space and hot streets.",
+  "scale": [
+   "ward"
+  ],
+  "actors": [
+   "GBA horticulture",
+   "RWAs"
+  ],
+  "components": [
+   {
+    "item": "Small parks on leftover plots",
+    "what": "100-1,000 m²"
+   },
+   {
+    "item": "Street trees and shade",
+    "what": "Native species"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Find plots",
+    "detail": "Corners, under flyovers, unused land.",
+    "who": "Ward office"
+   },
+   {
+    "step": "Design with residents",
+    "detail": "Shade, seats, play.",
+    "who": "GBA"
+   },
+   {
+    "step": "Care",
+    "detail": "Adopt-a-park.",
+    "who": "RWAs"
+   }
+  ],
+  "cost": "About Rs 10-30 lakh per pocket park (indicative)",
+  "time": "3-6 months",
+  "upkeep": "",
+  "benefits": [
+   "Cooler streets",
+   "Play space"
+  ],
+  "downsides": [
+   "Upkeep lapses"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "medellin_green_corridors",
+   "bengaluru_miyawaki"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Land has high opportunity cost in dense wards"
+  ],
+  "plan": {
+   "unit": "per park",
+   "low": 1000000.0,
+   "high": 3000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Small park with shade and seating",
+   "param": 2,
+   "param_label": "parks"
+  }
+ },
+ {
+  "id": "open_budget_dashboard",
+  "title": "Open ward budget and works dashboard",
+  "topics": [
+   "municipal_finance",
+   "governance_data"
+  ],
+  "problem": "Residents cannot see what is budgeted, spent or built in their ward.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA finance",
+   "Ward committees"
+  ],
+  "components": [
+   {
+    "item": "Works list",
+    "what": "Every work order with cost, contractor and status"
+   },
+   {
+    "item": "Photos",
+    "what": "Before and after"
+   },
+   {
+    "item": "Ward budget page",
+    "what": "Budget vs spent"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Publish",
+    "detail": "Put existing works data online.",
+    "who": "GBA"
+   },
+   {
+    "step": "Review",
+    "detail": "Ward committee reviews monthly.",
+    "who": "Ward committee"
+   }
+  ],
+  "cost": "About Rs 50 lakh-2 crore for a city-wide system (indicative)",
+  "time": "6 months",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Data may be incomplete at first"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "porto_alegre_pb",
+   "nyc_311"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Needs staff to keep data current"
+  ],
+  "plan": {
+   "unit": "system",
+   "low": 5000000.0,
+   "high": 20000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "City-wide works and budget portal"
+  }
+ },
+ {
+  "id": "property_tax_gis",
+  "title": "Fair property tax with GIS mapping",
+  "topics": [
+   "municipal_finance"
+  ],
+  "problem": "Many properties are under-assessed or missing from the tax roll, so wards lack money.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "GBA revenue",
+   "Survey agency"
+  ],
+  "components": [
+   {
+    "item": "GIS survey",
+    "what": "Drone or satellite with field checks"
+   },
+   {
+    "item": "Self-assessment checks",
+    "what": "Compare declared and measured areas"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Survey",
+    "detail": "Map all properties.",
+    "who": "Survey agency"
+   },
+   {
+    "step": "Reconcile",
+    "detail": "Match with the tax roll.",
+    "who": "GBA revenue"
+   },
+   {
+    "step": "Notify",
+    "detail": "Send revised bills with appeals.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "About Rs 20-60 crore city-wide (indicative)",
+  "time": "1-2 years",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Political resistance to higher bills"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "ahmedabad_bond",
+   "bengaluru_sas"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs",
+  "economic": [
+   "Pays back quickly if collection rises, but the burden falls on the under-assessed"
+  ],
+  "plan": {
+   "unit": "survey",
+   "low": 200000000.0,
+   "high": 600000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "City-wide GIS property survey"
+  }
  }
 ]

@@ -1,0 +1,165 @@
+// Building blocks shared by the pages: simulators, option cards, case cards, trends, money.
+import * as M from "./models.js";
+import { lineChart, barChart, statTiles } from "./charts.js";
+import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, evLink, srcNote, srcLinks, issueURL, more, g } from "./util.js";
+import { T, CASE_TRY, MODEL_EXPLAIN } from "./config.js";
+
+export const MODELS = { water: M.water, waste: M.waste, traffic: M.traffic, dogs: M.dogs };
+const KIND = { lever: ["choice", "Something people or agencies can decide"], both: ["choice + uncertain", "A choice, and today's value is not known well"],
+  unknown: ["uncertain", "A fact about today or the future that we are not sure of"] };
+
+export function sliderBlock(host, module, ids, state, onChange, warn = {}) {
+  const inputs = {};
+  ids.forEach((id) => {
+    const p = D.params[module][id]; if (!p) return;
+    const isFlag = p.unit === "flag" || p.low == null;
+    const [kw, kt] = KIND[p.kind] || KIND.unknown;
+    const wrap = node(`<div class="slider"></div>`);
+    if (isFlag) {
+      wrap.innerHTML = `<label class="row"><span>${esc(p.label)}</span><input type="checkbox" ${state[id] ? "checked" : ""}></label><div class="meta"><span class="kind ${p.kind}" title="${kt}">${kw}</span></div>`;
+      const cb = wrap.querySelector("input"); cb.addEventListener("change", () => { state[id] = cb.checked ? 1 : 0; onChange(); });
+      inputs[id] = (v) => { cb.checked = !!v; };
+    } else {
+      const step = (p.high - p.low) / 100;
+      wrap.innerHTML = `<label><span>${esc(p.label)}</span><b><span class="v">${fmt(state[id])}</span> ${gl(p.unit)}</b></label>
+        <input type="range" min="${p.low}" max="${p.high}" step="${step}" value="${state[id]}" aria-label="${esc(p.label)}">
+        <div class="meta"><span class="kind ${p.kind}" title="${kt}">${kw}</span> today ${fmt(p.value)}${warn[id] ? `<div class="warnline">${esc(warn[id])}</div>` : ""}</div>`;
+      const r = wrap.querySelector("input");
+      r.addEventListener("input", () => { state[id] = +r.value; wrap.querySelector(".v").textContent = fmt(state[id]); onChange(); });
+      inputs[id] = (v) => { r.value = v; wrap.querySelector(".v").textContent = fmt(v); };
+    }
+    host.appendChild(wrap);
+  });
+  return inputs;
+}
+
+// A topic simulator. Returns {apply(values, note)} so cases can set it.
+export function simulator(host, cfg, { past, ink } = {}) {
+  const base = vals(cfg.module), state = { ...base };
+  host.innerHTML = `<div class="grid-sim"><div class="sim-in"><p class="small muted">Move the sliders. <span class="kind lever">choice</span> = something we can decide; <span class="kind unknown">uncertain</span> = a fact we are not sure of.</p><div class="note-case" hidden></div><div class="sl"></div><button class="reset">Back to today</button></div>
+    <div><div class="out"></div><div class="tabs"></div><div class="ch"></div><p class="small muted">Dashed line: if nothing changes. Solid line: your choices.</p></div></div>`;
+  let current = cfg.outputs[0].k;
+  const tabs = $(".tabs", host);
+  cfg.outputs.forEach((o) => { const b = node(`<button>${esc(o.l)}</button>`); b.onclick = () => { current = o.k; draw(); }; tabs.appendChild(b); });
+  const color = ink || "var(--s1)";
+  function draw() {
+    const A = MODELS[cfg.module](base), B = MODELS[cfg.module](state);
+    [...tabs.children].forEach((b, i) => b.classList.toggle("on", cfg.outputs[i].k === current));
+    const o = cfg.outputs.find((x) => x.k === current);
+    const series = [{ name: "If nothing changes", points: A.map((r) => [r.year, r[o.k]]), dashed: true, color: "var(--text-2)" }, { name: "Your choices", points: B.map((r) => [r.year, r[o.k]]), color }];
+    const ps = past && past(o.k); if (ps) series.push({ name: ps.name, points: ps.points, dots: true, dotsOnly: true, color: "var(--s2)" });
+    lineChart($(".ch", host), { series, unit: o.u, yLabel: `${o.l} (${o.u})`, markerX: 2026, markerLabel: "today" });
+    $(".out", host).innerHTML = cfg.outputs.map((x) => { const a = A.find((r) => r.year === 2035)[x.k], b = B.find((r) => r.year === 2035)[x.k];
+      const d = b - a, good = x.better === "low" ? d < -1e-9 : d > 1e-9, bad = x.better === "low" ? d > 1e-9 : d < -1e-9;
+      return `<div class="o ${good ? "good" : bad ? "bad" : ""}"><span>${esc(x.l)} in 2035</span><b>${fmt(b)} <small>${gl(x.u)}</small></b><em>${Math.abs(d) < 1e-9 ? "same as no change" : (good ? "better by " : "worse by ") + fmt(Math.abs(d)) + " " + esc(x.u)}</em></div>`; }).join("");
+  }
+  const inputs = sliderBlock($(".sl", host), cfg.module, cfg.sliders, state, draw, cfg.warn);
+  $(".reset", host).onclick = () => { Object.assign(state, base); Object.entries(inputs).forEach(([k, f]) => f(base[k])); $(".note-case", host).hidden = true; draw(); };
+  draw();
+  return {
+    apply(values, note) {
+      Object.entries(values).forEach(([k, v]) => { const p = D.params[cfg.module][k]; if (!p) return; const c = Math.min(p.high, Math.max(p.low, v)); state[k] = c; inputs[k] && inputs[k](c); });
+      const n = $(".note-case", host); n.hidden = false; n.innerHTML = note; draw(); host.scrollIntoView({ behavior: "smooth", block: "start" });
+    },
+  };
+}
+
+export function explainModel(module) {
+  const e = MODEL_EXPLAIN[module]; if (!e) return "";
+  return `<ol class="flow">${e.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="small muted"><b>Limits:</b> ${esc(e.limits)}</p>`;
+}
+
+export function sensitivityChart(host, module) {
+  const s = D.sensitivity[module]; if (!s) { host.innerHTML = `<p class="muted">No simulator for this topic yet.</p>`; return; }
+  const top = s.ranking.slice(0, 7);
+  host.innerHTML = `<p class="small">Which inputs change the result most (${g("sensitivity", "sensitivity")}). Long green bars are choices that matter; long purple bars are facts we most need better data on.</p><div class="c"></div>`;
+  barChart($(".c", host), { bars: top.map((r) => ({ label: r.label, value: r.ST, color: r.kind === "lever" ? "var(--s3)" : r.kind === "both" ? "var(--s1)" : "var(--s4)", note: `${KIND[r.kind]?.[0] || r.kind}; today ${fmt(r.value)}; tested ${fmt(r.low)}–${fmt(r.high)}` })), max: 1, valueFmt: (v) => Math.round(v * 100) + "%" });
+}
+
+// ---------------------------------------------------------------- cards
+export function optionCard(p, { topic, cost, inPlan, onToggle } = {}) {
+  const tp = topic || (p.topics.map((x) => Object.keys(T).find((k) => D.byIssue[k]?.config.topics.includes(x))).find(Boolean)) || "water";
+  const econ = (p.economic || [])[0], down = (p.downsides || [])[0];
+  const el = node(`<div class="opt" style="${tstyle(tp)}">
+    <div class="opt-h">${icon(tp, 18)}<a href="#/guide/${p.id}">${esc(p.title)}</a></div>
+    <p class="small">${rs(p.problem)}</p>
+    <div class="facts">${cost ? `<span class="money" title="${esc(cost.qtyLabel)}. ${esc(cost.basis)}">${inr(cost.lo, true)} – ${inr(cost.hi, true)}${cost.recurring ? " a year" : ""}</span>` : p.cost ? `<span class="money">${rs(p.cost.replace(/\s*\(indicative\)/, ""))}</span>` : ""}
+      ${p.time ? `<span>⏱ ${esc(p.time)}</span>` : ""}<span>👥 ${esc(p.actors.slice(0, 2).join(", "))}</span></div>
+    ${econ || down ? `<p class="watch"><b>Watch out:</b> ${rs(econ || down)}</p>` : ""}
+    <div class="opt-a"><a class="small" href="#/guide/${p.id}">Steps, costs and downsides →</a>${onToggle ? `<button class="add ${inPlan ? "on" : ""}">${inPlan ? "✓ In plan" : "+ Add to plan"}</button>` : ""}</div></div>`);
+  if (onToggle) el.querySelector(".add").onclick = () => onToggle(p);
+  return el;
+}
+
+export function caseCard(c, { onTry } = {}) {
+  const tr = CASE_TRY[c.case || c.id];
+  const score = c.promise;
+  const el = node(`<div class="case">
+    <div class="case-h"><b>${esc(c.title)}</b>${statusChip(c.status)}</div>
+    <div class="small muted">${esc(c.place?.city ? `${c.place.city}, ${c.place.country}` : c.place)}</div>
+    ${c.lesson || c.lessons ? `<p>${esc(c.lesson || c.lessons)}</p>` : c.summary ? `<p>${esc(c.summary)}</p>` : ""}
+    ${score != null ? `<div class="fit" title="${esc("Transfer score: how well this fits Bengaluru, 0-100")}"><span>Fit for Bengaluru</span><div><i style="width:${Math.min(100, score)}%"></i></div><b>${Math.round(score)}</b></div>` : ""}
+    ${c.missing_here?.length ? `<p class="small muted">Bengaluru would still need: ${esc(c.missing_here.map((m) => m.replace(/_/g, " ").replace(/ \((partial|absent)\)/, "")).join(", "))}</p>` : ""}
+    ${tr && onTry ? `<button class="try">Try this here ▸</button>` : ""}</div>`);
+  if (tr && onTry) el.querySelector(".try").onclick = () => onTry(c, tr);
+  return el;
+}
+
+export function projectsList(b) {
+  if (!b.projects_now.length) return `<p class="muted">No current projects recorded yet. <a href="${issueURL("4_project_update.yml", "Project: ")}" target="_blank">Add one</a>.</p>`;
+  return `<div class="plist">${b.projects_now.map((p) => `<div class="proj"><div class="case-h"><b>${esc(p.name)}</b>${statusChip(p.status)}</div>
+    <div class="small muted">${esc(p.agency)}${p.cost_crore ? ` · ${inr(p.cost_crore * 1e7)}` : ""}${p.end_year ? ` · due ${p.end_year}` : ""}</div>
+    <p class="small">${rs(p.progress)}</p>${p.concerns.length ? `<p class="small watch"><b>Concerns:</b> ${esc(p.concerns.join("; "))}</p>` : ""}
+    <p class="src">${p.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">source ${i + 1}</a>`).join(" · ")} · as of ${esc(p.as_of)} · <a href="${issueURL("4_project_update.yml", "Update: " + p.name)}" target="_blank">update</a></p></div>`).join("")}</div>`;
+}
+
+export function traditionsList(ids) {
+  const ts = ids.map((i) => D.tr[i]).filter(Boolean);
+  if (!ts.length) return `<p class="muted">None recorded yet. <a href="${issueURL("3_traditional_practice.yml", "Practice: ")}" target="_blank">Add a practice</a>.</p>`;
+  return `<div class="tlist">${ts.map((t) => `<details class="trad"><summary><b>${esc(t.name)}</b> <span class="small muted">${esc(t.region)}</span> ${statusChip(t.status)}</summary>
+    <p>${esc(t.how_it_works)}</p>${t.why_declined ? `<p class="small"><b>Why it declined:</b> ${esc(t.why_declined)}</p>` : ""}${t.modern_adaptation ? `<p class="small"><b>Today:</b> ${esc(t.modern_adaptation)}</p>` : ""}
+    ${t.bengaluru_relevance ? `<p class="small"><b>For Bengaluru:</b> ${esc(t.bengaluru_relevance)}</p>` : ""}${t.cautions ? `<p class="small watch"><b>Caution:</b> ${esc(t.cautions)}</p>` : ""}
+    ${t.sources.length ? `<p class="src">${t.sources.map((u, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">source ${k + 1}</a>`).join(" · ")}</p>` : ""}</details>`).join("")}</div>`;
+}
+
+export function factsList(b) {
+  return `<ul class="facts-l">${b.issue.facts.map((f) => `<li>${rs(f.text)} <span class="src">— ${srcLinks(f.source)}</span></li>`).join("")}</ul>`;
+}
+
+export function spendBlock(host, b, ink) {
+  const rows = b.now.spend_2026_27.filter((r) => r.body.endsWith("Corporation") && r.crore);
+  host.innerHTML = `${rows.length ? `<h3>Planned spending, 2026-27</h3><div class="c1"></div>` : ""}<p class="small muted">${rs(b.now.budget_note || "")}${rows.some((r) => r.shared?.length) ? ` Includes ${esc([...new Set(rows.flatMap((r) => r.shared))].join(", "))}, which is shared with other topics.` : ""}</p><div class="c2"></div>`;
+  if (rows.length) barChart($(".c1", host), { bars: rows.map((r) => ({ label: r.body.replace(" City Corporation", ""), value: r.crore, color: ink, note: `${r.share_pct}% of its budget` })), valueFmt: (v) => inr(v * 1e7, true), unit: "" });
+  const v = b.now.budget_vs_actual_2023_24;
+  if (v.length) { $(".c2", host).innerHTML = `<h3>Planned vs actually spent (2023-24)</h3><div></div>`;
+    barChart($(".c2 div", host), { bars: v.map((x) => ({ label: x.function, value: x.variance_pct, color: x.variance_pct < 0 ? "var(--s2)" : "var(--s1)", note: `planned ${inr(x.budget_crore * 1e7)}, spent ${inr(x.actual_crore * 1e7)}` })), unit: "% difference", valueFmt: (x) => (x > 0 ? "+" : "") + x.toFixed(0) + "%" }); }
+}
+
+// Past-trend charts for each topic. Each entry: [title, draw(host)].
+export function topicTrends(id) {
+  const Tr = D.trends, C = D.city, out = [];
+  const line = (key, ink, extra = {}) => (h) => { const t = Tr[key]; lineChart(h, { series: [{ name: t.title, points: t.points.map((p) => [p.year, p.value]), dots: true, color: ink }], unit: t.unit, yLabel: t.unit, ...extra });
+    h.insertAdjacentHTML("beforeend", (t.note ? `<p class="small muted">${esc(t.note)}</p>` : "") + srcNote(t.source)); };
+  const ink = "var(--ink)";
+  if (id === "animals") { out.push(["Street dogs counted", (h) => { barChart(h, { bars: Tr.dogs.points.map((p) => ({ label: `${p.year} count`, value: p.value, color: ink, note: `${p.neutered}% neutered` })), unit: "dogs" }); h.insertAdjacentHTML("beforeend", srcNote(Tr.dogs.source)); }]);
+    out.push(["Share neutered by zone (2023). Rabies control needs 70% everywhere", (h) => { barChart(h, { bars: C.dog_zones.filter((z) => z.zone !== "TOTAL").sort((a, b) => a.neutered_pct - b.neutered_pct).map((z) => ({ label: z.zone, value: z.neutered_pct, color: z.neutered_pct < 70 ? "var(--s2)" : ink, note: `${fmt(z.dogs)} dogs, ${fmt(z.dogs_per_km2)} per km²` })), unit: "%", max: 100, refValue: 70, refLabel: "70% target" }); h.insertAdjacentHTML("beforeend", srcNote("bbmp_dog_survey_report_2023")); }]); }
+  if (id === "traffic") { out.push(["Bus passengers per day (lakh)", line("bmtc", ink)]);
+    out.push(["Share of rush-hour trips by bus and metro vs car", (h) => { lineChart(h, { series: Object.entries(Tr.mode_share.series).map(([k, v], i) => ({ name: k, points: v, dots: true, color: i ? "var(--s2)" : ink })), unit: "%", yLabel: "% of trips", markerX: 2026, markerLabel: "today" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(Tr.mode_share.note)}</p>` + srcNote(Tr.mode_share.source)); }]); }
+  if (id === "water") out.push(["Water from the Cauvery (million litres a day)", line("water_supply", ink)]);
+  if (id === "budget") out.push(["What the old BBMP paid out, by year", (h) => { barChart(h, { bars: Tr.bbmp_budget.points.map((p) => ({ label: p.label, value: p.value, color: ink })), valueFmt: (v) => inr(v * 1e7, true) }); h.insertAdjacentHTML("beforeend", `<p class="small muted">BE = budget estimate (planned); others are actual accounts.</p>` + srcNote(Tr.bbmp_budget.source)); }]);
+  if (id === "underserved" || id === "food") { const hc = C.hces;
+    out.push(["Monthly spending per person, urban Karnataka (2023-24), poorest to richest", (h) => { barChart(h, { bars: hc.fractiles.map((f) => ({ label: `${f.range}% of people`, value: f.mpce, color: ink })), valueFmt: (v) => inr(v), refValue: hc.mpce.without_imputation, refLabel: "average" }); h.insertAdjacentHTML("beforeend", srcNote("hces_2023_24_report")); }]);
+    if (id === "food") out.push(["What a person spends on food each month", (h) => { const cats = Object.entries(hc.categories_rs_per_person_month).slice(0, 13); barChart(h, { bars: cats.sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: ink })), valueFmt: (v) => inr(v) }); h.insertAdjacentHTML("beforeend", srcNote("hces_2023_24_report")); }]); }
+  if (id === "power") { const s = C.sldc; out.push([`Where Karnataka's power came from at ${s.time.slice(11, 16)} on ${s.time.slice(0, 10)}`, (h) => { barChart(h, { bars: Object.entries(s.supply_mw).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k.replace(/_/g, " "), value: v, color: ink })), unit: "MW" }); h.insertAdjacentHTML("beforeend", srcNote(s.source)); }]); }
+  if (id === "weather") { const r = C.rain; out.push([`Karnataka districts by rainfall, ${r.period}`, (h) => { barChart(h, { bars: [["Far too little", r.large_deficient], ["Too little", r.deficient], ["Normal", r.normal], ["Too much", r.excess + r.large_excess]].map(([k, v]) => ({ label: k, value: v, color: k.includes("little") ? "var(--s2)" : ink })), unit: "districts" }); h.insertAdjacentHTML("beforeend", srcNote(r.source)); }]); }
+  if (id === "womens_safety") { out.push(["Crimes against women recorded by the police", line("women_crime", ink)]); out.push(["Molestation and sexual harassment cases", line("harassment", ink)]); }
+  if (id === "crime") { out.push(["Property crime and cybercrime", (h) => { lineChart(h, { series: [{ name: "Property offences", points: Tr.property_crime.points.map((p) => [p.year, p.value]), dots: true, color: ink }, { name: "Cybercrime", points: Tr.cybercrime.points.map((p) => [p.year, p.value]), dots: true, color: "var(--s2)" }], unit: "cases", yLabel: "cases a year" }); h.insertAdjacentHTML("beforeend", srcNote("dh_property_crime_2024; tnm_cyber_2024")); }]);
+    out.push(["All crime cases recorded", line("total_crime", ink)]); }
+  if (id === "road_safety") { out.push(["Road accidents per year", line("road_accidents", ink)]); out.push(["Road-rage cases", line("road_rage", ink)]); }
+  if (id === "greening") out.push(["Tree cover", (h) => { h.innerHTML = `<div class="bigstat"><b>14.7%</b><span>of the city has tree cover, mostly in a few parks and reserves. About <b>19,000</b> trees were felled in 2023-26.</span></div>` + srcNote("dh_biodiversity_tree_cover; dh_trees_axed_2026"); }]);
+  return out;
+}
+
+const srcShort = (s) => s.split(";").map((x) => D.content.evidence[x.trim()]).filter(Boolean).map((e) => e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.title)}">source ↗</a>` : `<span title="${esc(e.title)}">source</span>`).join(" ");
+export function keyTiles(host, t) { statTiles(host, (t.key || []).map((k) => ({ value: k.v, label: k.l, note: k.s ? `<span class="src">${srcShort(k.s)}</span>` : "" }))); }
+export { more };

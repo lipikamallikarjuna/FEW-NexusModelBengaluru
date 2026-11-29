@@ -133,6 +133,12 @@ schemas = {
      "preconditions": {"type": "array", "items": STR}, "bengaluru_notes": {"type": "string"},
      "examples": {"type": "array", "items": ID, "description": "Case ids"}, "traditions": {"type": "array", "items": ID},
      "methods": {"type": "array", "items": ID}, "rules": {"type": "array", "items": STR, "description": "Laws, bylaws, standards that apply"},
+     "economic": {"type": "array", "items": STR, "description": "Economic downsides: who pays, running costs, opportunity costs"},
+     "plan": {"type": "object", "additionalProperties": False, "required": ["unit", "low", "high", "rule", "recurring", "basis"],
+       "description": "Cost basis for ward and city plans (rupees per unit, quantity rule)",
+       "properties": {"unit": STR, "low": {"type": "number", "minimum": 0}, "high": {"type": "number", "minimum": 0},
+         "rule": {"enum": ["fixed", "households_share", "area_rate", "dogs_unneutered", "waste_tpd_share", "road_km_share", "solar_kw", "meals_per_day", "roof_m2_share", "people_share"]},
+         "param": {"type": "number"}, "param_label": {"type": "string"}, "recurring": {"enum": ["one-time", "per year"]}, "scope": {"enum": ["ward", "city"]}, "basis": STR}},
      "evidence_ids": {"type": "array", "items": ID}, "verification": VERIFY, "batch": {"type": "string"}}},
 
  "tradition": {"type": "object", "required": ["id", "name", "region", "topics", "how_it_works", "status", "verification"], "additionalProperties": False,

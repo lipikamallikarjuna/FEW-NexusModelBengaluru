@@ -1,6 +1,13 @@
 # Roadmap
 
-## Now (v0.8)
+## Done in v0.9 (29 Nov 2026)
+- Warm theme with soft colours for each topic; visual-first pages in plain words; money in rupees.
+- City map with switchable layers: flood-prone spots, landfills and waste plants, busiest bus stops, black spots (crime by area awaits open data).
+- New topics: crime, women's safety and road safety.
+- Ward plans: what each ward needs most, options with costs scaled to the ward, combined issues, a total compared with the ward's share of the budget, and a shareable link.
+- "Try this here" for cases, a diagram of Singapore's four taps, tech and apps per topic, laws per topic, trend comparison, site search with a glossary, and an individual ("You") level.
+
+## Earlier (v0.8)
 - 13 issue briefs. Each covers:
   - the issue in Bengaluru;
   - spending against actual spending;
@@ -15,9 +22,27 @@
 
 ## Next: going public
 - [ ] **Repository:** create it (owner decides the name and organisation), push, and turn on Issues and Discussions. The issue templates are in `.github/`.
-- [ ] **Licences:** choose one for the code (for example MIT or Apache-2.0) and one for the data. DataMeet ward maps are CC BY-SA, which may require share-alike for derived ward data. OWID and Open-Meteo are CC BY.
+- [ ] **Licences:** done: Apache-2.0 for code, CC BY 4.0 for written content. DataMeet ward maps are CC BY-SA, which may require share-alike for derived ward data. OWID and Open-Meteo are CC BY.
 - [ ] **Frontend:** one codebase reading `dist/bundle.json`, with briefs, maps, the household calculator and live weather.
-- [ ] **Namma Kuteera:** decide how the simulator sits inside it (a section, a linked site or a shared repo).
+
+## Next round: course material and "big transitions"
+- **Lectures and debates:** go through every lecture, debate and reading from the course. Add each example, method, invention and number to the right topic, with its source. Examples: ammonia and fertiliser recovered from wastewater, alternative resources, biofuels, One Health, irrigation, water reuse and healthy diets.
+- **Readiness checks for big transitions:** for electrification (EVs, electric buses, electric cooking), water reuse, waste-to-energy and others, ask:
+  - Can the grid or network handle it, for example extra evening-peak load on BESCOM substations?
+  - How much infrastructure exists versus how much is needed, for example charging stations?
+  - What does it cost, and how far along is Bengaluru now?
+- **More per field:** carbon-cutting measures, sustainable and cruelty-free products, agriculture inventions, campus projects, and more cases that worked elsewhere.
+- **Animals:** humane catching and handling, cruelty reporting, and enforcement of each law.
+
+## Later: larger simulation engines (optional)
+The site runs on the project's own small models. These open-source engines can add street- and pipe-level detail. They would run on GitHub's servers, with only their results published. Each result is labelled real data, partly real or illustrative.
+- **OSMnx (roads):** OpenStreetMap roads, junctions and footpaths. The data exists and is free.
+- **PyPSA (power grid):** substations and lines from OpenStreetMap, plus SLDC load data.
+- **SWMM (storm drains):** terrain from SRTM or Cartosat. The drain network would come from the city or KSNDMC via OpenCity or an RTI request.
+- **WNTR (water pipes):** BWSSB's pipe map, via an RTI request or a research partnership.
+- **FloPy (groundwater):** Central Ground Water Board well levels, plus residents' borewell readings.
+- **Mesa (individual households or animals):** synthetic households built from Census and HCES figures.
+- **SALib and EMA Workbench:** testing assumptions and many futures (SALib is already used).
 
 ## Phase: animal law and enforcement
 - **Laws and rules:**

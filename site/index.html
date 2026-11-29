@@ -3,33 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bengaluru city simulator: problems, solutions and what-ifs</title>
-<meta name="description" content="An open, evidence-linked simulator of Bengaluru for water, food, energy, waste, traffic, animals and more, from city level down to wards, streets and homes.">
+<title>Bengaluru Nexus Model</title>
+<meta name="description" content="An open simulator of Bengaluru: water, food, energy, flooding, waste, traffic, road safety, crime, women's safety, animals, heat and budgets, from the city down to wards, streets, homes and you.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23257de0%22/%3E%3Cpath d=%22M9 20c3-6 11-6 14 0%22 stroke=%22white%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%232f5d50%22/%3E%3Cpath d=%22M16 7c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z%22 fill=%22%23f3ede1%22/%3E%3C/svg%3E">
+<script src="vendor/leaflet/leaflet.js" defer></script>
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#/">Bengaluru city simulator <span>· Namma Kuteera</span></a>
+    <a class="brand" href="#/"><span class="logo"></span>Bengaluru Nexus Model</a>
     <nav class="levels" aria-label="Levels">
       <a href="#/city" data-nav="city">City</a>
       <a href="#/constituencies" data-nav="constituencies">Constituencies</a>
       <a href="#/wards" data-nav="wards">Wards</a>
-      <a href="#/streets" data-nav="streets">Streets &amp; bus stops</a>
-      <a href="#/household" data-nav="household">Home</a>
+      <a href="#/streets" data-nav="streets">Streets</a>
+      <a href="#/you" data-nav="you">You &amp; home</a>
+      <a href="#/trends" data-nav="trends">Trends</a>
       <a href="#/combine" data-nav="combine">Combine</a>
     </nav>
     <span class="spacer"></span>
+    <input id="q" type="search" placeholder="Search or explain a word…" aria-label="Search">
     <a class="btn" id="suggest" target="_blank" rel="noopener">Suggest a change</a>
-    <button id="theme" title="Switch light and dark theme" aria-label="Switch light and dark theme">Theme</button>
+    <button id="theme" title="Switch light and dark" aria-label="Switch light and dark theme">◐</button>
   </div>
-  <div class="subbar"><div class="bar"><nav class="topics" id="topicnav" aria-label="Topics"></nav></div></div>
+  <div class="subbar"><nav class="topics" id="topicnav" aria-label="Topics"></nav></div>
 </header>
-<main id="app"><p class="muted">Loading the simulator…</p></main>
+<main id="app"><p class="muted">Loading…</p></main>
 <footer>
-  Every number links to its source; items marked "to verify" are still being checked. Suggestions are reviewed and added in regular updates.
-  Code MIT. Ward maps © DataMeet (CC BY-SA). Bus data from Vonter/bmtc-gtfs. <a href="#/about">About, methods and sources</a>.
+  <p>Numbers link to their sources; items marked "to verify" are still being checked. Suggestions are reviewed and added in regular updates.
+  Indicative only, not professional advice: see the <a href="https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">disclaimer</a>.</p>
+  <p>Code Apache-2.0 · text CC BY 4.0 · ward maps © DataMeet (CC BY-SA) · bus data Vonter/bmtc-gtfs · basemap © OpenStreetMap contributors, © CARTO · <a href="#/about">About and methods</a></p>
 </footer>
 <script type="module" src="js/app.js"></script>
 </body>

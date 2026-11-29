@@ -1,10 +1,10 @@
 // SVG map of Bengaluru wards (2012 delimitation, 198 wards, DataMeet) with a sequential colour scale, hover and click.
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.appendChild(e); return e; };
-export const RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+export const RAMP = ["#e6f0ea", "#c7e1d3", "#a1ccb8", "#76b29c", "#4f9480", "#327563", "#1f5749"];
 const LAT0 = 12.97, KX = Math.cos(LAT0 * Math.PI / 180);
 
-export function wardMap(host, wards, { value, fmt = (v) => v, label = "", onClick, selected, highlight, points, pointValue, onPointClick, reverse = false, note = "" }) {
+export function wardMap(host, wards, { value, fmt = (v) => v, label = "", onClick, selected, highlight, points, pointValue, pointLabel, onPointClick, reverse = false, note = "" }) {
   host.innerHTML = ""; host.classList.add("map");
   const all = wards.flatMap((w) => w.rings.flat());
   const xs = all.map((p) => p[0] * KX), ys = all.map((p) => p[1]);
@@ -35,7 +35,7 @@ export function wardMap(host, wards, { value, fmt = (v) => v, label = "", onClic
     const g = el("g", {}, svg); const pv = points.map(pointValue || (() => 1)); const pmax = Math.max(...pv);
     points.forEach((pt, i) => { const [x, y] = P([pt[0], pt[1]]); const r = 1 + 4.5 * Math.sqrt(pv[i] / pmax);
       const c = el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2), class: "stop" }, g);
-      c.addEventListener("pointermove", (ev) => show(`<div class="tip-h">${pt[4]}</div><div>${pt[2].toLocaleString("en-IN")} bus trips a day, ${pt[3]} routes</div>`, ev));
+      c.addEventListener("pointermove", (ev) => show(pointLabel ? pointLabel(pt) : `<div class="tip-h">${pt[4]}</div><div>${pt[2].toLocaleString("en-IN")} buses a day, ${pt[3]} routes</div>`, ev));
       c.addEventListener("pointerleave", () => (tip.style.display = "none"));
       if (onPointClick) c.addEventListener("click", () => onPointClick(pt)); });
   }

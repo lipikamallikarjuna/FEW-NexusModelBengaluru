@@ -177,6 +177,77 @@
       },
       "description": "Laws, bylaws, standards that apply"
     },
+    "economic": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Economic downsides: who pays, running costs, opportunity costs"
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "low",
+        "high",
+        "rule",
+        "recurring",
+        "basis"
+      ],
+      "description": "Cost basis for ward and city plans (rupees per unit, quantity rule)",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "low": {
+          "type": "number",
+          "minimum": 0
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rule": {
+          "enum": [
+            "fixed",
+            "households_share",
+            "area_rate",
+            "dogs_unneutered",
+            "waste_tpd_share",
+            "road_km_share",
+            "solar_kw",
+            "meals_per_day",
+            "roof_m2_share",
+            "people_share"
+          ]
+        },
+        "param": {
+          "type": "number"
+        },
+        "param_label": {
+          "type": "string"
+        },
+        "recurring": {
+          "enum": [
+            "one-time",
+            "per year"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "ward",
+            "city"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "evidence_ids": {
       "type": "array",
       "items": {

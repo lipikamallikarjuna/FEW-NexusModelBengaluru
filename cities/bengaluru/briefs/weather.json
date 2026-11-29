@@ -5,7 +5,25 @@
   "weather_climate",
   "climate_risk"
  ],
- "projects_now": [],
+ "projects_now": [
+  {
+   "id": "flood_sensors",
+   "name": "Flood sensors and warnings (KSNDMC)",
+   "agency": "KSNDMC with GBA",
+   "status": "operational",
+   "progress": "134 water-level sensors installed in flood-prone areas.",
+   "concerns": [
+    "Sensor data are not open to the public",
+    "Alerts do not yet reach residents street by street"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-29",
+   "sources": [
+    "https://wgbis.ces.iisc.ac.in/biodiversity/sahyadri_enews/newsletter/Issue86/assets/NEWS/IISc/Living%20with%20floods%20(Bengaluru%20infrastructure%20cries%20for%20urgent%20reforms).pdf"
+   ]
+  }
+ ],
  "playbooks": [
   "weather_early_warning"
  ],
@@ -15,6 +33,11 @@
    {
     "text": "Post-monsoon 2026-10-01 to 2026-11-27: 25 of Karnataka's 31 districts had deficient or large-deficient rain (14 large deficient), none excess.",
     "source": "imd_district_rain_2026_pm"
+   },
+   {
+    "text": "KSNDMC has installed 134 water-level sensors in flood-prone areas; Rs 1,500 crore granted to remodel 158 km of peripheral storm drains on top of Rs 972 crore.",
+    "source": "iisc_flood_sensors",
+    "year": 2022
    },
    {
     "text": "Floods every year 2018-22; all 31 districts drought-declared in 2023 with estimated crop loss Rs 65,594 crore; response force vacancies 67-96%; 43-52% of telemetric rain gauges/weather stations defective; flood-forecasting investment of Rs 2.45 crore ineffective.",

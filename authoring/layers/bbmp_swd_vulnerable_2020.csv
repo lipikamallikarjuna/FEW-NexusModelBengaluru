@@ -1,0 +1,177 @@
+zone,severity,name,lat,lon,radius_m
+,severe,Nanada gokula,13.0436111,77.6280556,150
+,severe,HRBR Layout,13.0188889,77.6347222,150
+,severe,HBR Layout,13.0391667,77.6380556,200
+,severe,Veerannapalya,13.0411111,77.6122222,150
+,severe,Broadway road junction,12.9863889,77.6041667,100
+,moderate,Armstrong road junction Shivajinagar,12.9863889,77.6102778,150
+,moderate,MV garden and Murphy market,12.9783333,77.6272222,100
+,moderate,Jogupalya Ulsoor,12.9716667,77.6333333,150
+,moderate,Cambridge layout near Jogupalya,12.9708333,77.6336111,150
+,moderate,100 feet road Indiranagar,12.9611111,77.6430556,150
+,moderate,Kalyananagar,13.0088889,77.6369444,200
+,moderate,BDA Layout Konena Agrahara,12.8608333,77.6577778,150
+,moderate,Railway parallel road Sadanandanagar,12.9947222,77.6588889,150
+,moderate,Jala Dharshani Layout (ward 18),13.0247222,77.5825,180
+,moderate,Vasanthappa block (ward 20),13.0255556,77.5722222,180
+,moderate,A Block (ward 20),13.0333333,77.5902778,180
+,moderate,Sun Rise colony (ward 22),13.0355556,77.5972222,180
+,moderate,Upstream of Devi nagar (ring road and railway),13.0466667,77.5708333,180
+,moderate,Beside Hebbal flyover,13.0425,77.5913889,180
+,moderate,Chamundi nagar low-lying areas,13.0333333,77.6002778,180
+,severe,Rajajinagar Industrial Area 1st Cross,12.9841167,77.5460639,100
+,severe,Cheluvadipalya near Goodshed Road,12.9653167,77.566525,100
+,severe,Binnymill Road near Belimath,12.9765972,77.5673472,100
+,severe,K P Agrahara 7th Cross,12.9726194,77.5628833,100
+,moderate,Near Mantri Mall bridge,12.9913278,77.5705639,100
+,moderate,Gopalpura drain,12.9752167,77.5604167,100
+West,moderate,Sandeep bar (ward 75),13.0035667,77.5290472,50
+West,moderate,Kemegowda bridge,13.0041167,77.5294917,50
+West,moderate,Kamalanagar 17th and 19th main,13.004175,77.5293167,50
+West,moderate,40-vent bridge,13.0044056,77.5290944,100
+West,moderate,Near ward office 43 circular road,13.0095111,77.5355278,50
+West,moderate,Downstream of Laggere bridge,13.0109528,77.5280639,50
+West,moderate,Guttahalli Circle Malleshwaram,12.9974139,77.5780417,50
+West,moderate,Gandhi Statue Vokkalipuram,12.98345,77.565525,100
+West,moderate,Link Road Malleshwaram,12.9960139,77.5733833,50
+West,moderate,Near BESCOM office Mattikere,13.0367361,77.5567056,100
+West,moderate,Near Yeshwanthpur TTMC,13.0250306,77.534025,50
+West,moderate,Near Sumanahalli bridge,12.984675,77.5189389,100
+West,moderate,1st main road bridge (ward 74),13.001,77.5278778,50
+West,moderate,Jai Maruthi nagar and Nandini layout bridge,13.0017556,77.5325528,50
+West,moderate,NGEF Layout,12.9590583,77.5085389,100
+West,moderate,Kalyan Nagar Moodalapalya,12.9711694,77.5186556,50
+West,moderate,Netaji Nagara KP Agrahara,12.9764556,77.5621028,100
+West,moderate,Nagamma nagara near Binny mill road,12.98,77.5697722,50
+West,moderate,Netaji ground and Saneguruvanahalli,12.9908722,77.54405,100
+West,moderate,Srirammandir Gubbanna Industrial Estate,12.9875639,77.5592972,100
+West,moderate,Prakashnagar near Mudaliar Choultry,12.9934833,77.5571667,100
+West,moderate,Nayandahalli near railway track,12.9446528,77.5255861,50
+West,moderate,Munikrishnappa layout Kaveripura,13.0033056,77.5636111,100
+West,moderate,Rayapuram near maternity hospital,12.9658833,77.5526194,50
+West,moderate,Chamarajapet,12.9570389,77.5620833,100
+West,moderate,Nari Halla,12.9572417,77.5686806,100
+South,severe,Galianjaneya temple Mysore road,12.9530351,77.5412528,70
+South,severe,Kempapura Agrahara drain Magadi road,12.9722476,77.5541086,40
+South,severe,Nayandahalli Junction Mysore road,12.9454803,77.5289368,80
+South,moderate,Kavika bridge to NICE road bridge,12.9505685,77.5385974,60
+South,moderate,Vrishabhavathi valley near Cholurapalya,12.9684047,77.554697,40
+South,moderate,Manuvana Pipeline road,12.9737296,77.5466514,30
+South,moderate,Ranganatha Colony,12.9453019,77.5350696,70
+South,moderate,Hosaguddadahalli Bapujinagara,12.9563166,77.5425798,50
+South,moderate,Hosakerehalli near D'souza Nagara,12.9320232,77.5353228,40
+South,moderate,Near Dattatreya Temple Hosakerehalli,12.9246956,77.5391332,50
+South,severe,Bannerghatta Road near Spar,12.93025,77.6010278,100
+South,severe,Bannerghatta Road near Oakyard Apartment,12.9216944,77.5999444,50
+South,severe,Hosur road Jayadeva flyover to Udupi Garden,12.9164722,77.5998889,200
+South,severe,Silk Board,12.9186389,77.6218889,100
+South,severe,Sony Signal to Maharaja signal Koramangala,12.9368889,77.6264167,500
+South,severe,Magrath road and Brigade road junction,12.9706111,77.6096667,100
+South,severe,Anepalya Gajendranagar,12.9519444,77.6059444,200
+South,severe,Kumbargundi lead-off drains,12.9624167,77.5839722,100
+South,severe,Siddapura gate,12.9463056,77.5896389,50
+South,severe,Wilson garden PWD quarters,12.9529722,77.5968333,100
+South,moderate,Palm grove road,12.9637222,77.6146389,20
+South,moderate,JK Pura,12.9511667,77.599,15
+South,moderate,Michael church,12.9561389,77.5970278,10
+South,moderate,Gulbarga Colony RBI extension,12.9319167,77.5939167,25
+South,moderate,Byrasandra Fire station,12.9329444,77.5889722,15
+South,moderate,Osman Khan Road near KR Market,12.963,77.5798056,25
+South,moderate,BTM layout,12.91575,77.61675,50
+South,moderate,RV Teachers College,12.9435833,77.5814722,10
+South,moderate,Tavarekere Main road,12.9249444,77.6090278,20
+South,moderate,Navodaya Layout,12.9140556,77.5749167,100
+South,moderate,Rajendra Nagara opp KPWD quarters,12.9478611,77.6191944,50
+South,moderate,Ejipura opp army land,12.9503889,77.6258889,25
+South,moderate,Ejipura Ashwini layout,12.9386389,77.62875,50
+South,moderate,ST Bed Koramangala,12.9347222,77.6301389,50
+South,moderate,Koramangala 4th block,12.9338056,77.6303889,500
+South,moderate,Gurappanapalya Bannerghatta road,12.923,77.6004444,50
+Yelahanka,severe,Kariyannapalya bridge ORR,13.0436111,77.6002778,700
+Yelahanka,severe,Rachenahalli lake inlet,13.0577778,77.6147222,1000
+Yelahanka,severe,LBS nagar Yelahanka,13.0925,77.5936111,300
+Yelahanka,severe,Veerannapalya drain near Manpho,13.0425,77.6155556,850
+Yelahanka,moderate,Manyata tech park to Elements mall,13.0472222,77.6236111,650
+Yelahanka,moderate,TATA nagar 8th cross,13.055,77.5716667,300
+Yelahanka,moderate,Thindlu to Doddabommasandra tank,13.0691667,77.5627778,500
+Yelahanka,moderate,Esteem mall to Yogesh nagar bridge,13.0472222,77.5933333,250
+Yelahanka,moderate,Kondappa layout,13.1102778,77.5933333,300
+Yelahanka,moderate,Kogilu cross,13.1030556,77.6011111,450
+Mahadevapura,severe,Gunjur,12.92109,77.732498,50
+Mahadevapura,severe,Varthur,12.95694,77.735939,50
+Mahadevapura,severe,Panathur,12.936355,77.705013,50
+Mahadevapura,severe,Balagere,12.938932,77.723178,50
+Mahadevapura,severe,Hoodi,12.992015,77.718137,50
+Mahadevapura,moderate,Pattandur agrahara,12.978889,77.733753,50
+Mahadevapura,moderate,Doddanekundi near Gururaja layout,12.969066,77.692178,50
+Mahadevapura,moderate,Maheshwari nagar,12.99492,77.692871,50
+Mahadevapura,moderate,Bellandur,12.926464,77.678116,50
+Mahadevapura,moderate,SGR dental college,12.949943,77.700679,50
+Mahadevapura,moderate,Varthur police station,12.938078,77.746844,50
+Mahadevapura,moderate,Deepa nursing home,12.955021,77.690549,50
+Mahadevapura,moderate,Nellurahalli,12.9693,77.736686,50
+Mahadevapura,moderate,Thubarahalli,12.955652,77.720545,50
+East,severe,Pai Layout,12.9902778,77.6683333,100
+East,severe,Ambedkar Nagar near Ramamurthy Nagar,13.0108333,77.6813889,200
+East,severe,RR layout and Ambedkar Nagar,13.0066667,77.6722222,150
+East,severe,Vaddarapalya railway track,13.0427778,77.6447222,300
+East,severe,Talakaveri layout,12.9663889,77.6827778,150
+East,moderate,ITI Layout,13.0105556,77.6802778,150
+East,moderate,Kowdenahalli Ramamurthy Nagar main road,13.0113889,77.6791667,200
+East,moderate,Hoysala nagar Horamavu,13.0186111,77.6655556,250
+East,moderate,Devasandra Nethravathi Badavane,13.0066667,77.6963889,200
+East,moderate,Shivaganga layout,12.9888889,77.6902778,250
+East,moderate,NRI layout,13.0127778,77.6788889,200
+East,moderate,Richi's Garden,13.0366667,77.6811111,150
+Bommanahalli,severe,HSR 3rd sector,12.909359,77.641585,150
+Bommanahalli,severe,HSR sector 6 (5th and 9th main),12.911655,77.632402,200
+Bommanahalli,severe,NS palya road-side drain,12.904903,77.603036,100
+Bommanahalli,severe,HSR sector 2 Garden layout,12.909073,77.644933,100
+Bommanahalli,severe,Garebhavipalya NH service road,12.900922,77.633121,100
+Bommanahalli,severe,BDA layout Hulimavu,12.880518,77.603987,100
+Bommanahalli,severe,Kempamma layout Arekere,12.880586,77.604415,200
+Bommanahalli,severe,Someshwara layout Arekere,12.879969,77.604051,100
+Bommanahalli,severe,Anugraha layout phase 1,12.901886,77.611262,250
+Bommanahalli,severe,Doddakannelli,12.897817,77.692907,200
+Bommanahalli,severe,Hosur road near Royal Enfield showroom,12.885937,77.642075,50
+Bommanahalli,severe,Singasandra Country club road,12.878907,77.637418,100
+Bommanahalli,moderate,Oxford college NH junction,12.90136,77.631443,300
+Bommanahalli,moderate,Hongasandra Ambedkar Nagar,12.904782,77.626758,300
+Bommanahalli,moderate,Dollars Colony JP Nagar,12.903331,77.598853,100
+Bommanahalli,moderate,Dollars Colony NS palya,12.904455,77.602807,200
+Bommanahalli,moderate,Hulimavu Sri Lanka colony,12.881756,77.608253,150
+RR Nagara,severe,BEML 5th stage near Kapi Katte,12.9164333,77.5208833,250
+RR Nagara,severe,Peenya 3rd phase 1st main,13.0330972,77.5201417,500
+RR Nagara,severe,Near DIAT college,12.9315917,77.5129917,500
+RR Nagara,severe,Pattanagere main road beside RV college,12.923679,77.504071,250
+RR Nagara,severe,Andanappa layout Doddabidarakallu,13.039565,77.488025,200
+RR Nagara,severe,Bhavani nagara Doddabidarakallu,13.033788,77.490534,250
+RR Nagara,severe,Herohalli lake inlet,12.990491,77.489889,200
+RR Nagara,severe,Mallathahalli lake inlet,12.962212,77.491921,200
+RR Nagara,moderate,Gurudutta Layout to Sapthagiri Layout,12.9247111,77.541875,300
+RR Nagara,moderate,Shankarappa Layout to BEML gate,12.9164056,77.5225556,200
+RR Nagara,moderate,Jawaregowdana Doddi Bangarappa Nagara,12.9285694,77.5203306,500
+RR Nagara,moderate,Malagala main road to Vrishabhavathi Valley,12.96595,77.5174889,500
+RR Nagara,moderate,Basaveshwara Circle BEML 3rd stage,12.9228167,77.5185222,200
+RR Nagara,moderate,Halagevaderahalli lake to Kenchenahalli lake,12.9248167,77.5215556,300
+RR Nagara,moderate,Behind Nagarabhavi 10th cross bus stop,12.9657028,77.5173944,300
+RR Nagara,moderate,Near Tippenahalli Govt school,13.036639,77.487364,300
+RR Nagara,severe,Chakranagara Doddabidarakallu,13.00969,77.477201,250
+RR Nagara,severe,Annapurneshwari Layout Doddabidarakallu,13.021657,77.484496,300
+RR Nagara,severe,Ambedkar Nagara Ullal,12.963815,77.478921,300
+RR Nagara,severe,Dubasipalya Tank,12.926779,77.4954,300
+RR Nagara,severe,Bande Matta Kengeri,12.918535,77.477999,500
+RR Nagara,severe,Kengeri Satellite Town main road,12.905953,77.478994,300
+RR Nagara,severe,Vijayashri Layout,12.913417,77.490779,200
+RR Nagara,severe,Kempegowda nagar,12.989302,77.483394,200
+RR Nagara,severe,Balaji Layout Kanakapura Road,12.876393,77.538538,300
+RR Nagara,severe,Next to Talaghattapura Lake,12.860256,77.527756,300
+RR Nagara,severe,Raghuvanahalli Hemmigepura,12.878313,77.54944,250
+RR Nagara,severe,Global Village joining Vrishabhavathi valley,12.920448,77.502519,200
+RR Nagara,severe,Kendriya nagara,12.872472,77.528255,300
+Dasarahalli,moderate,Kammagondanahalli near MNTI Polytechnic,13.06407,77.53471,500
+Dasarahalli,moderate,MEI layout,13.06087,77.50116,500
+Dasarahalli,moderate,Gundappa Layout and Belmar Layout,13.04681,77.50074,500
+Dasarahalli,moderate,Government School and Durgalamma Temple,13.01264,77.51178,500
+Dasarahalli,moderate,Shettyhalli and Chikkasandra,13.06634,77.51178,500
+Dasarahalli,moderate,Pillappanakatte valley,12.99822,77.51674,500

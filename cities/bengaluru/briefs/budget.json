@@ -7,7 +7,9 @@
  ],
  "projects_now": [],
  "playbooks": [
-  "ward_participatory_budget"
+  "ward_participatory_budget",
+  "open_budget_dashboard",
+  "property_tax_gis"
  ],
  "traditions": [],
  "issue": {

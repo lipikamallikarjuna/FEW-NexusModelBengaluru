@@ -1,0 +1,226 @@
+{
+ "id": "crime",
+ "title": "Crime and public safety",
+ "topics": [
+  "public_safety"
+ ],
+ "projects_now": [
+  {
+   "id": "safe_city_project",
+   "name": "Safe City project (Nirbhaya Fund)",
+   "agency": "Bengaluru City Police",
+   "status": "partly_operational",
+   "progress": "Phase one installed 4,100 cameras and 30 safety islands; 50 safety islands are now deployed.",
+   "concerns": [
+    "Privacy and data protection for camera footage",
+    "Camera locations and uptime are not published",
+    "Cameras do not replace lighting, footpaths and patrols"
+   ],
+   "cost_crore": 496.57,
+   "end_year": null,
+   "as_of": "2026-11-29",
+   "sources": [
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fcctvs-and-safety-islands-bengalurus-safe-city-project-hits-march-2024-target-2696322",
+    "https://thenewsminute.com/amp/story/karnataka/honeywell-selected-lead-bengaluru-safe-city-project-under-nirbhaya-fund-156749"
+   ]
+  }
+ ],
+ "playbooks": [
+  "community_safety_policing",
+  "youth_livelihood_prevention"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "17,561 cybercrime cases in 2024, over half of all metro-city cases; rate 206.6 per lakh; charge-sheeting rate 24.2%.",
+    "source": "tnm_cyber_2024",
+    "year": 2026
+   },
+   {
+    "text": "95 road-rage cases in 2025 against 34 in 2024 and 36 in 2023; Whitefield division had the most (31).",
+    "source": "dh_road_rage_2025",
+    "year": 2026
+   },
+   {
+    "text": "Property offences fell over 10%, from 12,441 in 2023 to 11,089 in 2024, using hotspot mapping and surveillance gap analysis.",
+    "source": "dh_property_crime_2024",
+    "year": 2025
+   },
+   {
+    "text": "Reported crime rose 48% in 2023 over 2022 (68,518 vs 46,187 cases); police say more people are registering cases.",
+    "source": "dh_blr_crime_2023_total",
+    "year": 2024
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   }
+  ],
+  "budget_note": "Policing is run by the state Home Department and Bengaluru City Police, outside the corporation budgets.",
+  "budget_vs_actual_2023_24": [],
+  "bengaluru_cases": [
+   {
+    "title": "Bengaluru Safe City project (Nirbhaya Fund)",
+    "status": "ongoing",
+    "summary": "Phase one: 4,100 cameras, 30 safety islands; 50 islands now deployed"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "medellin_social_urbanism",
+    "title": "Social urbanism in Medellín's poorest districts",
+    "place": "Medellín, Colombia",
+    "status": "worked",
+    "promise": 33.8,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Investment in neglected areas and dignity of public space can support safety",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": []
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "medellin_social_urbanism",
+    "title": "Social urbanism in Medellín's poorest districts",
+    "place": "Medellín, Colombia",
+    "status": "worked",
+    "promise": 33.8,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Investment in neglected areas and dignity of public space can support safety",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": [
+   {
+    "name": "Buy from farmer producer organisations or community-supported farms",
+    "saving_kg_month": 2.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": "Income effect for farmers matters more than the carbon effect"
+   },
+   {
+    "name": "Attend ward committee and budget consultations",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.56,
+    "feasible_high": 0.72,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Report potholes, garbage and broken lights",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.8,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Join a lake or tree group",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.5,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Support community dog sterilisation and vaccination",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "Crime hotspot mapping (kernel density, near-repeat analysis)",
+   "status": "catalogued"
+  },
+  {
+   "name": "Crime Prevention Through Environmental Design (CPTED)",
+   "status": "catalogued"
+  },
+  {
+   "name": "Victimisation surveys",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 0,
+  "sourced_or_derived": 0
+ }
+}

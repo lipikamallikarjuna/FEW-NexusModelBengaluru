@@ -9362,5 +9362,344 @@
   "verification": "to_verify",
   "evidence_ids": [],
   "batch": "2026-11-28e-new-topics-food"
+ },
+ {
+  "id": "bengaluru_safe_city",
+  "title": "Bengaluru Safe City project (Nirbhaya Fund)",
+  "place": {
+   "city": "Bengaluru",
+   "country": "India",
+   "level": "city"
+  },
+  "period": "2019-",
+  "topics": [
+   "womens_safety",
+   "public_safety"
+  ],
+  "intervention_type": "technology",
+  "description": "Cameras, safety islands, a command centre, drones and an upgraded Suraksha app",
+  "outcome": {
+   "status": "ongoing",
+   "summary": "Phase one: 4,100 cameras, 30 safety islands; 50 islands now deployed",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 2,
+   "decentralisation": 2,
+   "water_stress": 5,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Cameras help investigation; prevention needs lighting, busy streets and fast response too",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "bengaluru_blackspot_fixes",
+  "title": "Low-cost fixes at Bengaluru black spots",
+  "place": {
+   "city": "Bengaluru",
+   "country": "India",
+   "level": "city"
+  },
+  "period": "2022-2024",
+  "topics": [
+   "road_safety"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "Crosswalks, rumble strips, signage and medians agreed between traffic police and civic agencies",
+  "outcome": {
+   "status": "worked",
+   "summary": "Five black spots addressed with fewer deaths reported",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 2,
+   "decentralisation": 2,
+   "water_stress": 5,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Cheap engineering fixes at the worst 500 m stretches give quick results",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "hyderabad_she_teams",
+  "title": "SHE Teams against street harassment",
+  "place": {
+   "city": "Hyderabad",
+   "country": "India",
+   "level": "city"
+  },
+  "period": "2014-",
+  "topics": [
+   "womens_safety"
+  ],
+  "intervention_type": "programme",
+  "description": "Plain-clothes police teams with video evidence, counselling of offenders and easy complaint channels",
+  "outcome": {
+   "status": "worked",
+   "summary": "Widely copied across Telangana and other states (reported)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "semi_arid",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 3,
+   "decentralisation": 3,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Visible follow-up on complaints builds trust to report",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "safetipin_audits",
+  "title": "Safetipin women's safety audits",
+  "place": {
+   "city": "Delhi",
+   "country": "India",
+   "level": "city"
+  },
+  "period": "2013-",
+  "topics": [
+   "womens_safety"
+  ],
+  "intervention_type": "data_platform",
+  "description": "App and night-time photo audits rate lighting, openness, crowd and transport; results shared with city agencies",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Used to fix dark spots in several cities; impact depends on agencies acting on the maps",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "semi_arid",
+   "city_size": "mega",
+   "density": 5,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 3,
+   "decentralisation": 3,
+   "water_stress": 5,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Data is only useful when an agency owns the fixes",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "mexico_city_women_transport",
+  "title": "Women-only carriages and buses",
+  "place": {
+   "city": "Mexico City",
+   "country": "Mexico",
+   "level": "city"
+  },
+  "period": "2000-",
+  "topics": [
+   "womens_safety",
+   "transport_traffic"
+  ],
+  "intervention_type": "policy",
+  "description": "Reserved metro cars and buses for women and children",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Popular with users; does not change harassment elsewhere on the system",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "upper_middle",
+   "climate": "semi_arid",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 4,
+   "informality": 4,
+   "fiscal_capacity": 3,
+   "decentralisation": 3,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "A stopgap; pair with enforcement, lighting and design",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "medellin_social_urbanism",
+  "title": "Social urbanism in Medellín's poorest districts",
+  "place": {
+   "city": "Medellín",
+   "country": "Colombia",
+   "level": "city"
+  },
+  "period": "2004-2011",
+  "topics": [
+   "public_safety",
+   "poverty_livelihoods"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "Cable cars, library parks, schools and public spaces in neglected hillside areas",
+  "outcome": {
+   "status": "worked",
+   "summary": "Large falls in homicide alongside wider security changes (studies differ on how much is due to the works)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "upper_middle",
+   "climate": "tropical_wet",
+   "city_size": "medium",
+   "density": 5,
+   "governance_capacity": 4,
+   "informality": 4,
+   "fiscal_capacity": 4,
+   "decentralisation": 4,
+   "water_stress": 2,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Investment in neglected areas and dignity of public space can support safety",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "wales_20mph",
+  "title": "Default 20 mph (30 km/h) limit on urban roads",
+  "place": {
+   "city": "Wales",
+   "country": "UK",
+   "level": "national"
+  },
+  "period": "2023-",
+  "topics": [
+   "road_safety"
+  ],
+  "intervention_type": "regulation",
+  "description": "Nationwide default speed limit cut from 30 to 20 mph on restricted roads",
+  "outcome": {
+   "status": "worked",
+   "summary": "Reported casualties fell in the first year; public opposition led to some roads being reverted",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "temperate_oceanic",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 5,
+   "informality": 1,
+   "fiscal_capacity": 5,
+   "decentralisation": 3,
+   "water_stress": 2,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Speed cuts save lives quickly but need public consent and clear exceptions",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "kerala_pink_police",
+  "title": "Pink Police patrols and help desks",
+  "place": {
+   "city": "Kerala",
+   "country": "India",
+   "level": "state"
+  },
+  "period": "2016-",
+  "topics": [
+   "womens_safety"
+  ],
+  "intervention_type": "programme",
+  "description": "Women-staffed patrol vehicles, help desks and a 1515 helpline",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Visibility improved; response and follow-up uneven (reported)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_wet",
+   "city_size": "large",
+   "density": 5,
+   "governance_capacity": 4,
+   "informality": 3,
+   "fiscal_capacity": 3,
+   "decentralisation": 4,
+   "water_stress": 2,
+   "civic_participation": 5
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Patrols need clear response standards",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [],
+  "batch": "2026-11-29-safety-costs"
  }
 ]

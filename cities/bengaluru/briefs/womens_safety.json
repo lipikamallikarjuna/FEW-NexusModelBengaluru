@@ -1,0 +1,312 @@
+{
+ "id": "womens_safety",
+ "title": "Women's safety",
+ "topics": [
+  "womens_safety"
+ ],
+ "projects_now": [
+  {
+   "id": "safe_city_project",
+   "name": "Safe City project (Nirbhaya Fund)",
+   "agency": "Bengaluru City Police",
+   "status": "partly_operational",
+   "progress": "Phase one installed 4,100 cameras and 30 safety islands; 50 safety islands are now deployed.",
+   "concerns": [
+    "Privacy and data protection for camera footage",
+    "Camera locations and uptime are not published",
+    "Cameras do not replace lighting, footpaths and patrols"
+   ],
+   "cost_crore": 496.57,
+   "end_year": null,
+   "as_of": "2026-11-29",
+   "sources": [
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fcctvs-and-safety-islands-bengalurus-safe-city-project-hits-march-2024-target-2696322",
+    "https://thenewsminute.com/amp/story/karnataka/honeywell-selected-lead-bengaluru-safe-city-project-under-nirbhaya-fund-156749"
+   ]
+  }
+ ],
+ "playbooks": [
+  "safe_streets_lighting",
+  "safe_transport_women"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "878 of 1,008 dowry cases in India's metro cities in 2024 were in Bengaluru; 25 dowry deaths.",
+    "source": "ncrb_2024_dowry",
+    "year": 2026
+   },
+   {
+    "text": "The city police have deployed 50 safety islands: booth-like points with a hands-free link to the police.",
+    "source": "dh_safety_islands_50",
+    "year": 2026
+   },
+   {
+    "text": "1,247 sexual harassment cases in 2024 against 1,139 in 2023; 178 rape cases.",
+    "source": "nk_harassment_2024",
+    "year": 2025
+   },
+   {
+    "text": "City police registered 2,020 FIRs on crimes against women in 2021, 2,630 in 2022 and 3,260 in 2023; 205 murders, 673 robberies and 5,909 vehicle thefts in 2023.",
+    "source": "bs_blr_crime_2023",
+    "year": 2024
+   },
+   {
+    "text": "3,260 cases in 2023, 23.9% more than 2022 and 61% more than 2021; police report 95.7% of cases detected.",
+    "source": "dh_caw_2023",
+    "year": 2024
+   },
+   {
+    "text": "Molestation cases: 573 (2021), 731 (2022), 1,135 (2023); rape cases 116, 152 and 176.",
+    "source": "tnm_molestation_2023",
+    "year": 2024
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   }
+  ],
+  "budget_note": "Safe City (Nirbhaya Fund) money is central and state; street lighting sits with the corporations.",
+  "budget_vs_actual_2023_24": [],
+  "bengaluru_cases": [
+   {
+    "title": "Bengaluru Safe City project (Nirbhaya Fund)",
+    "status": "ongoing",
+    "summary": "Phase one: 4,100 cameras, 30 safety islands; 50 islands now deployed"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "hyderabad_she_teams",
+    "title": "SHE Teams against street harassment",
+    "place": "Hyderabad, India",
+    "status": "worked",
+    "promise": 47.8,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Visible follow-up on complaints builds trust to report",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "safetipin_audits",
+    "title": "Safetipin women's safety audits",
+    "place": "Delhi, India",
+    "status": "mixed",
+    "promise": 28.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Data is only useful when an agency owns the fixes",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "mexico_city_women_transport",
+    "title": "Women-only carriages and buses",
+    "place": "Mexico City",
+    "status": "mixed",
+    "promise": 27.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "A stopgap; pair with enforcement, lighting and design",
+    "intervention": "policy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "kerala_pink_police",
+    "title": "Pink Police patrols and help desks",
+    "place": "Kerala, India",
+    "status": "mixed",
+    "promise": 22.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Patrols need clear response standards",
+    "intervention": "programme",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": []
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "hyderabad_she_teams",
+    "title": "SHE Teams against street harassment",
+    "place": "Hyderabad, India",
+    "status": "worked",
+    "promise": 47.8,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Visible follow-up on complaints builds trust to report",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "safetipin_audits",
+    "title": "Safetipin women's safety audits",
+    "place": "Delhi, India",
+    "status": "mixed",
+    "promise": 28.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Data is only useful when an agency owns the fixes",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "mexico_city_women_transport",
+    "title": "Women-only carriages and buses",
+    "place": "Mexico City",
+    "status": "mixed",
+    "promise": 27.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "A stopgap; pair with enforcement, lighting and design",
+    "intervention": "policy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "kerala_pink_police",
+    "title": "Pink Police patrols and help desks",
+    "place": "Kerala, India",
+    "status": "mixed",
+    "promise": 22.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Patrols need clear response standards",
+    "intervention": "programme",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": [
+   {
+    "name": "Buy from farmer producer organisations or community-supported farms",
+    "saving_kg_month": 2.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": "Income effect for farmers matters more than the carbon effect"
+   },
+   {
+    "name": "Attend ward committee and budget consultations",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.56,
+    "feasible_high": 0.72,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Report potholes, garbage and broken lights",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.8,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Join a lake or tree group",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.5,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Support community dog sterilisation and vaccination",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "Crime hotspot mapping (kernel density, near-repeat analysis)",
+   "status": "catalogued"
+  },
+  {
+   "name": "Crime Prevention Through Environmental Design (CPTED)",
+   "status": "catalogued"
+  },
+  {
+   "name": "Women's safety audits",
+   "status": "catalogued"
+  },
+  {
+   "name": "Victimisation surveys",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 0,
+  "sourced_or_derived": 0
+ }
+}

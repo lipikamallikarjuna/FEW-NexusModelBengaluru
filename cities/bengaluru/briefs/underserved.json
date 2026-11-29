@@ -28,7 +28,10 @@
   }
  ],
  "playbooks": [
-  "urban_poor_graduation"
+  "urban_poor_graduation",
+  "street_vendor_zones",
+  "in_situ_upgrading",
+  "landfill_neighbours"
  ],
  "traditions": [],
  "issue": {

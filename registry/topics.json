@@ -961,5 +961,117 @@
   "sdg": [
    13
   ]
+ },
+ {
+  "id": "public_safety",
+  "name": "Crime and public safety",
+  "group": "Society",
+  "description": "Reported crime, policing, detection and conviction, cybercrime, community safety",
+  "indicators": [
+   {
+    "id": "ipc_rate",
+    "name": "Cognisable crime rate",
+    "unit": "per lakh people",
+    "direction": "lower_better"
+   },
+   {
+    "id": "chargesheet_pct",
+    "name": "Cases charge-sheeted",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "cybercrime_cases",
+    "name": "Cybercrime cases",
+    "unit": "per year",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "womens_safety",
+   "poverty_livelihoods",
+   "governance_data",
+   "roads_infrastructure"
+  ],
+  "sdg": [
+   16
+  ]
+ },
+ {
+  "id": "womens_safety",
+  "name": "Women's safety",
+  "group": "Society",
+  "description": "Crimes against women, safe streets and transport, lighting, help points, support services",
+  "indicators": [
+   {
+    "id": "caw_cases",
+    "name": "Crimes against women recorded",
+    "unit": "per year",
+    "direction": "target_band"
+   },
+   {
+    "id": "lit_streets_pct",
+    "name": "Streets with working lights",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "safe_transport_pct",
+    "name": "Women who feel safe on buses at night",
+    "unit": "%",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "public_safety",
+   "transport_traffic",
+   "poverty_livelihoods"
+  ],
+  "sdg": [
+   5,
+   11,
+   16
+  ]
+ },
+ {
+  "id": "road_safety",
+  "name": "Road safety",
+  "group": "Mobility",
+  "description": "Crashes, deaths and injuries, black spots, speed, pedestrians and two-wheelers, trauma care",
+  "indicators": [
+   {
+    "id": "road_deaths",
+    "name": "Road deaths",
+    "unit": "per year",
+    "direction": "lower_better"
+   },
+   {
+    "id": "accidents",
+    "name": "Road accidents",
+    "unit": "per year",
+    "direction": "lower_better"
+   },
+   {
+    "id": "black_spots",
+    "name": "Accident black spots",
+    "unit": "count",
+    "direction": "lower_better"
+   },
+   {
+    "id": "ped_death_share",
+    "name": "Pedestrian share of deaths",
+    "unit": "%",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "transport_traffic",
+   "roads_infrastructure",
+   "public_health"
+  ],
+  "sdg": [
+   3,
+   11
+  ]
  }
 ]

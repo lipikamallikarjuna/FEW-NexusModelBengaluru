@@ -1,0 +1,1580 @@
+{
+ "flood_points": {
+  "source": "bbmp_swd_vulnerable_2020",
+  "cols": [
+   "lon",
+   "lat",
+   "severity",
+   "name",
+   "radius_m",
+   "zone"
+  ],
+  "rows": [
+   [
+    77.62806,
+    13.04361,
+    "severe",
+    "Nanada gokula",
+    150,
+    ""
+   ],
+   [
+    77.63472,
+    13.01889,
+    "severe",
+    "HRBR Layout",
+    150,
+    ""
+   ],
+   [
+    77.63806,
+    13.03917,
+    "severe",
+    "HBR Layout",
+    200,
+    ""
+   ],
+   [
+    77.61222,
+    13.04111,
+    "severe",
+    "Veerannapalya",
+    150,
+    ""
+   ],
+   [
+    77.60417,
+    12.98639,
+    "severe",
+    "Broadway road junction",
+    100,
+    ""
+   ],
+   [
+    77.61028,
+    12.98639,
+    "moderate",
+    "Armstrong road junction Shivajinagar",
+    150,
+    ""
+   ],
+   [
+    77.62722,
+    12.97833,
+    "moderate",
+    "MV garden and Murphy market",
+    100,
+    ""
+   ],
+   [
+    77.63333,
+    12.97167,
+    "moderate",
+    "Jogupalya Ulsoor",
+    150,
+    ""
+   ],
+   [
+    77.63361,
+    12.97083,
+    "moderate",
+    "Cambridge layout near Jogupalya",
+    150,
+    ""
+   ],
+   [
+    77.64306,
+    12.96111,
+    "moderate",
+    "100 feet road Indiranagar",
+    150,
+    ""
+   ],
+   [
+    77.63694,
+    13.00889,
+    "moderate",
+    "Kalyananagar",
+    200,
+    ""
+   ],
+   [
+    77.65778,
+    12.86083,
+    "moderate",
+    "BDA Layout Konena Agrahara",
+    150,
+    ""
+   ],
+   [
+    77.65889,
+    12.99472,
+    "moderate",
+    "Railway parallel road Sadanandanagar",
+    150,
+    ""
+   ],
+   [
+    77.5825,
+    13.02472,
+    "moderate",
+    "Jala Dharshani Layout (ward 18)",
+    180,
+    ""
+   ],
+   [
+    77.57222,
+    13.02556,
+    "moderate",
+    "Vasanthappa block (ward 20)",
+    180,
+    ""
+   ],
+   [
+    77.59028,
+    13.03333,
+    "moderate",
+    "A Block (ward 20)",
+    180,
+    ""
+   ],
+   [
+    77.59722,
+    13.03556,
+    "moderate",
+    "Sun Rise colony (ward 22)",
+    180,
+    ""
+   ],
+   [
+    77.57083,
+    13.04667,
+    "moderate",
+    "Upstream of Devi nagar (ring road and railway)",
+    180,
+    ""
+   ],
+   [
+    77.59139,
+    13.0425,
+    "moderate",
+    "Beside Hebbal flyover",
+    180,
+    ""
+   ],
+   [
+    77.60028,
+    13.03333,
+    "moderate",
+    "Chamundi nagar low-lying areas",
+    180,
+    ""
+   ],
+   [
+    77.54606,
+    12.98412,
+    "severe",
+    "Rajajinagar Industrial Area 1st Cross",
+    100,
+    ""
+   ],
+   [
+    77.56652,
+    12.96532,
+    "severe",
+    "Cheluvadipalya near Goodshed Road",
+    100,
+    ""
+   ],
+   [
+    77.56735,
+    12.9766,
+    "severe",
+    "Binnymill Road near Belimath",
+    100,
+    ""
+   ],
+   [
+    77.56288,
+    12.97262,
+    "severe",
+    "K P Agrahara 7th Cross",
+    100,
+    ""
+   ],
+   [
+    77.57056,
+    12.99133,
+    "moderate",
+    "Near Mantri Mall bridge",
+    100,
+    ""
+   ],
+   [
+    77.56042,
+    12.97522,
+    "moderate",
+    "Gopalpura drain",
+    100,
+    ""
+   ],
+   [
+    77.52905,
+    13.00357,
+    "moderate",
+    "Sandeep bar (ward 75)",
+    50,
+    "West"
+   ],
+   [
+    77.52949,
+    13.00412,
+    "moderate",
+    "Kemegowda bridge",
+    50,
+    "West"
+   ],
+   [
+    77.52932,
+    13.00418,
+    "moderate",
+    "Kamalanagar 17th and 19th main",
+    50,
+    "West"
+   ],
+   [
+    77.52909,
+    13.00441,
+    "moderate",
+    "40-vent bridge",
+    100,
+    "West"
+   ],
+   [
+    77.53553,
+    13.00951,
+    "moderate",
+    "Near ward office 43 circular road",
+    50,
+    "West"
+   ],
+   [
+    77.52806,
+    13.01095,
+    "moderate",
+    "Downstream of Laggere bridge",
+    50,
+    "West"
+   ],
+   [
+    77.57804,
+    12.99741,
+    "moderate",
+    "Guttahalli Circle Malleshwaram",
+    50,
+    "West"
+   ],
+   [
+    77.56552,
+    12.98345,
+    "moderate",
+    "Gandhi Statue Vokkalipuram",
+    100,
+    "West"
+   ],
+   [
+    77.57338,
+    12.99601,
+    "moderate",
+    "Link Road Malleshwaram",
+    50,
+    "West"
+   ],
+   [
+    77.55671,
+    13.03674,
+    "moderate",
+    "Near BESCOM office Mattikere",
+    100,
+    "West"
+   ],
+   [
+    77.53402,
+    13.02503,
+    "moderate",
+    "Near Yeshwanthpur TTMC",
+    50,
+    "West"
+   ],
+   [
+    77.51894,
+    12.98467,
+    "moderate",
+    "Near Sumanahalli bridge",
+    100,
+    "West"
+   ],
+   [
+    77.52788,
+    13.001,
+    "moderate",
+    "1st main road bridge (ward 74)",
+    50,
+    "West"
+   ],
+   [
+    77.53255,
+    13.00176,
+    "moderate",
+    "Jai Maruthi nagar and Nandini layout bridge",
+    50,
+    "West"
+   ],
+   [
+    77.50854,
+    12.95906,
+    "moderate",
+    "NGEF Layout",
+    100,
+    "West"
+   ],
+   [
+    77.51866,
+    12.97117,
+    "moderate",
+    "Kalyan Nagar Moodalapalya",
+    50,
+    "West"
+   ],
+   [
+    77.5621,
+    12.97646,
+    "moderate",
+    "Netaji Nagara KP Agrahara",
+    100,
+    "West"
+   ],
+   [
+    77.56977,
+    12.98,
+    "moderate",
+    "Nagamma nagara near Binny mill road",
+    50,
+    "West"
+   ],
+   [
+    77.54405,
+    12.99087,
+    "moderate",
+    "Netaji ground and Saneguruvanahalli",
+    100,
+    "West"
+   ],
+   [
+    77.5593,
+    12.98756,
+    "moderate",
+    "Srirammandir Gubbanna Industrial Estate",
+    100,
+    "West"
+   ],
+   [
+    77.55717,
+    12.99348,
+    "moderate",
+    "Prakashnagar near Mudaliar Choultry",
+    100,
+    "West"
+   ],
+   [
+    77.52559,
+    12.94465,
+    "moderate",
+    "Nayandahalli near railway track",
+    50,
+    "West"
+   ],
+   [
+    77.56361,
+    13.00331,
+    "moderate",
+    "Munikrishnappa layout Kaveripura",
+    100,
+    "West"
+   ],
+   [
+    77.55262,
+    12.96588,
+    "moderate",
+    "Rayapuram near maternity hospital",
+    50,
+    "West"
+   ],
+   [
+    77.56208,
+    12.95704,
+    "moderate",
+    "Chamarajapet",
+    100,
+    "West"
+   ],
+   [
+    77.56868,
+    12.95724,
+    "moderate",
+    "Nari Halla",
+    100,
+    "West"
+   ],
+   [
+    77.54125,
+    12.95304,
+    "severe",
+    "Galianjaneya temple Mysore road",
+    70,
+    "South"
+   ],
+   [
+    77.55411,
+    12.97225,
+    "severe",
+    "Kempapura Agrahara drain Magadi road",
+    40,
+    "South"
+   ],
+   [
+    77.52894,
+    12.94548,
+    "severe",
+    "Nayandahalli Junction Mysore road",
+    80,
+    "South"
+   ],
+   [
+    77.5386,
+    12.95057,
+    "moderate",
+    "Kavika bridge to NICE road bridge",
+    60,
+    "South"
+   ],
+   [
+    77.5547,
+    12.9684,
+    "moderate",
+    "Vrishabhavathi valley near Cholurapalya",
+    40,
+    "South"
+   ],
+   [
+    77.54665,
+    12.97373,
+    "moderate",
+    "Manuvana Pipeline road",
+    30,
+    "South"
+   ],
+   [
+    77.53507,
+    12.9453,
+    "moderate",
+    "Ranganatha Colony",
+    70,
+    "South"
+   ],
+   [
+    77.54258,
+    12.95632,
+    "moderate",
+    "Hosaguddadahalli Bapujinagara",
+    50,
+    "South"
+   ],
+   [
+    77.53532,
+    12.93202,
+    "moderate",
+    "Hosakerehalli near D'souza Nagara",
+    40,
+    "South"
+   ],
+   [
+    77.53913,
+    12.9247,
+    "moderate",
+    "Near Dattatreya Temple Hosakerehalli",
+    50,
+    "South"
+   ],
+   [
+    77.60103,
+    12.93025,
+    "severe",
+    "Bannerghatta Road near Spar",
+    100,
+    "South"
+   ],
+   [
+    77.59994,
+    12.92169,
+    "severe",
+    "Bannerghatta Road near Oakyard Apartment",
+    50,
+    "South"
+   ],
+   [
+    77.59989,
+    12.91647,
+    "severe",
+    "Hosur road Jayadeva flyover to Udupi Garden",
+    200,
+    "South"
+   ],
+   [
+    77.62189,
+    12.91864,
+    "severe",
+    "Silk Board",
+    100,
+    "South"
+   ],
+   [
+    77.62642,
+    12.93689,
+    "severe",
+    "Sony Signal to Maharaja signal Koramangala",
+    500,
+    "South"
+   ],
+   [
+    77.60967,
+    12.97061,
+    "severe",
+    "Magrath road and Brigade road junction",
+    100,
+    "South"
+   ],
+   [
+    77.60594,
+    12.95194,
+    "severe",
+    "Anepalya Gajendranagar",
+    200,
+    "South"
+   ],
+   [
+    77.58397,
+    12.96242,
+    "severe",
+    "Kumbargundi lead-off drains",
+    100,
+    "South"
+   ],
+   [
+    77.58964,
+    12.94631,
+    "severe",
+    "Siddapura gate",
+    50,
+    "South"
+   ],
+   [
+    77.59683,
+    12.95297,
+    "severe",
+    "Wilson garden PWD quarters",
+    100,
+    "South"
+   ],
+   [
+    77.61464,
+    12.96372,
+    "moderate",
+    "Palm grove road",
+    20,
+    "South"
+   ],
+   [
+    77.599,
+    12.95117,
+    "moderate",
+    "JK Pura",
+    15,
+    "South"
+   ],
+   [
+    77.59703,
+    12.95614,
+    "moderate",
+    "Michael church",
+    10,
+    "South"
+   ],
+   [
+    77.59392,
+    12.93192,
+    "moderate",
+    "Gulbarga Colony RBI extension",
+    25,
+    "South"
+   ],
+   [
+    77.58897,
+    12.93294,
+    "moderate",
+    "Byrasandra Fire station",
+    15,
+    "South"
+   ],
+   [
+    77.57981,
+    12.963,
+    "moderate",
+    "Osman Khan Road near KR Market",
+    25,
+    "South"
+   ],
+   [
+    77.61675,
+    12.91575,
+    "moderate",
+    "BTM layout",
+    50,
+    "South"
+   ],
+   [
+    77.58147,
+    12.94358,
+    "moderate",
+    "RV Teachers College",
+    10,
+    "South"
+   ],
+   [
+    77.60903,
+    12.92494,
+    "moderate",
+    "Tavarekere Main road",
+    20,
+    "South"
+   ],
+   [
+    77.57492,
+    12.91406,
+    "moderate",
+    "Navodaya Layout",
+    100,
+    "South"
+   ],
+   [
+    77.61919,
+    12.94786,
+    "moderate",
+    "Rajendra Nagara opp KPWD quarters",
+    50,
+    "South"
+   ],
+   [
+    77.62589,
+    12.95039,
+    "moderate",
+    "Ejipura opp army land",
+    25,
+    "South"
+   ],
+   [
+    77.62875,
+    12.93864,
+    "moderate",
+    "Ejipura Ashwini layout",
+    50,
+    "South"
+   ],
+   [
+    77.63014,
+    12.93472,
+    "moderate",
+    "ST Bed Koramangala",
+    50,
+    "South"
+   ],
+   [
+    77.63039,
+    12.93381,
+    "moderate",
+    "Koramangala 4th block",
+    500,
+    "South"
+   ],
+   [
+    77.60044,
+    12.923,
+    "moderate",
+    "Gurappanapalya Bannerghatta road",
+    50,
+    "South"
+   ],
+   [
+    77.60028,
+    13.04361,
+    "severe",
+    "Kariyannapalya bridge ORR",
+    700,
+    "Yelahanka"
+   ],
+   [
+    77.61472,
+    13.05778,
+    "severe",
+    "Rachenahalli lake inlet",
+    1000,
+    "Yelahanka"
+   ],
+   [
+    77.59361,
+    13.0925,
+    "severe",
+    "LBS nagar Yelahanka",
+    300,
+    "Yelahanka"
+   ],
+   [
+    77.61556,
+    13.0425,
+    "severe",
+    "Veerannapalya drain near Manpho",
+    850,
+    "Yelahanka"
+   ],
+   [
+    77.62361,
+    13.04722,
+    "moderate",
+    "Manyata tech park to Elements mall",
+    650,
+    "Yelahanka"
+   ],
+   [
+    77.57167,
+    13.055,
+    "moderate",
+    "TATA nagar 8th cross",
+    300,
+    "Yelahanka"
+   ],
+   [
+    77.56278,
+    13.06917,
+    "moderate",
+    "Thindlu to Doddabommasandra tank",
+    500,
+    "Yelahanka"
+   ],
+   [
+    77.59333,
+    13.04722,
+    "moderate",
+    "Esteem mall to Yogesh nagar bridge",
+    250,
+    "Yelahanka"
+   ],
+   [
+    77.59333,
+    13.11028,
+    "moderate",
+    "Kondappa layout",
+    300,
+    "Yelahanka"
+   ],
+   [
+    77.60111,
+    13.10306,
+    "moderate",
+    "Kogilu cross",
+    450,
+    "Yelahanka"
+   ],
+   [
+    77.7325,
+    12.92109,
+    "severe",
+    "Gunjur",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.73594,
+    12.95694,
+    "severe",
+    "Varthur",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.70501,
+    12.93636,
+    "severe",
+    "Panathur",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.72318,
+    12.93893,
+    "severe",
+    "Balagere",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.71814,
+    12.99202,
+    "severe",
+    "Hoodi",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.73375,
+    12.97889,
+    "moderate",
+    "Pattandur agrahara",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.69218,
+    12.96907,
+    "moderate",
+    "Doddanekundi near Gururaja layout",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.69287,
+    12.99492,
+    "moderate",
+    "Maheshwari nagar",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.67812,
+    12.92646,
+    "moderate",
+    "Bellandur",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.70068,
+    12.94994,
+    "moderate",
+    "SGR dental college",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.74684,
+    12.93808,
+    "moderate",
+    "Varthur police station",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.69055,
+    12.95502,
+    "moderate",
+    "Deepa nursing home",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.73669,
+    12.9693,
+    "moderate",
+    "Nellurahalli",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.72055,
+    12.95565,
+    "moderate",
+    "Thubarahalli",
+    50,
+    "Mahadevapura"
+   ],
+   [
+    77.66833,
+    12.99028,
+    "severe",
+    "Pai Layout",
+    100,
+    "East"
+   ],
+   [
+    77.68139,
+    13.01083,
+    "severe",
+    "Ambedkar Nagar near Ramamurthy Nagar",
+    200,
+    "East"
+   ],
+   [
+    77.67222,
+    13.00667,
+    "severe",
+    "RR layout and Ambedkar Nagar",
+    150,
+    "East"
+   ],
+   [
+    77.64472,
+    13.04278,
+    "severe",
+    "Vaddarapalya railway track",
+    300,
+    "East"
+   ],
+   [
+    77.68278,
+    12.96639,
+    "severe",
+    "Talakaveri layout",
+    150,
+    "East"
+   ],
+   [
+    77.68028,
+    13.01056,
+    "moderate",
+    "ITI Layout",
+    150,
+    "East"
+   ],
+   [
+    77.67917,
+    13.01139,
+    "moderate",
+    "Kowdenahalli Ramamurthy Nagar main road",
+    200,
+    "East"
+   ],
+   [
+    77.66556,
+    13.01861,
+    "moderate",
+    "Hoysala nagar Horamavu",
+    250,
+    "East"
+   ],
+   [
+    77.69639,
+    13.00667,
+    "moderate",
+    "Devasandra Nethravathi Badavane",
+    200,
+    "East"
+   ],
+   [
+    77.69028,
+    12.98889,
+    "moderate",
+    "Shivaganga layout",
+    250,
+    "East"
+   ],
+   [
+    77.67889,
+    13.01278,
+    "moderate",
+    "NRI layout",
+    200,
+    "East"
+   ],
+   [
+    77.68111,
+    13.03667,
+    "moderate",
+    "Richi's Garden",
+    150,
+    "East"
+   ],
+   [
+    77.64159,
+    12.90936,
+    "severe",
+    "HSR 3rd sector",
+    150,
+    "Bommanahalli"
+   ],
+   [
+    77.6324,
+    12.91165,
+    "severe",
+    "HSR sector 6 (5th and 9th main)",
+    200,
+    "Bommanahalli"
+   ],
+   [
+    77.60304,
+    12.9049,
+    "severe",
+    "NS palya road-side drain",
+    100,
+    "Bommanahalli"
+   ],
+   [
+    77.64493,
+    12.90907,
+    "severe",
+    "HSR sector 2 Garden layout",
+    100,
+    "Bommanahalli"
+   ],
+   [
+    77.63312,
+    12.90092,
+    "severe",
+    "Garebhavipalya NH service road",
+    100,
+    "Bommanahalli"
+   ],
+   [
+    77.60399,
+    12.88052,
+    "severe",
+    "BDA layout Hulimavu",
+    100,
+    "Bommanahalli"
+   ],
+   [
+    77.60442,
+    12.88059,
+    "severe",
+    "Kempamma layout Arekere",
+    200,
+    "Bommanahalli"
+   ],
+   [
+    77.60405,
+    12.87997,
+    "severe",
+    "Someshwara layout Arekere",
+    100,
+    "Bommanahalli"
+   ],
+   [
+    77.61126,
+    12.90189,
+    "severe",
+    "Anugraha layout phase 1",
+    250,
+    "Bommanahalli"
+   ],
+   [
+    77.69291,
+    12.89782,
+    "severe",
+    "Doddakannelli",
+    200,
+    "Bommanahalli"
+   ],
+   [
+    77.64208,
+    12.88594,
+    "severe",
+    "Hosur road near Royal Enfield showroom",
+    50,
+    "Bommanahalli"
+   ],
+   [
+    77.63742,
+    12.87891,
+    "severe",
+    "Singasandra Country club road",
+    100,
+    "Bommanahalli"
+   ],
+   [
+    77.63144,
+    12.90136,
+    "moderate",
+    "Oxford college NH junction",
+    300,
+    "Bommanahalli"
+   ],
+   [
+    77.62676,
+    12.90478,
+    "moderate",
+    "Hongasandra Ambedkar Nagar",
+    300,
+    "Bommanahalli"
+   ],
+   [
+    77.59885,
+    12.90333,
+    "moderate",
+    "Dollars Colony JP Nagar",
+    100,
+    "Bommanahalli"
+   ],
+   [
+    77.60281,
+    12.90446,
+    "moderate",
+    "Dollars Colony NS palya",
+    200,
+    "Bommanahalli"
+   ],
+   [
+    77.60825,
+    12.88176,
+    "moderate",
+    "Hulimavu Sri Lanka colony",
+    150,
+    "Bommanahalli"
+   ],
+   [
+    77.52088,
+    12.91643,
+    "severe",
+    "BEML 5th stage near Kapi Katte",
+    250,
+    "RR Nagara"
+   ],
+   [
+    77.52014,
+    13.0331,
+    "severe",
+    "Peenya 3rd phase 1st main",
+    500,
+    "RR Nagara"
+   ],
+   [
+    77.51299,
+    12.93159,
+    "severe",
+    "Near DIAT college",
+    500,
+    "RR Nagara"
+   ],
+   [
+    77.50407,
+    12.92368,
+    "severe",
+    "Pattanagere main road beside RV college",
+    250,
+    "RR Nagara"
+   ],
+   [
+    77.48802,
+    13.03956,
+    "severe",
+    "Andanappa layout Doddabidarakallu",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.49053,
+    13.03379,
+    "severe",
+    "Bhavani nagara Doddabidarakallu",
+    250,
+    "RR Nagara"
+   ],
+   [
+    77.48989,
+    12.99049,
+    "severe",
+    "Herohalli lake inlet",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.49192,
+    12.96221,
+    "severe",
+    "Mallathahalli lake inlet",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.54188,
+    12.92471,
+    "moderate",
+    "Gurudutta Layout to Sapthagiri Layout",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.52256,
+    12.91641,
+    "moderate",
+    "Shankarappa Layout to BEML gate",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.52033,
+    12.92857,
+    "moderate",
+    "Jawaregowdana Doddi Bangarappa Nagara",
+    500,
+    "RR Nagara"
+   ],
+   [
+    77.51749,
+    12.96595,
+    "moderate",
+    "Malagala main road to Vrishabhavathi Valley",
+    500,
+    "RR Nagara"
+   ],
+   [
+    77.51852,
+    12.92282,
+    "moderate",
+    "Basaveshwara Circle BEML 3rd stage",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.52156,
+    12.92482,
+    "moderate",
+    "Halagevaderahalli lake to Kenchenahalli lake",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.51739,
+    12.9657,
+    "moderate",
+    "Behind Nagarabhavi 10th cross bus stop",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.48736,
+    13.03664,
+    "moderate",
+    "Near Tippenahalli Govt school",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.4772,
+    13.00969,
+    "severe",
+    "Chakranagara Doddabidarakallu",
+    250,
+    "RR Nagara"
+   ],
+   [
+    77.4845,
+    13.02166,
+    "severe",
+    "Annapurneshwari Layout Doddabidarakallu",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.47892,
+    12.96382,
+    "severe",
+    "Ambedkar Nagara Ullal",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.4954,
+    12.92678,
+    "severe",
+    "Dubasipalya Tank",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.478,
+    12.91854,
+    "severe",
+    "Bande Matta Kengeri",
+    500,
+    "RR Nagara"
+   ],
+   [
+    77.47899,
+    12.90595,
+    "severe",
+    "Kengeri Satellite Town main road",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.49078,
+    12.91342,
+    "severe",
+    "Vijayashri Layout",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.48339,
+    12.9893,
+    "severe",
+    "Kempegowda nagar",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.53854,
+    12.87639,
+    "severe",
+    "Balaji Layout Kanakapura Road",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.52776,
+    12.86026,
+    "severe",
+    "Next to Talaghattapura Lake",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.54944,
+    12.87831,
+    "severe",
+    "Raghuvanahalli Hemmigepura",
+    250,
+    "RR Nagara"
+   ],
+   [
+    77.50252,
+    12.92045,
+    "severe",
+    "Global Village joining Vrishabhavathi valley",
+    200,
+    "RR Nagara"
+   ],
+   [
+    77.52826,
+    12.87247,
+    "severe",
+    "Kendriya nagara",
+    300,
+    "RR Nagara"
+   ],
+   [
+    77.53471,
+    13.06407,
+    "moderate",
+    "Kammagondanahalli near MNTI Polytechnic",
+    500,
+    "Dasarahalli"
+   ],
+   [
+    77.50116,
+    13.06087,
+    "moderate",
+    "MEI layout",
+    500,
+    "Dasarahalli"
+   ],
+   [
+    77.50074,
+    13.04681,
+    "moderate",
+    "Gundappa Layout and Belmar Layout",
+    500,
+    "Dasarahalli"
+   ],
+   [
+    77.51178,
+    13.01264,
+    "moderate",
+    "Government School and Durgalamma Temple",
+    500,
+    "Dasarahalli"
+   ],
+   [
+    77.51178,
+    13.06634,
+    "moderate",
+    "Shettyhalli and Chikkasandra",
+    500,
+    "Dasarahalli"
+   ],
+   [
+    77.51674,
+    12.99822,
+    "moderate",
+    "Pillappanakatte valley",
+    500,
+    "Dasarahalli"
+   ]
+  ]
+ },
+ "landfills": {
+  "source": "tnm_landfills_six; dh_seven_plants",
+  "approximate": true,
+  "rows": [
+   {
+    "name": "Mittaganahalli",
+    "kind": "landfill",
+    "status": "active",
+    "lat": 13.128,
+    "lon": 77.69,
+    "note": "Receives a large share of the city's waste"
+   },
+   {
+    "name": "Kannur",
+    "kind": "landfill",
+    "status": "active",
+    "lat": 13.117,
+    "lon": 77.699,
+    "note": "About 3,500 t/day, about 400 truckloads (DH 2025)"
+   },
+   {
+    "name": "Bellahalli",
+    "kind": "landfill",
+    "status": "active",
+    "lat": 13.102,
+    "lon": 77.621,
+    "note": "About a year of space left (TNM)"
+   },
+   {
+    "name": "Chikkanagamangala",
+    "kind": "landfill",
+    "status": "active",
+    "lat": 12.84,
+    "lon": 77.728,
+    "note": "Also a processing plant"
+   },
+   {
+    "name": "Kannahalli",
+    "kind": "landfill",
+    "status": "active",
+    "lat": 12.978,
+    "lon": 77.44,
+    "note": "Also a processing plant (about 300 t/day)"
+   },
+   {
+    "name": "Doddabidarakallu",
+    "kind": "landfill",
+    "status": "active",
+    "lat": 13.035,
+    "lon": 77.49,
+    "note": "Also a processing plant"
+   },
+   {
+    "name": "Mandur",
+    "kind": "landfill",
+    "status": "closed",
+    "lat": 13.084,
+    "lon": 77.732,
+    "note": "Closed after protests; legacy waste remains"
+   },
+   {
+    "name": "Mavallipura",
+    "kind": "landfill",
+    "status": "closed",
+    "lat": 13.119,
+    "lon": 77.598,
+    "note": "Closed after pollution complaints"
+   },
+   {
+    "name": "Bingipura",
+    "kind": "landfill",
+    "status": "closed",
+    "lat": 12.847,
+    "lon": 77.658,
+    "note": "Closed"
+   },
+   {
+    "name": "Seegehalli",
+    "kind": "plant",
+    "status": "active",
+    "lat": 12.968,
+    "lon": 77.455,
+    "note": "Processing plant, under-used"
+   },
+   {
+    "name": "Lingadheeranahalli",
+    "kind": "plant",
+    "status": "active",
+    "lat": 12.892,
+    "lon": 77.508,
+    "note": "Processing plant, under-used"
+   },
+   {
+    "name": "Subbarayanapalya",
+    "kind": "plant",
+    "status": "active",
+    "lat": 12.877,
+    "lon": 77.503,
+    "note": "Processing plant, under-used"
+   },
+   {
+    "name": "Kudlu (KCDC)",
+    "kind": "plant",
+    "status": "active",
+    "lat": 12.885,
+    "lon": 77.655,
+    "note": "Compost plant"
+   }
+  ]
+ },
+ "black_spots": {
+  "source": "dh_black_spots_64",
+  "approximate": true,
+  "total": 64,
+  "rows": [
+   {
+    "name": "Avalahalli, opposite Toyota showroom",
+    "station": "KR Puram",
+    "lat": 13.018,
+    "lon": 77.727
+   },
+   {
+    "name": "Katamnallur Cross",
+    "station": "KR Puram",
+    "lat": 13.022,
+    "lon": 77.742
+   },
+   {
+    "name": "Near Hongasandra metro station",
+    "station": "Madiwala",
+    "lat": 12.898,
+    "lon": 77.627
+   },
+   {
+    "name": "Near T John College, NICE Road",
+    "station": "Hulimavu",
+    "lat": 12.857,
+    "lon": 77.588
+   },
+   {
+    "name": "Chikka Begur Gate, Hosur Road",
+    "station": "Hulimavu",
+    "lat": 12.879,
+    "lon": 77.636
+   },
+   {
+    "name": "Near SNS Apartment, Old Airport Road, Murugeshpalya",
+    "station": "JB Nagar",
+    "lat": 12.956,
+    "lon": 77.656
+   }
+  ]
+ },
+ "crime": {
+  "source": "bs_blr_crime_2023; dh_blr_crime_2023_total; dh_property_crime_2024; tnm_cyber_2024",
+  "note": "Division- or station-level crime counts are not published as open data. Share a source to add a crime map layer."
+ }
+}

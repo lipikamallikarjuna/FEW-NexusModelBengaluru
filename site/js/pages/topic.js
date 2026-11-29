@@ -1,0 +1,182 @@
+import * as M from "../models.js";
+import { lineChart, barChart } from "../charts.js";
+import { wardMap } from "../map.js";
+import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, srcLinks, srcNote, issueURL, setNav, crumbs, more, g } from "../util.js";
+import { T, SIMS, CASE_TRY, TECH, LAWS, DIAGRAMS, REPO } from "../config.js";
+import { simulator, sliderBlock, sensitivityChart, optionCard, caseCard, projectsList, traditionsList, factsList, spendBlock, topicTrends, keyTiles, explainModel } from "../widgets.js";
+
+const MOD = { water: "water", waste: "waste", traffic: "traffic", animals: "dogs", flooding: "flood", food: "household_food", power: "power" };
+const KIND_ICON = { app: "📱", service: "☎", tech: "⚙", data: "📊", product: "🛒", practice: "🤝", tool: "🧰" };
+
+export function pageTopic(app, id) {
+  const t = T[id], b = D.byIssue[id]; if (!t || !b) { location.hash = "#/"; return; }
+  setNav("topic-" + id);
+  const diag = Object.values(DIAGRAMS).filter((d) => d.topic === id);
+  app.innerHTML = `<div style="${tstyle(id)}">${crumbs("Topics", esc(t.name))}
+    <section class="hero" style="${tstyle(id)}"><div class="hero-t">${icon(id, 40)}<div><h1>${esc(t.name)}</h1><p>${esc(t.blurb)}</p></div></div><div class="tl"></div></section>
+    <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Try it</a><a href="#s-opt">Options</a><a href="#s-else">Worked elsewhere</a><a href="#s-now">Bengaluru now</a><a href="#s-money">Money</a><a href="#s-tech">Tech &amp; tools</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Facts &amp; sources</a></nav>
+    <div class="card" id="s-trend"><h2>What has been happening</h2><div class="trends g2"></div></div>
+    <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}</div>
+    <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
+    <div class="card" id="s-opt"><h2>Options to fix it</h2><p class="small muted">Step-by-step guides. Costs are indicative. Open a ward page to put options into a costed plan for that ward.</p><div class="opts"></div>
+      <p class="small"><a href="${issueURL("2_improve_playbook.yml", "New method for " + t.name + ": ")}" target="_blank">+ Suggest another method or model</a></p></div>
+    ${diag.map((d) => `<div class="card"><h2>How it works elsewhere: ${esc(d.title)}</h2>${tapsDiagram(d, t)}<p>${esc(d.lesson)}</p>${CASE_TRY[d.caseId] ? `<button class="try diag-try" data-case="${d.caseId}">See Bengaluru with this model ▸</button>` : ""}</div>`).join("")}
+    <div class="card" id="s-else"><h2>What worked elsewhere</h2><p class="small muted">Ranked by how well they fit Bengaluru. "Try this here" puts the result into the simulator above.</p><div class="cases"></div>
+      ${more("What failed, and why (to avoid)", `<div class="cases fail"></div>`)}<p class="small"><a href="${issueURL("1_solution_or_case.yml", "Case (" + t.name + "): ")}" target="_blank">+ Add a case</a></p></div>
+    <div class="g2"><div class="card" id="s-now"><h2>What Bengaluru is doing now</h2>${projectsList(b)}</div><div class="card" id="s-money"><h2>Money</h2><div class="sp"></div></div></div>
+    <div class="card" id="s-tech"><h2>Tech, apps and tools</h2><div class="tech">${(TECH[id] || []).map(([n, k, d]) => `<div class="techi"><span class="tk">${KIND_ICON[k] || "•"} ${esc(k)}</span><b>${esc(n)}</b><span class="small">${esc(d)}</span></div>`).join("") || `<p class="muted">None listed yet.</p>`}</div>
+      <p class="small muted">Listed to help people find them, not as endorsements. <a href="${issueURL("1_solution_or_case.yml", "Tech or app for " + t.name + ": ")}" target="_blank">Suggest one</a>.</p></div>
+    ${LAWS[id] ? `<div class="card" id="s-law"><h2>Laws and rules</h2><div class="laws">${LAWS[id].map(([n, d, s]) => `<div class="law"><b>${esc(n)}</b><p class="small">${esc(d)}</p>${s ? srcNote(s) : ""}</div>`).join("")}</div><p class="small muted">Plain summaries, not legal advice.</p></div>` : ""}
+    <div class="card">${more("Traditional practices to learn from", traditionsList(b.traditions))}${more(`<span id="s-facts">Key facts and sources</span>`, factsList(b))}${more("How sure we are", `<div class="sens"></div>${b.trust.parameters ? `<p class="small muted">${b.trust.sourced_or_derived} of ${b.trust.parameters} simulator inputs come from data; the rest are assumptions to replace.</p>` : ""}`)}</div></div>`;
+  keyTiles($(".tl", app), t);
+  spendBlock($(".sp", app), b, "var(--ink)");
+  const trs = topicTrends(id), th = $(".trends", app);
+  if (!trs.length) th.innerHTML = `<p class="muted">No past series yet for this topic. <a href="${issueURL("5_data_source.yml", "Data for " + t.name + ": ")}" target="_blank">Share data</a>.</p>`;
+  trs.forEach(([title, fn]) => { const d = node(`<div><h3>${esc(title)}</h3><div></div></div>`); th.appendChild(d); fn(d.lastElementChild); });
+  const sim = topicSim($(".sc", app), id, { ...t, ink: "var(--ink)" });
+  // options
+  const oh = $(".opts", app); b.playbooks.map((p) => D.pb[p]).filter(Boolean).forEach((p) => oh.appendChild(optionCard(p, { topic: id })));
+  if (!b.playbooks.length) oh.innerHTML = `<p class="muted">No guides yet.</p>`;
+  // cases
+  const onTry = sim && sim.apply ? (c, tr) => tryCase(sim, c, tr) : null;
+  const ch = $(".cases", app); b.elsewhere.transferable.slice(0, 8).forEach((c) => ch.appendChild(caseCard({ ...c, id: c.case }, { onTry: tr0(onTry, id) })));
+  if (!b.elsewhere.transferable.length) ch.innerHTML = `<p class="muted">No cases yet.</p>`;
+  const fh = $(".cases.fail", app); b.elsewhere.failures.forEach((c) => fh.appendChild(caseCard({ ...c, id: c.case })));
+  if (!b.elsewhere.failures.length) fh.innerHTML = `<p class="muted">No failed cases recorded yet — worth adding.</p>`;
+  app.querySelectorAll(".diag-try").forEach((bt) => (bt.onclick = () => { const c = D.cs[bt.dataset.case]; tryCase(sim, { ...c, promise: 50 }, CASE_TRY[bt.dataset.case]); }));
+  sensitivityChart($(".sens", app), MOD[id]);
+  topicMap($(".mc", app), id, $(".mapc", app));
+}
+const tr0 = (f, id) => f && ((c, tr) => (SIMS[id] && SIMS[id].module === tr.module ? f(c, tr) : null));
+
+function tryCase(sim, c, tr) {
+  if (!sim || !sim.apply) return;
+  const share = 0.5 + 0.5 * Math.min(1, (c.promise ?? 50) / 60);  // a better fit transfers more of the effect
+  const p = D.params[tr.module], today = vals(tr.module), set = {};
+  Object.entries(tr.set).forEach(([k, v]) => { set[k] = today[k] + (v - today[k]) * share; });
+  const clamp = Object.entries(tr.set).some(([k, v]) => p[k] && (v > p[k].high || v < p[k].low));
+  sim.apply(set, `<b>${esc(c.title)}</b>: ${esc(tr.note)}. Set to ${Math.round(share * 100)}% of that change, because Bengaluru is not ${esc(c.place?.city || c.place)}${clamp ? "; some values are capped at the range this simulator was tested on" : ""}.`);
+}
+
+function topicSim(host, id, t) {
+  if (SIMS[id]) {
+    const past = id === "animals" ? (k) => k === "dog_population" ? { name: "Counted", points: D.trends.dogs.points.map((p) => [p.year, p.value]) } : k === "sterilised_pct" ? { name: "Counted", points: D.trends.dogs.points.map((p) => [p.year, p.neutered]) } : null : null;
+    return simulator(host, SIMS[id], { past, ink: "var(--ink)" });
+  }
+  const f = { flooding: floodSim, food: foodSim, power: buildingSim, buildings: buildingSim, weather: weatherLive, budget: budgetCompare, underserved: segmentView,
+    road_safety: roadSafetyCalc, womens_safety: lightingCalc, crime: lightingCalc }[id];
+  if (f) return f(host, t);
+  host.innerHTML = `<p class="muted">No simulator for this topic yet. The options below give the steps.</p>`;
+}
+
+function floodSim(host, t) {
+  const base = vals("flood"), st = { ...base }, V = D.model_fixtures.flood_valleys;
+  host.innerHTML = `<div class="grid-sim"><div class="sl"></div><div><div class="ch"></div><p class="small muted">Each bar: how much storm water reaches the main drain of a valley, compared with what the drain can carry. Above 100% it overflows. Valley sizes are rough until drain maps are available.</p></div></div>`;
+  const draw = () => { const r = M.flood(st, V), r0 = M.flood(base, V);
+    barChart($(".ch", host), { bars: Object.entries(r).map(([v, o]) => ({ label: v.replace(/_/g, " "), value: o.overflow_ratio * 100, color: o.floods ? "var(--s2)" : t.ink, note: `before your changes: ${fmt(r0[v].overflow_ratio * 100)}%` })), unit: "% of drain capacity", refValue: 100, refLabel: "drain full", valueFmt: (x) => x.toFixed(0) + "%" }); };
+  sliderBlock($(".sl", host), "flood", ["design_intensity_mm_h", "rwh_capture_share", "imperv_reduction", "drain_capacity_gain"], st, draw); draw();
+}
+
+function foodSim(host, t) {
+  const base = vals("household"), st = { ...base }, F = D.model_fixtures.factors;
+  host.innerHTML = `<div class="grid-sim"><div><h3>One person's food in a month</h3><div class="sl"></div></div><div><div class="out"></div><div class="ch"></div><p class="small muted">Climate impact of food only. It does not measure nutrition or cost. Rice and other cereals start from survey averages for urban Karnataka; the rest are estimates.</p></div></div>`;
+  const items = { rice_kg: "f_rice", wheat_kg: "f_wheat", other_cereals_kg: "f_other_cereals", pulses_kg: "f_pulses", vegetables_kg: "f_vegetables", fruit_kg: "f_fruit", milk_kg: "f_milk", chicken_kg: "f_chicken", mutton_kg: "f_mutton", eggs_kg: "f_eggs", oil_kg: "f_oil" };
+  const draw = () => { const a = M.footprint(base, F).by_domain.food, b = M.footprint(st, F).by_domain.food;
+    $(".out", host).innerHTML = `<div class="o ${b < a ? "good" : b > a ? "bad" : ""}"><span>Food footprint</span><b>${fmt(b)} <small>kg ${g("CO₂e")} a month</small></b><em>${fmt(b - a)} vs the average</em></div>`;
+    const k = F.f_postfarm_uplift * (1 - F.f_transport_share * st.local_share) * 0.9 / (1 - st.food_waste_pct / 100);
+    barChart($(".ch", host), { bars: Object.entries(items).map(([p, f]) => ({ label: D.params.household[p].label.replace(" per person per month", ""), value: st[p] * F[f] * k, color: t.ink })).sort((x, y) => y.value - x.value), unit: "kg CO₂e a month" }); };
+  sliderBlock($(".sl", host), "household", ["rice_kg", "other_cereals_kg", "milk_kg", "chicken_kg", "mutton_kg", "pulses_kg", "food_waste_pct", "local_share"], st, draw); draw();
+}
+
+function buildingSim(host) {
+  host.innerHTML = `<div class="g2"><div><h3>Solar on your roof</h3><div class="slider"><label><span>System size</span><b><span class="kw">3</span> kW</b></label><input type="range" min="0.5" max="10" step="0.5" value="3"></div><div class="o1 out"></div><p class="small muted">About 8–10 m² of shade-free roof per kW. Output 4.2 kWh per kW a day (estimate). Subsidy as published under PM Surya Ghar.</p></div>
+    <div><h3>Rain from your roof</h3><div class="slider"><label><span>Roof area</span><b><span class="ra">100</span> m²</b></label><input type="range" min="20" max="2000" step="10" value="100"></div><div class="o2 out"></div><p class="small muted">Roof area × ${M.RAIN_MM} mm of rain a year × 0.8 (share that runs off a concrete roof).</p></div></div>`;
+  const [s1, s2] = host.querySelectorAll("input[type=range]");
+  const d1 = () => { const kw = +s1.value, r = M.rooftopSolar(kw); $(".kw", host).textContent = kw; $(".o1", host).innerHTML = `<div class="o"><span>Electricity</span><b>${fmt(r.kwhMonth)} <small>units a month</small></b></div><div class="o"><span>CO₂ avoided</span><b>${fmt(r.co2Month)} <small>kg a month</small></b></div><div class="o"><span>Subsidy</span><b>${inr(r.subsidy)}</b></div>`; };
+  const d2 = () => { const a = +s2.value, l = a * M.RAIN_MM * 0.8; $(".ra", host).textContent = a; $(".o2", host).innerHTML = `<div class="o"><span>Rain collected</span><b>${fmt(l / 1000)} <small>m³ a year</small></b></div><div class="o"><span>Tanker loads saved</span><b>${fmt(l / 6000)}</b><em>6,000 L each</em></div><div class="o"><span>Days of water for 4 people</span><b>${fmt(l / 540)}</b></div>`; };
+  s1.oninput = d1; s2.oninput = d2; d1(); d2();
+}
+
+function roadSafetyCalc(host, t) {
+  // Deaths fall roughly with the 4th power of speed (Nilsson's power model).
+  host.innerHTML = `<div class="grid-sim"><div><div class="slider"><label><span>Cut average speeds by</span><b><span class="v">10</span>%</b></label><input type="range" min="0" max="30" step="1" value="10"></div>
+    <div class="slider"><label><span>Black spots fixed (of 64)</span><b><span class="v2">10</span></b></label><input type="range" min="0" max="64" step="1" value="10"></div></div><div class="out"></div></div>
+    <p class="small muted">Rule of thumb from road-safety research (Nilsson's power model): deaths change with roughly the fourth power of average speed. Black-spot fixes assume each spot had 1 death a year and fixes halve it. Base: about 900 deaths a year.</p>`;
+  const [a, b] = host.querySelectorAll("input");
+  const go = () => { const s = +a.value / 100, n = +b.value; $(".v", host).textContent = a.value; $(".v2", host).textContent = n;
+    const base = 900, afterSpeed = base * (1 - s) ** 4, saved = base - afterSpeed + n * 0.5;
+    $(".out", host).innerHTML = `<div class="o good"><span>Lives saved a year (estimate)</span><b>${fmt(saved, 0)}</b><em>from ${base} deaths</em></div><div class="o"><span>From slower speeds</span><b>${fmt(base - afterSpeed, 0)}</b></div><div class="o"><span>From black-spot fixes</span><b>${fmt(n * 0.5, 0)}</b></div>`; };
+  a.oninput = b.oninput = go; go();
+}
+
+function lightingCalc(host, t) {
+  host.innerHTML = `<div class="grid-sim"><div><div class="slider"><label><span>Kilometres of dark streets to light</span><b><span class="v">50</span> km</b></label><input type="range" min="5" max="500" step="5" value="50"></div>
+    <div class="slider"><label><span>Bus stops to make safe</span><b><span class="v2">100</span></b></label><input type="range" min="0" max="1000" step="10" value="100"></div></div><div class="out"></div></div>
+    <p class="small muted">Costs: one LED pole every 30 m at ₹25,000–40,000 including cabling; ₹2–5 lakh per bus stop for light, shelter, help point and cleaning (indicative). Running cost about ₹3,000 per pole a year.</p>`;
+  const [a, b] = host.querySelectorAll("input");
+  const go = () => { const km = +a.value, n = +b.value; $(".v", host).textContent = km; $(".v2", host).textContent = n; const poles = km * 1000 / 30;
+    $(".out", host).innerHTML = `<div class="o"><span>New poles</span><b>${fmt(poles, 0)}</b></div><div class="o"><span>One-time cost</span><b>${inr(poles * 25000 + n * 2e5, true)} – ${inr(poles * 40000 + n * 5e5, true)}</b></div><div class="o"><span>Running cost</span><b>${inr(poles * 3000, true)}</b><em>a year</em></div>`; };
+  a.oninput = b.oninput = go; go();
+}
+
+async function weatherLive(host, t) {
+  host.innerHTML = `<p class="muted">Loading the 7-day forecast for Bengaluru…</p>`;
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=12.9716&longitude=77.5946&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7";
+  try {
+    const d = (await (await fetch(url)).json()).daily;
+    host.innerHTML = `<div class="g2"><div class="ch"></div><div class="ch2"></div></div><div class="al"></div><p class="small muted">Forecast: Open-Meteo. Official warnings: <a href="https://mausam.imd.gov.in/bengaluru/" target="_blank">IMD Bengaluru</a>, <a href="https://www.ksndmc.org/" target="_blank">KSNDMC</a>.</p>`;
+    lineChart($(".ch", host), { series: [{ name: "Day high °C", points: d.time.map((x, i) => [i + 1, d.temperature_2m_max[i]]), color: "var(--s2)" }, { name: "Night low °C", points: d.time.map((x, i) => [i + 1, d.temperature_2m_min[i]]), color: t.ink }], unit: "°C", yLabel: "°C (day 1 = today)", yMin: 10 });
+    barChart($(".ch2", host), { bars: d.time.map((x, i) => ({ label: x.slice(5), value: d.precipitation_sum[i], color: t.ink, note: `${d.precipitation_probability_max[i]}% chance` })), unit: "mm rain", refValue: 64.5, refLabel: "heavy" });
+    const al = d.time.flatMap((x, i) => [d.precipitation_sum[i] >= 64.5 ? `<div class="prio high"><b>${x}: heavy rain (${d.precipitation_sum[i]} mm)</b>. Clear drain inlets; avoid underpasses. <a href="#/guide/sponge_neighbourhood">Flood guide</a></div>` : "",
+      d.temperature_2m_max[i] >= 35 ? `<div class="prio med"><b>${x}: hot (${d.temperature_2m_max[i]} °C)</b>. Water and shade for outdoor workers. <a href="#/guide/heat_action_cool_roofs">Heat guide</a></div>` : ""]).join("");
+    $(".al", host).innerHTML = al || `<p class="small">No heavy rain or heat expected in the next 7 days.</p>`;
+  } catch (e) { host.innerHTML = `<p class="muted">The live forecast could not be loaded right now.</p>`; }
+}
+
+function budgetCompare(host, t) {
+  const L = D.city.budget.lines.filter((l) => l.year === "2026-27" && l.level === "function" && l.body.endsWith("Corporation"));
+  const fns = [...new Set(L.map((l) => l.head))];
+  host.innerHTML = `<p class="small">Pick a spending area to compare the five corporations (2026-27 plans).</p><select>${fns.map((f) => `<option ${f === "Public Works" ? "selected" : ""}>${esc(f)}</option>`).join("")}</select><div class="ch" style="margin-top:8px"></div>`;
+  const draw = () => { const f = $("select", host).value, rows = L.filter((l) => l.head === f), tot = (b) => L.filter((l) => l.body === b).reduce((s, l) => s + l.amount_crore, 0);
+    barChart($(".ch", host), { bars: rows.map((l) => ({ label: l.body.replace(" City Corporation", ""), value: l.amount_crore, color: t.ink, note: `${(100 * l.amount_crore / tot(l.body)).toFixed(1)}% of its budget` })), valueFmt: (v) => inr(v * 1e7, true) }); };
+  $("select", host).onchange = draw; draw();
+}
+
+function segmentView(host, t) {
+  const p = vals("household"), F = D.model_fixtures.factors, base = M.footprint(p, F).kgco2e_month;
+  host.innerHTML = `<p>Richer households have a much bigger footprint; poorer households need services more. Survey spending groups for urban Karnataka:</p><div class="ch"></div><p class="small muted">Footprint scaled by each group's spending compared with the average (approximate).</p>`;
+  barChart($(".ch", host), { bars: [["Lowest-spending 30%", "low"], ["Middle 50%", "mid"], ["Highest-spending 20%", "high"]].map(([l, s]) => ({ label: l, value: base * p[`seg_${s}_mult`], color: t.ink, note: `${Math.round(p[`seg_${s}_share`] * 100)}% of people; spends ${p[`seg_${s}_mult`]}× the average` })), unit: "kg CO₂e per person a month" });
+}
+
+const MAPLAYER = {
+  traffic: { label: "Live near a frequent bus stop", v: (w) => w.covf100, f: pct },
+  roads: { label: "Live near any bus stop", v: (w) => w.cov500, f: pct },
+  underserved: { label: "SC/ST share of residents", v: (w) => w.scst, f: pct },
+  water: { label: "Water needed (MLD, estimate)", v: (w) => M.wardWater(w, { growth: D.growth }).demandMld, f: (x) => fmt(x, 1) },
+  waste: { label: "Waste made (tonnes a day, estimate)", v: (w) => M.wardWaste(w, { growth: D.growth, kgpc: D.params.waste.generation_kg_pc.value }).tpd, f: (x) => fmt(x, 1) },
+  flooding: { label: "Flood-prone spots in the ward", v: (w) => floodCount(w), f: (x) => fmt(x, 0) },
+  greening: { label: "Crowding (people per km²)", v: (w) => w.density, f: (x) => fmt(x) },
+  animals: { label: "Street dogs (estimate)", v: (w) => M.wardDogs(w).dogs, f: (x) => fmt(x, 0) },
+};
+export function floodCount(w) {
+  if (w._fc != null) return w._fc;
+  const inside = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  return (w._fc = D.layers.flood_points.rows.filter(([lon, lat]) => w.rings.some((r) => inside(lon, lat, r))).length);
+}
+function topicMap(host, id, card) {
+  const L = MAPLAYER[id]; if (!L) return; card.hidden = false;
+  wardMap(host, D.wards, { value: L.v, fmt: L.f, label: L.label, points: id === "flooding" ? D.layers.flood_points.rows.map(([lon, lat, sev, name]) => [lon, lat, sev === "severe" ? 3 : 1, 0, name]) : null,
+    pointValue: (p) => p[2], pointLabel: (p) => `${esc(p[4])}: ${p[2] === 3 ? "severely" : "moderately"} flood-prone`, onClick: (w) => (location.hash = `#/ward/${w.no}`) });
+  host.insertAdjacentHTML("beforeend", `<p class="small muted">Click a ward to open its page and build a plan. Ward map: 2012 boundaries (198 wards), Census 2011 people; the 2025 map (369 wards) will replace it.</p>`);
+}
+
+// Two-column flow picture: sources → city, for a model from elsewhere and for Bengaluru today.
+function tapsDiagram(d, t) {
+  const W = 760, rowH = 46, H = 40 + rowH * d.flows.length, cx = 680, cy = H / 2;
+  const col = (x, rows, title, city, wide) => rows.map(([n, s, w], i) => { const y = 30 + i * rowH;
+    return `<rect x="${x}" y="${y}" width="330" height="36" rx="8" class="dg-box"/><text x="${x + 10}" y="${y + 15}" class="dg-t">${esc(n)}</text><text x="${x + 10}" y="${y + 29}" class="dg-s">${esc(s.slice(0, 56))}</text>
+      <path d="M${x + 330},${y + 18} C${x + 380},${y + 18} ${cx - 90},${cy} ${cx - 52},${cy}" class="dg-f" style="stroke-width:${wide ? 3 + 18 * (w || 0.2) : 4}"/>`; }).join("") +
+    `<circle cx="${cx}" cy="${cy}" r="50" class="dg-c"/><text x="${cx}" y="${cy - 2}" text-anchor="middle" class="dg-t">${esc(city)}</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" class="dg-s">${esc(title)}</text>`;
+  const svg = (rows, title, city, wide) => `<svg viewBox="0 0 ${W} ${H}" class="diagram" style="${tstyle(d.topic)}" role="img" aria-label="${esc(city)} water sources">${col(20, rows, title, city, wide)}</svg>`;
+  return `<div class="g2"><div><h3>${esc(d.title)}</h3>${svg(d.flows, d.flows.length + " sources", d.city || "Singapore", true)}<p class="small muted">Line width: rough share of supply (to verify).</p></div><div><h3>Bengaluru today</h3>${svg(d.bengaluru, "sources today", "Bengaluru", false)}</div></div>`;
+}

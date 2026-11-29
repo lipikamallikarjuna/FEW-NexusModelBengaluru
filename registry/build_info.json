@@ -8,17 +8,18 @@
   "2026-11-28b-current-projects",
   "2026-11-28c-playbooks",
   "2026-11-28d-traditions",
-  "2026-11-28e-new-topics-food"
+  "2026-11-28e-new-topics-food",
+  "2026-11-29-safety-costs"
  ],
  "counts": {
-  "topics": 26,
-  "methods": 268,
-  "cases": 208,
-  "evidence": 139,
+  "topics": 29,
+  "methods": 275,
+  "cases": 216,
+  "evidence": 162,
   "factors": 44,
   "practices": 31,
-  "projects": 21,
-  "playbooks": 31,
+  "projects": 24,
+  "playbooks": 50,
   "traditions": 27,
   "capabilities": 29,
   "city": 1,
@@ -30,6 +31,7 @@
   "cities/bengaluru/data/ward_transit_access.json": 1,
   "cities/bengaluru/data/hces_2023_24_karnataka_urban.json": 1,
   "cities/bengaluru/data/sldc_snapshot_20261128.json": 1,
-  "cities/bengaluru/data/imd_district_rain_2026_postmonsoon.json": 1
+  "cities/bengaluru/data/imd_district_rain_2026_postmonsoon.json": 1,
+  "cities/bengaluru/layers.json": 1
  }
 }

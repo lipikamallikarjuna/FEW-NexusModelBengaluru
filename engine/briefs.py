@@ -39,6 +39,12 @@ ISSUES = {
                    budget_note="Private and parastatal projects; the city's role is plan approval and enforcement of bylaws."),
  "weather": dict(title="Weather and climate", topics=["weather_climate", "climate_risk"], module=None, practice_domains=[], budget_topics=[],
                  budget_note="Forecasting and early warning are run by IMD and KSNDMC (state)."),
+ "crime": dict(title="Crime and public safety", topics=["public_safety"], module=None, practice_domains=["civic"], budget_topics=[],
+               budget_note="Policing is run by the state Home Department and Bengaluru City Police, outside the corporation budgets."),
+ "womens_safety": dict(title="Women's safety", topics=["womens_safety"], module=None, practice_domains=["civic"], budget_topics=[],
+               budget_note="Safe City (Nirbhaya Fund) money is central and state; street lighting sits with the corporations."),
+ "road_safety": dict(title="Road safety", topics=["road_safety"], module=None, practice_domains=["mobility"], budget_topics=["roads_infrastructure"],
+               budget_note="Road design sits in Public Works (shared with drains); enforcement is with the traffic police."),
  "budget": dict(title="City budget", topics=["municipal_finance", "governance_data"], module="budget", practice_domains=["civic"], budget_topics=["municipal_finance"], budget_note=""),
 }
 METRICS = {"water": ("supply_gap_mld", "Water supply gap in 2035 (MLD)"), "waste": ("landfilled_tpd", "Waste landfilled per day in 2035 (t)"),

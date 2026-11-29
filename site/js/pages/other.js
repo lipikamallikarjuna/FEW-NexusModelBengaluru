@@ -1,0 +1,107 @@
+import * as M from "../models.js";
+import { lineChart, statTiles } from "../charts.js";
+import { D, $, $$, esc, node, fmt, vals, inr, rs, icon, tstyle, chip, srcLinks, issueURL, setNav, crumbs, more } from "../util.js";
+import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS } from "../config.js";
+import { sliderBlock, caseCard, traditionsList } from "../widgets.js";
+
+const SCALES = { household: "Home", building: "Building", apartment: "Apartment", campus: "Campus", ward: "Ward", city: "City", region: "Region", regional: "Region", state: "State" };
+const topicOfPb = (p) => TOPICS.find((t) => D.byIssue[t.id]?.playbooks.includes(p.id))?.id || TOPICS.find((t) => p.topics.some((x) => D.byIssue[t.id]?.config.topics.includes(x)))?.id || "budget";
+
+export function pageGuide(app, id) {
+  const p = D.pb[id]; if (!p) { location.hash = "#/"; return; } setNav("");
+  const tp = topicOfPb(p);
+  app.innerHTML = `${crumbs(`<a href="#/topic/${tp}">${esc(T[tp].name)}</a>`, "Guide")}
+    <section class="hero" style="${tstyle(tp)}"><div class="hero-t">${icon(tp, 36)}<div><h1>${esc(p.title)}</h1><p>${rs(p.problem)}</p></div></div><div class="tl"></div></section>
+    <div class="card"><h2>Steps</h2><ol class="steps2">${p.steps.map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${esc(s.step)}</b><p>${rs(s.detail)}</p>${s.who ? `<span class="who">👥 ${esc(s.who)}</span>` : ""}</div></li>`).join("")}</ol></div>
+    <div class="g2"><div class="card"><h2>What you need</h2><ul class="need">${p.components.map((c) => `<li><b>${esc(c.item)}</b> ${rs(c.what)}${c.spec ? ` <span class="muted small">(${rs(c.spec)})</span>` : ""}</li>`).join("")}</ul></div>
+      <div class="card"><h2>Good and bad</h2>${p.benefits.length ? `<h3 class="good-t">Benefits</h3><ul>${p.benefits.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}<h3 class="bad-t">Downsides and risks</h3><ul>${p.downsides.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>
+        ${(p.economic || []).length ? `<h3 class="bad-t">Money downsides</h3><ul>${p.economic.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}</div></div>
+    ${p.plan ? `<div class="card"><h2>What it costs</h2><p class="bigcost">${inr(p.plan.low)} – ${inr(p.plan.high)} <span>${esc(p.plan.unit)}${p.plan.recurring === "per year" ? ", every year" : ""}</span></p><p class="small">${rs(p.plan.basis)}. Open a <a href="#/wards">ward page</a> to see it scaled to that ward.</p></div>` : ""}
+    <div class="g2"><div class="card"><h2>Rules that apply</h2>${p.rules.length ? `<ul>${p.rules.map((r) => `<li>${rs(r)}</li>`).join("")}</ul>` : `<p class="muted">None listed yet.</p>`}${p.bengaluru_notes ? `<p><b>In Bengaluru:</b> ${rs(p.bengaluru_notes)}</p>` : ""}</div>
+      <div class="card"><h2>Where it has been done</h2><div class="cases"></div></div></div>
+    ${p.traditions.length ? `<div class="card">${more("Traditional practices behind it", traditionsList(p.traditions), true)}</div>` : ""}
+    <p class="small muted">Draft guide (${esc(p.verification.replace("_", " "))}); costs are indicative. ${p.evidence_ids.length ? "Sources: " + srcLinks(p.evidence_ids.join(";")) : ""}</p>
+    <p><a class="btn primary" href="${issueURL("2_improve_playbook.yml", "Improve guide: " + p.id)}" target="_blank">Improve this guide</a></p>`;
+  statTiles($(".tl", app), [{ value: p.scale.map((s) => SCALES[s] || s).join(", "), label: "who it's for" }, { value: esc(p.actors.slice(0, 2).join(", ")), label: "who acts" }, { value: rs(p.cost || "–"), label: "cost (indicative)" }, { value: esc(p.time || "–"), label: "time" }]);
+  const ch = $(".cases", app); const ex = p.examples.map((c) => D.cs[c]).filter(Boolean);
+  ex.forEach((c) => ch.appendChild(caseCard(c))); if (!ex.length) ch.innerHTML = `<p class="muted">No examples linked yet.</p>`;
+}
+
+// Past series on one chart. Different units are compared as an index (first year = 100).
+export function pageTrends(app) {
+  setNav("trends");
+  const Tr = D.trends, keys = Object.keys(Tr).filter((k) => Tr[k].points?.length > 1 && Tr[k].points[0].year != null);
+  const tops = { dogs: "animals", bmtc: "traffic", water_supply: "water", women_crime: "womens_safety", harassment: "womens_safety", total_crime: "crime", property_crime: "crime", cybercrime: "crime", road_accidents: "road_safety", road_rage: "road_safety" };
+  app.innerHTML = `${crumbs("Trends")}<h1>Compare trends</h1><p class="lead">Tick two or more series. When their units differ they are shown as an index: each starts at 100, so you compare how fast they change, not their size.</p>
+    <div class="grid-sim"><div class="card"><div class="pick">${keys.map((k, i) => `<label class="act">${chip(tops[k] || "budget")}<input type="checkbox" value="${k}" ${i < 2 ? "checked" : ""}><span>${esc(Tr[k].title)}</span></label>`).join("")}</div>
+      <label class="row" style="margin-top:8px"><input type="checkbox" class="ix"> Always show as index</label></div><div class="card"><div class="ch"></div><div class="src-l small"></div></div></div>`;
+  const draw = () => { const sel = $$(".pick input:checked", app).map((i) => i.value); if (!sel.length) { $(".ch", app).innerHTML = `<p class="muted">Pick a series.</p>`; return; }
+    const units = new Set(sel.map((k) => Tr[k].unit)), ix = $(".ix", app).checked || units.size > 1;
+    lineChart($(".ch", app), { series: sel.map((k) => { const p0 = Tr[k].points[0].value; return { name: Tr[k].title, color: T[tops[k]]?.ink, dots: true, points: Tr[k].points.map((p) => [p.year, ix ? 100 * p.value / p0 : p.value]) }; }),
+      unit: ix ? "(index)" : [...units][0], yLabel: ix ? "Index: first year = 100" : [...units][0], height: 320 });
+    $(".src-l", app).innerHTML = "Sources: " + sel.map((k) => srcLinks(Tr[k].source)).join("; "); };
+  app.querySelectorAll("input").forEach((i) => (i.onchange = draw)); draw();
+}
+
+// Search everything on the site; also explains terms.
+export function pageSearch(app, q0 = "") {
+  setNav("");
+  app.innerHTML = `${crumbs("Search and explain")}<h1>Search and explain</h1><p class="lead">Ask about a topic, a method, a place or a word. Results come from this site's library.</p>
+    <div class="card"><input class="bigsearch" type="search" placeholder="e.g. recharge wells, Singapore, dog bites, MLD, black spot" value="${esc(q0)}"><div class="res"></div></div>`;
+  const inp = $(".bigsearch", app);
+  const go = () => { const q = inp.value.trim().toLowerCase(), h = $(".res", app); if (q.length < 2) { h.innerHTML = `<p class="muted">Type at least two letters.</p>`; return; }
+    const words = q.split(/\s+/), hit = (s) => words.every((w) => String(s).toLowerCase().includes(w));
+    const R = [];
+    Object.entries(GLOSSARY).forEach(([k, v]) => { if (hit(k + " " + v)) R.push(["Meaning", `<b>${esc(k)}</b>: ${esc(v)}`, 0]); });
+    TOPICS.forEach((t) => { if (hit(t.name + " " + t.blurb)) R.push(["Topic", `<a href="#/topic/${t.id}">${esc(t.name)}</a> · ${esc(t.blurb)}`, 1]); });
+    D.content.playbooks.forEach((p) => { if (hit(p.title + " " + p.problem + " " + p.steps.map((s) => s.step + " " + s.detail).join(" "))) R.push(["Guide", `<a href="#/guide/${p.id}">${esc(p.title)}</a> · ${rs(p.problem)}`, 2]); });
+    D.content.cases.forEach((c) => { if (hit(c.title + " " + c.place.city + " " + c.place.country + " " + c.summary + " " + c.lessons)) R.push(["Case", `<b>${esc(c.title)}</b> (${esc(c.place.city)}, ${esc(c.place.country)}) · ${esc(c.summary)}`, 3]); });
+    D.content.projects.forEach((p) => { if (hit(p.name + " " + p.description + " " + p.progress)) R.push(["Bengaluru project", `<b>${esc(p.name)}</b> · ${rs(p.progress)}`, 3]); });
+    D.content.traditions.forEach((t) => { if (hit(t.name + " " + t.region + " " + t.how_it_works)) R.push(["Traditional practice", `<b>${esc(t.name)}</b> (${esc(t.region)}) · ${esc(t.how_it_works.slice(0, 160))}…`, 4]); });
+    Object.entries(TECH).forEach(([tp, xs]) => xs.forEach(([n, k, d]) => { if (hit(n + " " + d)) R.push(["Tech or app", `${chip(tp)} <b>${esc(n)}</b> · ${esc(d)}`, 4]); }));
+    Object.entries(LAWS).forEach(([tp, xs]) => xs.forEach(([n, d]) => { if (hit(n + " " + d)) R.push(["Law", `${chip(tp)} <b>${esc(n)}</b> · ${esc(d)}`, 4]); }));
+    R.sort((a, b) => a[2] - b[2]);
+    h.innerHTML = R.length ? `<p class="small muted">${R.length} results</p><ul class="results">${R.slice(0, 60).map(([k, html]) => `<li><span class="rk">${k}</span>${html}</li>`).join("")}</ul>`
+      : `<p>Nothing found. <a href="${issueURL("1_solution_or_case.yml", "Question: " + inp.value)}" target="_blank">Ask the question on GitHub</a> and it will be answered in a future update.</p>`;
+    history.replaceState(null, "", "#/search/" + encodeURIComponent(inp.value)); };
+  inp.oninput = go; inp.focus(); if (q0) go();
+}
+
+export function pageCombine(app) {
+  setNav("combine");
+  const W = vals("water"), Wa = vals("waste"), Tt = vals("traffic"), Dg = vals("dogs");
+  const st = { demand_cut_pct: W.demand_cut_pct, reuse_pct: W.reuse_pct, nrw_pct: W.nrw_pct, segregation_pct: Wa.segregation_pct, wet_processed_pct: Wa.wet_processed_pct, pt_share_pct: Tt.pt_share_pct, pricing_reduction_pct: Tt.pricing_reduction_pct, sterilisations_per_yr: Dg.sterilisations_per_yr, food_link: 0.5 };
+  app.innerHTML = `${crumbs("Combine")}<h1>Combine choices across the city</h1><p class="lead">Some choices help several problems at once. Here, processing more waste also cuts the street food that feeds dogs.</p>
+    <div class="grid-sim"><div class="card"><div class="sl"></div><div class="slider"><label><span>Share of dogs' food that comes from waste (assumption)</span><b><span class="fl">50</span>%</b></label><input class="link" type="range" min="0" max="100" step="5" value="50"></div></div>
+      <div><div class="out"></div><div class="g2"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div></div></div></div>`;
+  const pick = (m, ids, tp) => { const h = node(`<div><h3>${chip(tp)}</h3></div>`); $(".sl", app).appendChild(h); sliderBlock(h, m, ids, st, draw); };
+  function draw() {
+    const w0 = M.water(W), w1 = M.water({ ...W, demand_cut_pct: st.demand_cut_pct, reuse_pct: st.reuse_pct, nrw_pct: st.nrw_pct });
+    const a0 = M.waste(Wa), a1 = M.waste({ ...Wa, segregation_pct: st.segregation_pct, wet_processed_pct: st.wet_processed_pct });
+    const t0 = M.traffic(Tt), t1 = M.traffic({ ...Tt, pt_share_pct: st.pt_share_pct, pricing_reduction_pct: st.pricing_reduction_pct });
+    const cut = Math.max(0, 100 * (1 - a1[9].landfilled_tpd / a0[9].landfilled_tpd) * st.food_link);
+    const d0 = M.dogs(Dg), d1 = M.dogs({ ...Dg, sterilisations_per_yr: st.sterilisations_per_yr, waste_food_cut_pct: cut });
+    const y = (r) => r.find((x) => x.year === 2035);
+    const outs = [["Groundwater overuse", y(w0).supply_gap_mld, y(w1).supply_gap_mld, "MLD", "low"], ["Landfilled", y(a0).landfilled_tpd, y(a1).landfilled_tpd, "t/day", "low"],
+      ["Rush-hour speed", y(t0).peak_speed_kmh, y(t1).peak_speed_kmh, "km/h", "high"], ["Street dogs", y(d0).dog_population, y(d1).dog_population, "dogs", "low"]];
+    $(".out", app).innerHTML = outs.map(([l, a, b, u, bt]) => { const good = bt === "low" ? b < a - 1e-9 : b > a + 1e-9, bad = bt === "low" ? b > a + 1e-9 : b < a - 1e-9;
+      return `<div class="o ${good ? "good" : bad ? "bad" : ""}"><span>${l}, 2035</span><b>${fmt(b)} <small>${u}</small></b><em>${good ? "better by " : bad ? "worse by " : ""}${fmt(Math.abs(b - a))}</em></div>`; }).join("");
+    const pair = (host, A, B, k, l, u, ink) => lineChart(host, { series: [{ name: "No change", points: A.map((r) => [r.year, r[k]]), dashed: true, color: "var(--text-2)" }, { name: "Combined choices", points: B.map((r) => [r.year, r[k]]), color: ink }], unit: u, yLabel: `${l} (${u})`, height: 200 });
+    pair($(".c1", app), w0, w1, "supply_gap_mld", "Groundwater overuse", "MLD", T.water.ink); pair($(".c2", app), a0, a1, "landfilled_tpd", "Landfilled", "t/day", T.waste.ink);
+    pair($(".c3", app), t0, t1, "peak_speed_kmh", "Rush-hour speed", "km/h", T.traffic.ink); pair($(".c4", app), d0, d1, "dog_population", "Street dogs", "dogs", T.animals.ink);
+  }
+  pick("water", ["demand_cut_pct", "reuse_pct", "nrw_pct"], "water"); pick("waste", ["segregation_pct", "wet_processed_pct"], "waste"); pick("traffic", ["pt_share_pct", "pricing_reduction_pct"], "traffic"); pick("dogs", ["sterilisations_per_yr"], "animals");
+  $(".link", app).oninput = (e) => { st.food_link = +e.target.value / 100; $(".fl", app).textContent = e.target.value; draw(); };
+  draw();
+}
+
+export function pageAbout(app) {
+  setNav("");
+  app.innerHTML = `${crumbs("About")}<h1>About the ${SITE_TITLE}</h1>
+    <div class="card"><h2>What it is</h2><p>An open simulator of Bengaluru's water, food and energy (the "nexus") and the problems linked to them: flooding, waste, traffic, road safety, crime and women's safety, animals, heat, buildings, weather, budgets and underserved communities. For each, it brings together data, current projects, cases from around the world, step-by-step guides, traditional practices and simulators, from the whole city down to a ward, a street and a home.</p>
+      <p>It started as a Cornell FEW Nexus course project. Numbers carry their source; anything marked <b>to verify</b> is still being checked. Suggestions come in through GitHub and are added in regular updates.</p></div>
+    <div class="g2"><div class="card"><h2>In numbers</h2><div class="tl"></div></div>
+      <div class="card"><h2>Limits</h2><ul><li>Ward map: 2012 boundaries (198 wards) with Census 2011 people; the 2025 map is next.</li><li>Many simulator inputs are assumptions; each topic shows which ones matter most.</li><li>Distances to bus stops are straight-line.</li><li>The flood simulator is a quick screening method, not a drain-network model.</li><li>Costs are indicative and need local quotes.</li><li>Map locations marked approximate are village or junction centres.</li></ul></div></div>
+    <div class="card"><h2>Contribute</h2><p>Anyone can suggest a case, improve a guide, add a traditional practice, update a project, share data or report an error: <a href="${REPO}/issues/new/choose" target="_blank">open a suggestion on GitHub</a>. Code: <a href="${REPO}" target="_blank">${REPO.replace("https://", "")}</a> (Apache-2.0 licence; written content CC BY 4.0). See the <a href="${REPO}/blob/main/DISCLAIMER.md" target="_blank">disclaimer</a>.</p></div>`;
+  statTiles($(".tl", app), [{ value: D.content.cases.length, label: "cases from around the world" }, { value: D.content.playbooks.length, label: "step-by-step guides" }, { value: D.content.projects.length, label: "current Bengaluru projects" }, { value: D.content.traditions.length, label: "traditional practices" }, { value: Object.keys(D.content.evidence).length, label: "sources" }]);
+}

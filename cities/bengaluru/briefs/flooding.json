@@ -22,6 +22,23 @@
     "https://www.worldbank.org/en/news/press-release/2025/06/24/new-world-bank-program-to-improve-water-security-for-over-4-million-people-in-india-s-tech-hub-bengaluru",
     "https://www.projectstoday.com/Project-Infographics/Monthly-Magazine/GBA-to-lead-implementation-of-Bengaluru-Water-Resilience-Project"
    ]
+  },
+  {
+   "id": "flood_sensors",
+   "name": "Flood sensors and warnings (KSNDMC)",
+   "agency": "KSNDMC with GBA",
+   "status": "operational",
+   "progress": "134 water-level sensors installed in flood-prone areas.",
+   "concerns": [
+    "Sensor data are not open to the public",
+    "Alerts do not yet reach residents street by street"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-29",
+   "sources": [
+    "https://wgbis.ces.iisc.ac.in/biodiversity/sahyadri_enews/newsletter/Issue86/assets/NEWS/IISc/Living%20with%20floods%20(Bengaluru%20infrastructure%20cries%20for%20urgent%20reforms).pdf"
+   ]
   }
  ],
  "playbooks": [
@@ -46,9 +63,24 @@
     "year": 2024
    },
    {
+    "text": "KSNDMC has installed 134 water-level sensors in flood-prone areas; Rs 1,500 crore granted to remodel 158 km of peripheral storm drains on top of Rs 972 crore.",
+    "source": "iisc_flood_sensors",
+    "year": 2022
+   },
+   {
     "text": "Covers 2013-18. No robust storm water policy; drains documented differently by agencies; water bodies and drains not inter-connected, causing frequent flooding; mandatory rainwater harvesting not adopted; sewage flowing in storm drains.",
     "source": "cag_2021_stormwater",
     "year": 2021
+   },
+   {
+    "text": "211 flood-prone locations (58 severely and 153 moderately vulnerable) with latitude, longitude and buffer radius; RR Nagara (39) and West (38) divisions have the most.",
+    "source": "bbmp_swd_vulnerable_2020",
+    "year": 2020
+   },
+   {
+    "text": "211 flood-prone areas, 58 severely and 153 moderately vulnerable; RR Nagar zone has 39 spots and West Bengaluru 38.",
+    "source": "dh_211_flood_prone",
+    "year": 2020
    }
   ]
  },

@@ -46,7 +46,11 @@
   "source_segregation_ward",
   "home_composting",
   "biogas_wet_waste",
-  "wte_incineration"
+  "wte_incineration",
+  "dry_waste_centres",
+  "legacy_landfill_biomining",
+  "landfill_neighbours",
+  "cnd_waste_recycling"
  ],
  "traditions": [
   "pit_composting",
@@ -65,24 +69,24 @@
     "year": 2026
    },
    {
+    "text": "About 6,000 tonnes of waste a day go to six landfill sites: Bellahalli, Mittaganahalli, Kannur, Chikkanagamangala, Kannahalli and Doddabidarakallu; Bellahalli has about a year of space left.",
+    "source": "tnm_landfills_six",
+    "year": 2026
+   },
+   {
     "text": "Bidadi waste-to-energy plant (GBA and KPCL, Rs 314.74 crore, 11.5 MW) processed 1.68 lakh tonnes and generated 54.29 million units since June 2024; it takes segregated dry rejects (RDF).",
     "source": "dh_bidadi_wte",
     "year": 2025
    },
    {
-    "text": "Accepted rate Rs 660 per tonne of legacy waste bio-mined and disposed (Kolkata, 2023).",
-    "source": "ngt_kolkata_biomining",
-    "year": 2023
+    "text": "Kannur landfill receives about 3,500 tonnes a day (about 400 truckloads), 20 km from the city centre.",
+    "source": "dh_kannur_3500",
+    "year": 2025
    },
    {
-    "text": "Bengaluru generates 5,500-6,000 tonnes of waste a day; households about 4,000-4,500 tonnes.",
-    "source": "cw_bswml_generation",
-    "year": 2023
-   },
-   {
-    "text": "Nearly 20 lakh tonnes of legacy waste at Mandur to be processed at an estimated Rs 95 crore (about Rs 475 per tonne).",
-    "source": "dh_mandur_biomining",
-    "year": 2022
+    "text": "Rs 565 crore spent operating plants at Seegehalli, Doddabidarakallu, Kannahalli, Lingadheeranahalli and Subbarayanapalya; only Kannahalli processes about 300 t/day; plants at Kudlu and Chikkanagamangala too.",
+    "source": "dh_seven_plants",
+    "year": 2024
    }
   ]
  },

@@ -132,6 +132,16 @@ def trends(reg):
         water_supply=dict(title="Cauvery supply (MLD)", unit="MLD", source="cw_bwssb_ufw",
                           points=[dict(year=2023, value=1500), dict(year=2025, value=2275)], note="1,500 MLD before Stage V (approximate); 2,275 MLD after Stage V (Oct 2024)"),
         nrw=dict(title="Unaccounted-for water (%)", unit="%", source="cw_bwssb_ufw", points=[dict(year=2026, value=26.5)], note="Earlier values (often cited as 30-40%) need a source"),
+        women_crime=dict(title="Crimes against women recorded by the city police", unit="cases", source="bs_blr_crime_2023",
+                         points=[dict(year=2021, value=2020), dict(year=2022, value=2630), dict(year=2023, value=3260)], note="More recorded cases can also mean more women are reporting"),
+        harassment=dict(title="Molestation and sexual harassment cases", unit="cases", source="tnm_molestation_2023; nk_harassment_2024",
+                        points=[dict(year=2021, value=573), dict(year=2022, value=731), dict(year=2023, value=1135), dict(year=2024, value=1247)]),
+        total_crime=dict(title="All crime cases recorded", unit="cases", source="dh_blr_crime_2023_total", points=[dict(year=2022, value=46187), dict(year=2023, value=68518)]),
+        property_crime=dict(title="Property offences", unit="cases", source="dh_property_crime_2024", points=[dict(year=2023, value=12441), dict(year=2024, value=11089)]),
+        cybercrime=dict(title="Cybercrime cases", unit="cases", source="tnm_cyber_2024", points=[dict(year=2023, value=17623), dict(year=2024, value=17561)]),
+        road_accidents=dict(title="Road accidents", unit="accidents", source="hans_road_accidents",
+                            points=[dict(year=2022, value=3822), dict(year=2023, value=4974), dict(year=2024, value=4769), dict(year=2025, value=5459)]),
+        road_rage=dict(title="Road-rage cases", unit="cases", source="dh_road_rage_2025", points=[dict(year=2023, value=36), dict(year=2024, value=34), dict(year=2025, value=95)]),
         trees=dict(title="Tree cover and felling", unit="", source="dh_biodiversity_tree_cover", points=[dict(year=2024, value=14.7)], note="Tree cover 14.7%; about 19,000 trees felled in 2023-26"),
     )
     return T
@@ -151,7 +161,7 @@ def main():
     ws = wards()
     sizes = dict(wards=dump("wards.json", ws), constituencies=dump("constituencies.json", constituencies(ws)), stops=dump("stops.json", stops()),
                  content=dump("content.json", content(reg, sens)), params=dump("params.json", params(reg)), sensitivity=dump("sensitivity.json", sens),
-                 trends=dump("trends.json", trends(reg)), fixtures=dump("model_fixtures.json", fixtures(reg)))
+                 trends=dump("trends.json", trends(reg)), layers=dump("layers.json", json.load(open(os.path.join(HERE, "cities", "bengaluru", "layers.json")))), fixtures=dump("model_fixtures.json", fixtures(reg)))
     D = lambda f: json.load(open(os.path.join(CITY, "data", f)))
     budget = dict(lines=[l for l in reg.budget_lines if l["level"] in ("function", "total")], variance=reg.budget_function_variance)
     sizes["city"] = dump("city.json", dict(budget=budget, dog_zones=D("dog_census_2023_zones.json"), hces=D("hces_2023_24_karnataka_urban.json"),

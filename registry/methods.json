@@ -32,7 +32,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -73,7 +76,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -114,7 +120,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -155,7 +164,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -196,7 +208,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -237,7 +252,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -278,7 +296,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -319,7 +340,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "in_twin",
@@ -360,7 +384,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "in_twin",
@@ -401,7 +428,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -442,7 +472,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "in_twin",
@@ -483,7 +516,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "in_twin",
@@ -524,7 +560,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "in_twin",
@@ -565,7 +604,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -606,7 +648,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -647,7 +692,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -688,7 +736,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -729,7 +780,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -770,7 +824,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -811,7 +868,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -852,7 +912,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -893,7 +956,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -934,7 +1000,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -975,7 +1044,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1016,7 +1088,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1057,7 +1132,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1098,7 +1176,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1139,7 +1220,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1180,7 +1264,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1221,7 +1308,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1262,7 +1352,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1303,7 +1396,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1344,7 +1440,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1385,7 +1484,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1426,7 +1528,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -1467,7 +1572,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -2597,7 +2705,8 @@
   "topics": [
    "transport_traffic",
    "roads_infrastructure",
-   "public_health"
+   "public_health",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -4354,7 +4463,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -4487,7 +4599,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -4798,7 +4913,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -4844,7 +4962,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -4890,7 +5011,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -4935,7 +5059,10 @@
    "household_action",
    "water_quality",
    "built_environment",
-   "weather_climate"
+   "weather_climate",
+   "public_safety",
+   "womens_safety",
+   "road_safety"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -5895,5 +6022,128 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-11-28e-new-topics-food"
+ },
+ {
+  "id": "crime_hotspot_mapping",
+  "name": "Crime hotspot mapping (kernel density, near-repeat analysis)",
+  "family": "spatial",
+  "kind": "method",
+  "origin": "Sherman et al. (1989); Bowers and Johnson",
+  "description": "Finds where crime concentrates so patrols and fixes go there",
+  "topics": [
+   "public_safety",
+   "womens_safety"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "cpted",
+  "name": "Crime Prevention Through Environmental Design (CPTED)",
+  "family": "engineering",
+  "kind": "framework",
+  "origin": "Jeffery (1971); Newman (1972)",
+  "description": "Lighting, sightlines, active edges and maintenance to make places safer",
+  "topics": [
+   "public_safety",
+   "womens_safety",
+   "built_environment"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "women_safety_audit",
+  "name": "Women's safety audits",
+  "family": "participatory",
+  "kind": "method",
+  "origin": "METRAC Toronto (1989); Jagori Delhi; Safetipin",
+  "description": "Walks or app ratings of lighting, openness, people, transport and security",
+  "topics": [
+   "womens_safety"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "victimisation_survey",
+  "name": "Victimisation surveys",
+  "family": "social_science",
+  "kind": "method",
+  "origin": "UNODC; British Crime Survey",
+  "description": "Asks residents what happened to them, including crimes never reported to police",
+  "topics": [
+   "public_safety",
+   "womens_safety"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "irap_star_rating",
+  "name": "iRAP road star ratings",
+  "family": "engineering",
+  "kind": "standard",
+  "origin": "International Road Assessment Programme",
+  "description": "Rates roads 1-5 stars for safety and prioritises fixes by lives saved per rupee",
+  "topics": [
+   "road_safety"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "black_spot_analysis",
+  "name": "Black-spot identification and treatment",
+  "family": "statistics",
+  "kind": "method",
+  "origin": "MoRTH guidelines; iRAP",
+  "description": "Ranks stretches by fatal crashes and tests fixes before and after",
+  "topics": [
+   "road_safety"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "crash_modification_factors",
+  "name": "Crash modification factors",
+  "family": "statistics",
+  "kind": "method",
+  "origin": "US FHWA CMF Clearinghouse",
+  "description": "Expected crash reduction for each road fix, for cost-benefit ranking",
+  "topics": [
+   "road_safety"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29-safety-costs"
  }
 ]

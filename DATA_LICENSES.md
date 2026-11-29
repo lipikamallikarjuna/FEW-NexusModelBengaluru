@@ -1,6 +1,6 @@
 # Licences of third-party data used by the website
 
-The code is MIT (see `LICENSE`). Data derived from third parties keeps its own terms:
+The code is licensed under Apache License 2.0 (see `LICENSE`). Written content (cases, guides, practices, project summaries and briefs) is licensed under Creative Commons Attribution 4.0 (CC BY 4.0), except where a source below requires share-alike. Data derived from third parties keeps its own terms:
 
 | Data | Source | Licence |
 |---|---|---|
@@ -10,4 +10,3 @@ The code is MIT (see `LICENSE`). Data derived from third parties keeps its own t
 | Weather forecast (live, in the browser) | Open-Meteo | CC BY 4.0 |
 | Budget, census, audit and survey figures | Government documents cited in each evidence record | Public documents; cite the original |
 
-The registry text (cases, guides, practices, projects) is written for this project. Its licence is still to be decided by the maintainers; CC BY 4.0 or CC BY-SA 4.0 would suit.

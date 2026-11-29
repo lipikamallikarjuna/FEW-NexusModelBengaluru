@@ -1,0 +1,227 @@
+{
+ "id": "road_safety",
+ "title": "Road safety",
+ "topics": [
+  "road_safety"
+ ],
+ "projects_now": [
+  {
+   "id": "black_spot_programme",
+   "name": "Accident black-spot treatment",
+   "agency": "Bengaluru Traffic Police with GBA and NHAI",
+   "status": "partly_operational",
+   "progress": "64 black spots for 2023-25; five reported fixed with crosswalks, rumble strips and signage; most are in the east and on the Outer Ring and Ballari roads.",
+   "concerns": [
+    "The full list with locations is not open data",
+    "Fixes depend on several agencies"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-29",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/64-accident-black-spots-in-bengaluru-here-is-the-full-list-of-stretches-identified-by-traffic-police-3891968",
+    "https://deccanherald.com/india/karnataka/bengaluru/pedestrian-crosswalks-rumble-strips-how-bengaluru-tackled-deadly-blackspots-3099322"
+   ]
+  }
+ ],
+ "playbooks": [
+  "black_spot_fixes",
+  "speed_management",
+  "safe_crossings_footpaths",
+  "trauma_care_response"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "Accidents: 3,822 (2022), 4,974 (2023), 4,769 (2024), 5,459 (2025); a NIMHANS-Johns Hopkins study at 25 places found 30.6% of vehicles above the safe speed.",
+    "source": "hans_road_accidents",
+    "year": 2026
+   },
+   {
+    "text": "Traffic police mapped 64 black spots for 2023-2025: 500 m stretches with three or more fatal crashes in three years; most in the east (Banaswadi, KR Puram, HAL); six added in 2025.",
+    "source": "dh_black_spots_64",
+    "year": 2026
+   },
+   {
+    "text": "894 fatal accidents in 2023, about three deaths a day; 31% of those killed were pedestrians; 11 black spots on the Outer Ring Road; many lack crossings, signals or footpaths.",
+    "source": "tnm_black_spots_ped",
+    "year": 2024
+   },
+   {
+    "text": "Minor engineering fixes and inter-department work addressed five black spots and reduced deaths; 11 black spots on Ballari Road up to Devanahalli.",
+    "source": "dh_blackspot_fixes",
+    "year": 2024
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 2077.1,
+    "share_pct": 60.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 1927.8,
+    "share_pct": 49.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 2443.8,
+    "share_pct": 56.3,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 2033.6,
+    "share_pct": 53.2,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 3270.5,
+    "share_pct": 69.1,
+    "shared": [
+     "Public Works"
+    ]
+   }
+  ],
+  "budget_note": "Road design sits in Public Works (shared with drains); enforcement is with the traffic police.",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Public Works",
+    "budget_crore": 7318.43,
+    "actual_crore": 6309.57,
+    "variance_pct": -13.8,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Low-cost fixes at Bengaluru black spots",
+    "status": "worked",
+    "summary": "Five black spots addressed with fewer deaths reported"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "wales_20mph",
+    "title": "Default 20 mph (30 km/h) limit on urban roads",
+    "place": "Wales, UK",
+    "status": "worked",
+    "promise": 28.7,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Speed cuts save lives quickly but need public consent and clear exceptions",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": []
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "wales_20mph",
+    "title": "Default 20 mph (30 km/h) limit on urban roads",
+    "place": "Wales, UK",
+    "status": "worked",
+    "promise": 28.7,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Speed cuts save lives quickly but need public consent and clear exceptions",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": [
+   {
+    "name": "Shift a car or two-wheeler commute to bus or metro",
+    "saving_kg_month": 3.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.35,
+    "feasible_high": 0.4,
+    "traditional": false,
+    "caveat": "Last-mile gaps and safety for women limit this"
+   },
+   {
+    "name": "Switch to an electric two-wheeler",
+    "saving_kg_month": 0.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.03,
+    "feasible_mid": 0.28,
+    "feasible_high": 0.81,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Walk or cycle trips under 2 km",
+    "saving_kg_month": 0.3,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.42,
+    "feasible_mid": 0.42,
+    "feasible_high": 0.42,
+    "traditional": false,
+    "caveat": "Broken footpaths make this unsafe in many wards"
+   }
+  ]
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "Safe System and Vision Zero",
+   "status": "catalogued"
+  },
+  {
+   "name": "iRAP road star ratings",
+   "status": "catalogued"
+  },
+  {
+   "name": "Black-spot identification and treatment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Crash modification factors",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 0,
+  "sourced_or_derived": 0
+ }
+}

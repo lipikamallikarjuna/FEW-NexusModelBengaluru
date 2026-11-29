@@ -52,6 +52,8 @@ if __name__ == "__main__":
         factors += getattr(b, "FACTORS", []); practices += getattr(b, "PRACTICES", []); blines += getattr(b, "BUDGET_LINES", [])
         params += getattr(b, "NEW_PARAMETERS", [])
         projects += getattr(b, "PROJECTS", []); playbooks += getattr(b, "PLAYBOOKS", []); traditions += getattr(b, "TRADITIONS", [])
+        for pid, upd in getattr(b, "PLAYBOOK_UPDATES", {}).items():
+            next(x for x in playbooks if x["id"] == pid).update(upd)
         for (mod, pid), upd in getattr(b, "PARAM_UPDATES", {}).items():  # keep the old value in history
             p = next(x for x in params if x["module"] == mod and x["id"] == pid)
             p.setdefault("history", []).append(dict(value=p["value"], date="initial", status=p["status"], source=p.get("source", "")))

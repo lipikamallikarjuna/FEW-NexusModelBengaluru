@@ -2491,5 +2491,400 @@
   "place": "Bengaluru",
   "batch": "2026-11-28b-current-projects",
   "url": "https://www.thenewsminute.com/amp/story/karnataka/adani-group-lowest-bidder-for-both-packages-of-bengaluru-tunnel-road-project"
+ },
+ {
+  "id": "bs_blr_crime_2023",
+  "title": "Crimes against women, children rise in Bengaluru in 2023, show police data (Business Standard, 4 Jan 2024)",
+  "authors": "Business Standard",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "City police registered 2,020 FIRs on crimes against women in 2021, 2,630 in 2022 and 3,260 in 2023; 205 murders, 673 robberies and 5,909 vehicle thefts in 2023.",
+  "use_note": "Police attribute part of the rise to easier reporting (e-FIRs, suo motu cases).",
+  "topics": [
+   "womens_safety",
+   "public_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://business-standard.com/india-news/crimes-against-women-children-rise-in-bengaluru-in-2023-show-police-data-124010400593_1.html"
+ },
+ {
+  "id": "dh_blr_crime_2023_total",
+  "title": "Bengaluru crime in 2023 up by 48.34% in a year (Deccan Herald, 3 Jan 2024)",
+  "authors": "DHNS",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Reported crime rose 48% in 2023 over 2022 (68,518 vs 46,187 cases); police say more people are registering cases.",
+  "use_note": "More recorded cases can mean more reporting, not only more crime.",
+  "topics": [
+   "public_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-crime-in-2023-up-by-48-34-in-a-year-shows-report-2833272"
+ },
+ {
+  "id": "dh_caw_2023",
+  "title": "Crimes against women up 23% from previous year (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "3,260 cases in 2023, 23.9% more than 2022 and 61% more than 2021; police report 95.7% of cases detected.",
+  "use_note": "Detection is not conviction; NCRB shows low conviction rates.",
+  "topics": [
+   "womens_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/crimes-against-women-up-23-from-previous-year-2834596"
+ },
+ {
+  "id": "tnm_molestation_2023",
+  "title": "Bengaluru crime data shows molestation cases up in 2023 (The News Minute)",
+  "authors": "TNM Staff",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Molestation cases: 573 (2021), 731 (2022), 1,135 (2023); rape cases 116, 152 and 176.",
+  "use_note": "City police crime report 2021-23.",
+  "topics": [
+   "womens_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.thenewsminute.com/karnataka/bengaluru-crime-data-shows-molestation-cases-up-in-2023"
+ },
+ {
+  "id": "nk_harassment_2024",
+  "title": "Sexual harassment cases against women rise by 9% in Bengaluru (News Karnataka, Jan 2025)",
+  "authors": "News Karnataka",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "1,247 sexual harassment cases in 2024 against 1,139 in 2023; 178 rape cases.",
+  "use_note": "Police attribute the rise partly to more complaints being filed.",
+  "topics": [
+   "womens_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://newskarnataka.com/bengaluru/sexual-harassment-cases-against-women-rise-by-9-in-bengaluru/17012025/"
+ },
+ {
+  "id": "ncrb_2024_dowry",
+  "title": "Bengaluru tops metro cities in dowry cases: NCRB Crime in India 2024 (news summary)",
+  "authors": "Asianet Newsable (NCRB data)",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "878 of 1,008 dowry cases in India's metro cities in 2024 were in Bengaluru; 25 dowry deaths.",
+  "use_note": "Check against the NCRB Crime in India 2024 tables.",
+  "topics": [
+   "womens_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://newsable.asianetnews.com/gallery/karnataka-news/bengaluru-accounts-87-dowry-cases-among-metro-cities-tops-india-complaints-ncrb-report-46u725m"
+ },
+ {
+  "id": "tnm_cyber_2024",
+  "title": "Bengaluru records 17,561 cybercrime cases in 2024 (The News Minute, NCRB)",
+  "authors": "TNM",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "17,561 cybercrime cases in 2024, over half of all metro-city cases; rate 206.6 per lakh; charge-sheeting rate 24.2%.",
+  "use_note": "NCRB Crime in India 2024.",
+  "topics": [
+   "public_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-records-17561-cybercrime-cases-in-2024-highest-among-metro-cities-again"
+ },
+ {
+  "id": "dh_property_crime_2024",
+  "title": "Bengaluru cops leverage tech, crime data to bring down property offences (Deccan Herald, 30 Jul 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Property offences fell over 10%, from 12,441 in 2023 to 11,089 in 2024, using hotspot mapping and surveillance gap analysis.",
+  "use_note": "Police-reported; shows what data-led policing can do.",
+  "topics": [
+   "public_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-cops-leverage-tech-crime-data-to-bring-down-property-offences-3657545"
+ },
+ {
+  "id": "dh_road_rage_2025",
+  "title": "Road-rage cases in Bengaluru almost triple in a year (Deccan Herald, Jan 2026)",
+  "authors": "Asra Mavad (Deccan Herald)",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "95 road-rage cases in 2025 against 34 in 2024 and 36 in 2023; Whitefield division had the most (31).",
+  "use_note": "Small numbers; reporting matters.",
+  "topics": [
+   "public_safety",
+   "road_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/road-rage-cases-in-bengaluru-almost-triple-in-a-year-3903704"
+ },
+ {
+  "id": "dh_safe_city_2024",
+  "title": "CCTVs and safety islands: Bengaluru's Safe City project hits March 2024 target (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "7,500 cameras at 3,000 places, 50 safety islands, 158 viewing centres and a command centre planned; phase one installed 4,100 cameras, 30 safety islands and 96 viewing centres.",
+  "use_note": "Status of the Nirbhaya-funded Safe City project.",
+  "topics": [
+   "womens_safety",
+   "public_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fcctvs-and-safety-islands-bengalurus-safe-city-project-hits-march-2024-target-2696322"
+ },
+ {
+  "id": "tnm_safe_city_cost",
+  "title": "Honeywell selected to lead Bengaluru Safe City project under Nirbhaya Fund (The News Minute, 2021)",
+  "authors": "TNM Staff",
+  "year": 2021,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Project valued at Rs 496.57 crore; the state approved Rs 667 crore for women's safety infrastructure in 2019; five years of operation and maintenance by the contractor.",
+  "use_note": "Cost source for camera and command-centre programmes.",
+  "topics": [
+   "womens_safety",
+   "public_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://thenewsminute.com/amp/story/karnataka/honeywell-selected-lead-bengaluru-safe-city-project-under-nirbhaya-fund-156749"
+ },
+ {
+  "id": "dh_safety_islands_50",
+  "title": "Bengaluru's blue lifeline: 50 safety islands offer instant SOS (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The city police have deployed 50 safety islands: booth-like points with a hands-free link to the police.",
+  "use_note": "Locations not published as open data.",
+  "topics": [
+   "womens_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengalurus-blue-lifeline-50-safety-islands-offer-instant-sos-for-women-in-distress-3809192"
+ },
+ {
+  "id": "hans_road_accidents",
+  "title": "Road accidents in Bengaluru surge 70% in five years (The Hans India)",
+  "authors": "The Hans India",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Accidents: 3,822 (2022), 4,974 (2023), 4,769 (2024), 5,459 (2025); a NIMHANS-Johns Hopkins study at 25 places found 30.6% of vehicles above the safe speed.",
+  "use_note": "Traffic police statistics.",
+  "topics": [
+   "road_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.thehansindia.com/news/cities/bengaluru/road-accidents-in-bengaluru-surge-70-in-five-years-1136229"
+ },
+ {
+  "id": "dh_black_spots_64",
+  "title": "64 accident black spots in Bengaluru (Deccan Herald, 2026)",
+  "authors": "Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Traffic police mapped 64 black spots for 2023-2025: 500 m stretches with three or more fatal crashes in three years; most in the east (Banaswadi, KR Puram, HAL); six added in 2025.",
+  "use_note": "Only the six 2025 additions are named in the article.",
+  "topics": [
+   "road_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/64-accident-black-spots-in-bengaluru-here-is-the-full-list-of-stretches-identified-by-traffic-police-3891968"
+ },
+ {
+  "id": "tnm_black_spots_ped",
+  "title": "Bengaluru's black spots: the city's deadliest roads for pedestrians (The News Minute)",
+  "authors": "TNM",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "894 fatal accidents in 2023, about three deaths a day; 31% of those killed were pedestrians; 11 black spots on the Outer Ring Road; many lack crossings, signals or footpaths.",
+  "use_note": "Field visits to black spots.",
+  "topics": [
+   "road_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.thenewsminute.com/karnataka/bengalurus-black-spots-tnm-visits-the-citys-deadliest-roads-for-pedestrians"
+ },
+ {
+  "id": "dh_blackspot_fixes",
+  "title": "Pedestrian crosswalks, rumble strips: how Bengaluru tackled deadly black spots (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Minor engineering fixes and inter-department work addressed five black spots and reduced deaths; 11 black spots on Ballari Road up to Devanahalli.",
+  "use_note": "Evidence that cheap fixes work.",
+  "topics": [
+   "road_safety"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://deccanherald.com/india/karnataka/bengaluru/pedestrian-crosswalks-rumble-strips-how-bengaluru-tackled-deadly-blackspots-3099322"
+ },
+ {
+  "id": "tnm_landfills_six",
+  "title": "Bengaluru's waste choked a village; government plans reopening with a payout (The News Minute)",
+  "authors": "TNM",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "About 6,000 tonnes of waste a day go to six landfill sites: Bellahalli, Mittaganahalli, Kannur, Chikkanagamangala, Kannahalli and Doddabidarakallu; Bellahalli has about a year of space left.",
+  "use_note": "Current landfill list.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.thenewsminute.com/karnataka/bengalurus-waste-choked-a-village-now-govt-plans-reopening-with-rs-90-crore-payout"
+ },
+ {
+  "id": "dh_kannur_3500",
+  "title": "Where is the place to dump garbage? (Deccan Herald, 2025)",
+  "authors": "Naveen Menezes (Deccan Herald)",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Kannur landfill receives about 3,500 tonnes a day (about 400 truckloads), 20 km from the city centre.",
+  "use_note": "Landfill load and neighbour impacts.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwhere-is-the-place-to-dump-garbage-3457579"
+ },
+ {
+  "id": "dh_seven_plants",
+  "title": "Seven old waste plants may lie unused as four new ones shape up (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Rs 565 crore spent operating plants at Seegehalli, Doddabidarakallu, Kannahalli, Lingadheeranahalli and Subbarayanapalya; only Kannahalli processes about 300 t/day; plants at Kudlu and Chikkanagamangala too.",
+  "use_note": "Processing plant list and underuse.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fseven-old-waste-plants-may-lie-unused-as-four-new-ones-shape-up-3275532"
+ },
+ {
+  "id": "bbmp_swd_vulnerable_2020",
+  "title": "BBMP storm-water drain vulnerable locations with coordinates (May 2020, via Citizen Matters)",
+  "authors": "BBMP SWD Department",
+  "year": 2020,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "211 flood-prone locations (58 severely and 153 moderately vulnerable) with latitude, longitude and buffer radius; RR Nagara (39) and West (38) divisions have the most.",
+  "use_note": "Used for the flood-prone map layer; some rows lack or have wrong coordinates and are left out.",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://citizenmatters.in/wp-content/uploads/2020/06/SWD-Vul-lat-long-details-18.5.2020-1.pdf"
+ },
+ {
+  "id": "dh_211_flood_prone",
+  "title": "Bengaluru: 58 places identified as highly prone to flooding (Deccan Herald)",
+  "authors": "Niranjan Kaggere (Deccan Herald)",
+  "year": 2020,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "211 flood-prone areas, 58 severely and 153 moderately vulnerable; RR Nagar zone has 39 spots and West Bengaluru 38.",
+  "use_note": "Summary of the BBMP list.",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-58-places-identified-as-highly-prone-to-flooding-844974.html"
+ },
+ {
+  "id": "iisc_flood_sensors",
+  "title": "Living with floods: Bengaluru infrastructure cries for urgent reforms (IISc news archive)",
+  "authors": "IISc EWRG archive",
+  "year": 2022,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "KSNDMC has installed 134 water-level sensors in flood-prone areas; Rs 1,500 crore granted to remodel 158 km of peripheral storm drains on top of Rs 972 crore.",
+  "use_note": "Live sensor network exists; data could feed the flood model.",
+  "topics": [
+   "flooding_drainage",
+   "weather_climate"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs",
+  "url": "https://wgbis.ces.iisc.ac.in/biodiversity/sahyadri_enews/newsletter/Issue86/assets/NEWS/IISc/Living%20with%20floods%20(Bengaluru%20infrastructure%20cries%20for%20urgent%20reforms).pdf"
+ },
+ {
+  "id": "bidadi_wte_cost",
+  "title": "Bidadi waste-to-energy plant: Rs 314.74 crore for 600 t/day (project reports)",
+  "authors": "KPCL / BBMP",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Capital cost of about Rs 52 lakh per tonne-per-day of capacity.",
+  "use_note": "Cost benchmark for waste-to-energy; to verify against the latest tender.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29-safety-costs"
  }
 ]

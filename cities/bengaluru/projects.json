@@ -711,5 +711,104 @@
   "verification": "verified",
   "as_of": "2026-11-28",
   "batch": "2026-11-28e-new-topics-food"
+ },
+ {
+  "id": "safe_city_project",
+  "name": "Safe City project (Nirbhaya Fund)",
+  "topics": [
+   "womens_safety",
+   "public_safety"
+  ],
+  "agency": "Bengaluru City Police",
+  "status": "partly_operational",
+  "start_year": 2019,
+  "end_year": null,
+  "cost_crore": 496.57,
+  "funding": "Nirbhaya Fund (central) and state",
+  "description": "CCTV cameras at about 3,000 places, 50 safety islands, viewing centres in police stations, a command centre and drones.",
+  "progress": "Phase one installed 4,100 cameras and 30 safety islands; 50 safety islands are now deployed.",
+  "concerns": [
+   "Privacy and data protection for camera footage",
+   "Camera locations and uptime are not published",
+   "Cameras do not replace lighting, footpaths and patrols"
+  ],
+  "related_cases": [
+   "bengaluru_safe_city"
+  ],
+  "related_playbooks": [
+   "safe_streets_lighting",
+   "safe_transport_women"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fcctvs-and-safety-islands-bengalurus-safe-city-project-hits-march-2024-target-2696322",
+   "https://thenewsminute.com/amp/story/karnataka/honeywell-selected-lead-bengaluru-safe-city-project-under-nirbhaya-fund-156749"
+  ],
+  "verification": "verified",
+  "as_of": "2026-11-29",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "black_spot_programme",
+  "name": "Accident black-spot treatment",
+  "topics": [
+   "road_safety"
+  ],
+  "agency": "Bengaluru Traffic Police with GBA and NHAI",
+  "status": "partly_operational",
+  "start_year": 2022,
+  "end_year": null,
+  "cost_crore": null,
+  "funding": "Corporation and NHAI works budgets",
+  "description": "Annual list of 500 m stretches with three or more fatal crashes; fixes agreed with road agencies.",
+  "progress": "64 black spots for 2023-25; five reported fixed with crosswalks, rumble strips and signage; most are in the east and on the Outer Ring and Ballari roads.",
+  "concerns": [
+   "The full list with locations is not open data",
+   "Fixes depend on several agencies"
+  ],
+  "related_cases": [
+   "bengaluru_blackspot_fixes"
+  ],
+  "related_playbooks": [
+   "black_spot_fixes",
+   "speed_management"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/india/karnataka/bengaluru/64-accident-black-spots-in-bengaluru-here-is-the-full-list-of-stretches-identified-by-traffic-police-3891968",
+   "https://deccanherald.com/india/karnataka/bengaluru/pedestrian-crosswalks-rumble-strips-how-bengaluru-tackled-deadly-blackspots-3099322"
+  ],
+  "verification": "verified",
+  "as_of": "2026-11-29",
+  "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "flood_sensors",
+  "name": "Flood sensors and warnings (KSNDMC)",
+  "topics": [
+   "flooding_drainage",
+   "weather_climate"
+  ],
+  "agency": "KSNDMC with GBA",
+  "status": "operational",
+  "start_year": 2020,
+  "end_year": null,
+  "cost_crore": null,
+  "funding": "State",
+  "description": "Water-level sensors in storm drains and flood-prone areas feeding an urban flood model and alerts.",
+  "progress": "134 water-level sensors installed in flood-prone areas.",
+  "concerns": [
+   "Sensor data are not open to the public",
+   "Alerts do not yet reach residents street by street"
+  ],
+  "related_cases": [],
+  "related_playbooks": [
+   "weather_early_warning",
+   "sponge_neighbourhood"
+  ],
+  "sources": [
+   "https://wgbis.ces.iisc.ac.in/biodiversity/sahyadri_enews/newsletter/Issue86/assets/NEWS/IISc/Living%20with%20floods%20(Bengaluru%20infrastructure%20cries%20for%20urgent%20reforms).pdf"
+  ],
+  "verification": "verified",
+  "as_of": "2026-11-29",
+  "batch": "2026-11-29-safety-costs"
  }
 ]
