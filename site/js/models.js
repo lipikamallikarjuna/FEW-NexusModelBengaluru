@@ -1,0 +1,148 @@
+// Models ported line-by-line from engine/modules/*.py and engine/adapters/flood.py.
+// tests/test_site_models.mjs checks them against Python outputs (site/data/model_fixtures.json).
+
+export const YEARS = (a = 2026, b = 2050) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+export function water(p, years = YEARS()) {
+  const KWH_GW = 0.6, KWH_REUSE = 1.0;
+  return years.map((y) => {
+    const demand = p.demand_2026_mld * (1 + p.demand_growth_pct / 100) ** (y - 2026) * (1 - p.demand_cut_pct / 100);
+    const piped = p.cauvery_mld + p.stage5_mld * p.stage5_uptake_pct / 100 + (p.stage6_on && y >= 2030 ? p.stage6_mld : 0);
+    const delivered = piped * (1 - p.nrw_pct / 100);
+    const reuse = 0.8 * Math.min(demand, delivered + p.gw_safe_mld) * p.reuse_pct / 100;
+    const gw = Math.max(0, demand - delivered - reuse - p.rwh_mld);
+    const overdraft = Math.max(0, gw - p.gw_safe_mld);
+    const gwh = (piped * p.kwh_cauvery + gw * KWH_GW + reuse * KWH_REUSE) * 365 / 1000;
+    return { year: y, demand_mld: demand, delivered_mld: delivered, reuse_mld: reuse, groundwater_mld: gw, supply_gap_mld: overdraft, energy_gwh: gwh };
+  });
+}
+
+export function waste(p, years = YEARS()) {
+  const POP_GROWTH = 0.02, DOCF = 0.5, F_CH4 = 0.5, OX = 0.1, MCF = 0.8;
+  let legacy = p.legacy_mt;
+  let legacyD = p.legacy_mt * 1e6 * p.doc_frac * DOCF * MCF * p.legacy_undecayed_frac;
+  let ddocm = 0;
+  return years.map((y, i) => {
+    const pop = p.population_m * (1 + POP_GROWTH) ** i;
+    const gen = pop * 1e6 * p.generation_kg_pc / 1000;
+    const seg = gen * p.segregation_pct / 100;
+    const wet = seg * p.wet_share_pct / 100, dry = seg * (1 - p.wet_share_pct / 100);
+    const processed = wet * p.wet_processed_pct / 100 + dry * p.dry_recovery_pct / 100;
+    const landfilled = gen - processed;
+    const dep = landfilled * 365 * p.doc_frac * DOCF * MCF;
+    const decayed = (ddocm + legacyD) * (1 - Math.exp(-p.k_decay));
+    const shareNew = ddocm + legacyD ? ddocm / (ddocm + legacyD) : 0;
+    ddocm = ddocm - decayed * shareNew + dep;
+    legacyD -= decayed * (1 - shareNew);
+    const ch4 = decayed * F_CH4 * 16 / 12 * (1 - OX) / 1000;
+    const mined = Math.min(legacy, p.biomining_mt_per_yr);
+    if (legacy > 0) legacyD *= 1 - mined / legacy;
+    legacy -= mined;
+    return { year: y, waste_tpd: gen, processed_pct: 100 * processed / gen, landfilled_tpd: landfilled, legacy_waste_mt: legacy, landfill_ch4_kt: ch4 };
+  });
+}
+
+export function traffic(p, years = YEARS()) {
+  const alpha = (p.free_flow_kmh / p.peak_speed_obs_kmh - 1) / p.vc_ratio ** 4;
+  const base = p.pt_share_base_pct ?? p.pt_share_pct;
+  return years.map((y, i) => {
+    const carShare = (100 - p.pt_share_pct) / (100 - base);
+    const volume = p.vc_ratio * (1 + p.vehicle_growth_pct / 100) ** i * carShare * (1 - p.pricing_reduction_pct / 100);
+    const capacity = (1 + p.capacity_growth_pct / 100) ** i;
+    const vcD = volume / capacity, vc = Math.min(vcD, p.vc_max);
+    return { year: y, vc_ratio: vc, peak_speed_kmh: p.free_flow_kmh / (1 + alpha * vc ** 4), suppressed_peak_trips_pct: 100 * (1 - vc / vcD) };
+  });
+}
+
+export function dogs(p, years = YEARS()) {
+  let N = +p.dog_population, S = N * p.sterilised_pct / 100;
+  const K = p.carrying_capacity * (1 - p.waste_food_cut_pct / 100);
+  return years.map((y) => {
+    const births = p.birth_rate * (N - S) * Math.max(0, 1 - N / K);
+    const dN = p.death_rate * N, dS = p.death_rate * S;
+    const ster = Math.min(p.sterilisations_per_yr, Math.max(0, N - S));
+    N = Math.max(0, N + births - dN + (p.inflow_per_yr || 0));
+    S = Math.min(N, Math.max(0, S - dS + ster));
+    return { year: y, dog_population: N, sterilised_pct: N ? 100 * S / N : 0, bites_per_yr: N / 1000 * p.bites_per_1000_dogs, rabies_interrupted: p.vaccination_pct >= 70 };
+  });
+}
+
+export function flood(p, valleys) {
+  const i1 = p.design_intensity_mm_h * (1 - p.rwh_capture_share);
+  const out = {};
+  for (const [v, d] of Object.entries(valleys)) {
+    const i = i1 * d.tc_h ** -(p.idf_exponent ?? 0.67);
+    const imp = Math.max(0, d.imperv - p.imperv_reduction);
+    const C = 0.9 * imp + 0.2 * (1 - imp);
+    const Q = C * i * d.area_ha / 360 * p.areal_reduction_factor;
+    const cap = d.capacity * (1 + p.drain_capacity_gain);
+    out[v] = { intensity_tc_mm_h: i, peak_m3s: Q, capacity_m3s: cap, overflow_ratio: Q / cap, floods: Q > cap };
+  }
+  return out;
+}
+
+const FOOD = { rice_kg: "f_rice", wheat_kg: "f_wheat", other_cereals_kg: "f_other_cereals", pulses_kg: "f_pulses", vegetables_kg: "f_vegetables",
+  fruit_kg: "f_fruit", milk_kg: "f_milk", chicken_kg: "f_chicken", mutton_kg: "f_mutton", eggs_kg: "f_eggs", oil_kg: "f_oil" };
+const W0 = 0.10;
+export const BARRIERS = {
+  upfront_capital: { low: 0.1, mid: 0.4, high: 0.9 }, home_ownership: { low: 0.2, mid: 0.4, high: 0.7 }, rooftop: { low: 0.1, mid: 0.3, high: 0.6 },
+  own_vehicle: { low: 0.3, mid: 0.7, high: 0.9 }, space: { low: 0.3, mid: 0.6, high: 0.9 }, time: { low: 0.5, mid: 0.7, high: 0.8 },
+  food_choice: { low: 0.6, mid: 0.9, high: 1.0 }, nearby_service: { low: 0.6, mid: 0.7, high: 0.8 }, safe_streets: { low: 0.5, mid: 0.5, high: 0.5 },
+  physical_ability: { low: 0.85, mid: 0.85, high: 0.85 }, reliable_supply: { low: 0.5, mid: 0.7, high: 0.9 }, information: { low: 0.6, mid: 0.8, high: 0.9 } };
+
+export function footprint(p, F) {
+  const hs = p.household_size;
+  const farm = Object.entries(FOOD).reduce((s, [k, f]) => s + p[k] * F[f], 0);
+  const food = farm * F.f_postfarm_uplift * (1 - F.f_transport_share * p.local_share) * (1 - W0) / (1 - p.food_waste_pct / 100);
+  const evKwh = p.two_wheeler_ev ? p.two_wheeler_km * p.ev_kwh_per_km : 0;
+  const electricity = (p.electricity_kwh / hs + evKwh) * F.f_grid;
+  const cooking = p.lpg_kg / hs * F.f_lpg;
+  const water = p.water_lpcd * 30 / 1000 * (F.f_water_kwh + p.home_pump_kwh_m3) * F.f_grid;
+  const mobility = p.bus_km * F.f_bus + p.metro_km * F.f_metro + p.auto_km * F.f_auto + p.car_km * F.f_car + (p.two_wheeler_ev ? 0 : p.two_wheeler_km * F.f_scooter);
+  const newKg = p.garments_per_year * p.garment_kg * (1 - p.secondhand_share * p.secondhand_displacement);
+  const goods = newKg * F.f_clothing_reuse / 12 * (1 - F.f_clothing_life * p.garment_life_extended);
+  const wetL = p.wet_kg_day * (1 - p.home_compost_share) * (p.segregates ? 0.5 : 1.0);
+  const dryL = p.dry_waste_kg_day * (1 - p.dry_recycled_share);
+  const wasteE = wetL * 30 * p.landfill_kgco2e_per_kg_wet;
+  const by = { food, electricity, cooking, water, mobility, goods, waste: wasteE };
+  const total = Object.values(by).reduce((a, b) => a + b, 0);
+  return { kgco2e_month: total, by_domain: by, water_lpcd: p.water_lpcd, waste_to_landfill_kg_day: wetL + dryL + p.sanitary_kg_day };
+}
+
+export function applyPractices(p, practices) {
+  const q = { ...p };
+  for (const pr of practices) for (const e of pr.effects) {
+    if (!(e.parameter in q)) continue;
+    const k = e.parameter;
+    q[k] = e.op === "set" ? e.value : e.op === "add" ? q[k] + e.value : q[k] * e.value;
+    q[k] = Math.max(0, q[k]);
+  }
+  return q;
+}
+
+export const feasibility = (pr, seg) => (pr.needs || []).reduce((f, n) => f * ((BARRIERS[n] || {})[seg] ?? 1), 1);
+
+// ---- ward-level calculators (transparent formulas; inputs are city averages unless the ward has data)
+export const RAIN_MM = 970; // city average annual rainfall used in the RWH guide (to verify against IMD normals)
+export function wardWater({ pop, area }, { lpcd = 150, growth = 1.47, roofShare = 0.35, runoff = 0.8, capture = 0.5 } = {}) {
+  const popNow = pop * growth;
+  const demandMld = popNow * lpcd / 1e6;
+  const roofM2 = area * 1e6 * roofShare;
+  const rainM3yr = roofM2 * RAIN_MM / 1000 * runoff;
+  const harvestMld = rainM3yr * capture / 365 / 1000;
+  return { popNow, demandMld, roofM2, rainM3yr, harvestMld, harvestShare: harvestMld / demandMld };
+}
+export function wardWaste({ pop }, { growth = 1.47, kgpc = 0.5, seg = 40, processed = 60 } = {}) {
+  const tpd = pop * growth * kgpc / 1000;
+  const processedT = tpd * seg / 100 * processed / 100;
+  return { tpd, processedT, landfilledT: tpd - processedT, trucksPerDay: (tpd - processedT) / 5 };
+}
+export function wardDogs({ area }, { perKm2 = 392.02, neutered = 71.81 } = {}) {
+  const n = area * perKm2;
+  return { dogs: n, unneutered: n * (1 - neutered / 100) };
+}
+export function rooftopSolar(kw, { yieldKwhPerKwDay = 4.2, grid = 0.678, subsidy = true } = {}) {
+  const kwhMonth = kw * yieldKwhPerKwDay * 30;
+  const sub = !subsidy ? 0 : kw >= 3 ? 78000 : kw >= 2 ? 60000 : kw >= 1 ? 30000 * kw : 30000 * kw;
+  return { kwhMonth, co2Month: kwhMonth * grid, subsidy: sub };
+}

@@ -1,0 +1,26 @@
+name: "Share a data source"
+description: "Share a data source"
+labels: ["data", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+  - type: input
+    id: name
+    attributes:
+      label: "Dataset or document"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: "Link"
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: textarea
+    id: covers
+    attributes:
+      label: "What it covers (topic, years, wards) and licence if known"
+    validations:
+      required: true

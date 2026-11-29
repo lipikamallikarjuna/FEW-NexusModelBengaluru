@@ -1,0 +1,648 @@
+{
+ "id": "food",
+ "title": "Food and nutrition",
+ "topics": [
+  "food_security",
+  "nutrition_health",
+  "urban_agriculture",
+  "farmer_welfare"
+ ],
+ "projects_now": [
+  {
+   "id": "indira_canteens_now",
+   "name": "Indira Canteens (subsidised meals)",
+   "agency": "GBA and corporations",
+   "status": "operational",
+   "progress": "Complaints about quality and falling footfall; food safety notices at three kitchens (Aug 2026); GBA considering Nandini outlets in canteen premises.",
+   "concerns": [
+    "Food quality and hygiene",
+    "Under-funding of the per-meal subsidy",
+    "Canteens active only 2-3 hours a day"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fgba-mulls-running-nandini-outlets-at-indira-canteens-3825832",
+    "https://thelogicalindian.com/indira-canteens-bengaluru-fda-notice-121951/"
+   ]
+  }
+ ],
+ "playbooks": [
+  "community_kitchens",
+  "terrace_kitchen_gardens",
+  "food_waste_redistribution"
+ ],
+ "traditions": [
+  "akkadi_saalu",
+  "ragi_millet_diets",
+  "zabo",
+  "bamboo_drip",
+  "ahar_pyne",
+  "phad",
+  "subak",
+  "chinampas",
+  "kattas",
+  "madakas",
+  "coastal_paddy_storage",
+  "gomala_commons",
+  "pit_composting",
+  "eri_tanks",
+  "johads"
+ ],
+ "issue": {
+  "facts": [
+   {
+    "text": "Urban Karnataka: the poorest 5% spend Rs 2,556 per person a month, the richest 5% Rs 21,748 (8.5 times); half of people spend under Rs 6,914. Casual-labour households average Rs 5,653.",
+    "source": "hces_2023_24_report"
+   },
+   {
+    "text": "PDS serves 5.26 crore beneficiaries under 1.53 crore ration cards with 26.04 lakh MT of grain a year.",
+    "source": "cag_pds_2024",
+    "year": 2024
+   },
+   {
+    "text": "Karnataka: of 31 districts, 14 large deficient, 11 deficient, 6 normal, none excess, in the 2026 post-monsoon season to 27 Nov.",
+    "source": "imd_district_rain_2026_pm",
+    "year": 2026
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 166.6,
+    "share_pct": 4.9,
+    "shared": [
+     "Social Welfare"
+    ]
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 247.6,
+    "share_pct": 6.4,
+    "shared": [
+     "Social Welfare"
+    ]
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 289.9,
+    "share_pct": 6.7,
+    "shared": [
+     "Social Welfare"
+    ]
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 265.9,
+    "share_pct": 6.9,
+    "shared": [
+     "Social Welfare"
+    ]
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 209.3,
+    "share_pct": 4.4,
+    "shared": [
+     "Social Welfare"
+    ]
+   }
+  ],
+  "budget_note": "Ration (PDS) and Indira Canteens are mostly state-funded.",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Social Welfare",
+    "budget_crore": 517.86,
+    "actual_crore": 99.73,
+    "variance_pct": -80.7,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Indira canteens",
+    "status": "mixed",
+    "summary": "Wide reach; periods of funding and quality problems"
+   },
+   {
+    "title": "Oota From Your Thota (terrace gardening)",
+    "status": "worked",
+    "summary": "Large community and knowledge sharing"
+   },
+   {
+    "title": "K&C Valley treated water to Kolar tanks",
+    "status": "mixed",
+    "summary": "Groundwater recovery reported; water-quality concerns raised"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "mexico_soda_tax",
+    "title": "Mexico sugar-sweetened beverage tax",
+    "place": "Mexico",
+    "status": "worked",
+    "promise": 70.8,
+    "evidence": "quasi_experimental",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "to_verify"
+   },
+   {
+    "case": "odisha_millets",
+    "title": "Odisha Millets Mission",
+    "place": "Odisha, India",
+    "status": "worked",
+    "promise": 44.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "chile_labelling",
+    "title": "Chile front-of-pack warning labels",
+    "place": "Chile",
+    "status": "worked",
+    "promise": 44.6,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "tn_universal_pds",
+    "title": "Tamil Nadu universal PDS",
+    "place": "Tamil Nadu, India",
+    "status": "worked",
+    "promise": 37.0,
+    "evidence": "descriptive",
+    "missing_here": [
+     "dedicated_agency (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "akkadi_saalu_revival",
+    "title": "Akkadi saalu mixed cropping revival",
+    "place": "Karnataka villages, India",
+    "status": "revived",
+    "promise": 36.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   },
+   {
+    "case": "dds_millets",
+    "title": "Deccan Development Society women's millet farming",
+    "place": "Zaheerabad, India",
+    "status": "worked",
+    "promise": 33.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "community",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": [
+   {
+    "case": "birsa_munda_capture",
+    "title": "Birsa Munda irrigation subsidy capture",
+    "place": "Talasari, India",
+    "status": "failed",
+    "promise": 9.6,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "land_records (partial)"
+    ],
+    "lesson": "Targeting fails without local power analysis",
+    "intervention": "subsidy",
+    "verification": "verified"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "mexico_soda_tax",
+    "title": "Mexico sugar-sweetened beverage tax",
+    "place": "Mexico",
+    "status": "worked",
+    "promise": 70.8,
+    "evidence": "quasi_experimental",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "to_verify"
+   },
+   {
+    "case": "odisha_millets",
+    "title": "Odisha Millets Mission",
+    "place": "Odisha, India",
+    "status": "worked",
+    "promise": 44.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "chile_labelling",
+    "title": "Chile front-of-pack warning labels",
+    "place": "Chile",
+    "status": "worked",
+    "promise": 44.6,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "tn_universal_pds",
+    "title": "Tamil Nadu universal PDS",
+    "place": "Tamil Nadu, India",
+    "status": "worked",
+    "promise": 37.0,
+    "evidence": "descriptive",
+    "missing_here": [
+     "dedicated_agency (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "e_nam",
+    "title": "e-NAM electronic agricultural markets",
+    "place": "India",
+    "status": "mixed",
+    "promise": 31.6,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "fortified_rice",
+    "title": "Fortified rice in the public distribution system",
+    "place": "India",
+    "status": "mixed",
+    "promise": 31.5,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "verified"
+   }
+  ],
+  "community_and_ward": [
+   {
+    "case": "akkadi_saalu_revival",
+    "title": "Akkadi saalu mixed cropping revival",
+    "place": "Karnataka villages, India",
+    "status": "revived",
+    "promise": 36.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   },
+   {
+    "case": "dds_millets",
+    "title": "Deccan Development Society women's millet farming",
+    "place": "Zaheerabad, India",
+    "status": "worked",
+    "promise": 33.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "community",
+    "verification": "to_verify"
+   },
+   {
+    "case": "havana_organoponicos",
+    "title": "Havana organoponicos",
+    "place": "Havana, Cuba",
+    "status": "worked",
+    "promise": 21.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "land_availability (absent)"
+    ],
+    "lesson": "",
+    "intervention": "community",
+    "verification": "to_verify"
+   },
+   {
+    "case": "detroit_urban_farms",
+    "title": "Detroit urban farms",
+    "place": "Detroit, USA",
+    "status": "mixed",
+    "promise": 9.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "land_availability (absent)"
+    ],
+    "lesson": "",
+    "intervention": "community",
+    "verification": "to_verify"
+   }
+  ],
+  "household": [
+   {
+    "name": "Swap half of rice for millets (ragi, jowar)",
+    "saving_kg_month": 15.9,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.36,
+    "feasible_mid": 0.63,
+    "feasible_high": 0.8,
+    "traditional": true,
+    "caveat": "Rice has high farm-gate emissions because of paddy methane; millets also need less water"
+   },
+   {
+    "name": "Halve mutton and replace with pulses or eggs",
+    "saving_kg_month": 4.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.9,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": "Protein and iron needs must still be met"
+   },
+   {
+    "name": "Cook to daily need and reuse leftovers",
+    "saving_kg_month": 2.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.5,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Buy local and seasonal produce",
+    "saving_kg_month": 1.6,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": "Carbon gain is small because transport is a small share; the bigger gains are farmer income and freshness"
+   },
+   {
+    "name": "First-in-first-out kitchen and no duplicate buying",
+    "saving_kg_month": 1.1,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.8,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Grow greens on a balcony or terrace",
+    "saving_kg_month": 0.1,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "small_cost",
+    "feasible_low": 0.15,
+    "feasible_mid": 0.42,
+    "feasible_high": 0.72,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Steel tiffin, bottles and leaf or areca plates instead of disposables",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.018,
+    "cost": "saves_money",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": true,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": {
+  "metric": "Food footprint (kg CO2e/person/month)",
+  "baseline": 67.1,
+  "model": "household food"
+ },
+ "suggested_package": {
+  "metric": "Food footprint (kg CO2e/person/month)",
+  "baseline": 67.1,
+  "with_package": 46.2,
+  "change_pct": -31.1,
+  "moves": [
+   {
+    "id": "mutton_kg",
+    "label": "Mutton",
+    "current": 0.15,
+    "target": 0,
+    "status": "placeholder"
+   },
+   {
+    "id": "milk_kg",
+    "label": "Milk and curd",
+    "current": 6.0,
+    "target": 3,
+    "status": "placeholder"
+   },
+   {
+    "id": "food_waste_pct",
+    "label": "Edible food wasted at home",
+    "current": 10,
+    "target": 3,
+    "status": "placeholder"
+   }
+  ],
+  "left_out": []
+ },
+ "methods": [
+  {
+   "name": "Crop-switching optimisation",
+   "status": "in_twin"
+  },
+  {
+   "name": "Generalized Global Sustainability Model (GGSM)",
+   "status": "to_couple"
+  },
+  {
+   "name": "Diet optimisation under nutrient constraints",
+   "status": "to_couple"
+  },
+  {
+   "name": "SWAT",
+   "status": "catalogued"
+  },
+  {
+   "name": "Water footprint assessment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Composting process design (C:N, moisture)",
+   "status": "catalogued"
+  },
+  {
+   "name": "Food systems approach",
+   "status": "catalogued"
+  },
+  {
+   "name": "True cost accounting for food",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 47,
+  "sourced_or_derived": 17,
+  "strongest_levers": [
+   {
+    "label": "Mutton",
+    "share_of_variance": 0.55,
+    "status": "placeholder",
+    "value": 0.15,
+    "range": [
+     0,
+     1
+    ],
+    "get_from": "HCES 2023-24",
+    "kind": "both"
+   },
+   {
+    "label": "Milk and curd",
+    "share_of_variance": 0.08,
+    "status": "placeholder",
+    "value": 6.0,
+    "range": [
+     3,
+     10
+    ],
+    "get_from": "HCES 2023-24",
+    "kind": "both"
+   },
+   {
+    "label": "Edible food wasted at home",
+    "share_of_variance": 0.06,
+    "status": "placeholder",
+    "value": 10,
+    "range": [
+     3,
+     20
+    ],
+    "get_from": "",
+    "kind": "both"
+   }
+  ],
+  "most_influential_unknowns": [
+   {
+    "label": "Mutton",
+    "share_of_variance": 0.55,
+    "status": "placeholder",
+    "value": 0.15,
+    "range": [
+     0,
+     1
+    ],
+    "get_from": "HCES 2023-24",
+    "kind": "both"
+   },
+   {
+    "label": "Rice",
+    "share_of_variance": 0.32,
+    "status": "sourced",
+    "value": 4.879,
+    "range": [
+     2,
+     8
+    ],
+    "get_from": "hces_2023_24_report (Karnataka urban), Statement 5U",
+    "kind": "unknown"
+   },
+   {
+    "label": "Milk and curd",
+    "share_of_variance": 0.08,
+    "status": "placeholder",
+    "value": 6.0,
+    "range": [
+     3,
+     10
+    ],
+    "get_from": "HCES 2023-24",
+    "kind": "both"
+   },
+   {
+    "label": "Edible food wasted at home",
+    "share_of_variance": 0.06,
+    "status": "placeholder",
+    "value": 10,
+    "range": [
+     3,
+     20
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Chicken",
+    "share_of_variance": 0.01,
+    "status": "placeholder",
+    "value": 0.6,
+    "range": [
+     0,
+     2
+    ],
+    "get_from": "HCES 2023-24",
+    "kind": "both"
+   }
+  ],
+  "needs_data": [
+   "Mutton",
+   "Milk and curd",
+   "Edible food wasted at home"
+  ]
+ }
+}

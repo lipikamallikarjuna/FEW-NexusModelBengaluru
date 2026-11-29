@@ -1,0 +1,26 @@
+name: "Improve a step-by-step solution guide"
+description: "Improve a step-by-step solution guide"
+labels: ["playbook", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+  - type: input
+    id: playbook
+    attributes:
+      label: "Which guide (id or title)?"
+      placeholder: "e.g. rwh_home"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What should change: steps, components, costs, downsides, rules?"
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: "Basis: your experience, a standard, a quote, a source link"
+    validations:
+      required: true

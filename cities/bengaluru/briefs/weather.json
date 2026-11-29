@@ -1,0 +1,299 @@
+{
+ "id": "weather",
+ "title": "Weather and climate",
+ "topics": [
+  "weather_climate",
+  "climate_risk"
+ ],
+ "projects_now": [],
+ "playbooks": [
+  "weather_early_warning"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "Post-monsoon 2026-10-01 to 2026-11-27: 25 of Karnataka's 31 districts had deficient or large-deficient rain (14 large deficient), none excess.",
+    "source": "imd_district_rain_2026_pm"
+   },
+   {
+    "text": "Floods every year 2018-22; all 31 districts drought-declared in 2023 with estimated crop loss Rs 65,594 crore; response force vacancies 67-96%; 43-52% of telemetric rain gauges/weather stations defective; flood-forecasting investment of Rs 2.45 crore ineffective.",
+    "source": "cag_dm_2025",
+    "year": 2025
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   }
+  ],
+  "budget_note": "Forecasting and early warning are run by IMD and KSNDMC (state).",
+  "budget_vs_actual_2023_24": [],
+  "bengaluru_cases": []
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "odisha_cyclone_warning",
+    "title": "Odisha cyclone early warning and evacuation",
+    "place": "Odisha, India",
+    "status": "worked",
+    "promise": 44.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Warnings save lives only with shelters, drills and trusted local volunteers",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "ahmedabad_hap",
+    "title": "Ahmedabad Heat Action Plan",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 58.5,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "dedicated_agency (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "costa_rica_psa",
+    "title": "Costa Rica payments for environmental services",
+    "place": "Costa Rica",
+    "status": "worked",
+    "promise": 20.7,
+    "evidence": "news",
+    "missing_here": [
+     "land_records (partial)"
+    ],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "germany_eeg",
+    "title": "Germany Renewable Energy Sources Act (EEG)",
+    "place": "Germany",
+    "status": "worked",
+    "promise": 20.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)",
+     "metering (partial)"
+    ],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "melbourne_urban_forest",
+    "title": "Melbourne Urban Forest Strategy",
+    "place": "Melbourne, Australia",
+    "status": "worked",
+    "promise": 18.3,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "latur_water_train",
+    "title": "Latur water by train",
+    "place": "Latur, India",
+    "status": "mixed",
+    "promise": 18.1,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "Crisis supply is not a strategy",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": [
+   {
+    "case": "karnataka_dm_preparedness",
+    "title": "Karnataka disaster preparedness (CAG audit 2018-23)",
+    "place": "Karnataka, India",
+    "status": "failed",
+    "promise": 10.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Early-warning hardware without maintenance and staffing fails",
+    "intervention": "institution",
+    "verification": "verified"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "odisha_cyclone_warning",
+    "title": "Odisha cyclone early warning and evacuation",
+    "place": "Odisha, India",
+    "status": "worked",
+    "promise": 44.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Warnings save lives only with shelters, drills and trusted local volunteers",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "ahmedabad_hap",
+    "title": "Ahmedabad Heat Action Plan",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 58.5,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "dedicated_agency (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "costa_rica_psa",
+    "title": "Costa Rica payments for environmental services",
+    "place": "Costa Rica",
+    "status": "worked",
+    "promise": 20.7,
+    "evidence": "news",
+    "missing_here": [
+     "land_records (partial)"
+    ],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "germany_eeg",
+    "title": "Germany Renewable Energy Sources Act (EEG)",
+    "place": "Germany",
+    "status": "worked",
+    "promise": 20.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)",
+     "metering (partial)"
+    ],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "melbourne_urban_forest",
+    "title": "Melbourne Urban Forest Strategy",
+    "place": "Melbourne, Australia",
+    "status": "worked",
+    "promise": 18.3,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "latur_water_train",
+    "title": "Latur water by train",
+    "place": "Latur, India",
+    "status": "mixed",
+    "promise": 18.1,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "Crisis supply is not a strategy",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": []
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "IPCC first-order decay model for landfill methane",
+   "status": "in_twin"
+  },
+  {
+   "name": "Personal and household FEW footprint calculator",
+   "status": "in_twin"
+  },
+  {
+   "name": "SALib global sensitivity analysis",
+   "status": "in_twin"
+  },
+  {
+   "name": "EMA Workbench (exploratory modelling and analysis)",
+   "status": "in_twin"
+  },
+  {
+   "name": "Open weather APIs (Open-Meteo)",
+   "status": "in_twin"
+  },
+  {
+   "name": "PyPSA",
+   "status": "to_couple"
+  },
+  {
+   "name": "Generalized Global Sustainability Model (GGSM)",
+   "status": "to_couple"
+  },
+  {
+   "name": "Optimal control for policy design",
+   "status": "to_couple"
+  }
+ ],
+ "trust": {
+  "parameters": 0,
+  "sourced_or_derived": 0
+ }
+}

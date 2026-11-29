@@ -1,0 +1,25 @@
+name: "Report an error"
+description: "Report an error"
+labels: ["correction", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+  - type: input
+    id: where
+    attributes:
+      label: "Where is the error (brief, record id, page)?"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What is wrong and what is right?"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Source for the correction"
+    validations:
+      required: true

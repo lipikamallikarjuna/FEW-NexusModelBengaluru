@@ -1,0 +1,352 @@
+{
+ "id": "greening",
+ "title": "Trees, heat and green cover",
+ "topics": [
+  "heat_greening"
+ ],
+ "projects_now": [
+  {
+   "id": "tree_census",
+   "name": "City tree census",
+   "agency": "Forest cell (GBA); citizen groups",
+   "status": "partly_operational",
+   "progress": "Census under way with reported errors in species and mapping; citizen censuses at lakes fill gaps.",
+   "concerns": [
+    "Data quality",
+    "About 19,000 trees felled in three years for projects"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://citizenmatters.in/?p=81312"
+   ]
+  }
+ ],
+ "playbooks": [
+  "urban_forest",
+  "heat_action_cool_roofs"
+ ],
+ "traditions": [
+  "devarakadu",
+  "courtyard_jaali_architecture"
+ ],
+ "issue": {
+  "facts": [
+   {
+    "text": "About 19,000 trees felled in three years for infrastructure and development.",
+    "source": "dh_trees_axed_2026",
+    "year": 2026
+   },
+   {
+    "text": "Tree cover is 14.7%, concentrated in a few parks and reserve forests.",
+    "source": "dh_biodiversity_tree_cover",
+    "year": 2024
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 76.8,
+    "share_pct": 2.2,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 62.8,
+    "share_pct": 1.6,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 93.7,
+    "share_pct": 2.2,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 71.5,
+    "share_pct": 1.9,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 97.0,
+    "share_pct": 2.0,
+    "shared": []
+   }
+  ],
+  "budget_note": "Horticulture and Urban Forestry together get about 2% of corporation budgets.",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Horticulture",
+    "budget_crore": 129.85,
+    "actual_crore": 214.15,
+    "variance_pct": 64.9,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   },
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Urban Forestry",
+    "budget_crore": 57.15,
+    "actual_crore": 36.13,
+    "variance_pct": -36.8,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Miyawaki micro-forests in Bengaluru",
+    "status": "mixed",
+    "summary": "Popular; ecological value debated"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "ahmedabad_hap",
+    "title": "Ahmedabad Heat Action Plan",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 58.5,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "dedicated_agency (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "medellin_green_corridors",
+    "title": "Medellin green corridors",
+    "place": "Medellin, Colombia",
+    "status": "worked",
+    "promise": 25.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "costa_rica_psa",
+    "title": "Costa Rica payments for environmental services",
+    "place": "Costa Rica",
+    "status": "worked",
+    "promise": 20.7,
+    "evidence": "news",
+    "missing_here": [
+     "land_records (partial)"
+    ],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "melbourne_urban_forest",
+    "title": "Melbourne Urban Forest Strategy",
+    "place": "Melbourne, Australia",
+    "status": "worked",
+    "promise": 18.3,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "telangana_cool_roofs",
+    "title": "Telangana Cool Roof Policy",
+    "place": "Hyderabad, India",
+    "status": "new",
+    "promise": 16.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "devarakadu",
+    "title": "Kodagu sacred groves",
+    "place": "Kodagu, India",
+    "status": "mixed",
+    "promise": 16.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "community_land_rights (partial)"
+    ],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": []
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "ahmedabad_hap",
+    "title": "Ahmedabad Heat Action Plan",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 58.5,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "dedicated_agency (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "medellin_green_corridors",
+    "title": "Medellin green corridors",
+    "place": "Medellin, Colombia",
+    "status": "worked",
+    "promise": 25.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "costa_rica_psa",
+    "title": "Costa Rica payments for environmental services",
+    "place": "Costa Rica",
+    "status": "worked",
+    "promise": 20.7,
+    "evidence": "news",
+    "missing_here": [
+     "land_records (partial)"
+    ],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "melbourne_urban_forest",
+    "title": "Melbourne Urban Forest Strategy",
+    "place": "Melbourne, Australia",
+    "status": "worked",
+    "promise": 18.3,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "telangana_cool_roofs",
+    "title": "Telangana Cool Roof Policy",
+    "place": "Hyderabad, India",
+    "status": "new",
+    "promise": 16.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "torrent_pdec_ahmedabad",
+    "title": "Torrent Research Centre passive downdraught evaporative cooling",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 40.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Evaporative systems suit dry seasons; plan water use and humidity limits",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [
+   {
+    "case": "devarakadu",
+    "title": "Kodagu sacred groves",
+    "place": "Kodagu, India",
+    "status": "mixed",
+    "promise": 16.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "community_land_rights (partial)"
+    ],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   }
+  ],
+  "household": []
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "Water-sensitive urban design",
+   "status": "catalogued"
+  },
+  {
+   "name": "Rooftop solar potential mapping",
+   "status": "catalogued"
+  },
+  {
+   "name": "EnergyPlus building simulation",
+   "status": "catalogued"
+  },
+  {
+   "name": "ENVI-met microclimate",
+   "status": "catalogued"
+  },
+  {
+   "name": "Land surface temperature mapping",
+   "status": "catalogued"
+  },
+  {
+   "name": "Local climate zones",
+   "status": "catalogued"
+  },
+  {
+   "name": "i-Tree",
+   "status": "catalogued"
+  },
+  {
+   "name": "InVEST",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 0,
+  "sourced_or_derived": 0
+ }
+}

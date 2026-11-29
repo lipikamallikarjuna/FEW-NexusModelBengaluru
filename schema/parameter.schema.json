@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/parameter.schema.json",
+  "title": "parameter",
+  "type": "object",
+  "required": [
+    "id",
+    "module",
+    "value",
+    "unit",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "module": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "low": {
+      "type": "number"
+    },
+    "high": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "sourced",
+        "derived",
+        "placeholder",
+        "assumption"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "description": "Evidence id or citation"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "last_updated": {
+      "type": "string"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "value",
+          "date",
+          "status"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          },
+          "contributor": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

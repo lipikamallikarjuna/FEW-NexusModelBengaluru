@@ -1,0 +1,374 @@
+{
+ "id": "buildings",
+ "title": "Buildings and large projects",
+ "topics": [
+  "built_environment"
+ ],
+ "projects_now": [
+  {
+   "id": "rwh_mandate",
+   "name": "Mandatory rainwater harvesting with water-bill penalties",
+   "agency": "BWSSB",
+   "status": "operational",
+   "progress": "About 1.8-2.1 lakh properties compliant; about 42,000 pay penalties instead; BWSSB built RWH at about 3,000 public locations.",
+   "concerns": [
+    "Many owners prefer paying the fine",
+    "No routine check that installed systems work",
+    "Data on eligible properties are incomplete"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/only-1-in-5-bengaluru-homes-adopt-rainwater-harvesting/52728",
+    "https://citizenmatters.in/bengaluru-rainwater-harvesting-bwssb-kscst-water/"
+   ]
+  },
+  {
+   "id": "bescom_rooftop_solar",
+   "name": "Rooftop solar under PM Surya Ghar and BESCOM net metering",
+   "agency": "BESCOM; MNRE",
+   "status": "operational",
+   "progress": "About 22,219 installations (about 460 MWp) in Bengaluru by April 2026; only about 7% of 75,000 applications installed.",
+   "concerns": [
+    "Free power under Gruha Jyothi weakens the incentive",
+    "Apartment roof rights",
+    "Vendor quality"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://bioenergytimes.com/?p=17317",
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbescom-region-fails-to-warm-up-to-solar-scheme-3753040"
+   ]
+  }
+ ],
+ "playbooks": [
+  "green_building_large_projects",
+  "wildlife_crossings"
+ ],
+ "traditions": [
+  "courtyard_jaali_architecture",
+  "laterite_mud_buildings",
+  "windcatchers"
+ ],
+ "issue": {
+  "facts": [
+   {
+    "text": "RWH mandatory for 60x40 ft plots (2011) and new 30x40 ft houses; penalty 50% of the water bill for three months then 100% (domestic); about 1.8-2.1 lakh properties compliant; about 42,000 pay penalties instead.",
+    "source": "rwh_compliance_news",
+    "year": 2026
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   }
+  ],
+  "budget_note": "Private and parastatal projects; the city's role is plan approval and enforcement of bylaws.",
+  "budget_vs_actual_2023_24": [],
+  "bengaluru_cases": [
+   {
+    "title": "Bengaluru's mandatory rainwater harvesting",
+    "status": "mixed",
+    "summary": "About 1.8-2.1 lakh properties comply, but about 42,000 keep paying penalties and working systems are not checked"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "eastgate_centre_harare",
+    "title": "Eastgate Centre passive cooling",
+    "place": "Harare, Zimbabwe",
+    "status": "worked",
+    "promise": 46.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Climate-responsive design can replace most mechanical cooling in a dry highland climate like Bengaluru's",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pench_nh44_underpasses",
+    "title": "NH44 wildlife underpasses through Pench",
+    "place": "Madhya Pradesh and Maharashtra, India",
+    "status": "worked",
+    "promise": 46.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Plan crossings with wildlife data before alignment is fixed",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "torrent_pdec_ahmedabad",
+    "title": "Torrent Research Centre passive downdraught evaporative cooling",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 40.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Evaporative systems suit dry seasons; plan water use and humidity limits",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "khoo_teck_puat_hospital",
+    "title": "Khoo Teck Puat Hospital, a biophilic hospital",
+    "place": "Singapore",
+    "status": "worked",
+    "promise": 29.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Design greenery into the structure from the start, with a budget for upkeep",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "oasia_hotel_downtown",
+    "title": "Oasia Hotel Downtown vertical greenery",
+    "place": "Singapore",
+    "status": "worked",
+    "promise": 29.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Vertical greenery needs irrigation from reused water and specialist maintenance",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "banff_wildlife_crossings",
+    "title": "Banff National Park wildlife overpasses and underpasses",
+    "place": "Banff, Canada",
+    "status": "worked",
+    "promise": 16.8,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Fencing without crossings cuts habitat; crossings without fencing get little use",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": []
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "eastgate_centre_harare",
+    "title": "Eastgate Centre passive cooling",
+    "place": "Harare, Zimbabwe",
+    "status": "worked",
+    "promise": 46.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Climate-responsive design can replace most mechanical cooling in a dry highland climate like Bengaluru's",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pench_nh44_underpasses",
+    "title": "NH44 wildlife underpasses through Pench",
+    "place": "Madhya Pradesh and Maharashtra, India",
+    "status": "worked",
+    "promise": 46.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Plan crossings with wildlife data before alignment is fixed",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "torrent_pdec_ahmedabad",
+    "title": "Torrent Research Centre passive downdraught evaporative cooling",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 40.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Evaporative systems suit dry seasons; plan water use and humidity limits",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "khoo_teck_puat_hospital",
+    "title": "Khoo Teck Puat Hospital, a biophilic hospital",
+    "place": "Singapore",
+    "status": "worked",
+    "promise": 29.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Design greenery into the structure from the start, with a budget for upkeep",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "oasia_hotel_downtown",
+    "title": "Oasia Hotel Downtown vertical greenery",
+    "place": "Singapore",
+    "status": "worked",
+    "promise": 29.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Vertical greenery needs irrigation from reused water and specialist maintenance",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "banff_wildlife_crossings",
+    "title": "Banff National Park wildlife overpasses and underpasses",
+    "place": "Banff, Canada",
+    "status": "worked",
+    "promise": 16.8,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Fencing without crossings cuts habitat; crossings without fencing get little use",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": [
+   {
+    "name": "Install rooftop solar",
+    "saving_kg_month": 19.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.0,
+    "feasible_mid": 0.05,
+    "feasible_high": 0.38,
+    "traditional": false,
+    "caveat": "Not available to renters or most apartment dwellers"
+   },
+   {
+    "name": "Choose 5-star appliances and LED lighting",
+    "saving_kg_month": 5.6,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.1,
+    "feasible_mid": 0.4,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": "Upfront cost is a barrier for low-income homes"
+   },
+   {
+    "name": "Switch off lights and fans in empty rooms",
+    "saving_kg_month": 1.4,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Pressure-cook and soak grains and pulses",
+    "saving_kg_month": 1.1,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Dry clothes in the sun and iron less",
+    "saving_kg_month": 0.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.6,
+    "feasible_high": 0.9,
+    "traditional": true,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "Rainwater harvesting design (rational method)",
+   "status": "catalogued"
+  },
+  {
+   "name": "System Advisor Model",
+   "status": "catalogued"
+  },
+  {
+   "name": "Rooftop solar potential mapping",
+   "status": "catalogued"
+  },
+  {
+   "name": "EnergyPlus building simulation",
+   "status": "catalogued"
+  },
+  {
+   "name": "TOD Standard",
+   "status": "catalogued"
+  },
+  {
+   "name": "ENVI-met microclimate",
+   "status": "catalogued"
+  },
+  {
+   "name": "Local climate zones",
+   "status": "catalogued"
+  },
+  {
+   "name": "Heat-stress indices (UTCI, WBGT)",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 0,
+  "sourced_or_derived": 0
+ }
+}

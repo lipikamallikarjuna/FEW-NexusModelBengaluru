@@ -1,0 +1,965 @@
+[
+ {
+  "id": "water_supply",
+  "name": "Water supply and access",
+  "group": "Water",
+  "description": "Piped supply, tankers, equity of access, tariffs and losses",
+  "indicators": [
+   {
+    "id": "supply_gap_mld",
+    "name": "Supply gap",
+    "unit": "MLD",
+    "direction": "lower_better"
+   },
+   {
+    "id": "nrw_pct",
+    "name": "Non-revenue water",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "lpcd",
+    "name": "Supply per person",
+    "unit": "L/person/day",
+    "direction": "higher_better"
+   },
+   {
+    "id": "tanker_share_pct",
+    "name": "Households relying on tankers",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "water_energy_kwh_m3",
+    "name": "Energy per m3 delivered",
+    "unit": "kWh/m3",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "groundwater_lakes",
+   "energy_power",
+   "municipal_finance",
+   "poverty_livelihoods"
+  ],
+  "sdg": [
+   6
+  ]
+ },
+ {
+  "id": "groundwater_lakes",
+  "name": "Groundwater, lakes and tank cascades",
+  "group": "Water",
+  "description": "Aquifers, borewells, lakes, encroachment and recharge",
+  "indicators": [
+   {
+    "id": "gw_stage_pct",
+    "name": "Stage of groundwater extraction",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "dry_borewells_pct",
+    "name": "Dry public borewells",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "lake_area_ha",
+    "name": "Lake water-spread area",
+    "unit": "ha",
+    "direction": "higher_better"
+   },
+   {
+    "id": "recharge_mld",
+    "name": "Managed recharge",
+    "unit": "MLD",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "water_supply",
+   "flooding_drainage",
+   "heat_greening",
+   "traditional_knowledge"
+  ],
+  "sdg": [
+   6,
+   15
+  ]
+ },
+ {
+  "id": "wastewater_reuse",
+  "name": "Wastewater, sanitation and reuse",
+  "group": "Water",
+  "description": "Sewerage, treatment plants, reuse and lake pollution",
+  "indicators": [
+   {
+    "id": "sewage_treated_pct",
+    "name": "Sewage treated to standard",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "reuse_mld",
+    "name": "Treated water reused",
+    "unit": "MLD",
+    "direction": "higher_better"
+   },
+   {
+    "id": "untreated_to_lakes_mld",
+    "name": "Untreated sewage reaching lakes",
+    "unit": "MLD",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "groundwater_lakes",
+   "public_health",
+   "energy_power"
+  ],
+  "sdg": [
+   6,
+   14
+  ]
+ },
+ {
+  "id": "flooding_drainage",
+  "name": "Flooding and storm drainage",
+  "group": "Water",
+  "description": "Storm drains, encroached valleys, urban floods",
+  "indicators": [
+   {
+    "id": "flood_hotspots",
+    "name": "Flood-prone locations",
+    "unit": "count",
+    "direction": "lower_better"
+   },
+   {
+    "id": "drain_encroach_km",
+    "name": "Encroached storm drains",
+    "unit": "km",
+    "direction": "lower_better"
+   },
+   {
+    "id": "flood_loss_cr",
+    "name": "Flood losses",
+    "unit": "Rs crore/yr",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "groundwater_lakes",
+   "roads_infrastructure",
+   "climate_risk"
+  ],
+  "sdg": [
+   11,
+   13
+  ]
+ },
+ {
+  "id": "solid_waste",
+  "name": "Solid waste and landfills",
+  "group": "Waste",
+  "description": "Collection, segregation, processing, legacy landfills, waste pickers",
+  "indicators": [
+   {
+    "id": "waste_tpd",
+    "name": "Waste generated",
+    "unit": "t/day",
+    "direction": "lower_better"
+   },
+   {
+    "id": "segregation_pct",
+    "name": "Segregated at source",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "processed_pct",
+    "name": "Waste processed",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "landfilled_tpd",
+    "name": "Waste landfilled",
+    "unit": "t/day",
+    "direction": "lower_better"
+   },
+   {
+    "id": "legacy_waste_mt",
+    "name": "Legacy landfill waste",
+    "unit": "million t",
+    "direction": "lower_better"
+   },
+   {
+    "id": "landfill_ch4_kt",
+    "name": "Landfill methane",
+    "unit": "kt CH4/yr",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "public_health",
+   "energy_power",
+   "poverty_livelihoods",
+   "air_quality"
+  ],
+  "sdg": [
+   11,
+   12
+  ]
+ },
+ {
+  "id": "energy_power",
+  "name": "Electricity, power cuts and clean energy",
+  "group": "Energy",
+  "description": "Supply reliability, rooftop solar, tariffs, cooking fuel",
+  "indicators": [
+   {
+    "id": "outage_hours",
+    "name": "Outage hours per consumer",
+    "unit": "h/yr",
+    "direction": "lower_better"
+   },
+   {
+    "id": "re_share_pct",
+    "name": "Renewable share",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "rooftop_mw",
+    "name": "Rooftop solar",
+    "unit": "MW",
+    "direction": "higher_better"
+   },
+   {
+    "id": "energy_burden_pct",
+    "name": "Household energy spending share",
+    "unit": "% of income",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "water_supply",
+   "transport_traffic",
+   "heat_greening"
+  ],
+  "sdg": [
+   7,
+   13
+  ]
+ },
+ {
+  "id": "transport_traffic",
+  "name": "Traffic, transport and mobility",
+  "group": "Mobility",
+  "description": "Congestion, buses, metro, walking, cycling, freight",
+  "indicators": [
+   {
+    "id": "peak_speed_kmh",
+    "name": "Average peak speed",
+    "unit": "km/h",
+    "direction": "higher_better"
+   },
+   {
+    "id": "pt_share_pct",
+    "name": "Public transport share of trips",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "commute_min",
+    "name": "Average commute time",
+    "unit": "min",
+    "direction": "lower_better"
+   },
+   {
+    "id": "road_deaths",
+    "name": "Road deaths",
+    "unit": "per year",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "air_quality",
+   "roads_infrastructure",
+   "energy_power",
+   "poverty_livelihoods"
+  ],
+  "sdg": [
+   3,
+   11
+  ]
+ },
+ {
+  "id": "roads_infrastructure",
+  "name": "Roads, footpaths and public works",
+  "group": "Mobility",
+  "description": "Potholes, road quality, footpaths, utility digging, asset maintenance",
+  "indicators": [
+   {
+    "id": "potholes",
+    "name": "Reported potholes",
+    "unit": "count",
+    "direction": "lower_better"
+   },
+   {
+    "id": "footpath_cover_pct",
+    "name": "Roads with usable footpaths",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "maintenance_spend_pct",
+    "name": "Maintenance share of road spending",
+    "unit": "%",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "transport_traffic",
+   "flooding_drainage",
+   "municipal_finance"
+  ],
+  "sdg": [
+   9,
+   11
+  ]
+ },
+ {
+  "id": "air_quality",
+  "name": "Air quality",
+  "group": "Environment",
+  "description": "PM2.5, dust, vehicle and construction emissions",
+  "indicators": [
+   {
+    "id": "pm25_ugm3",
+    "name": "Annual PM2.5",
+    "unit": "ug/m3",
+    "direction": "lower_better"
+   },
+   {
+    "id": "good_air_days",
+    "name": "Days meeting the national standard",
+    "unit": "days/yr",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "public_health",
+   "transport_traffic",
+   "solid_waste"
+  ],
+  "sdg": [
+   3,
+   11
+  ]
+ },
+ {
+  "id": "heat_greening",
+  "name": "Heat, trees and green space",
+  "group": "Environment",
+  "description": "Urban heat islands, tree cover, parks, cool roofs",
+  "indicators": [
+   {
+    "id": "tree_cover_pct",
+    "name": "Tree cover",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "heat_days",
+    "name": "Days above 35 C",
+    "unit": "days/yr",
+    "direction": "lower_better"
+   },
+   {
+    "id": "green_m2_pp",
+    "name": "Green space per person",
+    "unit": "m2/person",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "public_health",
+   "energy_power",
+   "groundwater_lakes"
+  ],
+  "sdg": [
+   11,
+   13,
+   15
+  ]
+ },
+ {
+  "id": "food_security",
+  "name": "Food security and hunger",
+  "group": "Food",
+  "description": "Access, affordability, public distribution, canteens, school meals",
+  "indicators": [
+   {
+    "id": "food_insecure_pct",
+    "name": "Food-insecure households",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "healthy_diet_unaffordable_pct",
+    "name": "Cannot afford a healthy diet",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "pds_coverage_pct",
+    "name": "Eligible households served by PDS",
+    "unit": "%",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "nutrition_health",
+   "poverty_livelihoods",
+   "urban_agriculture"
+  ],
+  "sdg": [
+   2
+  ]
+ },
+ {
+  "id": "nutrition_health",
+  "name": "Nutrition and diet-related health",
+  "group": "Food",
+  "description": "Anaemia, stunting, obesity, diabetes, diet quality",
+  "indicators": [
+   {
+    "id": "anaemia_women_pct",
+    "name": "Anaemia in women",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "stunting_pct",
+    "name": "Child stunting",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "diabetes_pct",
+    "name": "Adult diabetes",
+    "unit": "%",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "food_security",
+   "public_health"
+  ],
+  "sdg": [
+   2,
+   3
+  ]
+ },
+ {
+  "id": "urban_agriculture",
+  "name": "Local farms, peri-urban agriculture and markets",
+  "group": "Food",
+  "description": "Peri-urban farms, kitchen gardens, street vendors, local supply chains",
+  "indicators": [
+   {
+    "id": "periurban_farm_ha",
+    "name": "Peri-urban farmland retained",
+    "unit": "ha",
+    "direction": "higher_better"
+   },
+   {
+    "id": "local_supply_pct",
+    "name": "Food supplied from within 100 km",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "vendor_licences",
+    "name": "Licensed street vendors",
+    "unit": "count",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "food_security",
+   "farmer_welfare",
+   "poverty_livelihoods"
+  ],
+  "sdg": [
+   2,
+   11
+  ]
+ },
+ {
+  "id": "farmer_welfare",
+  "name": "Farmers and rural hinterland",
+  "group": "Food",
+  "description": "Incomes, prices, irrigation, crop choice and whether schemes reach farmers",
+  "indicators": [
+   {
+    "id": "farm_income_rs",
+    "name": "Farm household income",
+    "unit": "Rs/month",
+    "direction": "higher_better"
+   },
+   {
+    "id": "scheme_reach_pct",
+    "name": "Eligible farmers reached by schemes",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "distress_index",
+    "name": "Farm distress index",
+    "unit": "index",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "urban_agriculture",
+   "water_supply",
+   "food_security"
+  ],
+  "sdg": [
+   1,
+   2
+  ]
+ },
+ {
+  "id": "poverty_livelihoods",
+  "name": "Poverty, informal work and livelihoods",
+  "group": "Society",
+  "description": "Informal workers, waste pickers, vendors, wages, social protection",
+  "indicators": [
+   {
+    "id": "poverty_pct",
+    "name": "People below the poverty line",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "informal_work_pct",
+    "name": "Informal employment",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "social_protection_pct",
+    "name": "Covered by social protection",
+    "unit": "%",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "housing_informal",
+   "food_security",
+   "solid_waste",
+   "transport_traffic"
+  ],
+  "sdg": [
+   1,
+   8,
+   10
+  ]
+ },
+ {
+  "id": "housing_informal",
+  "name": "Housing and informal settlements",
+  "group": "Society",
+  "description": "Slums, tenure security, affordability, basic services",
+  "indicators": [
+   {
+    "id": "slum_pop_pct",
+    "name": "Population in informal settlements",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "tenure_secure_pct",
+    "name": "Households with secure tenure",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "rent_burden_pct",
+    "name": "Rent as share of income",
+    "unit": "%",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "poverty_livelihoods",
+   "water_supply",
+   "flooding_drainage"
+  ],
+  "sdg": [
+   1,
+   11
+  ]
+ },
+ {
+  "id": "public_health",
+  "name": "Public health and primary care",
+  "group": "Society",
+  "description": "Clinics, vector-borne disease, sanitation-linked illness",
+  "indicators": [
+   {
+    "id": "dengue_cases",
+    "name": "Dengue cases",
+    "unit": "per year",
+    "direction": "lower_better"
+   },
+   {
+    "id": "clinic_access_pct",
+    "name": "Within 1 km of a primary clinic",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "oop_health_pct",
+    "name": "Out-of-pocket share of health spending",
+    "unit": "%",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "air_quality",
+   "wastewater_reuse",
+   "stray_animals_onehealth",
+   "heat_greening"
+  ],
+  "sdg": [
+   3
+  ]
+ },
+ {
+  "id": "stray_animals_onehealth",
+  "name": "Stray and free-roaming animals and One Health",
+  "group": "Society",
+  "description": "Street dogs, stray cattle, donkeys, monkeys and other free-roaming animals; rabies, bites, road crashes, animal welfare, laws and zoonoses",
+  "indicators": [
+   {
+    "id": "dog_population",
+    "name": "Free-roaming dogs",
+    "unit": "count",
+    "direction": "lower_better"
+   },
+   {
+    "id": "sterilised_pct",
+    "name": "Dogs sterilised",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "bites_per_yr",
+    "name": "Dog bites",
+    "unit": "per year",
+    "direction": "lower_better"
+   },
+   {
+    "id": "rabies_deaths",
+    "name": "Rabies deaths",
+    "unit": "per year",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "public_health",
+   "solid_waste"
+  ],
+  "sdg": [
+   3,
+   15
+  ]
+ },
+ {
+  "id": "municipal_finance",
+  "name": "Budget, revenue and spending",
+  "group": "Governance",
+  "description": "Where the city budget goes, property tax, user charges, debt",
+  "indicators": [
+   {
+    "id": "own_revenue_pct",
+    "name": "Own revenue share",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "capex_utilised_pct",
+    "name": "Capital budget actually spent",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "property_tax_coverage_pct",
+    "name": "Properties in the tax net",
+    "unit": "%",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "roads_infrastructure",
+   "water_supply",
+   "solid_waste",
+   "governance_data"
+  ],
+  "sdg": [
+   16,
+   17
+  ]
+ },
+ {
+  "id": "governance_data",
+  "name": "Governance, participation and open data",
+  "group": "Governance",
+  "description": "Ward committees, grievance redress, open data, parastatal coordination",
+  "indicators": [
+   {
+    "id": "grievance_closure_days",
+    "name": "Grievance closure time",
+    "unit": "days",
+    "direction": "lower_better"
+   },
+   {
+    "id": "ward_committees_active_pct",
+    "name": "Active ward committees",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "open_datasets",
+    "name": "Open datasets published",
+    "unit": "count",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "municipal_finance"
+  ],
+  "sdg": [
+   16
+  ]
+ },
+ {
+  "id": "climate_risk",
+  "name": "Climate risk and resilience",
+  "group": "Environment",
+  "description": "Heat, drought, floods, emissions and adaptation planning",
+  "indicators": [
+   {
+    "id": "ghg_mt",
+    "name": "City GHG emissions",
+    "unit": "Mt CO2e/yr",
+    "direction": "lower_better"
+   },
+   {
+    "id": "adaptation_spend_pct",
+    "name": "Budget tagged to adaptation",
+    "unit": "%",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "heat_greening",
+   "flooding_drainage",
+   "water_supply",
+   "energy_power"
+  ],
+  "sdg": [
+   13
+  ]
+ },
+ {
+  "id": "traditional_knowledge",
+  "name": "Traditional and local knowledge",
+  "group": "Society",
+  "description": "Tank cascades, millets, community water management, local crafts and repair",
+  "indicators": [
+   {
+    "id": "revived_practices",
+    "name": "Traditional practices revived",
+    "unit": "count",
+    "direction": "higher_better"
+   },
+   {
+    "id": "tanks_restored",
+    "name": "Tanks and kalyanis restored",
+    "unit": "count",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "groundwater_lakes",
+   "urban_agriculture",
+   "food_security"
+  ],
+  "sdg": [
+   11,
+   12
+  ]
+ },
+ {
+  "id": "household_action",
+  "name": "Personal and household action",
+  "group": "Society",
+  "description": "What residents can do: diet, energy, water, waste, travel, goods and civic participation, and who can realistically do it",
+  "indicators": [
+   {
+    "id": "hh_kgco2e_pc_month",
+    "name": "Household footprint per person",
+    "unit": "kg CO2e/person/month",
+    "direction": "lower_better"
+   },
+   {
+    "id": "hh_water_lpcd",
+    "name": "Household water use",
+    "unit": "L/person/day",
+    "direction": "lower_better"
+   },
+   {
+    "id": "hh_waste_landfill_kg_pc_day",
+    "name": "Household waste to landfill",
+    "unit": "kg/person/day",
+    "direction": "lower_better"
+   },
+   {
+    "id": "practice_adoption_pct",
+    "name": "Adoption of key practices",
+    "unit": "%",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "water_supply",
+   "solid_waste",
+   "energy_power",
+   "transport_traffic",
+   "food_security",
+   "climate_risk"
+  ],
+  "sdg": [
+   12,
+   13
+  ]
+ },
+ {
+  "id": "water_quality",
+  "name": "Water quality and testing",
+  "group": "Water",
+  "description": "Drinking-water safety, groundwater contamination (nitrate, fluoride, bacteria), lake and tap testing",
+  "indicators": [
+   {
+    "id": "samples_failing_pct",
+    "name": "Samples failing drinking-water standards",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "nitrate_exceed_pct",
+    "name": "Groundwater samples above 45 mg/L nitrate",
+    "unit": "%",
+    "direction": "lower_better"
+   },
+   {
+    "id": "test_labs",
+    "name": "Accessible water testing labs",
+    "unit": "count",
+    "direction": "higher_better"
+   }
+  ],
+  "links": [
+   "water_supply",
+   "groundwater_lakes",
+   "wastewater_reuse",
+   "public_health"
+  ],
+  "sdg": [
+   3,
+   6
+  ]
+ },
+ {
+  "id": "built_environment",
+  "name": "Buildings and large-project design",
+  "group": "Infrastructure",
+  "description": "Green and climate-responsive buildings, passive cooling, rooftop solar, rainwater harvesting, wildlife passages and nature-based design standards for large projects",
+  "indicators": [
+   {
+    "id": "green_rated_buildings",
+    "name": "Green-rated buildings",
+    "unit": "count",
+    "direction": "higher_better"
+   },
+   {
+    "id": "rwh_compliance_pct",
+    "name": "Buildings with working rainwater harvesting",
+    "unit": "%",
+    "direction": "higher_better"
+   },
+   {
+    "id": "indoor_overheat_hours",
+    "name": "Indoor overheating hours in unconditioned homes",
+    "unit": "hours/yr",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "heat_greening",
+   "energy_power",
+   "flooding_drainage",
+   "water_supply",
+   "climate_risk"
+  ],
+  "sdg": [
+   7,
+   9,
+   11,
+   13,
+   15
+  ]
+ },
+ {
+  "id": "weather_climate",
+  "name": "Weather and climate",
+  "group": "Environment",
+  "description": "Rainfall, heat, humidity, forecasts and long-term climate trends that drive water, flood, heat and food risks",
+  "indicators": [
+   {
+    "id": "rain_mm_yr",
+    "name": "Annual rainfall",
+    "unit": "mm",
+    "direction": "target_band"
+   },
+   {
+    "id": "hot_days",
+    "name": "Days above 35 C",
+    "unit": "days/yr",
+    "direction": "lower_better"
+   },
+   {
+    "id": "heavy_rain_days",
+    "name": "Days with 65 mm or more of rain",
+    "unit": "days/yr",
+    "direction": "lower_better"
+   }
+  ],
+  "links": [
+   "climate_risk",
+   "flooding_drainage",
+   "water_supply",
+   "heat_greening",
+   "food_security"
+  ],
+  "sdg": [
+   13
+  ]
+ }
+]

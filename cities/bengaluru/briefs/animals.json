@@ -1,0 +1,493 @@
+{
+ "id": "animals",
+ "title": "Stray and free-roaming animals (dogs, cattle and others)",
+ "topics": [
+  "stray_animals_onehealth"
+ ],
+ "projects_now": [
+  {
+   "id": "stray_cattle_pound",
+   "name": "Stray cattle impounding and fines",
+   "agency": "GBA animal husbandry; traffic police",
+   "status": "operational",
+   "progress": "1,211 cows and 323 calves impounded in 2022-23; police booked owners in 2026; a fine of Rs 3,000 was proposed.",
+   "concerns": [
+    "Owners reclaim and release cattle again",
+    "Little pound space",
+    "Animals feed on market and street waste"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/stray-cattle-continue-to-claim-road-space-despite-bbmp-action-3355512",
+    "https://newskarnataka.com/bengaluru/police-crack-down-on-stray-cattle-after-roads-turn-dangerous/29062026/"
+   ]
+  },
+  {
+   "id": "gba_dog_shelters",
+   "name": "Dog shelters and institutional-area compliance after the Supreme Court order",
+   "agency": "GBA and corporations",
+   "status": "partly_operational",
+   "progress": "GBA scouting sites for pounds (Nov 2025); the court refused to modify its order (19 May 2026).",
+   "concerns": [
+    "Shelter capacity and welfare",
+    "Sterilisation and vaccination coverage still uneven by zone"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-a-city-of-strays-and-too-few-shelters-3807360"
+   ]
+  }
+ ],
+ "playbooks": [
+  "dog_population_rabies",
+  "stray_cattle_management"
+ ],
+ "traditions": [
+  "gomala_commons"
+ ],
+ "issue": {
+  "facts": [
+   {
+    "text": "Neutering ranges from 59.34% in Mahadevapura (58,341 dogs, the largest zone count) to 79.48%; rabies control needs coverage above about 70% everywhere.",
+    "source": "bbmp_dog_survey_report_2023"
+   },
+   {
+    "text": "Under the Karnataka Cattle Trespass Act 1966, pound staff can impound stray cattle for up to seven days; owners pay Rs 600 to reclaim; 1,211 cows and 323 calves impounded in 2022-23 (77% more than the year before).",
+    "source": "dh_stray_cattle_2025",
+    "year": 2025
+   },
+   {
+    "text": "Sight-resight survey in all wards, 11 July to 2 August 2023: 2,79,335 street dogs, 71.85% neutered, versus about 3.10 lakh and 51.16% in 2019. The 2013 census reported 1.85 lakh.",
+    "source": "bbmp_dog_census_2023",
+    "year": 2023
+   },
+   {
+    "text": "17,610 people bitten by dogs (strays and pets) in Bengaluru in 2021-22, excluding many private-hospital cases. A later editorial cites about 35,000 bites a year.",
+    "source": "dh_dog_bites",
+    "year": 2022
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 105.3,
+    "share_pct": 3.1,
+    "shared": [
+     "Public Health-General"
+    ]
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 73.5,
+    "share_pct": 1.9,
+    "shared": [
+     "Public Health-General"
+    ]
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 91.8,
+    "share_pct": 2.1,
+    "shared": [
+     "Public Health - General"
+    ]
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 82.4,
+    "share_pct": 2.2,
+    "shared": [
+     "Public Health-General"
+    ]
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 134.2,
+    "share_pct": 2.8,
+    "shared": [
+     "Public Health-General"
+    ]
+   }
+  ],
+  "budget_note": "Animal birth control and cattle pounds sit inside Public Health-General, so their exact amounts are not separable yet. Animal law and enforcement get their own section in a later phase.",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Public Health-General",
+    "budget_crore": 241.3,
+    "actual_crore": 167.47,
+    "variance_pct": -30.6,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Bengaluru animal birth control programme",
+    "status": "mixed",
+    "summary": "Dogs fell from about 3.10 lakh (2019) to 2.79 lakh (2023) while the neutered share rose from 51% to 72%; earlier the count rose from 1.85 lakh (2013) to 3.1 lakh (2019); zones vary widely (Mahadevapura under 60% neutered)"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "jaipur_abc",
+    "title": "Jaipur animal birth control (Help in Suffering)",
+    "place": "Jaipur, India",
+    "status": "worked",
+    "promise": 59.5,
+    "evidence": "before_after",
+    "missing_here": [
+     "vet_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "mission_rabies_goa",
+    "title": "Mission Rabies Goa",
+    "place": "Goa, India",
+    "status": "worked",
+    "promise": 31.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "vet_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "bhutan_ndpm",
+    "title": "Bhutan nationwide dog population management",
+    "place": "Bhutan",
+    "status": "worked",
+    "promise": 25.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "vet_capacity (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "sikkim_anti_rabies",
+    "title": "Sikkim anti-rabies and animal health programme",
+    "place": "Sikkim, India",
+    "status": "worked",
+    "promise": 23.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "vet_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "netherlands_dogs",
+    "title": "Netherlands without stray dogs",
+    "place": "Netherlands",
+    "status": "worked",
+    "promise": 19.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "policy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "kerala_culling",
+    "title": "Kerala dog culling episodes",
+    "place": "Kerala, India",
+    "status": "abandoned",
+    "promise": 11.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Culling creates vacuums refilled by new dogs",
+    "intervention": "policy",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": [
+   {
+    "case": "up_stray_cattle_crisis",
+    "title": "Abandoned cattle in Uttar Pradesh",
+    "place": "Uttar Pradesh, India",
+    "status": "failed",
+    "promise": 9.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Rules on animals need funding for shelters and a plan for unproductive animals",
+    "intervention": "policy",
+    "verification": "to_verify"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "jaipur_abc",
+    "title": "Jaipur animal birth control (Help in Suffering)",
+    "place": "Jaipur, India",
+    "status": "worked",
+    "promise": 59.5,
+    "evidence": "before_after",
+    "missing_here": [
+     "vet_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "mission_rabies_goa",
+    "title": "Mission Rabies Goa",
+    "place": "Goa, India",
+    "status": "worked",
+    "promise": 31.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "vet_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "bhutan_ndpm",
+    "title": "Bhutan nationwide dog population management",
+    "place": "Bhutan",
+    "status": "worked",
+    "promise": 25.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "vet_capacity (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "sikkim_anti_rabies",
+    "title": "Sikkim anti-rabies and animal health programme",
+    "place": "Sikkim, India",
+    "status": "worked",
+    "promise": 23.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "vet_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "netherlands_dogs",
+    "title": "Netherlands without stray dogs",
+    "place": "Netherlands",
+    "status": "worked",
+    "promise": 19.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "policy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "kerala_culling",
+    "title": "Kerala dog culling episodes",
+    "place": "Kerala, India",
+    "status": "abandoned",
+    "promise": 11.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Culling creates vacuums refilled by new dogs",
+    "intervention": "policy",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": []
+ },
+ "model": {
+  "metric": "Dog bites per year in 2035",
+  "baseline": 5586.89,
+  "model": "dogs"
+ },
+ "suggested_package": {
+  "metric": "Dog bites per year in 2035",
+  "baseline": 5586.89,
+  "with_package": 4258.81,
+  "change_pct": -23.8,
+  "moves": [
+   {
+    "id": "waste_food_cut_pct",
+    "label": "Cut in street food waste",
+    "current": 0,
+    "target": 50,
+    "status": "assumption"
+   },
+   {
+    "id": "sterilisations_per_yr",
+    "label": "Sterilisations per year",
+    "current": 46000,
+    "target": 60000,
+    "status": "derived"
+   }
+  ],
+  "left_out": []
+ },
+ "methods": [
+  {
+   "name": "Dog population dynamics with sterilisation",
+   "status": "in_twin"
+  },
+  {
+   "name": "SEIR epidemic models",
+   "status": "catalogued"
+  },
+  {
+   "name": "One Health approach",
+   "status": "catalogued"
+  },
+  {
+   "name": "Animal birth control (catch-neuter-vaccinate-return)",
+   "status": "catalogued"
+  },
+  {
+   "name": "Mass dog vaccination (70% coverage)",
+   "status": "catalogued"
+  },
+  {
+   "name": "Integrated bite case management",
+   "status": "catalogued"
+  },
+  {
+   "name": "Mark-resight dog population surveys",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 10,
+  "sourced_or_derived": 5,
+  "strongest_levers": [
+   {
+    "label": "Cut in street food waste",
+    "share_of_variance": 0.15,
+    "status": "assumption",
+    "value": 0,
+    "range": [
+     0,
+     50
+    ],
+    "get_from": "Links to the waste module",
+    "kind": "lever"
+   },
+   {
+    "label": "Sterilisations per year",
+    "share_of_variance": 0.12,
+    "status": "derived",
+    "value": 46000,
+    "range": [
+     30000,
+     60000
+    ],
+    "get_from": "Fitted to the 2019-2023 census change; check against BBMP ABC records",
+    "kind": "lever"
+   }
+  ],
+  "most_influential_unknowns": [
+   {
+    "label": "Abandoned or strayed pets joining the street population",
+    "share_of_variance": 0.44,
+    "status": "placeholder",
+    "value": 5000,
+    "range": [
+     0,
+     20000
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "Carrying capacity (food and shelter)",
+    "share_of_variance": 0.15,
+    "status": "placeholder",
+    "value": 500000,
+    "range": [
+     350000,
+     650000
+    ],
+    "get_from": "Linked to waste on streets",
+    "kind": "unknown"
+   },
+   {
+    "label": "Death and removal rate",
+    "share_of_variance": 0.14,
+    "status": "placeholder",
+    "value": 0.2,
+    "range": [
+     0.15,
+     0.3
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "Bites per 1,000 dogs per year",
+    "share_of_variance": 0.14,
+    "status": "derived",
+    "value": 60,
+    "range": [
+     60,
+     125
+    ],
+    "get_from": "dh_dog_bites: 17,610 bites in 2021-22 / ~295,000 dogs (includes pet bites; under-reported)",
+    "kind": "unknown"
+   },
+   {
+    "label": "Recruits (surviving pups) per fertile dog per year",
+    "share_of_variance": 0.07,
+    "status": "derived",
+    "value": 0.97,
+    "range": [
+     0.7,
+     1.2
+    ],
+    "get_from": "Fitted so the model reproduces the 2019 and 2023 censuses (exactly identified: 2 targets, 2 unknowns)",
+    "kind": "unknown"
+   }
+  ],
+  "needs_data": [
+   "Abandoned or strayed pets joining the street population",
+   "Carrying capacity (food and shelter)",
+   "Death and removal rate"
+  ]
+ }
+}

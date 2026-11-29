@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/budget_line.schema.json",
+  "title": "budget_line",
+  "type": "object",
+  "required": [
+    "id",
+    "year",
+    "body",
+    "head",
+    "amount_crore",
+    "topics",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "year": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1
+    },
+    "head": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amount_crore": {
+      "type": "number"
+    },
+    "kind": {
+      "enum": [
+        "revenue",
+        "capital",
+        "receipt"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "status": {
+      "enum": [
+        "sourced",
+        "derived",
+        "placeholder"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "total",
+        "function",
+        "category",
+        "line_item"
+      ]
+    },
+    "basis": {
+      "enum": [
+        "BE",
+        "RE",
+        "actual"
+      ]
+    },
+    "share_pct": {
+      "type": "number"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "source": "sldc_snapshot_20261128",
+ "time": "2026-11-28T07:48+05:30",
+ "frequency_hz": 50.02,
+ "state_demand_mw": 15381,
+ "supply_mw": {
+  "thermal": 2767,
+  "thermal_ipp": 1077,
+  "hydro": 1206,
+  "wind": 960,
+  "solar": 1093,
+  "other_ncep": 620,
+  "cgs_drawal": 7486,
+  "pavagada_kspdcl": 494
+ },
+ "escom_mw": {
+  "BESCOM": 6200,
+  "HESCOM": 2554,
+  "GESCOM": 1566,
+  "CESC": 1575,
+  "MESCOM": 1370
+ }
+}

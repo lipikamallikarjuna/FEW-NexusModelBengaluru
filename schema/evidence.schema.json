@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/evidence.schema.json",
+  "title": "evidence",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "type",
+    "year"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authors": {
+      "type": "string"
+    },
+    "year": {
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "type": {
+      "enum": [
+        "paper",
+        "report",
+        "dataset",
+        "policy_document",
+        "law",
+        "news",
+        "lecture",
+        "book",
+        "website"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "doi": {
+      "type": "string"
+    },
+    "place": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "numbers": {
+      "type": "string"
+    },
+    "local_file": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "evidence_grade": {
+      "enum": [
+        "rct",
+        "quasi_experimental",
+        "before_after",
+        "modelled",
+        "descriptive",
+        "news",
+        "expert_opinion"
+      ],
+      "description": "Strength of evidence for the outcome claim"
+    },
+    "peer_reviewed": {
+      "type": "boolean"
+    },
+    "key_points": {
+      "type": "string",
+      "description": "Paraphrased, in our own words"
+    },
+    "use_note": {
+      "type": "string",
+      "description": "How (and whether) to use this source"
+    },
+    "batch": {
+      "type": "string"
+    }
+  }
+}

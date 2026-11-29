@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/factor.schema.json",
+  "title": "factor",
+  "type": "object",
+  "required": [
+    "id",
+    "domain",
+    "item",
+    "value",
+    "unit",
+    "scope",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "domain": {
+      "enum": [
+        "food",
+        "electricity",
+        "cooking",
+        "water",
+        "mobility",
+        "goods",
+        "waste"
+      ]
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "farm_gate",
+        "lifecycle",
+        "direct_combustion",
+        "grid_average",
+        "tank_to_wheel",
+        "per_passenger_km",
+        "relative"
+      ]
+    },
+    "status": {
+      "enum": [
+        "sourced",
+        "derived",
+        "placeholder",
+        "assumption"
+      ]
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

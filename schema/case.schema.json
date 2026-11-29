@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/case.schema.json",
+  "title": "case",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "place",
+    "topics",
+    "intervention_type",
+    "description",
+    "outcome",
+    "context",
+    "evidence_grade",
+    "verification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "place": {
+      "type": "object",
+      "required": [
+        "city",
+        "country"
+      ],
+      "properties": {
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "enum": [
+            "city",
+            "state",
+            "national",
+            "community",
+            "regional"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "period": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "intervention_type": {
+      "enum": [
+        "policy",
+        "regulation",
+        "pricing",
+        "subsidy",
+        "infrastructure",
+        "technology",
+        "programme",
+        "institution",
+        "community",
+        "traditional_practice",
+        "market",
+        "data_platform"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "status",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "worked",
+            "mixed",
+            "failed",
+            "ongoing",
+            "new",
+            "revived",
+            "abandoned"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "indicator",
+              "change"
+            ],
+            "properties": {
+              "indicator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "change": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "income_level": {
+          "enum": [
+            "low",
+            "lower_middle",
+            "upper_middle",
+            "high"
+          ],
+          "description": "World Bank class of the country"
+        },
+        "climate": {
+          "enum": [
+            "tropical_wet",
+            "tropical_savanna",
+            "arid",
+            "semi_arid",
+            "humid_subtropical",
+            "mediterranean",
+            "temperate_oceanic",
+            "continental",
+            "polar"
+          ]
+        },
+        "city_size": {
+          "enum": [
+            "small",
+            "medium",
+            "large",
+            "mega"
+          ],
+          "description": "<1 M, 1-5 M, 5-10 M, >10 M people"
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "governance_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Implementation and enforcement capacity"
+        },
+        "informality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Share of informal housing, work and services"
+        },
+        "fiscal_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Own revenue and borrowing ability of the implementing body"
+        },
+        "decentralisation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Authority of the local government over the sector"
+        },
+        "water_stress": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "civic_participation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      },
+      "description": "Capability ids the case relied on (see capabilities vocabulary)"
+    },
+    "mechanism": {
+      "type": "string"
+    },
+    "lessons": {
+      "type": "string"
+    },
+    "cost_class": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "very_high"
+      ]
+    },
+    "levers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "module",
+          "parameter",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "module": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+          },
+          "parameter": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+          },
+          "value": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence_grade": {
+      "enum": [
+        "rct",
+        "quasi_experimental",
+        "before_after",
+        "modelled",
+        "descriptive",
+        "news",
+        "expert_opinion"
+      ],
+      "description": "Strength of evidence for the outcome claim"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification": {
+      "enum": [
+        "verified",
+        "to_verify"
+      ],
+      "description": "verified = checked against a primary or strong secondary source"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "batch": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+id,name,family,kind,origin,description,topics,maturity,twin_status,evidence_ids,contributor
+example_method,Method name,simulation,model,Author or institution (year),One-line description,water_supply;energy_power,established,catalogued,my_source_id,your name

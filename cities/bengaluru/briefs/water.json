@@ -1,0 +1,855 @@
+{
+ "id": "water",
+ "title": "Water: supply, wastewater, rainwater harvesting and quality",
+ "topics": [
+  "water_supply",
+  "groundwater_lakes",
+  "wastewater_reuse",
+  "water_quality"
+ ],
+ "projects_now": [
+  {
+   "id": "cauvery_stage_5",
+   "name": "Cauvery Water Supply Scheme Stage V",
+   "agency": "BWSSB (JICA loan)",
+   "status": "operational",
+   "progress": "Commissioned October 2024; the city now draws about 2,275 MLD from the Cauvery.",
+   "concerns": [
+    "Pumping energy over 100 km and 300 m of lift",
+    "Distribution networks in new areas still incomplete"
+   ],
+   "cost_crore": null,
+   "end_year": 2024,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/bengaluru-cuts-unaccounted-for-water-to-26.5-per-cent/97583"
+   ]
+  },
+  {
+   "id": "cauvery_stage_6",
+   "name": "Cauvery Water Supply Scheme Stage VI",
+   "agency": "BWSSB",
+   "status": "approved",
+   "progress": "Cabinet approval at Rs 6,939 crore; DPR prepared.",
+   "concerns": [
+    "Adds supply before demand management and reuse are exhausted",
+    "Interstate water allocation limits"
+   ],
+   "cost_crore": 6939,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/karnataka-cabinet-okays-rs-6939-crore-cauvery-stage-6-to-add-500-mld-water-3913310",
+    "https://www.mofa.go.jp/mofaj/gaiko/oda/files/100979737.pdf"
+   ]
+  },
+  {
+   "id": "bwssb_ufw_reduction",
+   "name": "Reducing unaccounted-for water",
+   "agency": "BWSSB",
+   "status": "partly_operational",
+   "progress": "Unaccounted-for water reported down to 26.5%, saving about 200 MLD.",
+   "concerns": [
+    "Figure is self-reported; an independent water audit would confirm it"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/bengaluru-cuts-unaccounted-for-water-to-26.5-per-cent/97583"
+   ]
+  },
+  {
+   "id": "bwssb_stp_expansion",
+   "name": "Sewage treatment expansion and treated-water reuse",
+   "agency": "BWSSB",
+   "status": "under_construction",
+   "progress": "About half of treated water from decentralised STPs is used today.",
+   "concerns": [
+    "Treated water quality and monitoring",
+    "No dual plumbing in most buildings"
+   ],
+   "cost_crore": null,
+   "end_year": 2029,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://deccanherald.com/india/karnataka/bengaluru/bwssb-to-nearly-double-treated-water-capacity-by-2029-4099524"
+   ]
+  },
+  {
+   "id": "rwh_mandate",
+   "name": "Mandatory rainwater harvesting with water-bill penalties",
+   "agency": "BWSSB",
+   "status": "operational",
+   "progress": "About 1.8-2.1 lakh properties compliant; about 42,000 pay penalties instead; BWSSB built RWH at about 3,000 public locations.",
+   "concerns": [
+    "Many owners prefer paying the fine",
+    "No routine check that installed systems work",
+    "Data on eligible properties are incomplete"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/only-1-in-5-bengaluru-homes-adopt-rainwater-harvesting/52728",
+    "https://citizenmatters.in/bengaluru-rainwater-harvesting-bwssb-kscst-water/"
+   ]
+  },
+  {
+   "id": "wb_water_resilience",
+   "name": "Bengaluru Water Resilience Project (Karnataka Water Security and Resilience Program)",
+   "agency": "GBA (storm drains, lakes) and BWSSB (STPs, sewers)",
+   "status": "under_construction",
+   "progress": "Drain works launched (foundation stone at Gunjur, Mahadevapura); GBA working with IISc and IIT Madras.",
+   "concerns": [
+    "Concrete-lined drains can speed floods downstream and kill drain ecology",
+    "Encroachment clearance is politically hard"
+   ],
+   "cost_crore": 5000,
+   "end_year": 2031,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.worldbank.org/en/news/press-release/2025/06/24/new-world-bank-program-to-improve-water-security-for-over-4-million-people-in-india-s-tech-hub-bengaluru",
+    "https://www.projectstoday.com/Project-Infographics/Monthly-Magazine/GBA-to-lead-implementation-of-Bengaluru-Water-Resilience-Project"
+   ]
+  }
+ ],
+ "playbooks": [
+  "rwh_home",
+  "rwh_apartment_campus",
+  "recharge_wells_community",
+  "lake_restoration_wetland",
+  "decentralised_stp_reuse",
+  "nrw_reduction",
+  "water_quality_testing",
+  "traditional_water_revival"
+ ],
+ "traditions": [
+  "kere_tank_cascades",
+  "kalyani_stepwells",
+  "mannu_vaddar_recharge_wells",
+  "kattas",
+  "madakas",
+  "suranga",
+  "coastal_paddy_storage",
+  "clay_copper_storage",
+  "eri_tanks",
+  "johads",
+  "qanat",
+  "devarakadu",
+  "zabo",
+  "chinampas"
+ ],
+ "issue": {
+  "facts": [
+   {
+    "text": "Unaccounted-for water cut to 26.5%, saving nearly 200 MLD; Cauvery Stage V (775 MLD) commissioned Oct 2024; Stage VI (500 MLD) under consideration.",
+    "source": "cw_bwssb_ufw",
+    "year": 2026
+   },
+   {
+    "text": "RWH mandatory for 60x40 ft plots (2011) and new 30x40 ft houses; penalty 50% of the water bill for three months then 100% (domestic); about 1.8-2.1 lakh properties compliant; about 42,000 pay penalties instead.",
+    "source": "rwh_compliance_news",
+    "year": 2026
+   },
+   {
+    "text": "Sewage treatment capacity to rise to 2,511 MLD; only about half of treated water from decentralised STPs is used; treated water to go to industry and lakes.",
+    "source": "dh_bwssb_reuse_2029",
+    "year": 2026
+   },
+   {
+    "text": "Over 45% of shallow wells in Bengaluru Urban district reported with nitrate up to 400 mg/L against a 45 mg/L limit; fluoride and uranium also reported in Karnataka.",
+    "source": "cgwb_quality_2024_blr",
+    "year": 2025
+   },
+   {
+    "text": "Cabinet approved Cauvery Stage 6 at Rs 6,939 crore to bring an additional 500 MLD; earlier schemes supply 2,275 MLD.",
+    "source": "dh_cauvery6_cabinet",
+    "year": 2026
+   },
+   {
+    "text": "Bengaluru water challenges and a strategic blueprint (Water Policy).",
+    "source": "prakash2025_water",
+    "year": 2025
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   }
+  ],
+  "budget_note": "Water supply and sewerage are run by BWSSB, outside the corporation budgets.",
+  "budget_vs_actual_2023_24": [],
+  "bengaluru_cases": [
+   {
+    "title": "Cauvery Stage V for Bengaluru's periphery",
+    "status": "ongoing",
+    "summary": "Commissioned October 2024; household connections lag behind capacity"
+   },
+   {
+    "title": "Bengaluru tanker price caps",
+    "status": "new",
+    "summary": "Mixed compliance reported"
+   },
+   {
+    "title": "Jakkur lake: treated water, wetland and community",
+    "status": "worked",
+    "summary": "Lake revived and nearby wells recharged (reported)"
+   },
+   {
+    "title": "Kaikondrahalli lake citizen trust",
+    "status": "worked",
+    "summary": "Long-running example of co-management"
+   },
+   {
+    "title": "Bellandur lake pollution and foam",
+    "status": "failed",
+    "summary": "Years of crisis before sewage diversion works"
+   },
+   {
+    "title": "Karnataka borewell registration and permits",
+    "status": "mixed",
+    "summary": "Rules exist; enforcement and monitoring weak"
+   },
+   {
+    "title": "Recharge wells for Bengaluru (well-digger community)",
+    "status": "revived",
+    "summary": "Tens of thousands of wells reported; livelihoods for well diggers"
+   },
+   {
+    "title": "K&C Valley treated water to Kolar tanks",
+    "status": "mixed",
+    "summary": "Groundwater recovery reported; water-quality concerns raised"
+   },
+   {
+    "title": "Mandatory STPs in Bengaluru apartments",
+    "status": "mixed",
+    "summary": "Many plants underperform; reuse uneven"
+   },
+   {
+    "title": "Bengaluru's historic tank cascades",
+    "status": "abandoned",
+    "summary": "Many tanks lost to urbanisation; survivors anchor lake revival"
+   },
+   {
+    "title": "Kalyani revival in Bengaluru",
+    "status": "revived",
+    "summary": "Several restored by citizens and companies"
+   },
+   {
+    "title": "Bengaluru's mandatory rainwater harvesting",
+    "status": "mixed",
+    "summary": "About 1.8-2.1 lakh properties comply, but about 42,000 keep paying penalties and working systems are not checked"
+   },
+   {
+    "title": "BWSSB reduction in unaccounted-for water",
+    "status": "worked",
+    "summary": "Unaccounted-for water reported down to 26.5%, saving about 200 MLD"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "barind_bmda",
+    "title": "Barind Multipurpose Development Authority irrigation",
+    "place": "Barind, Bangladesh",
+    "status": "worked",
+    "promise": 58.2,
+    "evidence": "before_after",
+    "missing_here": [
+     "dedicated_agency (partial)",
+     "metering (partial)"
+    ],
+    "lesson": "Service quality made farmers accept paying",
+    "intervention": "institution",
+    "verification": "verified"
+   },
+   {
+    "case": "phnom_penh_nrw",
+    "title": "Phnom Penh water utility turnaround",
+    "place": "Phnom Penh, Cambodia",
+    "status": "worked",
+    "promise": 43.1,
+    "evidence": "before_after",
+    "missing_here": [
+     "metering (partial)",
+     "utility_autonomy (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "Leadership and autonomy mattered as much as pipes",
+    "intervention": "institution",
+    "verification": "verified"
+   },
+   {
+    "case": "three_red_lines",
+    "title": "Three Red Lines (strictest water management)",
+    "place": "China",
+    "status": "worked",
+    "promise": 42.3,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "enforcement_capacity (partial)",
+     "metering (partial)"
+    ],
+    "lesson": "Strong central capacity is a precondition",
+    "intervention": "regulation",
+    "verification": "verified"
+   },
+   {
+    "case": "kudimaramathu",
+    "title": "Kudimaramathu tank desilting",
+    "place": "Tamil Nadu villages, India",
+    "status": "revived",
+    "promise": 36.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   },
+   {
+    "case": "mp_demand_supply",
+    "title": "Madhya Pradesh feeder separation plus recharge",
+    "place": "Madhya Pradesh, India",
+    "status": "worked",
+    "promise": 34.9,
+    "evidence": "descriptive",
+    "missing_here": [
+     "metering (partial)"
+    ],
+    "lesson": "Pair demand and supply measures",
+    "intervention": "programme",
+    "verification": "verified"
+   },
+   {
+    "case": "cape_town_day_zero",
+    "title": "Cape Town 'Day Zero' demand management",
+    "place": "Cape Town, South Africa",
+    "status": "worked",
+    "promise": 34.8,
+    "evidence": "before_after",
+    "missing_here": [
+     "metering (partial)",
+     "volumetric_tariffs (partial)",
+     "public_trust (partial)"
+    ],
+    "lesson": "Communication and data transparency drove behaviour",
+    "intervention": "pricing",
+    "verification": "verified"
+   }
+  ],
+  "failures": [
+   {
+    "case": "chennai_dry_2019",
+    "title": "Chennai reservoirs run dry",
+    "place": "Chennai, India",
+    "status": "failed",
+    "promise": 8.0,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "Diversify supply before the crisis; protect lakes",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "iran_qanat_decline",
+    "title": "Decline of qanat irrigation",
+    "place": "Iran",
+    "status": "abandoned",
+    "promise": 12.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Institutions, not just structures, keep traditional systems alive",
+    "intervention": "traditional_practice",
+    "verification": "verified"
+   },
+   {
+    "case": "cochabamba_privatisation",
+    "title": "Cochabamba water privatisation",
+    "place": "Cochabamba, Bolivia",
+    "status": "failed",
+    "promise": 7.8,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Equity and consultation are not optional",
+    "intervention": "market",
+    "verification": "to_verify"
+   },
+   {
+    "case": "iran_wheat_groundwater",
+    "title": "Wheat self-sufficiency on subsidised pumping",
+    "place": "Iran",
+    "status": "failed",
+    "promise": 8.3,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Food security drove depletion",
+    "intervention": "policy",
+    "verification": "verified"
+   },
+   {
+    "case": "mexico_vedas",
+    "title": "Groundwater prohibition zones (vedas)",
+    "place": "Guanajuato, Mexico",
+    "status": "failed",
+    "promise": 6.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "Rules without enforcement and with amnesties fail",
+    "intervention": "regulation",
+    "verification": "verified"
+   },
+   {
+    "case": "mexico_cotas",
+    "title": "Aquifer technical councils (COTAS)",
+    "place": "Guanajuato, Mexico",
+    "status": "failed",
+    "promise": 8.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Councils need farmer representation and autonomy",
+    "intervention": "institution",
+    "verification": "verified"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "barind_bmda",
+    "title": "Barind Multipurpose Development Authority irrigation",
+    "place": "Barind, Bangladesh",
+    "status": "worked",
+    "promise": 58.2,
+    "evidence": "before_after",
+    "missing_here": [
+     "dedicated_agency (partial)",
+     "metering (partial)"
+    ],
+    "lesson": "Service quality made farmers accept paying",
+    "intervention": "institution",
+    "verification": "verified"
+   },
+   {
+    "case": "phnom_penh_nrw",
+    "title": "Phnom Penh water utility turnaround",
+    "place": "Phnom Penh, Cambodia",
+    "status": "worked",
+    "promise": 43.1,
+    "evidence": "before_after",
+    "missing_here": [
+     "metering (partial)",
+     "utility_autonomy (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "Leadership and autonomy mattered as much as pipes",
+    "intervention": "institution",
+    "verification": "verified"
+   },
+   {
+    "case": "three_red_lines",
+    "title": "Three Red Lines (strictest water management)",
+    "place": "China",
+    "status": "worked",
+    "promise": 42.3,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "enforcement_capacity (partial)",
+     "metering (partial)"
+    ],
+    "lesson": "Strong central capacity is a precondition",
+    "intervention": "regulation",
+    "verification": "verified"
+   },
+   {
+    "case": "mp_demand_supply",
+    "title": "Madhya Pradesh feeder separation plus recharge",
+    "place": "Madhya Pradesh, India",
+    "status": "worked",
+    "promise": 34.9,
+    "evidence": "descriptive",
+    "missing_here": [
+     "metering (partial)"
+    ],
+    "lesson": "Pair demand and supply measures",
+    "intervention": "programme",
+    "verification": "verified"
+   },
+   {
+    "case": "cape_town_day_zero",
+    "title": "Cape Town 'Day Zero' demand management",
+    "place": "Cape Town, South Africa",
+    "status": "worked",
+    "promise": 34.8,
+    "evidence": "before_after",
+    "missing_here": [
+     "metering (partial)",
+     "volumetric_tariffs (partial)",
+     "public_trust (partial)"
+    ],
+    "lesson": "Communication and data transparency drove behaviour",
+    "intervention": "pricing",
+    "verification": "verified"
+   },
+   {
+    "case": "gujarat_package",
+    "title": "Gujarat demand-and-supply groundwater package",
+    "place": "Gujarat, India",
+    "status": "worked",
+    "promise": 34.4,
+    "evidence": "descriptive",
+    "missing_here": [
+     "metering (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "Synergy of demand and supply measures",
+    "intervention": "programme",
+    "verification": "verified"
+   }
+  ],
+  "community_and_ward": [
+   {
+    "case": "kudimaramathu",
+    "title": "Kudimaramathu tank desilting",
+    "place": "Tamil Nadu villages, India",
+    "status": "revived",
+    "promise": 36.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   },
+   {
+    "case": "suranga_revival",
+    "title": "Suranga revival",
+    "place": "Kasaragod, India",
+    "status": "revived",
+    "promise": 31.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   },
+   {
+    "case": "alwar_johads",
+    "title": "Johad revival in Alwar (Tarun Bharat Sangh)",
+    "place": "Alwar villages, India",
+    "status": "revived",
+    "promise": 30.3,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Community labour and ownership",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   },
+   {
+    "case": "mezquital_reuse",
+    "title": "Mezquital Valley wastewater irrigation",
+    "place": "Mezquital Valley, Mexico",
+    "status": "mixed",
+    "promise": 21.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "traditional_practice",
+    "verification": "verified"
+   }
+  ],
+  "household": [
+   {
+    "name": "Turn taps off while washing, brushing and soaping",
+    "saving_kg_month": 0.6,
+    "water_lpcd": 13.5,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Bucket bath or shorter shower",
+    "saving_kg_month": 0.6,
+    "water_lpcd": 13.5,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Harvest rooftop rain into a recharge well or sump",
+    "saving_kg_month": 0.6,
+    "water_lpcd": 13.5,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.02,
+    "feasible_mid": 0.12,
+    "feasible_high": 0.42,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Fix leaks and stop overhead-tank overflow",
+    "saving_kg_month": 0.3,
+    "water_lpcd": 6.8,
+    "landfill_kg_day": 0.0,
+    "cost": "small_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Reuse RO reject and rinse water for plants and floors",
+    "saving_kg_month": 0.3,
+    "water_lpcd": 6.8,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.5,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": {
+  "metric": "Water supply gap in 2035 (MLD)",
+  "baseline": 643.02,
+  "model": "water"
+ },
+ "suggested_package": {
+  "metric": "Water supply gap in 2035 (MLD)",
+  "baseline": 643.02,
+  "with_package": 0.0,
+  "change_pct": -100.0,
+  "moves": [
+   {
+    "id": "demand_cut_pct",
+    "label": "Demand cut from conservation",
+    "current": 0,
+    "target": 30,
+    "status": "assumption"
+   },
+   {
+    "id": "reuse_pct",
+    "label": "Treated wastewater reused",
+    "current": 5,
+    "target": 50,
+    "status": "placeholder"
+   },
+   {
+    "id": "nrw_pct",
+    "label": "Non-revenue water",
+    "current": 26.5,
+    "target": 20,
+    "status": "sourced"
+   }
+  ],
+  "left_out": []
+ },
+ "methods": [
+  {
+   "name": "Urban water balance accounting",
+   "status": "in_twin"
+  },
+  {
+   "name": "Crop-switching optimisation",
+   "status": "in_twin"
+  },
+  {
+   "name": "SALib global sensitivity analysis",
+   "status": "in_twin"
+  },
+  {
+   "name": "EMA Workbench (exploratory modelling and analysis)",
+   "status": "in_twin"
+  },
+  {
+   "name": "FAVAD pressure-leakage relation",
+   "status": "in_twin"
+  },
+  {
+   "name": "Finite-difference groundwater flow",
+   "status": "in_twin"
+  },
+  {
+   "name": "MODFLOW",
+   "status": "to_couple"
+  },
+  {
+   "name": "EPANET",
+   "status": "to_couple"
+  }
+ ],
+ "trust": {
+  "parameters": 13,
+  "sourced_or_derived": 6,
+  "strongest_levers": [
+   {
+    "label": "Demand cut from conservation",
+    "share_of_variance": 0.46,
+    "status": "assumption",
+    "value": 0,
+    "range": [
+     0,
+     30
+    ],
+    "get_from": "",
+    "kind": "lever"
+   },
+   {
+    "label": "Treated wastewater reused",
+    "share_of_variance": 0.38,
+    "status": "placeholder",
+    "value": 5,
+    "range": [
+     0,
+     50
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Non-revenue water",
+    "share_of_variance": 0.13,
+    "status": "sourced",
+    "value": 26.5,
+    "range": [
+     20,
+     40
+    ],
+    "get_from": "cw_bwssb_ufw (BWSSB-reported unaccounted-for water; confirm with a water audit)",
+    "kind": "both"
+   },
+   {
+    "label": "Stage V uptake",
+    "share_of_variance": 0.09,
+    "status": "assumption",
+    "value": 60,
+    "range": [
+     30,
+     100
+    ],
+    "get_from": "",
+    "kind": "lever"
+   }
+  ],
+  "most_influential_unknowns": [
+   {
+    "label": "Treated wastewater reused",
+    "share_of_variance": 0.38,
+    "status": "placeholder",
+    "value": 5,
+    "range": [
+     0,
+     50
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Demand growth",
+    "share_of_variance": 0.31,
+    "status": "assumption",
+    "value": 2.5,
+    "range": [
+     1,
+     4
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "Non-revenue water",
+    "share_of_variance": 0.13,
+    "status": "sourced",
+    "value": 26.5,
+    "range": [
+     20,
+     40
+    ],
+    "get_from": "cw_bwssb_ufw (BWSSB-reported unaccounted-for water; confirm with a water audit)",
+    "kind": "both"
+   },
+   {
+    "label": "Sustainable groundwater yield",
+    "share_of_variance": 0.11,
+    "status": "assumption",
+    "value": 700,
+    "range": [
+     500,
+     900
+    ],
+    "get_from": "Borewells ~650 MLD (Govt); total groundwater use ~1,372 MLD (WELL Labs)",
+    "kind": "unknown"
+   },
+   {
+    "label": "Energy per m3 of Cauvery water",
+    "share_of_variance": 0.0,
+    "status": "derived",
+    "value": 2.0,
+    "range": [
+     1.6,
+     2.4
+    ],
+    "get_from": "450 m lift (BWSSB) with pump losses",
+    "kind": "unknown"
+   }
+  ],
+  "needs_data": [
+   "Treated wastewater reused",
+   "Demand growth",
+   "Sustainable groundwater yield"
+  ]
+ }
+}

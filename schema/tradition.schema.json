@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/tradition.schema.json",
+  "title": "tradition",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "region",
+    "topics",
+    "how_it_works",
+    "status",
+    "verification"
+  ],
+  "additionalProperties": false,
+  "description": "A traditional or indigenous practice: how it works, what it did, why it declined, how it is used today",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_names": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "how_it_works": {
+      "type": "string",
+      "minLength": 1
+    },
+    "what_it_achieved": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "living",
+        "declining",
+        "lost",
+        "revived",
+        "adapted"
+      ]
+    },
+    "why_declined": {
+      "type": "string"
+    },
+    "modern_adaptation": {
+      "type": "string"
+    },
+    "bengaluru_relevance": {
+      "type": "string"
+    },
+    "cautions": {
+      "type": "string"
+    },
+    "related_cases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://"
+      }
+    },
+    "verification": {
+      "enum": [
+        "verified",
+        "to_verify"
+      ],
+      "description": "verified = checked against a primary or strong secondary source"
+    },
+    "batch": {
+      "type": "string"
+    }
+  }
+}

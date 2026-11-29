@@ -1,0 +1,7166 @@
+{
+ "all_500m": {
+  "engine": "fallback-kdtree-polygon-sampling",
+  "radius_m": 500,
+  "n_stops": 4655,
+  "n_wards": 198,
+  "population_weighted_share": 0.914,
+  "wards": [
+   {
+    "ward": "Chowdeswari Ward",
+    "ward_no": 2.0,
+    "population": 19626.0,
+    "sc_st_share": 0.14857841638642616,
+    "area_km2": 7.06,
+    "covered_share": 0.573,
+    "median_dist_m": 449
+   },
+   {
+    "ward": "Atturu",
+    "ward_no": 3.0,
+    "population": 24020.0,
+    "sc_st_share": 0.14929225645295588,
+    "area_km2": 10.15,
+    "covered_share": 0.78,
+    "median_dist_m": 313
+   },
+   {
+    "ward": "Yelahanka Satellite Town",
+    "ward_no": 4.0,
+    "population": 25782.0,
+    "sc_st_share": 0.16631758591265225,
+    "area_km2": 4.9,
+    "covered_share": 0.853,
+    "median_dist_m": 288
+   },
+   {
+    "ward": "Vijnanapura",
+    "ward_no": 51.0,
+    "population": 35087.0,
+    "sc_st_share": 0.19044090403853278,
+    "area_km2": 2.05,
+    "covered_share": 0.747,
+    "median_dist_m": 378
+   },
+   {
+    "ward": "Basavanapura",
+    "ward_no": 53.0,
+    "population": 22012.0,
+    "sc_st_share": 0.2017081591858986,
+    "area_km2": 6.28,
+    "covered_share": 0.657,
+    "median_dist_m": 398
+   },
+   {
+    "ward": "Hudi",
+    "ward_no": 54.0,
+    "population": 20700.0,
+    "sc_st_share": 0.22516908212560385,
+    "area_km2": 15.3,
+    "covered_share": 0.577,
+    "median_dist_m": 441
+   },
+   {
+    "ward": "Devasandra",
+    "ward_no": 55.0,
+    "population": 22057.0,
+    "sc_st_share": 0.16330416647776216,
+    "area_km2": 3.52,
+    "covered_share": 0.897,
+    "median_dist_m": 297
+   },
+   {
+    "ward": "A Narayanapura",
+    "ward_no": 56.0,
+    "population": 29420.0,
+    "sc_st_share": 0.20207341944255608,
+    "area_km2": 2.15,
+    "covered_share": 0.793,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Vijnana Nagar",
+    "ward_no": 81.0,
+    "population": 24757.0,
+    "sc_st_share": 0.16136850183786403,
+    "area_km2": 5.73,
+    "covered_share": 0.76,
+    "median_dist_m": 363
+   },
+   {
+    "ward": "HAL Airport",
+    "ward_no": 87.0,
+    "population": 33066.0,
+    "sc_st_share": 0.17997338656021292,
+    "area_km2": 6.8,
+    "covered_share": 0.753,
+    "median_dist_m": 316
+   },
+   {
+    "ward": "Dodda Bommasandra",
+    "ward_no": 10.0,
+    "population": 21640.0,
+    "sc_st_share": 0.16053604436229205,
+    "area_km2": 4.2,
+    "covered_share": 0.907,
+    "median_dist_m": 230
+   },
+   {
+    "ward": "Kuvempu Nagar",
+    "ward_no": 11.0,
+    "population": 25295.0,
+    "sc_st_share": 0.23336627792053766,
+    "area_km2": 7.59,
+    "covered_share": 0.82,
+    "median_dist_m": 317
+   },
+   {
+    "ward": "Jakkuru",
+    "ward_no": 5.0,
+    "population": 20964.0,
+    "sc_st_share": 0.18112001526426255,
+    "area_km2": 23.96,
+    "covered_share": 0.597,
+    "median_dist_m": 447
+   },
+   {
+    "ward": "Thanisandra",
+    "ward_no": 6.0,
+    "population": 20402.0,
+    "sc_st_share": 0.19953926085677876,
+    "area_km2": 9.97,
+    "covered_share": 0.863,
+    "median_dist_m": 291
+   },
+   {
+    "ward": "Byatarayanapura",
+    "ward_no": 7.0,
+    "population": 31400.0,
+    "sc_st_share": 0.14229299363057324,
+    "area_km2": 9.6,
+    "covered_share": 0.913,
+    "median_dist_m": 264
+   },
+   {
+    "ward": "Kodigehalli",
+    "ward_no": 8.0,
+    "population": 21635.0,
+    "sc_st_share": 0.14310145597411603,
+    "area_km2": 3.81,
+    "covered_share": 0.657,
+    "median_dist_m": 370
+   },
+   {
+    "ward": "Vidyaranyapura",
+    "ward_no": 9.0,
+    "population": 23136.0,
+    "sc_st_share": 0.1074948132780083,
+    "area_km2": 9.79,
+    "covered_share": 0.61,
+    "median_dist_m": 416
+   },
+   {
+    "ward": "Ullalu",
+    "ward_no": 130.0,
+    "population": 20332.0,
+    "sc_st_share": 0.19466850285264609,
+    "area_km2": 8.92,
+    "covered_share": 0.977,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Kengeri",
+    "ward_no": 159.0,
+    "population": 24870.0,
+    "sc_st_share": 0.10695617209489344,
+    "area_km2": 4.77,
+    "covered_share": 0.953,
+    "median_dist_m": 234
+   },
+   {
+    "ward": "Dodda Bidarakallu",
+    "ward_no": 40.0,
+    "population": 19349.0,
+    "sc_st_share": 0.2228022120006202,
+    "area_km2": 12.7,
+    "covered_share": 0.86,
+    "median_dist_m": 290
+   },
+   {
+    "ward": "Herohalli",
+    "ward_no": 72.0,
+    "population": 19668.0,
+    "sc_st_share": 0.13092332723205208,
+    "area_km2": 7.7,
+    "covered_share": 0.957,
+    "median_dist_m": 230
+   },
+   {
+    "ward": "Jalahalli",
+    "ward_no": 16.0,
+    "population": 29037.0,
+    "sc_st_share": 0.2552949684884802,
+    "area_km2": 5.16,
+    "covered_share": 0.947,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Rajarajeshwari Nagar",
+    "ward_no": 160.0,
+    "population": 23282.0,
+    "sc_st_share": 0.12503221372734302,
+    "area_km2": 11.35,
+    "covered_share": 0.993,
+    "median_dist_m": 253
+   },
+   {
+    "ward": "J P Park",
+    "ward_no": 17.0,
+    "population": 35174.0,
+    "sc_st_share": 0.11599476886336499,
+    "area_km2": 2.05,
+    "covered_share": 0.97,
+    "median_dist_m": 250
+   },
+   {
+    "ward": "Yeshwanthpura",
+    "ward_no": 37.0,
+    "population": 35972.0,
+    "sc_st_share": 0.11439452907817191,
+    "area_km2": 0.78,
+    "covered_share": 0.99,
+    "median_dist_m": 257
+   },
+   {
+    "ward": "HMT Ward",
+    "ward_no": 38.0,
+    "population": 29764.0,
+    "sc_st_share": 0.15800967611880123,
+    "area_km2": 5.21,
+    "covered_share": 0.943,
+    "median_dist_m": 279
+   },
+   {
+    "ward": "Lakshmi Devi Nagar",
+    "ward_no": 42.0,
+    "population": 25578.0,
+    "sc_st_share": 0.20611462975994996,
+    "area_km2": 1.33,
+    "covered_share": 0.92,
+    "median_dist_m": 201
+   },
+   {
+    "ward": "Laggere",
+    "ward_no": 69.0,
+    "population": 25370.0,
+    "sc_st_share": 0.07319668900275916,
+    "area_km2": 1.58,
+    "covered_share": 0.88,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "Kottegepalya",
+    "ward_no": 73.0,
+    "population": 29100.0,
+    "sc_st_share": 0.09381443298969072,
+    "area_km2": 5.84,
+    "covered_share": 0.927,
+    "median_dist_m": 222
+   },
+   {
+    "ward": "Shettihalli",
+    "ward_no": 12.0,
+    "population": 28309.0,
+    "sc_st_share": 0.2451517185347416,
+    "area_km2": 8.97,
+    "covered_share": 0.87,
+    "median_dist_m": 301
+   },
+   {
+    "ward": "Mallasandra",
+    "ward_no": 13.0,
+    "population": 26253.0,
+    "sc_st_share": 0.11572010817811297,
+    "area_km2": 1.31,
+    "covered_share": 0.903,
+    "median_dist_m": 311
+   },
+   {
+    "ward": "Bagalakunte",
+    "ward_no": 14.0,
+    "population": 28306.0,
+    "sc_st_share": 0.08012435526036883,
+    "area_km2": 4.43,
+    "covered_share": 0.84,
+    "median_dist_m": 265
+   },
+   {
+    "ward": "T Dasarahalli",
+    "ward_no": 15.0,
+    "population": 26050.0,
+    "sc_st_share": 0.05953934740882917,
+    "area_km2": 0.88,
+    "covered_share": 0.977,
+    "median_dist_m": 305
+   },
+   {
+    "ward": "Chokkasandra",
+    "ward_no": 39.0,
+    "population": 30117.0,
+    "sc_st_share": 0.09808413852641365,
+    "area_km2": 4.0,
+    "covered_share": 0.9,
+    "median_dist_m": 278
+   },
+   {
+    "ward": "Peenya Industrial Area",
+    "ward_no": 41.0,
+    "population": 27467.0,
+    "sc_st_share": 0.11613936724068882,
+    "area_km2": 5.59,
+    "covered_share": 0.907,
+    "median_dist_m": 271
+   },
+   {
+    "ward": "Rajagopal Nagar",
+    "ward_no": 70.0,
+    "population": 28604.0,
+    "sc_st_share": 0.10383163193958887,
+    "area_km2": 2.18,
+    "covered_share": 0.647,
+    "median_dist_m": 412
+   },
+   {
+    "ward": "Hegganahalli",
+    "ward_no": 71.0,
+    "population": 30889.0,
+    "sc_st_share": 0.07789180614458222,
+    "area_km2": 1.96,
+    "covered_share": 0.74,
+    "median_dist_m": 258
+   },
+   {
+    "ward": "Vrisabhavathi Nagar",
+    "ward_no": 102.0,
+    "population": 34339.0,
+    "sc_st_share": 0.044264538862517834,
+    "area_km2": 0.99,
+    "covered_share": 0.89,
+    "median_dist_m": 291
+   },
+   {
+    "ward": "Nandini Layout",
+    "ward_no": 43.0,
+    "population": 34318.0,
+    "sc_st_share": 0.1447928200944111,
+    "area_km2": 1.41,
+    "covered_share": 1.0,
+    "median_dist_m": 166
+   },
+   {
+    "ward": "Marappana Palya",
+    "ward_no": 44.0,
+    "population": 34002.0,
+    "sc_st_share": 0.16404917357802482,
+    "area_km2": 2.05,
+    "covered_share": 0.987,
+    "median_dist_m": 250
+   },
+   {
+    "ward": "Nagapura",
+    "ward_no": 67.0,
+    "population": 35553.0,
+    "sc_st_share": 0.07988074142829016,
+    "area_km2": 1.79,
+    "covered_share": 1.0,
+    "median_dist_m": 175
+   },
+   {
+    "ward": "Mahalakshimpuram",
+    "ward_no": 68.0,
+    "population": 35976.0,
+    "sc_st_share": 0.043612408272181456,
+    "area_km2": 0.95,
+    "covered_share": 1.0,
+    "median_dist_m": 172
+   },
+   {
+    "ward": "Shakthi Ganapathi Nagar",
+    "ward_no": 74.0,
+    "population": 34530.0,
+    "sc_st_share": 0.172632493483927,
+    "area_km2": 0.7,
+    "covered_share": 1.0,
+    "median_dist_m": 148
+   },
+   {
+    "ward": "Shankar Matt",
+    "ward_no": 75.0,
+    "population": 35679.0,
+    "sc_st_share": 0.04450797387819165,
+    "area_km2": 1.08,
+    "covered_share": 1.0,
+    "median_dist_m": 218
+   },
+   {
+    "ward": "Aramane Nagara",
+    "ward_no": 35.0,
+    "population": 30397.0,
+    "sc_st_share": 0.08866006513800705,
+    "area_km2": 7.47,
+    "covered_share": 0.907,
+    "median_dist_m": 292
+   },
+   {
+    "ward": "Mattikere",
+    "ward_no": 36.0,
+    "population": 35882.0,
+    "sc_st_share": 0.14739981048993925,
+    "area_km2": 0.91,
+    "covered_share": 0.75,
+    "median_dist_m": 408
+   },
+   {
+    "ward": "Malleswaram",
+    "ward_no": 45.0,
+    "population": 36321.0,
+    "sc_st_share": 0.10627460697668016,
+    "area_km2": 1.81,
+    "covered_share": 1.0,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Rajamahal Guttahalli",
+    "ward_no": 64.0,
+    "population": 33964.0,
+    "sc_st_share": 0.12283594394064304,
+    "area_km2": 0.73,
+    "covered_share": 1.0,
+    "median_dist_m": 198
+   },
+   {
+    "ward": "Kadu Malleshwar Ward",
+    "ward_no": 65.0,
+    "population": 34053.0,
+    "sc_st_share": 0.02202449123425249,
+    "area_km2": 1.36,
+    "covered_share": 1.0,
+    "median_dist_m": 159
+   },
+   {
+    "ward": "Subramanya Nagar",
+    "ward_no": 66.0,
+    "population": 34883.0,
+    "sc_st_share": 0.03824212367055586,
+    "area_km2": 0.94,
+    "covered_share": 1.0,
+    "median_dist_m": 181
+   },
+   {
+    "ward": "Gayithri Nagar",
+    "ward_no": 76.0,
+    "population": 35389.0,
+    "sc_st_share": 0.03407838593913363,
+    "area_km2": 0.64,
+    "covered_share": 1.0,
+    "median_dist_m": 173
+   },
+   {
+    "ward": "Radhakrishna Temple Ward",
+    "ward_no": 18.0,
+    "population": 26211.0,
+    "sc_st_share": 0.14085689214451946,
+    "area_km2": 1.95,
+    "covered_share": 0.967,
+    "median_dist_m": 261
+   },
+   {
+    "ward": "Sanjaya Nagar",
+    "ward_no": 19.0,
+    "population": 24178.0,
+    "sc_st_share": 0.04487550665894615,
+    "area_km2": 1.54,
+    "covered_share": 0.947,
+    "median_dist_m": 214
+   },
+   {
+    "ward": "Ganga Nagar",
+    "ward_no": 20.0,
+    "population": 26256.0,
+    "sc_st_share": 0.11913467397928093,
+    "area_km2": 2.26,
+    "covered_share": 0.887,
+    "median_dist_m": 277
+   },
+   {
+    "ward": "Hebbala",
+    "ward_no": 21.0,
+    "population": 24161.0,
+    "sc_st_share": 0.15342907992218865,
+    "area_km2": 1.23,
+    "covered_share": 0.673,
+    "median_dist_m": 378
+   },
+   {
+    "ward": "Vishwanath Nagenahalli",
+    "ward_no": 22.0,
+    "population": 25697.0,
+    "sc_st_share": 0.10989609682064054,
+    "area_km2": 1.47,
+    "covered_share": 0.84,
+    "median_dist_m": 264
+   },
+   {
+    "ward": "Manorayanapalya",
+    "ward_no": 33.0,
+    "population": 34777.0,
+    "sc_st_share": 0.02895591914196164,
+    "area_km2": 0.81,
+    "covered_share": 0.947,
+    "median_dist_m": 264
+   },
+   {
+    "ward": "Gangenahalli",
+    "ward_no": 34.0,
+    "population": 24954.0,
+    "sc_st_share": 0.10250861585316984,
+    "area_km2": 1.09,
+    "covered_share": 0.963,
+    "median_dist_m": 242
+   },
+   {
+    "ward": "Jayachamarajendra Nagar",
+    "ward_no": 46.0,
+    "population": 30743.0,
+    "sc_st_share": 0.08902839670819374,
+    "area_km2": 0.89,
+    "covered_share": 1.0,
+    "median_dist_m": 187
+   },
+   {
+    "ward": "Kushal Nagar",
+    "ward_no": 31.0,
+    "population": 34046.0,
+    "sc_st_share": 0.1555542501321741,
+    "area_km2": 0.65,
+    "covered_share": 0.937,
+    "median_dist_m": 278
+   },
+   {
+    "ward": "Kaval Bairasandra",
+    "ward_no": 32.0,
+    "population": 26550.0,
+    "sc_st_share": 0.14489642184557439,
+    "area_km2": 1.59,
+    "covered_share": 1.0,
+    "median_dist_m": 162
+   },
+   {
+    "ward": "Devara Jeevanahalli",
+    "ward_no": 47.0,
+    "population": 33483.0,
+    "sc_st_share": 0.21467610429173012,
+    "area_km2": 1.37,
+    "covered_share": 0.873,
+    "median_dist_m": 261
+   },
+   {
+    "ward": "Muneshwara Nagar",
+    "ward_no": 48.0,
+    "population": 30508.0,
+    "sc_st_share": 0.21758227350203224,
+    "area_km2": 0.48,
+    "covered_share": 0.667,
+    "median_dist_m": 413
+   },
+   {
+    "ward": "Sagayarapuram",
+    "ward_no": 60.0,
+    "population": 34874.0,
+    "sc_st_share": 0.30326317600504676,
+    "area_km2": 0.77,
+    "covered_share": 1.0,
+    "median_dist_m": 195
+   },
+   {
+    "ward": "S K Garden",
+    "ward_no": 61.0,
+    "population": 33939.0,
+    "sc_st_share": 0.21550428710333244,
+    "area_km2": 1.31,
+    "covered_share": 0.767,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Pulikeshinagar",
+    "ward_no": 78.0,
+    "population": 28149.0,
+    "sc_st_share": 0.09062488898362286,
+    "area_km2": 1.72,
+    "covered_share": 1.0,
+    "median_dist_m": 177
+   },
+   {
+    "ward": "Nagavara",
+    "ward_no": 23.0,
+    "population": 35264.0,
+    "sc_st_share": 0.12726860254083486,
+    "area_km2": 2.06,
+    "covered_share": 0.927,
+    "median_dist_m": 281
+   },
+   {
+    "ward": "HBR Layout",
+    "ward_no": 24.0,
+    "population": 32156.0,
+    "sc_st_share": 0.14840154248040802,
+    "area_km2": 4.64,
+    "covered_share": 0.937,
+    "median_dist_m": 253
+   },
+   {
+    "ward": "Banasavadi",
+    "ward_no": 27.0,
+    "population": 31998.0,
+    "sc_st_share": 0.11506969185574098,
+    "area_km2": 3.46,
+    "covered_share": 1.0,
+    "median_dist_m": 186
+   },
+   {
+    "ward": "Kammanahalli",
+    "ward_no": 28.0,
+    "population": 34819.0,
+    "sc_st_share": 0.12188747522904161,
+    "area_km2": 1.03,
+    "covered_share": 0.997,
+    "median_dist_m": 213
+   },
+   {
+    "ward": "Kacharkanahalli",
+    "ward_no": 29.0,
+    "population": 29018.0,
+    "sc_st_share": 0.10042042869942794,
+    "area_km2": 1.72,
+    "covered_share": 1.0,
+    "median_dist_m": 224
+   },
+   {
+    "ward": "Kadugondanahalli",
+    "ward_no": 30.0,
+    "population": 34842.0,
+    "sc_st_share": 0.1135411285230469,
+    "area_km2": 0.71,
+    "covered_share": 0.99,
+    "median_dist_m": 243
+   },
+   {
+    "ward": "Lingarajapura",
+    "ward_no": 49.0,
+    "population": 32375.0,
+    "sc_st_share": 0.16376833976833977,
+    "area_km2": 0.89,
+    "covered_share": 0.783,
+    "median_dist_m": 397
+   },
+   {
+    "ward": "Maruthi Seva Nagar",
+    "ward_no": 59.0,
+    "population": 35811.0,
+    "sc_st_share": 0.23853006059590628,
+    "area_km2": 2.37,
+    "covered_share": 0.963,
+    "median_dist_m": 263
+   },
+   {
+    "ward": "Konena Agrahara",
+    "ward_no": 113.0,
+    "population": 29344.0,
+    "sc_st_share": 0.14459514721919303,
+    "area_km2": 2.12,
+    "covered_share": 0.817,
+    "median_dist_m": 336
+   },
+   {
+    "ward": "Benniganahalli",
+    "ward_no": 50.0,
+    "population": 31985.0,
+    "sc_st_share": 0.25927778646240424,
+    "area_km2": 4.92,
+    "covered_share": 0.803,
+    "median_dist_m": 287
+   },
+   {
+    "ward": "C V Raman Nagar",
+    "ward_no": 57.0,
+    "population": 29760.0,
+    "sc_st_share": 0.11256720430107527,
+    "area_km2": 3.58,
+    "covered_share": 0.953,
+    "median_dist_m": 285
+   },
+   {
+    "ward": "New Tippasandara",
+    "ward_no": 58.0,
+    "population": 34577.0,
+    "sc_st_share": 0.08288746854845706,
+    "area_km2": 3.34,
+    "covered_share": 0.993,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Sarvagna Nagar",
+    "ward_no": 79.0,
+    "population": 34943.0,
+    "sc_st_share": 0.35721031393984487,
+    "area_km2": 3.66,
+    "covered_share": 0.893,
+    "median_dist_m": 285
+   },
+   {
+    "ward": "Hoysala Nagar",
+    "ward_no": 80.0,
+    "population": 35890.0,
+    "sc_st_share": 0.3063527444970744,
+    "area_km2": 2.05,
+    "covered_share": 0.99,
+    "median_dist_m": 220
+   },
+   {
+    "ward": "Jeevanbhima Nagar",
+    "ward_no": 88.0,
+    "population": 36152.0,
+    "sc_st_share": 0.23226930736888693,
+    "area_km2": 1.89,
+    "covered_share": 0.933,
+    "median_dist_m": 261
+   },
+   {
+    "ward": "Sampangiram Nagar",
+    "ward_no": 110.0,
+    "population": 33120.0,
+    "sc_st_share": 0.05670289855072464,
+    "area_km2": 4.45,
+    "covered_share": 1.0,
+    "median_dist_m": 176
+   },
+   {
+    "ward": "Ramaswamy Palya",
+    "ward_no": 62.0,
+    "population": 32400.0,
+    "sc_st_share": 0.22104938271604938,
+    "area_km2": 0.83,
+    "covered_share": 1.0,
+    "median_dist_m": 262
+   },
+   {
+    "ward": "Jayamahal",
+    "ward_no": 63.0,
+    "population": 24065.0,
+    "sc_st_share": 0.15254519011011844,
+    "area_km2": 1.44,
+    "covered_share": 1.0,
+    "median_dist_m": 225
+   },
+   {
+    "ward": "Halsoor",
+    "ward_no": 90.0,
+    "population": 35891.0,
+    "sc_st_share": 0.20450809395112982,
+    "area_km2": 1.68,
+    "covered_share": 0.993,
+    "median_dist_m": 224
+   },
+   {
+    "ward": "Bharathi Nagar",
+    "ward_no": 91.0,
+    "population": 32632.0,
+    "sc_st_share": 0.05509928904143172,
+    "area_km2": 0.78,
+    "covered_share": 1.0,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Shivaji Nagar",
+    "ward_no": 92.0,
+    "population": 35740.0,
+    "sc_st_share": 0.0514829322887521,
+    "area_km2": 0.43,
+    "covered_share": 0.983,
+    "median_dist_m": 338
+   },
+   {
+    "ward": "Vasanth Nagar",
+    "ward_no": 93.0,
+    "population": 25632.0,
+    "sc_st_share": 0.10225499375780275,
+    "area_km2": 3.12,
+    "covered_share": 0.867,
+    "median_dist_m": 249
+   },
+   {
+    "ward": "Shantala Nagar",
+    "ward_no": 111.0,
+    "population": 30225.0,
+    "sc_st_share": 0.13687344913151364,
+    "area_km2": 3.99,
+    "covered_share": 0.993,
+    "median_dist_m": 170
+   },
+   {
+    "ward": "Domlur",
+    "ward_no": 112.0,
+    "population": 34703.0,
+    "sc_st_share": 0.1623202604962107,
+    "area_km2": 1.75,
+    "covered_share": 0.963,
+    "median_dist_m": 268
+   },
+   {
+    "ward": "Agaram",
+    "ward_no": 114.0,
+    "population": 35632.0,
+    "sc_st_share": 0.35364279299506063,
+    "area_km2": 11.26,
+    "covered_share": 0.52,
+    "median_dist_m": 490
+   },
+   {
+    "ward": "Vannarpet",
+    "ward_no": 115.0,
+    "population": 35532.0,
+    "sc_st_share": 0.29739389845772823,
+    "area_km2": 0.74,
+    "covered_share": 1.0,
+    "median_dist_m": 146
+   },
+   {
+    "ward": "Nilasandra",
+    "ward_no": 116.0,
+    "population": 36279.0,
+    "sc_st_share": 0.17235866479230408,
+    "area_km2": 0.54,
+    "covered_share": 0.8,
+    "median_dist_m": 282
+   },
+   {
+    "ward": "Shanthi Nagar",
+    "ward_no": 117.0,
+    "population": 36426.0,
+    "sc_st_share": 0.1307582496019327,
+    "area_km2": 2.7,
+    "covered_share": 0.94,
+    "median_dist_m": 272
+   },
+   {
+    "ward": "Jogupalya",
+    "ward_no": 89.0,
+    "population": 34611.0,
+    "sc_st_share": 0.12224437317615787,
+    "area_km2": 0.91,
+    "covered_share": 0.77,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Chickpete",
+    "ward_no": 109.0,
+    "population": 33698.0,
+    "sc_st_share": 0.008991631550833877,
+    "area_km2": 0.71,
+    "covered_share": 0.69,
+    "median_dist_m": 448
+   },
+   {
+    "ward": "Cottonpete",
+    "ward_no": 120.0,
+    "population": 36582.0,
+    "sc_st_share": 0.09348860095128751,
+    "area_km2": 0.76,
+    "covered_share": 1.0,
+    "median_dist_m": 246
+   },
+   {
+    "ward": "Binnipete",
+    "ward_no": 121.0,
+    "population": 33946.0,
+    "sc_st_share": 0.5064219642962352,
+    "area_km2": 0.77,
+    "covered_share": 1.0,
+    "median_dist_m": 204
+   },
+   {
+    "ward": "Dattatreya Temple",
+    "ward_no": 77.0,
+    "population": 34236.0,
+    "sc_st_share": 0.10535693422128753,
+    "area_km2": 0.71,
+    "covered_share": 1.0,
+    "median_dist_m": 198
+   },
+   {
+    "ward": "Gandhinagar",
+    "ward_no": 94.0,
+    "population": 35310.0,
+    "sc_st_share": 0.17898612291135654,
+    "area_km2": 1.93,
+    "covered_share": 0.953,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Subhash Nagar",
+    "ward_no": 95.0,
+    "population": 35427.0,
+    "sc_st_share": 0.3336156039179157,
+    "area_km2": 1.32,
+    "covered_share": 1.0,
+    "median_dist_m": 191
+   },
+   {
+    "ward": "Okalipuram",
+    "ward_no": 96.0,
+    "population": 35875.0,
+    "sc_st_share": 0.18505923344947736,
+    "area_km2": 0.83,
+    "covered_share": 1.0,
+    "median_dist_m": 224
+   },
+   {
+    "ward": "Basaveshwara Nagar",
+    "ward_no": 100.0,
+    "population": 27002.0,
+    "sc_st_share": 0.05444041182134657,
+    "area_km2": 0.84,
+    "covered_share": 1.0,
+    "median_dist_m": 201
+   },
+   {
+    "ward": "Kamakshipalya",
+    "ward_no": 101.0,
+    "population": 25742.0,
+    "sc_st_share": 0.09031932250796364,
+    "area_km2": 0.91,
+    "covered_share": 1.0,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Shivanagara",
+    "ward_no": 107.0,
+    "population": 35979.0,
+    "sc_st_share": 0.03137941577031046,
+    "area_km2": 0.78,
+    "covered_share": 1.0,
+    "median_dist_m": 179
+   },
+   {
+    "ward": "Sriramamandir",
+    "ward_no": 108.0,
+    "population": 33613.0,
+    "sc_st_share": 0.03540296908934043,
+    "area_km2": 1.06,
+    "covered_share": 1.0,
+    "median_dist_m": 222
+   },
+   {
+    "ward": "Dayananda Nagar",
+    "ward_no": 97.0,
+    "population": 34595.0,
+    "sc_st_share": 0.3127908657320422,
+    "area_km2": 0.45,
+    "covered_share": 1.0,
+    "median_dist_m": 182
+   },
+   {
+    "ward": "Prakash Nagar",
+    "ward_no": 98.0,
+    "population": 35465.0,
+    "sc_st_share": 0.060172000563936276,
+    "area_km2": 0.56,
+    "covered_share": 0.983,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Rajaji Nagar",
+    "ward_no": 99.0,
+    "population": 33231.0,
+    "sc_st_share": 0.07270319882037857,
+    "area_km2": 0.86,
+    "covered_share": 1.0,
+    "median_dist_m": 187
+   },
+   {
+    "ward": "Kaveripura",
+    "ward_no": 103.0,
+    "population": 35256.0,
+    "sc_st_share": 0.04107102337190833,
+    "area_km2": 1.64,
+    "covered_share": 0.843,
+    "median_dist_m": 314
+   },
+   {
+    "ward": "Govindaraja Nagar",
+    "ward_no": 104.0,
+    "population": 25773.0,
+    "sc_st_share": 0.0990183525394793,
+    "area_km2": 0.77,
+    "covered_share": 1.0,
+    "median_dist_m": 223
+   },
+   {
+    "ward": "Agrahara Dasarahalli",
+    "ward_no": 105.0,
+    "population": 26857.0,
+    "sc_st_share": 0.13422943739062443,
+    "area_km2": 0.8,
+    "covered_share": 1.0,
+    "median_dist_m": 199
+   },
+   {
+    "ward": "Dr. Raj Kumar Ward",
+    "ward_no": 106.0,
+    "population": 24752.0,
+    "sc_st_share": 0.09882029734970911,
+    "area_km2": 0.99,
+    "covered_share": 1.0,
+    "median_dist_m": 185
+   },
+   {
+    "ward": "Marenahalli",
+    "ward_no": 125.0,
+    "population": 20068.0,
+    "sc_st_share": 0.0542654973091489,
+    "area_km2": 0.69,
+    "covered_share": 1.0,
+    "median_dist_m": 201
+   },
+   {
+    "ward": "Maruthi Mandir ward",
+    "ward_no": 126.0,
+    "population": 21784.0,
+    "sc_st_share": 0.062293426367976495,
+    "area_km2": 0.79,
+    "covered_share": 1.0,
+    "median_dist_m": 161
+   },
+   {
+    "ward": "Mudalapalya",
+    "ward_no": 127.0,
+    "population": 24487.0,
+    "sc_st_share": 0.05647894801323151,
+    "area_km2": 0.98,
+    "covered_share": 1.0,
+    "median_dist_m": 220
+   },
+   {
+    "ward": "Nagarabhavi",
+    "ward_no": 128.0,
+    "population": 20269.0,
+    "sc_st_share": 0.07232719917114806,
+    "area_km2": 1.6,
+    "covered_share": 0.87,
+    "median_dist_m": 251
+   },
+   {
+    "ward": "Nayandahalli",
+    "ward_no": 131.0,
+    "population": 22878.0,
+    "sc_st_share": 0.16950782411049917,
+    "area_km2": 2.07,
+    "covered_share": 0.64,
+    "median_dist_m": 378
+   },
+   {
+    "ward": "Kempapura Agrahara",
+    "ward_no": 122.0,
+    "population": 33736.0,
+    "sc_st_share": 0.053592601375385344,
+    "area_km2": 0.36,
+    "covered_share": 1.0,
+    "median_dist_m": 231
+   },
+   {
+    "ward": "Vijayanagar",
+    "ward_no": 123.0,
+    "population": 36077.0,
+    "sc_st_share": 0.043102253513318735,
+    "area_km2": 0.73,
+    "covered_share": 1.0,
+    "median_dist_m": 218
+   },
+   {
+    "ward": "Hosahalli",
+    "ward_no": 124.0,
+    "population": 32103.0,
+    "sc_st_share": 0.12509734292745225,
+    "area_km2": 0.89,
+    "covered_share": 0.993,
+    "median_dist_m": 280
+   },
+   {
+    "ward": "Attiguppe",
+    "ward_no": 132.0,
+    "population": 26806.0,
+    "sc_st_share": 0.05800940088039991,
+    "area_km2": 1.39,
+    "covered_share": 1.0,
+    "median_dist_m": 190
+   },
+   {
+    "ward": "Hampi Nagar",
+    "ward_no": 133.0,
+    "population": 30355.0,
+    "sc_st_share": 0.1290067534178883,
+    "area_km2": 1.11,
+    "covered_share": 0.983,
+    "median_dist_m": 183
+   },
+   {
+    "ward": "Bapuji Nagar",
+    "ward_no": 134.0,
+    "population": 36234.0,
+    "sc_st_share": 0.051774576364740296,
+    "area_km2": 0.68,
+    "covered_share": 0.667,
+    "median_dist_m": 429
+   },
+   {
+    "ward": "Gali Anjenaya Temple ward",
+    "ward_no": 157.0,
+    "population": 27264.0,
+    "sc_st_share": 0.08006895539906103,
+    "area_km2": 1.14,
+    "covered_share": 1.0,
+    "median_dist_m": 210
+   },
+   {
+    "ward": "Deepanjali Nagar",
+    "ward_no": 158.0,
+    "population": 30924.0,
+    "sc_st_share": 0.06929892640020696,
+    "area_km2": 2.09,
+    "covered_share": 1.0,
+    "median_dist_m": 220
+   },
+   {
+    "ward": "Padarayanapura",
+    "ward_no": 135.0,
+    "population": 35213.0,
+    "sc_st_share": 0.013858518160906483,
+    "area_km2": 0.31,
+    "covered_share": 0.93,
+    "median_dist_m": 396
+   },
+   {
+    "ward": "Jagajivanaramnagar",
+    "ward_no": 136.0,
+    "population": 33758.0,
+    "sc_st_share": 0.1680194324308312,
+    "area_km2": 0.63,
+    "covered_share": 1.0,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Rayapuram",
+    "ward_no": 137.0,
+    "population": 32949.0,
+    "sc_st_share": 0.3341527815715196,
+    "area_km2": 0.45,
+    "covered_share": 0.99,
+    "median_dist_m": 165
+   },
+   {
+    "ward": "Chalavadipalya",
+    "ward_no": 138.0,
+    "population": 25319.0,
+    "sc_st_share": 0.5023105177929618,
+    "area_km2": 0.4,
+    "covered_share": 1.0,
+    "median_dist_m": 217
+   },
+   {
+    "ward": "K R Market",
+    "ward_no": 139.0,
+    "population": 28514.0,
+    "sc_st_share": 0.3228238759907414,
+    "area_km2": 0.81,
+    "covered_share": 1.0,
+    "median_dist_m": 185
+   },
+   {
+    "ward": "Chamrajapet",
+    "ward_no": 140.0,
+    "population": 33398.0,
+    "sc_st_share": 0.04242769028085514,
+    "area_km2": 1.03,
+    "covered_share": 1.0,
+    "median_dist_m": 166
+   },
+   {
+    "ward": "Azad Nagar",
+    "ward_no": 141.0,
+    "population": 35741.0,
+    "sc_st_share": 0.08306986374192105,
+    "area_km2": 0.67,
+    "covered_share": 0.99,
+    "median_dist_m": 233
+   },
+   {
+    "ward": "Sudham Nagara",
+    "ward_no": 118.0,
+    "population": 32202.0,
+    "sc_st_share": 0.26852369418048566,
+    "area_km2": 1.01,
+    "covered_share": 0.95,
+    "median_dist_m": 262
+   },
+   {
+    "ward": "Dharmaraya Swamy Temple",
+    "ward_no": 119.0,
+    "population": 33199.0,
+    "sc_st_share": 0.0646103798307178,
+    "area_km2": 1.1,
+    "covered_share": 0.98,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "Sunkenahalli",
+    "ward_no": 142.0,
+    "population": 36158.0,
+    "sc_st_share": 0.061092980806460535,
+    "area_km2": 1.49,
+    "covered_share": 1.0,
+    "median_dist_m": 184
+   },
+   {
+    "ward": "Vishveshwara Puram",
+    "ward_no": 143.0,
+    "population": 36093.0,
+    "sc_st_share": 0.05352838500540271,
+    "area_km2": 2.47,
+    "covered_share": 1.0,
+    "median_dist_m": 178
+   },
+   {
+    "ward": "Siddapura",
+    "ward_no": 144.0,
+    "population": 32194.0,
+    "sc_st_share": 0.14549294899670745,
+    "area_km2": 0.66,
+    "covered_share": 0.923,
+    "median_dist_m": 242
+   },
+   {
+    "ward": "Hombegowda Nagara",
+    "ward_no": 145.0,
+    "population": 36455.0,
+    "sc_st_share": 0.11521053353449458,
+    "area_km2": 1.41,
+    "covered_share": 0.993,
+    "median_dist_m": 176
+   },
+   {
+    "ward": "Jayanagar",
+    "ward_no": 153.0,
+    "population": 35963.0,
+    "sc_st_share": 0.11019659094068904,
+    "area_km2": 2.5,
+    "covered_share": 0.923,
+    "median_dist_m": 226
+   },
+   {
+    "ward": "Hanumanth Nagar",
+    "ward_no": 155.0,
+    "population": 35065.0,
+    "sc_st_share": 0.032710680165407104,
+    "area_km2": 0.99,
+    "covered_share": 1.0,
+    "median_dist_m": 185
+   },
+   {
+    "ward": "Srinagar",
+    "ward_no": 156.0,
+    "population": 36045.0,
+    "sc_st_share": 0.01187404633097517,
+    "area_km2": 0.8,
+    "covered_share": 1.0,
+    "median_dist_m": 169
+   },
+   {
+    "ward": "Basavanagudi",
+    "ward_no": 154.0,
+    "population": 36015.0,
+    "sc_st_share": 0.03095932250451201,
+    "area_km2": 1.17,
+    "covered_share": 1.0,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Girinagar",
+    "ward_no": 162.0,
+    "population": 34912.0,
+    "sc_st_share": 0.017157424381301557,
+    "area_km2": 1.77,
+    "covered_share": 1.0,
+    "median_dist_m": 186
+   },
+   {
+    "ward": "Katriguppe",
+    "ward_no": 163.0,
+    "population": 35736.0,
+    "sc_st_share": 0.020735392881128273,
+    "area_km2": 1.11,
+    "covered_share": 1.0,
+    "median_dist_m": 208
+   },
+   {
+    "ward": "Vidyapeeta ward",
+    "ward_no": 164.0,
+    "population": 34535.0,
+    "sc_st_share": 0.04685102070363399,
+    "area_km2": 34535.0,
+    "covered_share": 1.0,
+    "median_dist_m": 198
+   },
+   {
+    "ward": "Hosakerehalli",
+    "ward_no": 161.0,
+    "population": 21185.0,
+    "sc_st_share": 0.06971914090158131,
+    "area_km2": 1.34,
+    "covered_share": 0.977,
+    "median_dist_m": 228
+   },
+   {
+    "ward": "Ganesh Mandir ward",
+    "ward_no": 165.0,
+    "population": 23101.0,
+    "sc_st_share": 0.03597246872429765,
+    "area_km2": 1.63,
+    "covered_share": 1.0,
+    "median_dist_m": 195
+   },
+   {
+    "ward": "Karisandra",
+    "ward_no": 166.0,
+    "population": 30206.0,
+    "sc_st_share": 0.09733165596239157,
+    "area_km2": 1.1,
+    "covered_share": 1.0,
+    "median_dist_m": 144
+   },
+   {
+    "ward": "Yediyur",
+    "ward_no": 167.0,
+    "population": 34591.0,
+    "sc_st_share": 0.03732184672313608,
+    "area_km2": 1.23,
+    "covered_share": 1.0,
+    "median_dist_m": 186
+   },
+   {
+    "ward": "Banashankari Temple ward",
+    "ward_no": 180.0,
+    "population": 34022.0,
+    "sc_st_share": 0.08941273293751102,
+    "area_km2": 0.68,
+    "covered_share": 1.0,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Kumaraswamy Layout",
+    "ward_no": 181.0,
+    "population": 35384.0,
+    "sc_st_share": 0.05239656341849423,
+    "area_km2": 1.87,
+    "covered_share": 1.0,
+    "median_dist_m": 164
+   },
+   {
+    "ward": "Padmanabha Nagar",
+    "ward_no": 182.0,
+    "population": 25454.0,
+    "sc_st_share": 0.04954034729315628,
+    "area_km2": 1.68,
+    "covered_share": 0.997,
+    "median_dist_m": 239
+   },
+   {
+    "ward": "Lakkasandra",
+    "ward_no": 146.0,
+    "population": 28303.0,
+    "sc_st_share": 0.1760944069533265,
+    "area_km2": 1.29,
+    "covered_share": 1.0,
+    "median_dist_m": 203
+   },
+   {
+    "ward": "Adugodi",
+    "ward_no": 147.0,
+    "population": 29945.0,
+    "sc_st_share": 0.19342127233260978,
+    "area_km2": 1.6,
+    "covered_share": 0.81,
+    "median_dist_m": 333
+   },
+   {
+    "ward": "Ejipura",
+    "ward_no": 148.0,
+    "population": 29105.0,
+    "sc_st_share": 0.18570692320907062,
+    "area_km2": 1.61,
+    "covered_share": 1.0,
+    "median_dist_m": 179
+   },
+   {
+    "ward": "Koramangala",
+    "ward_no": 151.0,
+    "population": 35359.0,
+    "sc_st_share": 0.09836251025198677,
+    "area_km2": 3.71,
+    "covered_share": 0.983,
+    "median_dist_m": 204
+   },
+   {
+    "ward": "Suddagunte Palya",
+    "ward_no": 152.0,
+    "population": 35910.0,
+    "sc_st_share": 0.09724310776942356,
+    "area_km2": 1.74,
+    "covered_share": 0.993,
+    "median_dist_m": 233
+   },
+   {
+    "ward": "Sarakki",
+    "ward_no": 178.0,
+    "population": 26707.0,
+    "sc_st_share": 0.058112105440521214,
+    "area_km2": 1.34,
+    "covered_share": 1.0,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Jakkasandra",
+    "ward_no": 173.0,
+    "population": 24088.0,
+    "sc_st_share": 0.1396961142477582,
+    "area_km2": 1.52,
+    "covered_share": 0.993,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "BTM Layout",
+    "ward_no": 176.0,
+    "population": 34436.0,
+    "sc_st_share": 0.05108026483912185,
+    "area_km2": 2.13,
+    "covered_share": 0.857,
+    "median_dist_m": 296
+   },
+   {
+    "ward": "Pattabhiram Nagar",
+    "ward_no": 168.0,
+    "population": 30989.0,
+    "sc_st_share": 0.05330923876214141,
+    "area_km2": 1.75,
+    "covered_share": 1.0,
+    "median_dist_m": 180
+   },
+   {
+    "ward": "Byrasandra",
+    "ward_no": 169.0,
+    "population": 30638.0,
+    "sc_st_share": 0.12533455186369868,
+    "area_km2": 0.87,
+    "covered_share": 1.0,
+    "median_dist_m": 250
+   },
+   {
+    "ward": "Shakambari Nagar",
+    "ward_no": 179.0,
+    "population": 23239.0,
+    "sc_st_share": 0.033090924738586,
+    "area_km2": 1.85,
+    "covered_share": 1.0,
+    "median_dist_m": 183
+   },
+   {
+    "ward": "Varthuru",
+    "ward_no": 149.0,
+    "population": 25067.0,
+    "sc_st_share": 0.22994375074799536,
+    "area_km2": 26.98,
+    "covered_share": 0.52,
+    "median_dist_m": 484
+   },
+   {
+    "ward": "Bellanduru",
+    "ward_no": 150.0,
+    "population": 20526.0,
+    "sc_st_share": 0.2893403488258794,
+    "area_km2": 26.37,
+    "covered_share": 0.517,
+    "median_dist_m": 492
+   },
+   {
+    "ward": "Garudachar Playa",
+    "ward_no": 82.0,
+    "population": 20920.0,
+    "sc_st_share": 0.19115678776290632,
+    "area_km2": 6.8,
+    "covered_share": 0.743,
+    "median_dist_m": 328
+   },
+   {
+    "ward": "Kadugodi",
+    "ward_no": 83.0,
+    "population": 22205.0,
+    "sc_st_share": 0.21297005179013737,
+    "area_km2": 11.88,
+    "covered_share": 0.493,
+    "median_dist_m": 510
+   },
+   {
+    "ward": "Hagadur",
+    "ward_no": 84.0,
+    "population": 25915.0,
+    "sc_st_share": 0.14952730079104765,
+    "area_km2": 12.68,
+    "covered_share": 0.497,
+    "median_dist_m": 505
+   },
+   {
+    "ward": "Dodda Nekkundi",
+    "ward_no": 85.0,
+    "population": 22016.0,
+    "sc_st_share": 0.21011991279069767,
+    "area_km2": 12.12,
+    "covered_share": 0.737,
+    "median_dist_m": 355
+   },
+   {
+    "ward": "HSR Layout",
+    "ward_no": 174.0,
+    "population": 24749.0,
+    "sc_st_share": 0.12226756636631783,
+    "area_km2": 6.98,
+    "covered_share": 0.91,
+    "median_dist_m": 206
+   },
+   {
+    "ward": "Bommanahalli",
+    "ward_no": 175.0,
+    "population": 24307.0,
+    "sc_st_share": 0.11951289751923315,
+    "area_km2": 1.85,
+    "covered_share": 0.857,
+    "median_dist_m": 330
+   },
+   {
+    "ward": "Jaraganahalli",
+    "ward_no": 186.0,
+    "population": 23299.0,
+    "sc_st_share": 0.046268080175114815,
+    "area_km2": 1.28,
+    "covered_share": 0.913,
+    "median_dist_m": 298
+   },
+   {
+    "ward": "Puttenahalli",
+    "ward_no": 187.0,
+    "population": 20544.0,
+    "sc_st_share": 0.07588590342679127,
+    "area_km2": 2.87,
+    "covered_share": 1.0,
+    "median_dist_m": 199
+   },
+   {
+    "ward": "Bilekhalli",
+    "ward_no": 188.0,
+    "population": 22510.0,
+    "sc_st_share": 0.18871612616614838,
+    "area_km2": 4.24,
+    "covered_share": 0.807,
+    "median_dist_m": 331
+   },
+   {
+    "ward": "Hongasandra",
+    "ward_no": 189.0,
+    "population": 23058.0,
+    "sc_st_share": 0.07854107034434903,
+    "area_km2": 2.16,
+    "covered_share": 0.893,
+    "median_dist_m": 298
+   },
+   {
+    "ward": "Mangammanapalya",
+    "ward_no": 190.0,
+    "population": 27391.0,
+    "sc_st_share": 0.07582782665839144,
+    "area_km2": 3.52,
+    "covered_share": 0.827,
+    "median_dist_m": 356
+   },
+   {
+    "ward": "Singasandra",
+    "ward_no": 191.0,
+    "population": 21410.0,
+    "sc_st_share": 0.1449322746380196,
+    "area_km2": 9.42,
+    "covered_share": 0.757,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Arakere",
+    "ward_no": 193.0,
+    "population": 25003.0,
+    "sc_st_share": 0.14274287085549733,
+    "area_km2": 6.45,
+    "covered_share": 0.903,
+    "median_dist_m": 285
+   },
+   {
+    "ward": "Uttarahalli",
+    "ward_no": 184.0,
+    "population": 21845.0,
+    "sc_st_share": 0.20183108262760358,
+    "area_km2": 8.99,
+    "covered_share": 0.957,
+    "median_dist_m": 251
+   },
+   {
+    "ward": "Yelchenahalli",
+    "ward_no": 185.0,
+    "population": 28000.0,
+    "sc_st_share": 0.08417857142857142,
+    "area_km2": 1.58,
+    "covered_share": 0.993,
+    "median_dist_m": 269
+   },
+   {
+    "ward": "Begur",
+    "ward_no": 192.0,
+    "population": 19287.0,
+    "sc_st_share": 0.1885207652823145,
+    "area_km2": 18.8,
+    "covered_share": 0.737,
+    "median_dist_m": 362
+   },
+   {
+    "ward": "Gottigere",
+    "ward_no": 194.0,
+    "population": 21526.0,
+    "sc_st_share": 0.20338195670352133,
+    "area_km2": 6.49,
+    "covered_share": 0.867,
+    "median_dist_m": 269
+   },
+   {
+    "ward": "Konankunte",
+    "ward_no": 195.0,
+    "population": 20181.0,
+    "sc_st_share": 0.05970962786779644,
+    "area_km2": 3.42,
+    "covered_share": 0.897,
+    "median_dist_m": 294
+   },
+   {
+    "ward": "Anjanapura",
+    "ward_no": 196.0,
+    "population": 21080.0,
+    "sc_st_share": 0.13742884250474383,
+    "area_km2": 11.92,
+    "covered_share": 0.817,
+    "median_dist_m": 313
+   },
+   {
+    "ward": "Kempegowda Ward",
+    "ward_no": 1.0,
+    "population": 21866.0,
+    "sc_st_share": 0.10710692399158511,
+    "area_km2": 10.47,
+    "covered_share": 0.473,
+    "median_dist_m": 526
+   },
+   {
+    "ward": "K R Puram",
+    "ward_no": 52.0,
+    "population": 26485.0,
+    "sc_st_share": 0.11228997545780631,
+    "area_km2": 5.12,
+    "covered_share": 0.777,
+    "median_dist_m": 308
+   },
+   {
+    "ward": "Jnana Bharathi ward",
+    "ward_no": 129.0,
+    "population": 25889.0,
+    "sc_st_share": 0.16922244968905714,
+    "area_km2": 12.19,
+    "covered_share": 0.863,
+    "median_dist_m": 257
+   },
+   {
+    "ward": "Jayanagar East",
+    "ward_no": 170.0,
+    "population": 30846.0,
+    "sc_st_share": 0.1770732023601115,
+    "area_km2": 1.01,
+    "covered_share": 1.0,
+    "median_dist_m": 164
+   },
+   {
+    "ward": "Gurappanapalya",
+    "ward_no": 171.0,
+    "population": 35828.0,
+    "sc_st_share": 0.02894384280451044,
+    "area_km2": 0.68,
+    "covered_share": 0.967,
+    "median_dist_m": 298
+   },
+   {
+    "ward": "Chikkalsandra",
+    "ward_no": 183.0,
+    "population": 24677.0,
+    "sc_st_share": 0.02690764679661223,
+    "area_km2": 1.09,
+    "covered_share": 1.0,
+    "median_dist_m": 214
+   },
+   {
+    "ward": "Vasanthpura",
+    "ward_no": 197.0,
+    "population": 24522.0,
+    "sc_st_share": 0.11858739091428105,
+    "area_km2": 5.34,
+    "covered_share": 0.997,
+    "median_dist_m": 211
+   },
+   {
+    "ward": "J P Nagar",
+    "ward_no": 177.0,
+    "population": 28508.0,
+    "sc_st_share": 0.10362003648098779,
+    "area_km2": 1.79,
+    "covered_share": 1.0,
+    "median_dist_m": 204
+   },
+   {
+    "ward": "Madivala",
+    "ward_no": 172.0,
+    "population": 35155.0,
+    "sc_st_share": 0.09139524960887498,
+    "area_km2": 1.16,
+    "covered_share": 1.0,
+    "median_dist_m": 187
+   },
+   {
+    "ward": "Ramamurthy Nagar",
+    "ward_no": 26.0,
+    "population": 21999.0,
+    "sc_st_share": 0.16982590117732624,
+    "area_km2": 7.87,
+    "covered_share": 0.827,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Horamavu",
+    "ward_no": 25.0,
+    "population": 28167.0,
+    "sc_st_share": 0.2251926012709909,
+    "area_km2": 17.32,
+    "covered_share": 0.78,
+    "median_dist_m": 337
+   },
+   {
+    "ward": "Marathahalli",
+    "ward_no": 86.0,
+    "population": 22489.0,
+    "sc_st_share": 0.19565120725688115,
+    "area_km2": 3.1,
+    "covered_share": 0.617,
+    "median_dist_m": 426
+   },
+   {
+    "ward": "Hemmigepura",
+    "ward_no": 198.0,
+    "population": 24311.0,
+    "sc_st_share": 0.1775328040804574,
+    "area_km2": 28.59,
+    "covered_share": 0.667,
+    "median_dist_m": 378
+   }
+  ]
+ },
+ "all_300m": {
+  "engine": "fallback-kdtree-polygon-sampling",
+  "radius_m": 300,
+  "n_stops": 4655,
+  "n_wards": 198,
+  "population_weighted_share": 0.65,
+  "wards": [
+   {
+    "ward": "Chowdeswari Ward",
+    "ward_no": 2.0,
+    "population": 19626.0,
+    "sc_st_share": 0.14857841638642616,
+    "area_km2": 7.06,
+    "covered_share": 0.307,
+    "median_dist_m": 449
+   },
+   {
+    "ward": "Atturu",
+    "ward_no": 3.0,
+    "population": 24020.0,
+    "sc_st_share": 0.14929225645295588,
+    "area_km2": 10.15,
+    "covered_share": 0.463,
+    "median_dist_m": 313
+   },
+   {
+    "ward": "Yelahanka Satellite Town",
+    "ward_no": 4.0,
+    "population": 25782.0,
+    "sc_st_share": 0.16631758591265225,
+    "area_km2": 4.9,
+    "covered_share": 0.53,
+    "median_dist_m": 288
+   },
+   {
+    "ward": "Vijnanapura",
+    "ward_no": 51.0,
+    "population": 35087.0,
+    "sc_st_share": 0.19044090403853278,
+    "area_km2": 2.05,
+    "covered_share": 0.377,
+    "median_dist_m": 378
+   },
+   {
+    "ward": "Basavanapura",
+    "ward_no": 53.0,
+    "population": 22012.0,
+    "sc_st_share": 0.2017081591858986,
+    "area_km2": 6.28,
+    "covered_share": 0.343,
+    "median_dist_m": 398
+   },
+   {
+    "ward": "Hudi",
+    "ward_no": 54.0,
+    "population": 20700.0,
+    "sc_st_share": 0.22516908212560385,
+    "area_km2": 15.3,
+    "covered_share": 0.317,
+    "median_dist_m": 441
+   },
+   {
+    "ward": "Devasandra",
+    "ward_no": 55.0,
+    "population": 22057.0,
+    "sc_st_share": 0.16330416647776216,
+    "area_km2": 3.52,
+    "covered_share": 0.503,
+    "median_dist_m": 297
+   },
+   {
+    "ward": "A Narayanapura",
+    "ward_no": 56.0,
+    "population": 29420.0,
+    "sc_st_share": 0.20207341944255608,
+    "area_km2": 2.15,
+    "covered_share": 0.403,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Vijnana Nagar",
+    "ward_no": 81.0,
+    "population": 24757.0,
+    "sc_st_share": 0.16136850183786403,
+    "area_km2": 5.73,
+    "covered_share": 0.417,
+    "median_dist_m": 363
+   },
+   {
+    "ward": "HAL Airport",
+    "ward_no": 87.0,
+    "population": 33066.0,
+    "sc_st_share": 0.17997338656021292,
+    "area_km2": 6.8,
+    "covered_share": 0.48,
+    "median_dist_m": 316
+   },
+   {
+    "ward": "Dodda Bommasandra",
+    "ward_no": 10.0,
+    "population": 21640.0,
+    "sc_st_share": 0.16053604436229205,
+    "area_km2": 4.2,
+    "covered_share": 0.687,
+    "median_dist_m": 230
+   },
+   {
+    "ward": "Kuvempu Nagar",
+    "ward_no": 11.0,
+    "population": 25295.0,
+    "sc_st_share": 0.23336627792053766,
+    "area_km2": 7.59,
+    "covered_share": 0.47,
+    "median_dist_m": 317
+   },
+   {
+    "ward": "Jakkuru",
+    "ward_no": 5.0,
+    "population": 20964.0,
+    "sc_st_share": 0.18112001526426255,
+    "area_km2": 23.96,
+    "covered_share": 0.267,
+    "median_dist_m": 447
+   },
+   {
+    "ward": "Thanisandra",
+    "ward_no": 6.0,
+    "population": 20402.0,
+    "sc_st_share": 0.19953926085677876,
+    "area_km2": 9.97,
+    "covered_share": 0.513,
+    "median_dist_m": 291
+   },
+   {
+    "ward": "Byatarayanapura",
+    "ward_no": 7.0,
+    "population": 31400.0,
+    "sc_st_share": 0.14229299363057324,
+    "area_km2": 9.6,
+    "covered_share": 0.593,
+    "median_dist_m": 264
+   },
+   {
+    "ward": "Kodigehalli",
+    "ward_no": 8.0,
+    "population": 21635.0,
+    "sc_st_share": 0.14310145597411603,
+    "area_km2": 3.81,
+    "covered_share": 0.39,
+    "median_dist_m": 370
+   },
+   {
+    "ward": "Vidyaranyapura",
+    "ward_no": 9.0,
+    "population": 23136.0,
+    "sc_st_share": 0.1074948132780083,
+    "area_km2": 9.79,
+    "covered_share": 0.333,
+    "median_dist_m": 416
+   },
+   {
+    "ward": "Ullalu",
+    "ward_no": 130.0,
+    "population": 20332.0,
+    "sc_st_share": 0.19466850285264609,
+    "area_km2": 8.92,
+    "covered_share": 0.643,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Kengeri",
+    "ward_no": 159.0,
+    "population": 24870.0,
+    "sc_st_share": 0.10695617209489344,
+    "area_km2": 4.77,
+    "covered_share": 0.687,
+    "median_dist_m": 234
+   },
+   {
+    "ward": "Dodda Bidarakallu",
+    "ward_no": 40.0,
+    "population": 19349.0,
+    "sc_st_share": 0.2228022120006202,
+    "area_km2": 12.7,
+    "covered_share": 0.523,
+    "median_dist_m": 290
+   },
+   {
+    "ward": "Herohalli",
+    "ward_no": 72.0,
+    "population": 19668.0,
+    "sc_st_share": 0.13092332723205208,
+    "area_km2": 7.7,
+    "covered_share": 0.68,
+    "median_dist_m": 230
+   },
+   {
+    "ward": "Jalahalli",
+    "ward_no": 16.0,
+    "population": 29037.0,
+    "sc_st_share": 0.2552949684884802,
+    "area_km2": 5.16,
+    "covered_share": 0.597,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Rajarajeshwari Nagar",
+    "ward_no": 160.0,
+    "population": 23282.0,
+    "sc_st_share": 0.12503221372734302,
+    "area_km2": 11.35,
+    "covered_share": 0.627,
+    "median_dist_m": 253
+   },
+   {
+    "ward": "J P Park",
+    "ward_no": 17.0,
+    "population": 35174.0,
+    "sc_st_share": 0.11599476886336499,
+    "area_km2": 2.05,
+    "covered_share": 0.677,
+    "median_dist_m": 250
+   },
+   {
+    "ward": "Yeshwanthpura",
+    "ward_no": 37.0,
+    "population": 35972.0,
+    "sc_st_share": 0.11439452907817191,
+    "area_km2": 0.78,
+    "covered_share": 0.627,
+    "median_dist_m": 257
+   },
+   {
+    "ward": "HMT Ward",
+    "ward_no": 38.0,
+    "population": 29764.0,
+    "sc_st_share": 0.15800967611880123,
+    "area_km2": 5.21,
+    "covered_share": 0.563,
+    "median_dist_m": 279
+   },
+   {
+    "ward": "Lakshmi Devi Nagar",
+    "ward_no": 42.0,
+    "population": 25578.0,
+    "sc_st_share": 0.20611462975994996,
+    "area_km2": 1.33,
+    "covered_share": 0.76,
+    "median_dist_m": 201
+   },
+   {
+    "ward": "Laggere",
+    "ward_no": 69.0,
+    "population": 25370.0,
+    "sc_st_share": 0.07319668900275916,
+    "area_km2": 1.58,
+    "covered_share": 0.633,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "Kottegepalya",
+    "ward_no": 73.0,
+    "population": 29100.0,
+    "sc_st_share": 0.09381443298969072,
+    "area_km2": 5.84,
+    "covered_share": 0.703,
+    "median_dist_m": 222
+   },
+   {
+    "ward": "Shettihalli",
+    "ward_no": 12.0,
+    "population": 28309.0,
+    "sc_st_share": 0.2451517185347416,
+    "area_km2": 8.97,
+    "covered_share": 0.5,
+    "median_dist_m": 301
+   },
+   {
+    "ward": "Mallasandra",
+    "ward_no": 13.0,
+    "population": 26253.0,
+    "sc_st_share": 0.11572010817811297,
+    "area_km2": 1.31,
+    "covered_share": 0.463,
+    "median_dist_m": 311
+   },
+   {
+    "ward": "Bagalakunte",
+    "ward_no": 14.0,
+    "population": 28306.0,
+    "sc_st_share": 0.08012435526036883,
+    "area_km2": 4.43,
+    "covered_share": 0.553,
+    "median_dist_m": 265
+   },
+   {
+    "ward": "T Dasarahalli",
+    "ward_no": 15.0,
+    "population": 26050.0,
+    "sc_st_share": 0.05953934740882917,
+    "area_km2": 0.88,
+    "covered_share": 0.487,
+    "median_dist_m": 305
+   },
+   {
+    "ward": "Chokkasandra",
+    "ward_no": 39.0,
+    "population": 30117.0,
+    "sc_st_share": 0.09808413852641365,
+    "area_km2": 4.0,
+    "covered_share": 0.547,
+    "median_dist_m": 278
+   },
+   {
+    "ward": "Peenya Industrial Area",
+    "ward_no": 41.0,
+    "population": 27467.0,
+    "sc_st_share": 0.11613936724068882,
+    "area_km2": 5.59,
+    "covered_share": 0.557,
+    "median_dist_m": 271
+   },
+   {
+    "ward": "Rajagopal Nagar",
+    "ward_no": 70.0,
+    "population": 28604.0,
+    "sc_st_share": 0.10383163193958887,
+    "area_km2": 2.18,
+    "covered_share": 0.313,
+    "median_dist_m": 412
+   },
+   {
+    "ward": "Hegganahalli",
+    "ward_no": 71.0,
+    "population": 30889.0,
+    "sc_st_share": 0.07789180614458222,
+    "area_km2": 1.96,
+    "covered_share": 0.587,
+    "median_dist_m": 258
+   },
+   {
+    "ward": "Vrisabhavathi Nagar",
+    "ward_no": 102.0,
+    "population": 34339.0,
+    "sc_st_share": 0.044264538862517834,
+    "area_km2": 0.99,
+    "covered_share": 0.513,
+    "median_dist_m": 291
+   },
+   {
+    "ward": "Nandini Layout",
+    "ward_no": 43.0,
+    "population": 34318.0,
+    "sc_st_share": 0.1447928200944111,
+    "area_km2": 1.41,
+    "covered_share": 0.943,
+    "median_dist_m": 166
+   },
+   {
+    "ward": "Marappana Palya",
+    "ward_no": 44.0,
+    "population": 34002.0,
+    "sc_st_share": 0.16404917357802482,
+    "area_km2": 2.05,
+    "covered_share": 0.633,
+    "median_dist_m": 250
+   },
+   {
+    "ward": "Nagapura",
+    "ward_no": 67.0,
+    "population": 35553.0,
+    "sc_st_share": 0.07988074142829016,
+    "area_km2": 1.79,
+    "covered_share": 0.92,
+    "median_dist_m": 175
+   },
+   {
+    "ward": "Mahalakshimpuram",
+    "ward_no": 68.0,
+    "population": 35976.0,
+    "sc_st_share": 0.043612408272181456,
+    "area_km2": 0.95,
+    "covered_share": 0.923,
+    "median_dist_m": 172
+   },
+   {
+    "ward": "Shakthi Ganapathi Nagar",
+    "ward_no": 74.0,
+    "population": 34530.0,
+    "sc_st_share": 0.172632493483927,
+    "area_km2": 0.7,
+    "covered_share": 0.957,
+    "median_dist_m": 148
+   },
+   {
+    "ward": "Shankar Matt",
+    "ward_no": 75.0,
+    "population": 35679.0,
+    "sc_st_share": 0.04450797387819165,
+    "area_km2": 1.08,
+    "covered_share": 0.843,
+    "median_dist_m": 218
+   },
+   {
+    "ward": "Aramane Nagara",
+    "ward_no": 35.0,
+    "population": 30397.0,
+    "sc_st_share": 0.08866006513800705,
+    "area_km2": 7.47,
+    "covered_share": 0.54,
+    "median_dist_m": 292
+   },
+   {
+    "ward": "Mattikere",
+    "ward_no": 36.0,
+    "population": 35882.0,
+    "sc_st_share": 0.14739981048993925,
+    "area_km2": 0.91,
+    "covered_share": 0.36,
+    "median_dist_m": 408
+   },
+   {
+    "ward": "Malleswaram",
+    "ward_no": 45.0,
+    "population": 36321.0,
+    "sc_st_share": 0.10627460697668016,
+    "area_km2": 1.81,
+    "covered_share": 0.883,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Rajamahal Guttahalli",
+    "ward_no": 64.0,
+    "population": 33964.0,
+    "sc_st_share": 0.12283594394064304,
+    "area_km2": 0.73,
+    "covered_share": 0.827,
+    "median_dist_m": 198
+   },
+   {
+    "ward": "Kadu Malleshwar Ward",
+    "ward_no": 65.0,
+    "population": 34053.0,
+    "sc_st_share": 0.02202449123425249,
+    "area_km2": 1.36,
+    "covered_share": 0.887,
+    "median_dist_m": 159
+   },
+   {
+    "ward": "Subramanya Nagar",
+    "ward_no": 66.0,
+    "population": 34883.0,
+    "sc_st_share": 0.03824212367055586,
+    "area_km2": 0.94,
+    "covered_share": 0.923,
+    "median_dist_m": 181
+   },
+   {
+    "ward": "Gayithri Nagar",
+    "ward_no": 76.0,
+    "population": 35389.0,
+    "sc_st_share": 0.03407838593913363,
+    "area_km2": 0.64,
+    "covered_share": 0.953,
+    "median_dist_m": 173
+   },
+   {
+    "ward": "Radhakrishna Temple Ward",
+    "ward_no": 18.0,
+    "population": 26211.0,
+    "sc_st_share": 0.14085689214451946,
+    "area_km2": 1.95,
+    "covered_share": 0.593,
+    "median_dist_m": 261
+   },
+   {
+    "ward": "Sanjaya Nagar",
+    "ward_no": 19.0,
+    "population": 24178.0,
+    "sc_st_share": 0.04487550665894615,
+    "area_km2": 1.54,
+    "covered_share": 0.703,
+    "median_dist_m": 214
+   },
+   {
+    "ward": "Ganga Nagar",
+    "ward_no": 20.0,
+    "population": 26256.0,
+    "sc_st_share": 0.11913467397928093,
+    "area_km2": 2.26,
+    "covered_share": 0.587,
+    "median_dist_m": 277
+   },
+   {
+    "ward": "Hebbala",
+    "ward_no": 21.0,
+    "population": 24161.0,
+    "sc_st_share": 0.15342907992218865,
+    "area_km2": 1.23,
+    "covered_share": 0.37,
+    "median_dist_m": 378
+   },
+   {
+    "ward": "Vishwanath Nagenahalli",
+    "ward_no": 22.0,
+    "population": 25697.0,
+    "sc_st_share": 0.10989609682064054,
+    "area_km2": 1.47,
+    "covered_share": 0.543,
+    "median_dist_m": 264
+   },
+   {
+    "ward": "Manorayanapalya",
+    "ward_no": 33.0,
+    "population": 34777.0,
+    "sc_st_share": 0.02895591914196164,
+    "area_km2": 0.81,
+    "covered_share": 0.62,
+    "median_dist_m": 264
+   },
+   {
+    "ward": "Gangenahalli",
+    "ward_no": 34.0,
+    "population": 24954.0,
+    "sc_st_share": 0.10250861585316984,
+    "area_km2": 1.09,
+    "covered_share": 0.627,
+    "median_dist_m": 242
+   },
+   {
+    "ward": "Jayachamarajendra Nagar",
+    "ward_no": 46.0,
+    "population": 30743.0,
+    "sc_st_share": 0.08902839670819374,
+    "area_km2": 0.89,
+    "covered_share": 0.85,
+    "median_dist_m": 187
+   },
+   {
+    "ward": "Kushal Nagar",
+    "ward_no": 31.0,
+    "population": 34046.0,
+    "sc_st_share": 0.1555542501321741,
+    "area_km2": 0.65,
+    "covered_share": 0.567,
+    "median_dist_m": 278
+   },
+   {
+    "ward": "Kaval Bairasandra",
+    "ward_no": 32.0,
+    "population": 26550.0,
+    "sc_st_share": 0.14489642184557439,
+    "area_km2": 1.59,
+    "covered_share": 0.887,
+    "median_dist_m": 162
+   },
+   {
+    "ward": "Devara Jeevanahalli",
+    "ward_no": 47.0,
+    "population": 33483.0,
+    "sc_st_share": 0.21467610429173012,
+    "area_km2": 1.37,
+    "covered_share": 0.613,
+    "median_dist_m": 261
+   },
+   {
+    "ward": "Muneshwara Nagar",
+    "ward_no": 48.0,
+    "population": 30508.0,
+    "sc_st_share": 0.21758227350203224,
+    "area_km2": 0.48,
+    "covered_share": 0.27,
+    "median_dist_m": 413
+   },
+   {
+    "ward": "Sagayarapuram",
+    "ward_no": 60.0,
+    "population": 34874.0,
+    "sc_st_share": 0.30326317600504676,
+    "area_km2": 0.77,
+    "covered_share": 0.847,
+    "median_dist_m": 195
+   },
+   {
+    "ward": "S K Garden",
+    "ward_no": 61.0,
+    "population": 33939.0,
+    "sc_st_share": 0.21550428710333244,
+    "area_km2": 1.31,
+    "covered_share": 0.39,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Pulikeshinagar",
+    "ward_no": 78.0,
+    "population": 28149.0,
+    "sc_st_share": 0.09062488898362286,
+    "area_km2": 1.72,
+    "covered_share": 0.97,
+    "median_dist_m": 177
+   },
+   {
+    "ward": "Nagavara",
+    "ward_no": 23.0,
+    "population": 35264.0,
+    "sc_st_share": 0.12726860254083486,
+    "area_km2": 2.06,
+    "covered_share": 0.573,
+    "median_dist_m": 281
+   },
+   {
+    "ward": "HBR Layout",
+    "ward_no": 24.0,
+    "population": 32156.0,
+    "sc_st_share": 0.14840154248040802,
+    "area_km2": 4.64,
+    "covered_share": 0.637,
+    "median_dist_m": 253
+   },
+   {
+    "ward": "Banasavadi",
+    "ward_no": 27.0,
+    "population": 31998.0,
+    "sc_st_share": 0.11506969185574098,
+    "area_km2": 3.46,
+    "covered_share": 0.9,
+    "median_dist_m": 186
+   },
+   {
+    "ward": "Kammanahalli",
+    "ward_no": 28.0,
+    "population": 34819.0,
+    "sc_st_share": 0.12188747522904161,
+    "area_km2": 1.03,
+    "covered_share": 0.807,
+    "median_dist_m": 213
+   },
+   {
+    "ward": "Kacharkanahalli",
+    "ward_no": 29.0,
+    "population": 29018.0,
+    "sc_st_share": 0.10042042869942794,
+    "area_km2": 1.72,
+    "covered_share": 0.73,
+    "median_dist_m": 224
+   },
+   {
+    "ward": "Kadugondanahalli",
+    "ward_no": 30.0,
+    "population": 34842.0,
+    "sc_st_share": 0.1135411285230469,
+    "area_km2": 0.71,
+    "covered_share": 0.637,
+    "median_dist_m": 243
+   },
+   {
+    "ward": "Lingarajapura",
+    "ward_no": 49.0,
+    "population": 32375.0,
+    "sc_st_share": 0.16376833976833977,
+    "area_km2": 0.89,
+    "covered_share": 0.257,
+    "median_dist_m": 397
+   },
+   {
+    "ward": "Maruthi Seva Nagar",
+    "ward_no": 59.0,
+    "population": 35811.0,
+    "sc_st_share": 0.23853006059590628,
+    "area_km2": 2.37,
+    "covered_share": 0.597,
+    "median_dist_m": 263
+   },
+   {
+    "ward": "Konena Agrahara",
+    "ward_no": 113.0,
+    "population": 29344.0,
+    "sc_st_share": 0.14459514721919303,
+    "area_km2": 2.12,
+    "covered_share": 0.437,
+    "median_dist_m": 336
+   },
+   {
+    "ward": "Benniganahalli",
+    "ward_no": 50.0,
+    "population": 31985.0,
+    "sc_st_share": 0.25927778646240424,
+    "area_km2": 4.92,
+    "covered_share": 0.513,
+    "median_dist_m": 287
+   },
+   {
+    "ward": "C V Raman Nagar",
+    "ward_no": 57.0,
+    "population": 29760.0,
+    "sc_st_share": 0.11256720430107527,
+    "area_km2": 3.58,
+    "covered_share": 0.547,
+    "median_dist_m": 285
+   },
+   {
+    "ward": "New Tippasandara",
+    "ward_no": 58.0,
+    "population": 34577.0,
+    "sc_st_share": 0.08288746854845706,
+    "area_km2": 3.34,
+    "covered_share": 0.687,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Sarvagna Nagar",
+    "ward_no": 79.0,
+    "population": 34943.0,
+    "sc_st_share": 0.35721031393984487,
+    "area_km2": 3.66,
+    "covered_share": 0.537,
+    "median_dist_m": 285
+   },
+   {
+    "ward": "Hoysala Nagar",
+    "ward_no": 80.0,
+    "population": 35890.0,
+    "sc_st_share": 0.3063527444970744,
+    "area_km2": 2.05,
+    "covered_share": 0.75,
+    "median_dist_m": 220
+   },
+   {
+    "ward": "Jeevanbhima Nagar",
+    "ward_no": 88.0,
+    "population": 36152.0,
+    "sc_st_share": 0.23226930736888693,
+    "area_km2": 1.89,
+    "covered_share": 0.57,
+    "median_dist_m": 261
+   },
+   {
+    "ward": "Sampangiram Nagar",
+    "ward_no": 110.0,
+    "population": 33120.0,
+    "sc_st_share": 0.05670289855072464,
+    "area_km2": 4.45,
+    "covered_share": 0.887,
+    "median_dist_m": 176
+   },
+   {
+    "ward": "Ramaswamy Palya",
+    "ward_no": 62.0,
+    "population": 32400.0,
+    "sc_st_share": 0.22104938271604938,
+    "area_km2": 0.83,
+    "covered_share": 0.613,
+    "median_dist_m": 262
+   },
+   {
+    "ward": "Jayamahal",
+    "ward_no": 63.0,
+    "population": 24065.0,
+    "sc_st_share": 0.15254519011011844,
+    "area_km2": 1.44,
+    "covered_share": 0.767,
+    "median_dist_m": 225
+   },
+   {
+    "ward": "Halsoor",
+    "ward_no": 90.0,
+    "population": 35891.0,
+    "sc_st_share": 0.20450809395112982,
+    "area_km2": 1.68,
+    "covered_share": 0.7,
+    "median_dist_m": 224
+   },
+   {
+    "ward": "Bharathi Nagar",
+    "ward_no": 91.0,
+    "population": 32632.0,
+    "sc_st_share": 0.05509928904143172,
+    "area_km2": 0.78,
+    "covered_share": 0.787,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Shivaji Nagar",
+    "ward_no": 92.0,
+    "population": 35740.0,
+    "sc_st_share": 0.0514829322887521,
+    "area_km2": 0.43,
+    "covered_share": 0.347,
+    "median_dist_m": 338
+   },
+   {
+    "ward": "Vasanth Nagar",
+    "ward_no": 93.0,
+    "population": 25632.0,
+    "sc_st_share": 0.10225499375780275,
+    "area_km2": 3.12,
+    "covered_share": 0.597,
+    "median_dist_m": 249
+   },
+   {
+    "ward": "Shantala Nagar",
+    "ward_no": 111.0,
+    "population": 30225.0,
+    "sc_st_share": 0.13687344913151364,
+    "area_km2": 3.99,
+    "covered_share": 0.893,
+    "median_dist_m": 170
+   },
+   {
+    "ward": "Domlur",
+    "ward_no": 112.0,
+    "population": 34703.0,
+    "sc_st_share": 0.1623202604962107,
+    "area_km2": 1.75,
+    "covered_share": 0.6,
+    "median_dist_m": 268
+   },
+   {
+    "ward": "Agaram",
+    "ward_no": 114.0,
+    "population": 35632.0,
+    "sc_st_share": 0.35364279299506063,
+    "area_km2": 11.26,
+    "covered_share": 0.213,
+    "median_dist_m": 490
+   },
+   {
+    "ward": "Vannarpet",
+    "ward_no": 115.0,
+    "population": 35532.0,
+    "sc_st_share": 0.29739389845772823,
+    "area_km2": 0.74,
+    "covered_share": 0.93,
+    "median_dist_m": 146
+   },
+   {
+    "ward": "Nilasandra",
+    "ward_no": 116.0,
+    "population": 36279.0,
+    "sc_st_share": 0.17235866479230408,
+    "area_km2": 0.54,
+    "covered_share": 0.527,
+    "median_dist_m": 282
+   },
+   {
+    "ward": "Shanthi Nagar",
+    "ward_no": 117.0,
+    "population": 36426.0,
+    "sc_st_share": 0.1307582496019327,
+    "area_km2": 2.7,
+    "covered_share": 0.553,
+    "median_dist_m": 272
+   },
+   {
+    "ward": "Jogupalya",
+    "ward_no": 89.0,
+    "population": 34611.0,
+    "sc_st_share": 0.12224437317615787,
+    "area_km2": 0.91,
+    "covered_share": 0.377,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Chickpete",
+    "ward_no": 109.0,
+    "population": 33698.0,
+    "sc_st_share": 0.008991631550833877,
+    "area_km2": 0.71,
+    "covered_share": 0.19,
+    "median_dist_m": 448
+   },
+   {
+    "ward": "Cottonpete",
+    "ward_no": 120.0,
+    "population": 36582.0,
+    "sc_st_share": 0.09348860095128751,
+    "area_km2": 0.76,
+    "covered_share": 0.703,
+    "median_dist_m": 246
+   },
+   {
+    "ward": "Binnipete",
+    "ward_no": 121.0,
+    "population": 33946.0,
+    "sc_st_share": 0.5064219642962352,
+    "area_km2": 0.77,
+    "covered_share": 0.86,
+    "median_dist_m": 204
+   },
+   {
+    "ward": "Dattatreya Temple",
+    "ward_no": 77.0,
+    "population": 34236.0,
+    "sc_st_share": 0.10535693422128753,
+    "area_km2": 0.71,
+    "covered_share": 0.867,
+    "median_dist_m": 198
+   },
+   {
+    "ward": "Gandhinagar",
+    "ward_no": 94.0,
+    "population": 35310.0,
+    "sc_st_share": 0.17898612291135654,
+    "area_km2": 1.93,
+    "covered_share": 0.623,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Subhash Nagar",
+    "ward_no": 95.0,
+    "population": 35427.0,
+    "sc_st_share": 0.3336156039179157,
+    "area_km2": 1.32,
+    "covered_share": 0.863,
+    "median_dist_m": 191
+   },
+   {
+    "ward": "Okalipuram",
+    "ward_no": 96.0,
+    "population": 35875.0,
+    "sc_st_share": 0.18505923344947736,
+    "area_km2": 0.83,
+    "covered_share": 0.683,
+    "median_dist_m": 224
+   },
+   {
+    "ward": "Basaveshwara Nagar",
+    "ward_no": 100.0,
+    "population": 27002.0,
+    "sc_st_share": 0.05444041182134657,
+    "area_km2": 0.84,
+    "covered_share": 0.82,
+    "median_dist_m": 201
+   },
+   {
+    "ward": "Kamakshipalya",
+    "ward_no": 101.0,
+    "population": 25742.0,
+    "sc_st_share": 0.09031932250796364,
+    "area_km2": 0.91,
+    "covered_share": 0.737,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Shivanagara",
+    "ward_no": 107.0,
+    "population": 35979.0,
+    "sc_st_share": 0.03137941577031046,
+    "area_km2": 0.78,
+    "covered_share": 0.923,
+    "median_dist_m": 179
+   },
+   {
+    "ward": "Sriramamandir",
+    "ward_no": 108.0,
+    "population": 33613.0,
+    "sc_st_share": 0.03540296908934043,
+    "area_km2": 1.06,
+    "covered_share": 0.78,
+    "median_dist_m": 222
+   },
+   {
+    "ward": "Dayananda Nagar",
+    "ward_no": 97.0,
+    "population": 34595.0,
+    "sc_st_share": 0.3127908657320422,
+    "area_km2": 0.45,
+    "covered_share": 0.837,
+    "median_dist_m": 182
+   },
+   {
+    "ward": "Prakash Nagar",
+    "ward_no": 98.0,
+    "population": 35465.0,
+    "sc_st_share": 0.060172000563936276,
+    "area_km2": 0.56,
+    "covered_share": 0.63,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Rajaji Nagar",
+    "ward_no": 99.0,
+    "population": 33231.0,
+    "sc_st_share": 0.07270319882037857,
+    "area_km2": 0.86,
+    "covered_share": 0.88,
+    "median_dist_m": 187
+   },
+   {
+    "ward": "Kaveripura",
+    "ward_no": 103.0,
+    "population": 35256.0,
+    "sc_st_share": 0.04107102337190833,
+    "area_km2": 1.64,
+    "covered_share": 0.47,
+    "median_dist_m": 314
+   },
+   {
+    "ward": "Govindaraja Nagar",
+    "ward_no": 104.0,
+    "population": 25773.0,
+    "sc_st_share": 0.0990183525394793,
+    "area_km2": 0.77,
+    "covered_share": 0.717,
+    "median_dist_m": 223
+   },
+   {
+    "ward": "Agrahara Dasarahalli",
+    "ward_no": 105.0,
+    "population": 26857.0,
+    "sc_st_share": 0.13422943739062443,
+    "area_km2": 0.8,
+    "covered_share": 0.82,
+    "median_dist_m": 199
+   },
+   {
+    "ward": "Dr. Raj Kumar Ward",
+    "ward_no": 106.0,
+    "population": 24752.0,
+    "sc_st_share": 0.09882029734970911,
+    "area_km2": 0.99,
+    "covered_share": 0.86,
+    "median_dist_m": 185
+   },
+   {
+    "ward": "Marenahalli",
+    "ward_no": 125.0,
+    "population": 20068.0,
+    "sc_st_share": 0.0542654973091489,
+    "area_km2": 0.69,
+    "covered_share": 0.75,
+    "median_dist_m": 201
+   },
+   {
+    "ward": "Maruthi Mandir ward",
+    "ward_no": 126.0,
+    "population": 21784.0,
+    "sc_st_share": 0.062293426367976495,
+    "area_km2": 0.79,
+    "covered_share": 0.867,
+    "median_dist_m": 161
+   },
+   {
+    "ward": "Mudalapalya",
+    "ward_no": 127.0,
+    "population": 24487.0,
+    "sc_st_share": 0.05647894801323151,
+    "area_km2": 0.98,
+    "covered_share": 0.803,
+    "median_dist_m": 220
+   },
+   {
+    "ward": "Nagarabhavi",
+    "ward_no": 128.0,
+    "population": 20269.0,
+    "sc_st_share": 0.07232719917114806,
+    "area_km2": 1.6,
+    "covered_share": 0.637,
+    "median_dist_m": 251
+   },
+   {
+    "ward": "Nayandahalli",
+    "ward_no": 131.0,
+    "population": 22878.0,
+    "sc_st_share": 0.16950782411049917,
+    "area_km2": 2.07,
+    "covered_share": 0.34,
+    "median_dist_m": 378
+   },
+   {
+    "ward": "Kempapura Agrahara",
+    "ward_no": 122.0,
+    "population": 33736.0,
+    "sc_st_share": 0.053592601375385344,
+    "area_km2": 0.36,
+    "covered_share": 0.753,
+    "median_dist_m": 231
+   },
+   {
+    "ward": "Vijayanagar",
+    "ward_no": 123.0,
+    "population": 36077.0,
+    "sc_st_share": 0.043102253513318735,
+    "area_km2": 0.73,
+    "covered_share": 0.74,
+    "median_dist_m": 218
+   },
+   {
+    "ward": "Hosahalli",
+    "ward_no": 124.0,
+    "population": 32103.0,
+    "sc_st_share": 0.12509734292745225,
+    "area_km2": 0.89,
+    "covered_share": 0.567,
+    "median_dist_m": 280
+   },
+   {
+    "ward": "Attiguppe",
+    "ward_no": 132.0,
+    "population": 26806.0,
+    "sc_st_share": 0.05800940088039991,
+    "area_km2": 1.39,
+    "covered_share": 0.857,
+    "median_dist_m": 190
+   },
+   {
+    "ward": "Hampi Nagar",
+    "ward_no": 133.0,
+    "population": 30355.0,
+    "sc_st_share": 0.1290067534178883,
+    "area_km2": 1.11,
+    "covered_share": 0.813,
+    "median_dist_m": 183
+   },
+   {
+    "ward": "Bapuji Nagar",
+    "ward_no": 134.0,
+    "population": 36234.0,
+    "sc_st_share": 0.051774576364740296,
+    "area_km2": 0.68,
+    "covered_share": 0.307,
+    "median_dist_m": 429
+   },
+   {
+    "ward": "Gali Anjenaya Temple ward",
+    "ward_no": 157.0,
+    "population": 27264.0,
+    "sc_st_share": 0.08006895539906103,
+    "area_km2": 1.14,
+    "covered_share": 0.837,
+    "median_dist_m": 210
+   },
+   {
+    "ward": "Deepanjali Nagar",
+    "ward_no": 158.0,
+    "population": 30924.0,
+    "sc_st_share": 0.06929892640020696,
+    "area_km2": 2.09,
+    "covered_share": 0.77,
+    "median_dist_m": 220
+   },
+   {
+    "ward": "Padarayanapura",
+    "ward_no": 135.0,
+    "population": 35213.0,
+    "sc_st_share": 0.013858518160906483,
+    "area_km2": 0.31,
+    "covered_share": 0.243,
+    "median_dist_m": 396
+   },
+   {
+    "ward": "Jagajivanaramnagar",
+    "ward_no": 136.0,
+    "population": 33758.0,
+    "sc_st_share": 0.1680194324308312,
+    "area_km2": 0.63,
+    "covered_share": 0.873,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Rayapuram",
+    "ward_no": 137.0,
+    "population": 32949.0,
+    "sc_st_share": 0.3341527815715196,
+    "area_km2": 0.45,
+    "covered_share": 0.91,
+    "median_dist_m": 165
+   },
+   {
+    "ward": "Chalavadipalya",
+    "ward_no": 138.0,
+    "population": 25319.0,
+    "sc_st_share": 0.5023105177929618,
+    "area_km2": 0.4,
+    "covered_share": 0.81,
+    "median_dist_m": 217
+   },
+   {
+    "ward": "K R Market",
+    "ward_no": 139.0,
+    "population": 28514.0,
+    "sc_st_share": 0.3228238759907414,
+    "area_km2": 0.81,
+    "covered_share": 0.853,
+    "median_dist_m": 185
+   },
+   {
+    "ward": "Chamrajapet",
+    "ward_no": 140.0,
+    "population": 33398.0,
+    "sc_st_share": 0.04242769028085514,
+    "area_km2": 1.03,
+    "covered_share": 0.943,
+    "median_dist_m": 166
+   },
+   {
+    "ward": "Azad Nagar",
+    "ward_no": 141.0,
+    "population": 35741.0,
+    "sc_st_share": 0.08306986374192105,
+    "area_km2": 0.67,
+    "covered_share": 0.713,
+    "median_dist_m": 233
+   },
+   {
+    "ward": "Sudham Nagara",
+    "ward_no": 118.0,
+    "population": 32202.0,
+    "sc_st_share": 0.26852369418048566,
+    "area_km2": 1.01,
+    "covered_share": 0.633,
+    "median_dist_m": 262
+   },
+   {
+    "ward": "Dharmaraya Swamy Temple",
+    "ward_no": 119.0,
+    "population": 33199.0,
+    "sc_st_share": 0.0646103798307178,
+    "area_km2": 1.1,
+    "covered_share": 0.61,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "Sunkenahalli",
+    "ward_no": 142.0,
+    "population": 36158.0,
+    "sc_st_share": 0.061092980806460535,
+    "area_km2": 1.49,
+    "covered_share": 0.84,
+    "median_dist_m": 184
+   },
+   {
+    "ward": "Vishveshwara Puram",
+    "ward_no": 143.0,
+    "population": 36093.0,
+    "sc_st_share": 0.05352838500540271,
+    "area_km2": 2.47,
+    "covered_share": 0.86,
+    "median_dist_m": 178
+   },
+   {
+    "ward": "Siddapura",
+    "ward_no": 144.0,
+    "population": 32194.0,
+    "sc_st_share": 0.14549294899670745,
+    "area_km2": 0.66,
+    "covered_share": 0.627,
+    "median_dist_m": 242
+   },
+   {
+    "ward": "Hombegowda Nagara",
+    "ward_no": 145.0,
+    "population": 36455.0,
+    "sc_st_share": 0.11521053353449458,
+    "area_km2": 1.41,
+    "covered_share": 0.807,
+    "median_dist_m": 176
+   },
+   {
+    "ward": "Jayanagar",
+    "ward_no": 153.0,
+    "population": 35963.0,
+    "sc_st_share": 0.11019659094068904,
+    "area_km2": 2.5,
+    "covered_share": 0.643,
+    "median_dist_m": 226
+   },
+   {
+    "ward": "Hanumanth Nagar",
+    "ward_no": 155.0,
+    "population": 35065.0,
+    "sc_st_share": 0.032710680165407104,
+    "area_km2": 0.99,
+    "covered_share": 0.867,
+    "median_dist_m": 185
+   },
+   {
+    "ward": "Srinagar",
+    "ward_no": 156.0,
+    "population": 36045.0,
+    "sc_st_share": 0.01187404633097517,
+    "area_km2": 0.8,
+    "covered_share": 0.893,
+    "median_dist_m": 169
+   },
+   {
+    "ward": "Basavanagudi",
+    "ward_no": 154.0,
+    "population": 36015.0,
+    "sc_st_share": 0.03095932250451201,
+    "area_km2": 1.17,
+    "covered_share": 0.777,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Girinagar",
+    "ward_no": 162.0,
+    "population": 34912.0,
+    "sc_st_share": 0.017157424381301557,
+    "area_km2": 1.77,
+    "covered_share": 0.87,
+    "median_dist_m": 186
+   },
+   {
+    "ward": "Katriguppe",
+    "ward_no": 163.0,
+    "population": 35736.0,
+    "sc_st_share": 0.020735392881128273,
+    "area_km2": 1.11,
+    "covered_share": 0.747,
+    "median_dist_m": 208
+   },
+   {
+    "ward": "Vidyapeeta ward",
+    "ward_no": 164.0,
+    "population": 34535.0,
+    "sc_st_share": 0.04685102070363399,
+    "area_km2": 34535.0,
+    "covered_share": 0.797,
+    "median_dist_m": 198
+   },
+   {
+    "ward": "Hosakerehalli",
+    "ward_no": 161.0,
+    "population": 21185.0,
+    "sc_st_share": 0.06971914090158131,
+    "area_km2": 1.34,
+    "covered_share": 0.733,
+    "median_dist_m": 228
+   },
+   {
+    "ward": "Ganesh Mandir ward",
+    "ward_no": 165.0,
+    "population": 23101.0,
+    "sc_st_share": 0.03597246872429765,
+    "area_km2": 1.63,
+    "covered_share": 0.893,
+    "median_dist_m": 195
+   },
+   {
+    "ward": "Karisandra",
+    "ward_no": 166.0,
+    "population": 30206.0,
+    "sc_st_share": 0.09733165596239157,
+    "area_km2": 1.1,
+    "covered_share": 0.987,
+    "median_dist_m": 144
+   },
+   {
+    "ward": "Yediyur",
+    "ward_no": 167.0,
+    "population": 34591.0,
+    "sc_st_share": 0.03732184672313608,
+    "area_km2": 1.23,
+    "covered_share": 0.873,
+    "median_dist_m": 186
+   },
+   {
+    "ward": "Banashankari Temple ward",
+    "ward_no": 180.0,
+    "population": 34022.0,
+    "sc_st_share": 0.08941273293751102,
+    "area_km2": 0.68,
+    "covered_share": 0.85,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Kumaraswamy Layout",
+    "ward_no": 181.0,
+    "population": 35384.0,
+    "sc_st_share": 0.05239656341849423,
+    "area_km2": 1.87,
+    "covered_share": 0.953,
+    "median_dist_m": 164
+   },
+   {
+    "ward": "Padmanabha Nagar",
+    "ward_no": 182.0,
+    "population": 25454.0,
+    "sc_st_share": 0.04954034729315628,
+    "area_km2": 1.68,
+    "covered_share": 0.68,
+    "median_dist_m": 239
+   },
+   {
+    "ward": "Lakkasandra",
+    "ward_no": 146.0,
+    "population": 28303.0,
+    "sc_st_share": 0.1760944069533265,
+    "area_km2": 1.29,
+    "covered_share": 0.893,
+    "median_dist_m": 203
+   },
+   {
+    "ward": "Adugodi",
+    "ward_no": 147.0,
+    "population": 29945.0,
+    "sc_st_share": 0.19342127233260978,
+    "area_km2": 1.6,
+    "covered_share": 0.443,
+    "median_dist_m": 333
+   },
+   {
+    "ward": "Ejipura",
+    "ward_no": 148.0,
+    "population": 29105.0,
+    "sc_st_share": 0.18570692320907062,
+    "area_km2": 1.61,
+    "covered_share": 0.917,
+    "median_dist_m": 179
+   },
+   {
+    "ward": "Koramangala",
+    "ward_no": 151.0,
+    "population": 35359.0,
+    "sc_st_share": 0.09836251025198677,
+    "area_km2": 3.71,
+    "covered_share": 0.78,
+    "median_dist_m": 204
+   },
+   {
+    "ward": "Suddagunte Palya",
+    "ward_no": 152.0,
+    "population": 35910.0,
+    "sc_st_share": 0.09724310776942356,
+    "area_km2": 1.74,
+    "covered_share": 0.69,
+    "median_dist_m": 233
+   },
+   {
+    "ward": "Sarakki",
+    "ward_no": 178.0,
+    "population": 26707.0,
+    "sc_st_share": 0.058112105440521214,
+    "area_km2": 1.34,
+    "covered_share": 0.853,
+    "median_dist_m": 188
+   },
+   {
+    "ward": "Jakkasandra",
+    "ward_no": 173.0,
+    "population": 24088.0,
+    "sc_st_share": 0.1396961142477582,
+    "area_km2": 1.52,
+    "covered_share": 0.613,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "BTM Layout",
+    "ward_no": 176.0,
+    "population": 34436.0,
+    "sc_st_share": 0.05108026483912185,
+    "area_km2": 2.13,
+    "covered_share": 0.513,
+    "median_dist_m": 296
+   },
+   {
+    "ward": "Pattabhiram Nagar",
+    "ward_no": 168.0,
+    "population": 30989.0,
+    "sc_st_share": 0.05330923876214141,
+    "area_km2": 1.75,
+    "covered_share": 0.917,
+    "median_dist_m": 180
+   },
+   {
+    "ward": "Byrasandra",
+    "ward_no": 169.0,
+    "population": 30638.0,
+    "sc_st_share": 0.12533455186369868,
+    "area_km2": 0.87,
+    "covered_share": 0.63,
+    "median_dist_m": 250
+   },
+   {
+    "ward": "Shakambari Nagar",
+    "ward_no": 179.0,
+    "population": 23239.0,
+    "sc_st_share": 0.033090924738586,
+    "area_km2": 1.85,
+    "covered_share": 0.883,
+    "median_dist_m": 183
+   },
+   {
+    "ward": "Varthuru",
+    "ward_no": 149.0,
+    "population": 25067.0,
+    "sc_st_share": 0.22994375074799536,
+    "area_km2": 26.98,
+    "covered_share": 0.24,
+    "median_dist_m": 484
+   },
+   {
+    "ward": "Bellanduru",
+    "ward_no": 150.0,
+    "population": 20526.0,
+    "sc_st_share": 0.2893403488258794,
+    "area_km2": 26.37,
+    "covered_share": 0.243,
+    "median_dist_m": 492
+   },
+   {
+    "ward": "Garudachar Playa",
+    "ward_no": 82.0,
+    "population": 20920.0,
+    "sc_st_share": 0.19115678776290632,
+    "area_km2": 6.8,
+    "covered_share": 0.443,
+    "median_dist_m": 328
+   },
+   {
+    "ward": "Kadugodi",
+    "ward_no": 83.0,
+    "population": 22205.0,
+    "sc_st_share": 0.21297005179013737,
+    "area_km2": 11.88,
+    "covered_share": 0.243,
+    "median_dist_m": 510
+   },
+   {
+    "ward": "Hagadur",
+    "ward_no": 84.0,
+    "population": 25915.0,
+    "sc_st_share": 0.14952730079104765,
+    "area_km2": 12.68,
+    "covered_share": 0.21,
+    "median_dist_m": 505
+   },
+   {
+    "ward": "Dodda Nekkundi",
+    "ward_no": 85.0,
+    "population": 22016.0,
+    "sc_st_share": 0.21011991279069767,
+    "area_km2": 12.12,
+    "covered_share": 0.377,
+    "median_dist_m": 355
+   },
+   {
+    "ward": "HSR Layout",
+    "ward_no": 174.0,
+    "population": 24749.0,
+    "sc_st_share": 0.12226756636631783,
+    "area_km2": 6.98,
+    "covered_share": 0.74,
+    "median_dist_m": 206
+   },
+   {
+    "ward": "Bommanahalli",
+    "ward_no": 175.0,
+    "population": 24307.0,
+    "sc_st_share": 0.11951289751923315,
+    "area_km2": 1.85,
+    "covered_share": 0.4,
+    "median_dist_m": 330
+   },
+   {
+    "ward": "Jaraganahalli",
+    "ward_no": 186.0,
+    "population": 23299.0,
+    "sc_st_share": 0.046268080175114815,
+    "area_km2": 1.28,
+    "covered_share": 0.507,
+    "median_dist_m": 298
+   },
+   {
+    "ward": "Puttenahalli",
+    "ward_no": 187.0,
+    "population": 20544.0,
+    "sc_st_share": 0.07588590342679127,
+    "area_km2": 2.87,
+    "covered_share": 0.757,
+    "median_dist_m": 199
+   },
+   {
+    "ward": "Bilekhalli",
+    "ward_no": 188.0,
+    "population": 22510.0,
+    "sc_st_share": 0.18871612616614838,
+    "area_km2": 4.24,
+    "covered_share": 0.423,
+    "median_dist_m": 331
+   },
+   {
+    "ward": "Hongasandra",
+    "ward_no": 189.0,
+    "population": 23058.0,
+    "sc_st_share": 0.07854107034434903,
+    "area_km2": 2.16,
+    "covered_share": 0.503,
+    "median_dist_m": 298
+   },
+   {
+    "ward": "Mangammanapalya",
+    "ward_no": 190.0,
+    "population": 27391.0,
+    "sc_st_share": 0.07582782665839144,
+    "area_km2": 3.52,
+    "covered_share": 0.37,
+    "median_dist_m": 356
+   },
+   {
+    "ward": "Singasandra",
+    "ward_no": 191.0,
+    "population": 21410.0,
+    "sc_st_share": 0.1449322746380196,
+    "area_km2": 9.42,
+    "covered_share": 0.347,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Arakere",
+    "ward_no": 193.0,
+    "population": 25003.0,
+    "sc_st_share": 0.14274287085549733,
+    "area_km2": 6.45,
+    "covered_share": 0.547,
+    "median_dist_m": 285
+   },
+   {
+    "ward": "Uttarahalli",
+    "ward_no": 184.0,
+    "population": 21845.0,
+    "sc_st_share": 0.20183108262760358,
+    "area_km2": 8.99,
+    "covered_share": 0.663,
+    "median_dist_m": 251
+   },
+   {
+    "ward": "Yelchenahalli",
+    "ward_no": 185.0,
+    "population": 28000.0,
+    "sc_st_share": 0.08417857142857142,
+    "area_km2": 1.58,
+    "covered_share": 0.573,
+    "median_dist_m": 269
+   },
+   {
+    "ward": "Begur",
+    "ward_no": 192.0,
+    "population": 19287.0,
+    "sc_st_share": 0.1885207652823145,
+    "area_km2": 18.8,
+    "covered_share": 0.38,
+    "median_dist_m": 362
+   },
+   {
+    "ward": "Gottigere",
+    "ward_no": 194.0,
+    "population": 21526.0,
+    "sc_st_share": 0.20338195670352133,
+    "area_km2": 6.49,
+    "covered_share": 0.553,
+    "median_dist_m": 269
+   },
+   {
+    "ward": "Konankunte",
+    "ward_no": 195.0,
+    "population": 20181.0,
+    "sc_st_share": 0.05970962786779644,
+    "area_km2": 3.42,
+    "covered_share": 0.513,
+    "median_dist_m": 294
+   },
+   {
+    "ward": "Anjanapura",
+    "ward_no": 196.0,
+    "population": 21080.0,
+    "sc_st_share": 0.13742884250474383,
+    "area_km2": 11.92,
+    "covered_share": 0.463,
+    "median_dist_m": 313
+   },
+   {
+    "ward": "Kempegowda Ward",
+    "ward_no": 1.0,
+    "population": 21866.0,
+    "sc_st_share": 0.10710692399158511,
+    "area_km2": 10.47,
+    "covered_share": 0.24,
+    "median_dist_m": 526
+   },
+   {
+    "ward": "K R Puram",
+    "ward_no": 52.0,
+    "population": 26485.0,
+    "sc_st_share": 0.11228997545780631,
+    "area_km2": 5.12,
+    "covered_share": 0.473,
+    "median_dist_m": 308
+   },
+   {
+    "ward": "Jnana Bharathi ward",
+    "ward_no": 129.0,
+    "population": 25889.0,
+    "sc_st_share": 0.16922244968905714,
+    "area_km2": 12.19,
+    "covered_share": 0.587,
+    "median_dist_m": 257
+   },
+   {
+    "ward": "Jayanagar East",
+    "ward_no": 170.0,
+    "population": 30846.0,
+    "sc_st_share": 0.1770732023601115,
+    "area_km2": 1.01,
+    "covered_share": 0.953,
+    "median_dist_m": 164
+   },
+   {
+    "ward": "Gurappanapalya",
+    "ward_no": 171.0,
+    "population": 35828.0,
+    "sc_st_share": 0.02894384280451044,
+    "area_km2": 0.68,
+    "covered_share": 0.507,
+    "median_dist_m": 298
+   },
+   {
+    "ward": "Chikkalsandra",
+    "ward_no": 183.0,
+    "population": 24677.0,
+    "sc_st_share": 0.02690764679661223,
+    "area_km2": 1.09,
+    "covered_share": 0.763,
+    "median_dist_m": 214
+   },
+   {
+    "ward": "Vasanthpura",
+    "ward_no": 197.0,
+    "population": 24522.0,
+    "sc_st_share": 0.11858739091428105,
+    "area_km2": 5.34,
+    "covered_share": 0.79,
+    "median_dist_m": 211
+   },
+   {
+    "ward": "J P Nagar",
+    "ward_no": 177.0,
+    "population": 28508.0,
+    "sc_st_share": 0.10362003648098779,
+    "area_km2": 1.79,
+    "covered_share": 0.78,
+    "median_dist_m": 204
+   },
+   {
+    "ward": "Madivala",
+    "ward_no": 172.0,
+    "population": 35155.0,
+    "sc_st_share": 0.09139524960887498,
+    "area_km2": 1.16,
+    "covered_share": 0.87,
+    "median_dist_m": 187
+   },
+   {
+    "ward": "Ramamurthy Nagar",
+    "ward_no": 26.0,
+    "population": 21999.0,
+    "sc_st_share": 0.16982590117732624,
+    "area_km2": 7.87,
+    "covered_share": 0.393,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Horamavu",
+    "ward_no": 25.0,
+    "population": 28167.0,
+    "sc_st_share": 0.2251926012709909,
+    "area_km2": 17.32,
+    "covered_share": 0.453,
+    "median_dist_m": 337
+   },
+   {
+    "ward": "Marathahalli",
+    "ward_no": 86.0,
+    "population": 22489.0,
+    "sc_st_share": 0.19565120725688115,
+    "area_km2": 3.1,
+    "covered_share": 0.29,
+    "median_dist_m": 426
+   },
+   {
+    "ward": "Hemmigepura",
+    "ward_no": 198.0,
+    "population": 24311.0,
+    "sc_st_share": 0.1775328040804574,
+    "area_km2": 28.59,
+    "covered_share": 0.383,
+    "median_dist_m": 378
+   }
+  ]
+ },
+ "frequent100_500m": {
+  "engine": "fallback-kdtree-polygon-sampling",
+  "radius_m": 500,
+  "n_stops": 1526,
+  "n_wards": 198,
+  "population_weighted_share": 0.732,
+  "wards": [
+   {
+    "ward": "Chowdeswari Ward",
+    "ward_no": 2.0,
+    "population": 19626.0,
+    "sc_st_share": 0.14857841638642616,
+    "area_km2": 7.06,
+    "covered_share": 0.453,
+    "median_dist_m": 552
+   },
+   {
+    "ward": "Atturu",
+    "ward_no": 3.0,
+    "population": 24020.0,
+    "sc_st_share": 0.14929225645295588,
+    "area_km2": 10.15,
+    "covered_share": 0.427,
+    "median_dist_m": 597
+   },
+   {
+    "ward": "Yelahanka Satellite Town",
+    "ward_no": 4.0,
+    "population": 25782.0,
+    "sc_st_share": 0.16631758591265225,
+    "area_km2": 4.9,
+    "covered_share": 0.62,
+    "median_dist_m": 399
+   },
+   {
+    "ward": "Vijnanapura",
+    "ward_no": 51.0,
+    "population": 35087.0,
+    "sc_st_share": 0.19044090403853278,
+    "area_km2": 2.05,
+    "covered_share": 0.72,
+    "median_dist_m": 409
+   },
+   {
+    "ward": "Basavanapura",
+    "ward_no": 53.0,
+    "population": 22012.0,
+    "sc_st_share": 0.2017081591858986,
+    "area_km2": 6.28,
+    "covered_share": 0.267,
+    "median_dist_m": 767
+   },
+   {
+    "ward": "Hudi",
+    "ward_no": 54.0,
+    "population": 20700.0,
+    "sc_st_share": 0.22516908212560385,
+    "area_km2": 15.3,
+    "covered_share": 0.317,
+    "median_dist_m": 841
+   },
+   {
+    "ward": "Devasandra",
+    "ward_no": 55.0,
+    "population": 22057.0,
+    "sc_st_share": 0.16330416647776216,
+    "area_km2": 3.52,
+    "covered_share": 0.787,
+    "median_dist_m": 344
+   },
+   {
+    "ward": "A Narayanapura",
+    "ward_no": 56.0,
+    "population": 29420.0,
+    "sc_st_share": 0.20207341944255608,
+    "area_km2": 2.15,
+    "covered_share": 0.65,
+    "median_dist_m": 395
+   },
+   {
+    "ward": "Vijnana Nagar",
+    "ward_no": 81.0,
+    "population": 24757.0,
+    "sc_st_share": 0.16136850183786403,
+    "area_km2": 5.73,
+    "covered_share": 0.367,
+    "median_dist_m": 617
+   },
+   {
+    "ward": "HAL Airport",
+    "ward_no": 87.0,
+    "population": 33066.0,
+    "sc_st_share": 0.17997338656021292,
+    "area_km2": 6.8,
+    "covered_share": 0.413,
+    "median_dist_m": 558
+   },
+   {
+    "ward": "Dodda Bommasandra",
+    "ward_no": 10.0,
+    "population": 21640.0,
+    "sc_st_share": 0.16053604436229205,
+    "area_km2": 4.2,
+    "covered_share": 0.763,
+    "median_dist_m": 282
+   },
+   {
+    "ward": "Kuvempu Nagar",
+    "ward_no": 11.0,
+    "population": 25295.0,
+    "sc_st_share": 0.23336627792053766,
+    "area_km2": 7.59,
+    "covered_share": 0.653,
+    "median_dist_m": 405
+   },
+   {
+    "ward": "Jakkuru",
+    "ward_no": 5.0,
+    "population": 20964.0,
+    "sc_st_share": 0.18112001526426255,
+    "area_km2": 23.96,
+    "covered_share": 0.277,
+    "median_dist_m": 727
+   },
+   {
+    "ward": "Thanisandra",
+    "ward_no": 6.0,
+    "population": 20402.0,
+    "sc_st_share": 0.19953926085677876,
+    "area_km2": 9.97,
+    "covered_share": 0.41,
+    "median_dist_m": 649
+   },
+   {
+    "ward": "Byatarayanapura",
+    "ward_no": 7.0,
+    "population": 31400.0,
+    "sc_st_share": 0.14229299363057324,
+    "area_km2": 9.6,
+    "covered_share": 0.467,
+    "median_dist_m": 529
+   },
+   {
+    "ward": "Kodigehalli",
+    "ward_no": 8.0,
+    "population": 21635.0,
+    "sc_st_share": 0.14310145597411603,
+    "area_km2": 3.81,
+    "covered_share": 0.413,
+    "median_dist_m": 550
+   },
+   {
+    "ward": "Vidyaranyapura",
+    "ward_no": 9.0,
+    "population": 23136.0,
+    "sc_st_share": 0.1074948132780083,
+    "area_km2": 9.79,
+    "covered_share": 0.3,
+    "median_dist_m": 783
+   },
+   {
+    "ward": "Ullalu",
+    "ward_no": 130.0,
+    "population": 20332.0,
+    "sc_st_share": 0.19466850285264609,
+    "area_km2": 8.92,
+    "covered_share": 0.737,
+    "median_dist_m": 366
+   },
+   {
+    "ward": "Kengeri",
+    "ward_no": 159.0,
+    "population": 24870.0,
+    "sc_st_share": 0.10695617209489344,
+    "area_km2": 4.77,
+    "covered_share": 0.76,
+    "median_dist_m": 302
+   },
+   {
+    "ward": "Dodda Bidarakallu",
+    "ward_no": 40.0,
+    "population": 19349.0,
+    "sc_st_share": 0.2228022120006202,
+    "area_km2": 12.7,
+    "covered_share": 0.39,
+    "median_dist_m": 608
+   },
+   {
+    "ward": "Herohalli",
+    "ward_no": 72.0,
+    "population": 19668.0,
+    "sc_st_share": 0.13092332723205208,
+    "area_km2": 7.7,
+    "covered_share": 0.593,
+    "median_dist_m": 401
+   },
+   {
+    "ward": "Jalahalli",
+    "ward_no": 16.0,
+    "population": 29037.0,
+    "sc_st_share": 0.2552949684884802,
+    "area_km2": 5.16,
+    "covered_share": 0.7,
+    "median_dist_m": 332
+   },
+   {
+    "ward": "Rajarajeshwari Nagar",
+    "ward_no": 160.0,
+    "population": 23282.0,
+    "sc_st_share": 0.12503221372734302,
+    "area_km2": 11.35,
+    "covered_share": 0.623,
+    "median_dist_m": 408
+   },
+   {
+    "ward": "J P Park",
+    "ward_no": 17.0,
+    "population": 35174.0,
+    "sc_st_share": 0.11599476886336499,
+    "area_km2": 2.05,
+    "covered_share": 0.813,
+    "median_dist_m": 339
+   },
+   {
+    "ward": "Yeshwanthpura",
+    "ward_no": 37.0,
+    "population": 35972.0,
+    "sc_st_share": 0.11439452907817191,
+    "area_km2": 0.78,
+    "covered_share": 0.68,
+    "median_dist_m": 396
+   },
+   {
+    "ward": "HMT Ward",
+    "ward_no": 38.0,
+    "population": 29764.0,
+    "sc_st_share": 0.15800967611880123,
+    "area_km2": 5.21,
+    "covered_share": 0.873,
+    "median_dist_m": 302
+   },
+   {
+    "ward": "Lakshmi Devi Nagar",
+    "ward_no": 42.0,
+    "population": 25578.0,
+    "sc_st_share": 0.20611462975994996,
+    "area_km2": 1.33,
+    "covered_share": 0.903,
+    "median_dist_m": 260
+   },
+   {
+    "ward": "Laggere",
+    "ward_no": 69.0,
+    "population": 25370.0,
+    "sc_st_share": 0.07319668900275916,
+    "area_km2": 1.58,
+    "covered_share": 0.787,
+    "median_dist_m": 314
+   },
+   {
+    "ward": "Kottegepalya",
+    "ward_no": 73.0,
+    "population": 29100.0,
+    "sc_st_share": 0.09381443298969072,
+    "area_km2": 5.84,
+    "covered_share": 0.767,
+    "median_dist_m": 334
+   },
+   {
+    "ward": "Shettihalli",
+    "ward_no": 12.0,
+    "population": 28309.0,
+    "sc_st_share": 0.2451517185347416,
+    "area_km2": 8.97,
+    "covered_share": 0.607,
+    "median_dist_m": 421
+   },
+   {
+    "ward": "Mallasandra",
+    "ward_no": 13.0,
+    "population": 26253.0,
+    "sc_st_share": 0.11572010817811297,
+    "area_km2": 1.31,
+    "covered_share": 0.123,
+    "median_dist_m": 727
+   },
+   {
+    "ward": "Bagalakunte",
+    "ward_no": 14.0,
+    "population": 28306.0,
+    "sc_st_share": 0.08012435526036883,
+    "area_km2": 4.43,
+    "covered_share": 0.527,
+    "median_dist_m": 477
+   },
+   {
+    "ward": "T Dasarahalli",
+    "ward_no": 15.0,
+    "population": 26050.0,
+    "sc_st_share": 0.05953934740882917,
+    "area_km2": 0.88,
+    "covered_share": 0.937,
+    "median_dist_m": 308
+   },
+   {
+    "ward": "Chokkasandra",
+    "ward_no": 39.0,
+    "population": 30117.0,
+    "sc_st_share": 0.09808413852641365,
+    "area_km2": 4.0,
+    "covered_share": 0.767,
+    "median_dist_m": 337
+   },
+   {
+    "ward": "Peenya Industrial Area",
+    "ward_no": 41.0,
+    "population": 27467.0,
+    "sc_st_share": 0.11613936724068882,
+    "area_km2": 5.59,
+    "covered_share": 0.747,
+    "median_dist_m": 335
+   },
+   {
+    "ward": "Rajagopal Nagar",
+    "ward_no": 70.0,
+    "population": 28604.0,
+    "sc_st_share": 0.10383163193958887,
+    "area_km2": 2.18,
+    "covered_share": 0.337,
+    "median_dist_m": 615
+   },
+   {
+    "ward": "Hegganahalli",
+    "ward_no": 71.0,
+    "population": 30889.0,
+    "sc_st_share": 0.07789180614458222,
+    "area_km2": 1.96,
+    "covered_share": 0.697,
+    "median_dist_m": 302
+   },
+   {
+    "ward": "Vrisabhavathi Nagar",
+    "ward_no": 102.0,
+    "population": 34339.0,
+    "sc_st_share": 0.044264538862517834,
+    "area_km2": 0.99,
+    "covered_share": 0.857,
+    "median_dist_m": 312
+   },
+   {
+    "ward": "Nandini Layout",
+    "ward_no": 43.0,
+    "population": 34318.0,
+    "sc_st_share": 0.1447928200944111,
+    "area_km2": 1.41,
+    "covered_share": 0.907,
+    "median_dist_m": 286
+   },
+   {
+    "ward": "Marappana Palya",
+    "ward_no": 44.0,
+    "population": 34002.0,
+    "sc_st_share": 0.16404917357802482,
+    "area_km2": 2.05,
+    "covered_share": 0.987,
+    "median_dist_m": 278
+   },
+   {
+    "ward": "Nagapura",
+    "ward_no": 67.0,
+    "population": 35553.0,
+    "sc_st_share": 0.07988074142829016,
+    "area_km2": 1.79,
+    "covered_share": 0.953,
+    "median_dist_m": 221
+   },
+   {
+    "ward": "Mahalakshimpuram",
+    "ward_no": 68.0,
+    "population": 35976.0,
+    "sc_st_share": 0.043612408272181456,
+    "area_km2": 0.95,
+    "covered_share": 0.923,
+    "median_dist_m": 245
+   },
+   {
+    "ward": "Shakthi Ganapathi Nagar",
+    "ward_no": 74.0,
+    "population": 34530.0,
+    "sc_st_share": 0.172632493483927,
+    "area_km2": 0.7,
+    "covered_share": 1.0,
+    "median_dist_m": 175
+   },
+   {
+    "ward": "Shankar Matt",
+    "ward_no": 75.0,
+    "population": 35679.0,
+    "sc_st_share": 0.04450797387819165,
+    "area_km2": 1.08,
+    "covered_share": 0.937,
+    "median_dist_m": 226
+   },
+   {
+    "ward": "Aramane Nagara",
+    "ward_no": 35.0,
+    "population": 30397.0,
+    "sc_st_share": 0.08866006513800705,
+    "area_km2": 7.47,
+    "covered_share": 0.893,
+    "median_dist_m": 305
+   },
+   {
+    "ward": "Mattikere",
+    "ward_no": 36.0,
+    "population": 35882.0,
+    "sc_st_share": 0.14739981048993925,
+    "area_km2": 0.91,
+    "covered_share": 0.737,
+    "median_dist_m": 408
+   },
+   {
+    "ward": "Malleswaram",
+    "ward_no": 45.0,
+    "population": 36321.0,
+    "sc_st_share": 0.10627460697668016,
+    "area_km2": 1.81,
+    "covered_share": 1.0,
+    "median_dist_m": 220
+   },
+   {
+    "ward": "Rajamahal Guttahalli",
+    "ward_no": 64.0,
+    "population": 33964.0,
+    "sc_st_share": 0.12283594394064304,
+    "area_km2": 0.73,
+    "covered_share": 1.0,
+    "median_dist_m": 228
+   },
+   {
+    "ward": "Kadu Malleshwar Ward",
+    "ward_no": 65.0,
+    "population": 34053.0,
+    "sc_st_share": 0.02202449123425249,
+    "area_km2": 1.36,
+    "covered_share": 1.0,
+    "median_dist_m": 217
+   },
+   {
+    "ward": "Subramanya Nagar",
+    "ward_no": 66.0,
+    "population": 34883.0,
+    "sc_st_share": 0.03824212367055586,
+    "area_km2": 0.94,
+    "covered_share": 0.567,
+    "median_dist_m": 476
+   },
+   {
+    "ward": "Gayithri Nagar",
+    "ward_no": 76.0,
+    "population": 35389.0,
+    "sc_st_share": 0.03407838593913363,
+    "area_km2": 0.64,
+    "covered_share": 1.0,
+    "median_dist_m": 202
+   },
+   {
+    "ward": "Radhakrishna Temple Ward",
+    "ward_no": 18.0,
+    "population": 26211.0,
+    "sc_st_share": 0.14085689214451946,
+    "area_km2": 1.95,
+    "covered_share": 0.967,
+    "median_dist_m": 268
+   },
+   {
+    "ward": "Sanjaya Nagar",
+    "ward_no": 19.0,
+    "population": 24178.0,
+    "sc_st_share": 0.04487550665894615,
+    "area_km2": 1.54,
+    "covered_share": 0.947,
+    "median_dist_m": 229
+   },
+   {
+    "ward": "Ganga Nagar",
+    "ward_no": 20.0,
+    "population": 26256.0,
+    "sc_st_share": 0.11913467397928093,
+    "area_km2": 2.26,
+    "covered_share": 0.87,
+    "median_dist_m": 290
+   },
+   {
+    "ward": "Hebbala",
+    "ward_no": 21.0,
+    "population": 24161.0,
+    "sc_st_share": 0.15342907992218865,
+    "area_km2": 1.23,
+    "covered_share": 0.507,
+    "median_dist_m": 493
+   },
+   {
+    "ward": "Vishwanath Nagenahalli",
+    "ward_no": 22.0,
+    "population": 25697.0,
+    "sc_st_share": 0.10989609682064054,
+    "area_km2": 1.47,
+    "covered_share": 0.287,
+    "median_dist_m": 655
+   },
+   {
+    "ward": "Manorayanapalya",
+    "ward_no": 33.0,
+    "population": 34777.0,
+    "sc_st_share": 0.02895591914196164,
+    "area_km2": 0.81,
+    "covered_share": 0.597,
+    "median_dist_m": 336
+   },
+   {
+    "ward": "Gangenahalli",
+    "ward_no": 34.0,
+    "population": 24954.0,
+    "sc_st_share": 0.10250861585316984,
+    "area_km2": 1.09,
+    "covered_share": 0.907,
+    "median_dist_m": 312
+   },
+   {
+    "ward": "Jayachamarajendra Nagar",
+    "ward_no": 46.0,
+    "population": 30743.0,
+    "sc_st_share": 0.08902839670819374,
+    "area_km2": 0.89,
+    "covered_share": 1.0,
+    "median_dist_m": 203
+   },
+   {
+    "ward": "Kushal Nagar",
+    "ward_no": 31.0,
+    "population": 34046.0,
+    "sc_st_share": 0.1555542501321741,
+    "area_km2": 0.65,
+    "covered_share": 0.857,
+    "median_dist_m": 286
+   },
+   {
+    "ward": "Kaval Bairasandra",
+    "ward_no": 32.0,
+    "population": 26550.0,
+    "sc_st_share": 0.14489642184557439,
+    "area_km2": 1.59,
+    "covered_share": 0.513,
+    "median_dist_m": 471
+   },
+   {
+    "ward": "Devara Jeevanahalli",
+    "ward_no": 47.0,
+    "population": 33483.0,
+    "sc_st_share": 0.21467610429173012,
+    "area_km2": 1.37,
+    "covered_share": 0.64,
+    "median_dist_m": 418
+   },
+   {
+    "ward": "Muneshwara Nagar",
+    "ward_no": 48.0,
+    "population": 30508.0,
+    "sc_st_share": 0.21758227350203224,
+    "area_km2": 0.48,
+    "covered_share": 0.667,
+    "median_dist_m": 413
+   },
+   {
+    "ward": "Sagayarapuram",
+    "ward_no": 60.0,
+    "population": 34874.0,
+    "sc_st_share": 0.30326317600504676,
+    "area_km2": 0.77,
+    "covered_share": 1.0,
+    "median_dist_m": 195
+   },
+   {
+    "ward": "S K Garden",
+    "ward_no": 61.0,
+    "population": 33939.0,
+    "sc_st_share": 0.21550428710333244,
+    "area_km2": 1.31,
+    "covered_share": 0.393,
+    "median_dist_m": 582
+   },
+   {
+    "ward": "Pulikeshinagar",
+    "ward_no": 78.0,
+    "population": 28149.0,
+    "sc_st_share": 0.09062488898362286,
+    "area_km2": 1.72,
+    "covered_share": 0.85,
+    "median_dist_m": 231
+   },
+   {
+    "ward": "Nagavara",
+    "ward_no": 23.0,
+    "population": 35264.0,
+    "sc_st_share": 0.12726860254083486,
+    "area_km2": 2.06,
+    "covered_share": 0.61,
+    "median_dist_m": 421
+   },
+   {
+    "ward": "HBR Layout",
+    "ward_no": 24.0,
+    "population": 32156.0,
+    "sc_st_share": 0.14840154248040802,
+    "area_km2": 4.64,
+    "covered_share": 0.853,
+    "median_dist_m": 332
+   },
+   {
+    "ward": "Banasavadi",
+    "ward_no": 27.0,
+    "population": 31998.0,
+    "sc_st_share": 0.11506969185574098,
+    "area_km2": 3.46,
+    "covered_share": 0.747,
+    "median_dist_m": 348
+   },
+   {
+    "ward": "Kammanahalli",
+    "ward_no": 28.0,
+    "population": 34819.0,
+    "sc_st_share": 0.12188747522904161,
+    "area_km2": 1.03,
+    "covered_share": 0.643,
+    "median_dist_m": 355
+   },
+   {
+    "ward": "Kacharkanahalli",
+    "ward_no": 29.0,
+    "population": 29018.0,
+    "sc_st_share": 0.10042042869942794,
+    "area_km2": 1.72,
+    "covered_share": 0.503,
+    "median_dist_m": 499
+   },
+   {
+    "ward": "Kadugondanahalli",
+    "ward_no": 30.0,
+    "population": 34842.0,
+    "sc_st_share": 0.1135411285230469,
+    "area_km2": 0.71,
+    "covered_share": 0.96,
+    "median_dist_m": 289
+   },
+   {
+    "ward": "Lingarajapura",
+    "ward_no": 49.0,
+    "population": 32375.0,
+    "sc_st_share": 0.16376833976833977,
+    "area_km2": 0.89,
+    "covered_share": 0.677,
+    "median_dist_m": 415
+   },
+   {
+    "ward": "Maruthi Seva Nagar",
+    "ward_no": 59.0,
+    "population": 35811.0,
+    "sc_st_share": 0.23853006059590628,
+    "area_km2": 2.37,
+    "covered_share": 0.777,
+    "median_dist_m": 364
+   },
+   {
+    "ward": "Konena Agrahara",
+    "ward_no": 113.0,
+    "population": 29344.0,
+    "sc_st_share": 0.14459514721919303,
+    "area_km2": 2.12,
+    "covered_share": 0.57,
+    "median_dist_m": 444
+   },
+   {
+    "ward": "Benniganahalli",
+    "ward_no": 50.0,
+    "population": 31985.0,
+    "sc_st_share": 0.25927778646240424,
+    "area_km2": 4.92,
+    "covered_share": 0.48,
+    "median_dist_m": 507
+   },
+   {
+    "ward": "C V Raman Nagar",
+    "ward_no": 57.0,
+    "population": 29760.0,
+    "sc_st_share": 0.11256720430107527,
+    "area_km2": 3.58,
+    "covered_share": 0.39,
+    "median_dist_m": 587
+   },
+   {
+    "ward": "New Tippasandara",
+    "ward_no": 58.0,
+    "population": 34577.0,
+    "sc_st_share": 0.08288746854845706,
+    "area_km2": 3.34,
+    "covered_share": 0.597,
+    "median_dist_m": 431
+   },
+   {
+    "ward": "Sarvagna Nagar",
+    "ward_no": 79.0,
+    "population": 34943.0,
+    "sc_st_share": 0.35721031393984487,
+    "area_km2": 3.66,
+    "covered_share": 0.47,
+    "median_dist_m": 527
+   },
+   {
+    "ward": "Hoysala Nagar",
+    "ward_no": 80.0,
+    "population": 35890.0,
+    "sc_st_share": 0.3063527444970744,
+    "area_km2": 2.05,
+    "covered_share": 0.987,
+    "median_dist_m": 225
+   },
+   {
+    "ward": "Jeevanbhima Nagar",
+    "ward_no": 88.0,
+    "population": 36152.0,
+    "sc_st_share": 0.23226930736888693,
+    "area_km2": 1.89,
+    "covered_share": 0.803,
+    "median_dist_m": 315
+   },
+   {
+    "ward": "Sampangiram Nagar",
+    "ward_no": 110.0,
+    "population": 33120.0,
+    "sc_st_share": 0.05670289855072464,
+    "area_km2": 4.45,
+    "covered_share": 0.97,
+    "median_dist_m": 213
+   },
+   {
+    "ward": "Ramaswamy Palya",
+    "ward_no": 62.0,
+    "population": 32400.0,
+    "sc_st_share": 0.22104938271604938,
+    "area_km2": 0.83,
+    "covered_share": 0.347,
+    "median_dist_m": 626
+   },
+   {
+    "ward": "Jayamahal",
+    "ward_no": 63.0,
+    "population": 24065.0,
+    "sc_st_share": 0.15254519011011844,
+    "area_km2": 1.44,
+    "covered_share": 0.867,
+    "median_dist_m": 309
+   },
+   {
+    "ward": "Halsoor",
+    "ward_no": 90.0,
+    "population": 35891.0,
+    "sc_st_share": 0.20450809395112982,
+    "area_km2": 1.68,
+    "covered_share": 0.62,
+    "median_dist_m": 391
+   },
+   {
+    "ward": "Bharathi Nagar",
+    "ward_no": 91.0,
+    "population": 32632.0,
+    "sc_st_share": 0.05509928904143172,
+    "area_km2": 0.78,
+    "covered_share": 0.18,
+    "median_dist_m": 735
+   },
+   {
+    "ward": "Shivaji Nagar",
+    "ward_no": 92.0,
+    "population": 35740.0,
+    "sc_st_share": 0.0514829322887521,
+    "area_km2": 0.43,
+    "covered_share": 0.82,
+    "median_dist_m": 418
+   },
+   {
+    "ward": "Vasanth Nagar",
+    "ward_no": 93.0,
+    "population": 25632.0,
+    "sc_st_share": 0.10225499375780275,
+    "area_km2": 3.12,
+    "covered_share": 0.84,
+    "median_dist_m": 288
+   },
+   {
+    "ward": "Shantala Nagar",
+    "ward_no": 111.0,
+    "population": 30225.0,
+    "sc_st_share": 0.13687344913151364,
+    "area_km2": 3.99,
+    "covered_share": 0.993,
+    "median_dist_m": 193
+   },
+   {
+    "ward": "Domlur",
+    "ward_no": 112.0,
+    "population": 34703.0,
+    "sc_st_share": 0.1623202604962107,
+    "area_km2": 1.75,
+    "covered_share": 0.753,
+    "median_dist_m": 355
+   },
+   {
+    "ward": "Agaram",
+    "ward_no": 114.0,
+    "population": 35632.0,
+    "sc_st_share": 0.35364279299506063,
+    "area_km2": 11.26,
+    "covered_share": 0.397,
+    "median_dist_m": 578
+   },
+   {
+    "ward": "Vannarpet",
+    "ward_no": 115.0,
+    "population": 35532.0,
+    "sc_st_share": 0.29739389845772823,
+    "area_km2": 0.74,
+    "covered_share": 0.983,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Nilasandra",
+    "ward_no": 116.0,
+    "population": 36279.0,
+    "sc_st_share": 0.17235866479230408,
+    "area_km2": 0.54,
+    "covered_share": 0.687,
+    "median_dist_m": 431
+   },
+   {
+    "ward": "Shanthi Nagar",
+    "ward_no": 117.0,
+    "population": 36426.0,
+    "sc_st_share": 0.1307582496019327,
+    "area_km2": 2.7,
+    "covered_share": 0.88,
+    "median_dist_m": 323
+   },
+   {
+    "ward": "Jogupalya",
+    "ward_no": 89.0,
+    "population": 34611.0,
+    "sc_st_share": 0.12224437317615787,
+    "area_km2": 0.91,
+    "covered_share": 0.55,
+    "median_dist_m": 467
+   },
+   {
+    "ward": "Chickpete",
+    "ward_no": 109.0,
+    "population": 33698.0,
+    "sc_st_share": 0.008991631550833877,
+    "area_km2": 0.71,
+    "covered_share": 0.677,
+    "median_dist_m": 452
+   },
+   {
+    "ward": "Cottonpete",
+    "ward_no": 120.0,
+    "population": 36582.0,
+    "sc_st_share": 0.09348860095128751,
+    "area_km2": 0.76,
+    "covered_share": 0.963,
+    "median_dist_m": 276
+   },
+   {
+    "ward": "Binnipete",
+    "ward_no": 121.0,
+    "population": 33946.0,
+    "sc_st_share": 0.5064219642962352,
+    "area_km2": 0.77,
+    "covered_share": 0.82,
+    "median_dist_m": 304
+   },
+   {
+    "ward": "Dattatreya Temple",
+    "ward_no": 77.0,
+    "population": 34236.0,
+    "sc_st_share": 0.10535693422128753,
+    "area_km2": 0.71,
+    "covered_share": 1.0,
+    "median_dist_m": 203
+   },
+   {
+    "ward": "Gandhinagar",
+    "ward_no": 94.0,
+    "population": 35310.0,
+    "sc_st_share": 0.17898612291135654,
+    "area_km2": 1.93,
+    "covered_share": 0.927,
+    "median_dist_m": 266
+   },
+   {
+    "ward": "Subhash Nagar",
+    "ward_no": 95.0,
+    "population": 35427.0,
+    "sc_st_share": 0.3336156039179157,
+    "area_km2": 1.32,
+    "covered_share": 0.957,
+    "median_dist_m": 253
+   },
+   {
+    "ward": "Okalipuram",
+    "ward_no": 96.0,
+    "population": 35875.0,
+    "sc_st_share": 0.18505923344947736,
+    "area_km2": 0.83,
+    "covered_share": 0.82,
+    "median_dist_m": 275
+   },
+   {
+    "ward": "Basaveshwara Nagar",
+    "ward_no": 100.0,
+    "population": 27002.0,
+    "sc_st_share": 0.05444041182134657,
+    "area_km2": 0.84,
+    "covered_share": 0.893,
+    "median_dist_m": 306
+   },
+   {
+    "ward": "Kamakshipalya",
+    "ward_no": 101.0,
+    "population": 25742.0,
+    "sc_st_share": 0.09031932250796364,
+    "area_km2": 0.91,
+    "covered_share": 0.947,
+    "median_dist_m": 324
+   },
+   {
+    "ward": "Shivanagara",
+    "ward_no": 107.0,
+    "population": 35979.0,
+    "sc_st_share": 0.03137941577031046,
+    "area_km2": 0.78,
+    "covered_share": 0.84,
+    "median_dist_m": 295
+   },
+   {
+    "ward": "Sriramamandir",
+    "ward_no": 108.0,
+    "population": 33613.0,
+    "sc_st_share": 0.03540296908934043,
+    "area_km2": 1.06,
+    "covered_share": 1.0,
+    "median_dist_m": 240
+   },
+   {
+    "ward": "Dayananda Nagar",
+    "ward_no": 97.0,
+    "population": 34595.0,
+    "sc_st_share": 0.3127908657320422,
+    "area_km2": 0.45,
+    "covered_share": 0.457,
+    "median_dist_m": 518
+   },
+   {
+    "ward": "Prakash Nagar",
+    "ward_no": 98.0,
+    "population": 35465.0,
+    "sc_st_share": 0.060172000563936276,
+    "area_km2": 0.56,
+    "covered_share": 0.783,
+    "median_dist_m": 357
+   },
+   {
+    "ward": "Rajaji Nagar",
+    "ward_no": 99.0,
+    "population": 33231.0,
+    "sc_st_share": 0.07270319882037857,
+    "area_km2": 0.86,
+    "covered_share": 1.0,
+    "median_dist_m": 197
+   },
+   {
+    "ward": "Kaveripura",
+    "ward_no": 103.0,
+    "population": 35256.0,
+    "sc_st_share": 0.04107102337190833,
+    "area_km2": 1.64,
+    "covered_share": 0.453,
+    "median_dist_m": 523
+   },
+   {
+    "ward": "Govindaraja Nagar",
+    "ward_no": 104.0,
+    "population": 25773.0,
+    "sc_st_share": 0.0990183525394793,
+    "area_km2": 0.77,
+    "covered_share": 0.993,
+    "median_dist_m": 240
+   },
+   {
+    "ward": "Agrahara Dasarahalli",
+    "ward_no": 105.0,
+    "population": 26857.0,
+    "sc_st_share": 0.13422943739062443,
+    "area_km2": 0.8,
+    "covered_share": 1.0,
+    "median_dist_m": 199
+   },
+   {
+    "ward": "Dr. Raj Kumar Ward",
+    "ward_no": 106.0,
+    "population": 24752.0,
+    "sc_st_share": 0.09882029734970911,
+    "area_km2": 0.99,
+    "covered_share": 1.0,
+    "median_dist_m": 197
+   },
+   {
+    "ward": "Marenahalli",
+    "ward_no": 125.0,
+    "population": 20068.0,
+    "sc_st_share": 0.0542654973091489,
+    "area_km2": 0.69,
+    "covered_share": 0.99,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Maruthi Mandir ward",
+    "ward_no": 126.0,
+    "population": 21784.0,
+    "sc_st_share": 0.062293426367976495,
+    "area_km2": 0.79,
+    "covered_share": 0.84,
+    "median_dist_m": 302
+   },
+   {
+    "ward": "Mudalapalya",
+    "ward_no": 127.0,
+    "population": 24487.0,
+    "sc_st_share": 0.05647894801323151,
+    "area_km2": 0.98,
+    "covered_share": 0.72,
+    "median_dist_m": 361
+   },
+   {
+    "ward": "Nagarabhavi",
+    "ward_no": 128.0,
+    "population": 20269.0,
+    "sc_st_share": 0.07232719917114806,
+    "area_km2": 1.6,
+    "covered_share": 0.78,
+    "median_dist_m": 350
+   },
+   {
+    "ward": "Nayandahalli",
+    "ward_no": 131.0,
+    "population": 22878.0,
+    "sc_st_share": 0.16950782411049917,
+    "area_km2": 2.07,
+    "covered_share": 0.56,
+    "median_dist_m": 451
+   },
+   {
+    "ward": "Kempapura Agrahara",
+    "ward_no": 122.0,
+    "population": 33736.0,
+    "sc_st_share": 0.053592601375385344,
+    "area_km2": 0.36,
+    "covered_share": 0.687,
+    "median_dist_m": 390
+   },
+   {
+    "ward": "Vijayanagar",
+    "ward_no": 123.0,
+    "population": 36077.0,
+    "sc_st_share": 0.043102253513318735,
+    "area_km2": 0.73,
+    "covered_share": 0.913,
+    "median_dist_m": 287
+   },
+   {
+    "ward": "Hosahalli",
+    "ward_no": 124.0,
+    "population": 32103.0,
+    "sc_st_share": 0.12509734292745225,
+    "area_km2": 0.89,
+    "covered_share": 0.437,
+    "median_dist_m": 540
+   },
+   {
+    "ward": "Attiguppe",
+    "ward_no": 132.0,
+    "population": 26806.0,
+    "sc_st_share": 0.05800940088039991,
+    "area_km2": 1.39,
+    "covered_share": 0.883,
+    "median_dist_m": 297
+   },
+   {
+    "ward": "Hampi Nagar",
+    "ward_no": 133.0,
+    "population": 30355.0,
+    "sc_st_share": 0.1290067534178883,
+    "area_km2": 1.11,
+    "covered_share": 0.977,
+    "median_dist_m": 191
+   },
+   {
+    "ward": "Bapuji Nagar",
+    "ward_no": 134.0,
+    "population": 36234.0,
+    "sc_st_share": 0.051774576364740296,
+    "area_km2": 0.68,
+    "covered_share": 0.647,
+    "median_dist_m": 430
+   },
+   {
+    "ward": "Gali Anjenaya Temple ward",
+    "ward_no": 157.0,
+    "population": 27264.0,
+    "sc_st_share": 0.08006895539906103,
+    "area_km2": 1.14,
+    "covered_share": 0.593,
+    "median_dist_m": 438
+   },
+   {
+    "ward": "Deepanjali Nagar",
+    "ward_no": 158.0,
+    "population": 30924.0,
+    "sc_st_share": 0.06929892640020696,
+    "area_km2": 2.09,
+    "covered_share": 0.647,
+    "median_dist_m": 397
+   },
+   {
+    "ward": "Padarayanapura",
+    "ward_no": 135.0,
+    "population": 35213.0,
+    "sc_st_share": 0.013858518160906483,
+    "area_km2": 0.31,
+    "covered_share": 0.26,
+    "median_dist_m": 603
+   },
+   {
+    "ward": "Jagajivanaramnagar",
+    "ward_no": 136.0,
+    "population": 33758.0,
+    "sc_st_share": 0.1680194324308312,
+    "area_km2": 0.63,
+    "covered_share": 0.963,
+    "median_dist_m": 271
+   },
+   {
+    "ward": "Rayapuram",
+    "ward_no": 137.0,
+    "population": 32949.0,
+    "sc_st_share": 0.3341527815715196,
+    "area_km2": 0.45,
+    "covered_share": 0.987,
+    "median_dist_m": 176
+   },
+   {
+    "ward": "Chalavadipalya",
+    "ward_no": 138.0,
+    "population": 25319.0,
+    "sc_st_share": 0.5023105177929618,
+    "area_km2": 0.4,
+    "covered_share": 1.0,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "K R Market",
+    "ward_no": 139.0,
+    "population": 28514.0,
+    "sc_st_share": 0.3228238759907414,
+    "area_km2": 0.81,
+    "covered_share": 0.983,
+    "median_dist_m": 274
+   },
+   {
+    "ward": "Chamrajapet",
+    "ward_no": 140.0,
+    "population": 33398.0,
+    "sc_st_share": 0.04242769028085514,
+    "area_km2": 1.03,
+    "covered_share": 1.0,
+    "median_dist_m": 199
+   },
+   {
+    "ward": "Azad Nagar",
+    "ward_no": 141.0,
+    "population": 35741.0,
+    "sc_st_share": 0.08306986374192105,
+    "area_km2": 0.67,
+    "covered_share": 0.693,
+    "median_dist_m": 374
+   },
+   {
+    "ward": "Sudham Nagara",
+    "ward_no": 118.0,
+    "population": 32202.0,
+    "sc_st_share": 0.26852369418048566,
+    "area_km2": 1.01,
+    "covered_share": 0.95,
+    "median_dist_m": 262
+   },
+   {
+    "ward": "Dharmaraya Swamy Temple",
+    "ward_no": 119.0,
+    "population": 33199.0,
+    "sc_st_share": 0.0646103798307178,
+    "area_km2": 1.1,
+    "covered_share": 0.98,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Sunkenahalli",
+    "ward_no": 142.0,
+    "population": 36158.0,
+    "sc_st_share": 0.061092980806460535,
+    "area_km2": 1.49,
+    "covered_share": 0.98,
+    "median_dist_m": 193
+   },
+   {
+    "ward": "Vishveshwara Puram",
+    "ward_no": 143.0,
+    "population": 36093.0,
+    "sc_st_share": 0.05352838500540271,
+    "area_km2": 2.47,
+    "covered_share": 1.0,
+    "median_dist_m": 201
+   },
+   {
+    "ward": "Siddapura",
+    "ward_no": 144.0,
+    "population": 32194.0,
+    "sc_st_share": 0.14549294899670745,
+    "area_km2": 0.66,
+    "covered_share": 0.913,
+    "median_dist_m": 242
+   },
+   {
+    "ward": "Hombegowda Nagara",
+    "ward_no": 145.0,
+    "population": 36455.0,
+    "sc_st_share": 0.11521053353449458,
+    "area_km2": 1.41,
+    "covered_share": 0.983,
+    "median_dist_m": 213
+   },
+   {
+    "ward": "Jayanagar",
+    "ward_no": 153.0,
+    "population": 35963.0,
+    "sc_st_share": 0.11019659094068904,
+    "area_km2": 2.5,
+    "covered_share": 0.817,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Hanumanth Nagar",
+    "ward_no": 155.0,
+    "population": 35065.0,
+    "sc_st_share": 0.032710680165407104,
+    "area_km2": 0.99,
+    "covered_share": 0.76,
+    "median_dist_m": 282
+   },
+   {
+    "ward": "Srinagar",
+    "ward_no": 156.0,
+    "population": 36045.0,
+    "sc_st_share": 0.01187404633097517,
+    "area_km2": 0.8,
+    "covered_share": 0.68,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Basavanagudi",
+    "ward_no": 154.0,
+    "population": 36015.0,
+    "sc_st_share": 0.03095932250451201,
+    "area_km2": 1.17,
+    "covered_share": 0.98,
+    "median_dist_m": 218
+   },
+   {
+    "ward": "Girinagar",
+    "ward_no": 162.0,
+    "population": 34912.0,
+    "sc_st_share": 0.017157424381301557,
+    "area_km2": 1.77,
+    "covered_share": 0.7,
+    "median_dist_m": 325
+   },
+   {
+    "ward": "Katriguppe",
+    "ward_no": 163.0,
+    "population": 35736.0,
+    "sc_st_share": 0.020735392881128273,
+    "area_km2": 1.11,
+    "covered_share": 0.947,
+    "median_dist_m": 311
+   },
+   {
+    "ward": "Vidyapeeta ward",
+    "ward_no": 164.0,
+    "population": 34535.0,
+    "sc_st_share": 0.04685102070363399,
+    "area_km2": 34535.0,
+    "covered_share": 0.873,
+    "median_dist_m": 335
+   },
+   {
+    "ward": "Hosakerehalli",
+    "ward_no": 161.0,
+    "population": 21185.0,
+    "sc_st_share": 0.06971914090158131,
+    "area_km2": 1.34,
+    "covered_share": 0.83,
+    "median_dist_m": 284
+   },
+   {
+    "ward": "Ganesh Mandir ward",
+    "ward_no": 165.0,
+    "population": 23101.0,
+    "sc_st_share": 0.03597246872429765,
+    "area_km2": 1.63,
+    "covered_share": 0.937,
+    "median_dist_m": 303
+   },
+   {
+    "ward": "Karisandra",
+    "ward_no": 166.0,
+    "population": 30206.0,
+    "sc_st_share": 0.09733165596239157,
+    "area_km2": 1.1,
+    "covered_share": 1.0,
+    "median_dist_m": 186
+   },
+   {
+    "ward": "Yediyur",
+    "ward_no": 167.0,
+    "population": 34591.0,
+    "sc_st_share": 0.03732184672313608,
+    "area_km2": 1.23,
+    "covered_share": 1.0,
+    "median_dist_m": 194
+   },
+   {
+    "ward": "Banashankari Temple ward",
+    "ward_no": 180.0,
+    "population": 34022.0,
+    "sc_st_share": 0.08941273293751102,
+    "area_km2": 0.68,
+    "covered_share": 1.0,
+    "median_dist_m": 208
+   },
+   {
+    "ward": "Kumaraswamy Layout",
+    "ward_no": 181.0,
+    "population": 35384.0,
+    "sc_st_share": 0.05239656341849423,
+    "area_km2": 1.87,
+    "covered_share": 0.937,
+    "median_dist_m": 254
+   },
+   {
+    "ward": "Padmanabha Nagar",
+    "ward_no": 182.0,
+    "population": 25454.0,
+    "sc_st_share": 0.04954034729315628,
+    "area_km2": 1.68,
+    "covered_share": 0.84,
+    "median_dist_m": 309
+   },
+   {
+    "ward": "Lakkasandra",
+    "ward_no": 146.0,
+    "population": 28303.0,
+    "sc_st_share": 0.1760944069533265,
+    "area_km2": 1.29,
+    "covered_share": 1.0,
+    "median_dist_m": 205
+   },
+   {
+    "ward": "Adugodi",
+    "ward_no": 147.0,
+    "population": 29945.0,
+    "sc_st_share": 0.19342127233260978,
+    "area_km2": 1.6,
+    "covered_share": 0.587,
+    "median_dist_m": 442
+   },
+   {
+    "ward": "Ejipura",
+    "ward_no": 148.0,
+    "population": 29105.0,
+    "sc_st_share": 0.18570692320907062,
+    "area_km2": 1.61,
+    "covered_share": 0.78,
+    "median_dist_m": 334
+   },
+   {
+    "ward": "Koramangala",
+    "ward_no": 151.0,
+    "population": 35359.0,
+    "sc_st_share": 0.09836251025198677,
+    "area_km2": 3.71,
+    "covered_share": 0.983,
+    "median_dist_m": 215
+   },
+   {
+    "ward": "Suddagunte Palya",
+    "ward_no": 152.0,
+    "population": 35910.0,
+    "sc_st_share": 0.09724310776942356,
+    "area_km2": 1.74,
+    "covered_share": 0.69,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Sarakki",
+    "ward_no": 178.0,
+    "population": 26707.0,
+    "sc_st_share": 0.058112105440521214,
+    "area_km2": 1.34,
+    "covered_share": 0.863,
+    "median_dist_m": 254
+   },
+   {
+    "ward": "Jakkasandra",
+    "ward_no": 173.0,
+    "population": 24088.0,
+    "sc_st_share": 0.1396961142477582,
+    "area_km2": 1.52,
+    "covered_share": 0.993,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "BTM Layout",
+    "ward_no": 176.0,
+    "population": 34436.0,
+    "sc_st_share": 0.05108026483912185,
+    "area_km2": 2.13,
+    "covered_share": 0.62,
+    "median_dist_m": 407
+   },
+   {
+    "ward": "Pattabhiram Nagar",
+    "ward_no": 168.0,
+    "population": 30989.0,
+    "sc_st_share": 0.05330923876214141,
+    "area_km2": 1.75,
+    "covered_share": 1.0,
+    "median_dist_m": 213
+   },
+   {
+    "ward": "Byrasandra",
+    "ward_no": 169.0,
+    "population": 30638.0,
+    "sc_st_share": 0.12533455186369868,
+    "area_km2": 0.87,
+    "covered_share": 0.75,
+    "median_dist_m": 328
+   },
+   {
+    "ward": "Shakambari Nagar",
+    "ward_no": 179.0,
+    "population": 23239.0,
+    "sc_st_share": 0.033090924738586,
+    "area_km2": 1.85,
+    "covered_share": 1.0,
+    "median_dist_m": 210
+   },
+   {
+    "ward": "Varthuru",
+    "ward_no": 149.0,
+    "population": 25067.0,
+    "sc_st_share": 0.22994375074799536,
+    "area_km2": 26.98,
+    "covered_share": 0.127,
+    "median_dist_m": 1333
+   },
+   {
+    "ward": "Bellanduru",
+    "ward_no": 150.0,
+    "population": 20526.0,
+    "sc_st_share": 0.2893403488258794,
+    "area_km2": 26.37,
+    "covered_share": 0.303,
+    "median_dist_m": 837
+   },
+   {
+    "ward": "Garudachar Playa",
+    "ward_no": 82.0,
+    "population": 20920.0,
+    "sc_st_share": 0.19115678776290632,
+    "area_km2": 6.8,
+    "covered_share": 0.72,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Kadugodi",
+    "ward_no": 83.0,
+    "population": 22205.0,
+    "sc_st_share": 0.21297005179013737,
+    "area_km2": 11.88,
+    "covered_share": 0.37,
+    "median_dist_m": 679
+   },
+   {
+    "ward": "Hagadur",
+    "ward_no": 84.0,
+    "population": 25915.0,
+    "sc_st_share": 0.14952730079104765,
+    "area_km2": 12.68,
+    "covered_share": 0.3,
+    "median_dist_m": 770
+   },
+   {
+    "ward": "Dodda Nekkundi",
+    "ward_no": 85.0,
+    "population": 22016.0,
+    "sc_st_share": 0.21011991279069767,
+    "area_km2": 12.12,
+    "covered_share": 0.613,
+    "median_dist_m": 426
+   },
+   {
+    "ward": "HSR Layout",
+    "ward_no": 174.0,
+    "population": 24749.0,
+    "sc_st_share": 0.12226756636631783,
+    "area_km2": 6.98,
+    "covered_share": 0.78,
+    "median_dist_m": 266
+   },
+   {
+    "ward": "Bommanahalli",
+    "ward_no": 175.0,
+    "population": 24307.0,
+    "sc_st_share": 0.11951289751923315,
+    "area_km2": 1.85,
+    "covered_share": 0.447,
+    "median_dist_m": 548
+   },
+   {
+    "ward": "Jaraganahalli",
+    "ward_no": 186.0,
+    "population": 23299.0,
+    "sc_st_share": 0.046268080175114815,
+    "area_km2": 1.28,
+    "covered_share": 0.907,
+    "median_dist_m": 315
+   },
+   {
+    "ward": "Puttenahalli",
+    "ward_no": 187.0,
+    "population": 20544.0,
+    "sc_st_share": 0.07588590342679127,
+    "area_km2": 2.87,
+    "covered_share": 0.723,
+    "median_dist_m": 287
+   },
+   {
+    "ward": "Bilekhalli",
+    "ward_no": 188.0,
+    "population": 22510.0,
+    "sc_st_share": 0.18871612616614838,
+    "area_km2": 4.24,
+    "covered_share": 0.263,
+    "median_dist_m": 883
+   },
+   {
+    "ward": "Hongasandra",
+    "ward_no": 189.0,
+    "population": 23058.0,
+    "sc_st_share": 0.07854107034434903,
+    "area_km2": 2.16,
+    "covered_share": 0.883,
+    "median_dist_m": 313
+   },
+   {
+    "ward": "Mangammanapalya",
+    "ward_no": 190.0,
+    "population": 27391.0,
+    "sc_st_share": 0.07582782665839144,
+    "area_km2": 3.52,
+    "covered_share": 0.413,
+    "median_dist_m": 574
+   },
+   {
+    "ward": "Singasandra",
+    "ward_no": 191.0,
+    "population": 21410.0,
+    "sc_st_share": 0.1449322746380196,
+    "area_km2": 9.42,
+    "covered_share": 0.21,
+    "median_dist_m": 778
+   },
+   {
+    "ward": "Arakere",
+    "ward_no": 193.0,
+    "population": 25003.0,
+    "sc_st_share": 0.14274287085549733,
+    "area_km2": 6.45,
+    "covered_share": 0.293,
+    "median_dist_m": 813
+   },
+   {
+    "ward": "Uttarahalli",
+    "ward_no": 184.0,
+    "population": 21845.0,
+    "sc_st_share": 0.20183108262760358,
+    "area_km2": 8.99,
+    "covered_share": 0.473,
+    "median_dist_m": 531
+   },
+   {
+    "ward": "Yelchenahalli",
+    "ward_no": 185.0,
+    "population": 28000.0,
+    "sc_st_share": 0.08417857142857142,
+    "area_km2": 1.58,
+    "covered_share": 0.697,
+    "median_dist_m": 408
+   },
+   {
+    "ward": "Begur",
+    "ward_no": 192.0,
+    "population": 19287.0,
+    "sc_st_share": 0.1885207652823145,
+    "area_km2": 18.8,
+    "covered_share": 0.347,
+    "median_dist_m": 623
+   },
+   {
+    "ward": "Gottigere",
+    "ward_no": 194.0,
+    "population": 21526.0,
+    "sc_st_share": 0.20338195670352133,
+    "area_km2": 6.49,
+    "covered_share": 0.587,
+    "median_dist_m": 426
+   },
+   {
+    "ward": "Konankunte",
+    "ward_no": 195.0,
+    "population": 20181.0,
+    "sc_st_share": 0.05970962786779644,
+    "area_km2": 3.42,
+    "covered_share": 0.567,
+    "median_dist_m": 470
+   },
+   {
+    "ward": "Anjanapura",
+    "ward_no": 196.0,
+    "population": 21080.0,
+    "sc_st_share": 0.13742884250474383,
+    "area_km2": 11.92,
+    "covered_share": 0.387,
+    "median_dist_m": 588
+   },
+   {
+    "ward": "Kempegowda Ward",
+    "ward_no": 1.0,
+    "population": 21866.0,
+    "sc_st_share": 0.10710692399158511,
+    "area_km2": 10.47,
+    "covered_share": 0.343,
+    "median_dist_m": 856
+   },
+   {
+    "ward": "K R Puram",
+    "ward_no": 52.0,
+    "population": 26485.0,
+    "sc_st_share": 0.11228997545780631,
+    "area_km2": 5.12,
+    "covered_share": 0.487,
+    "median_dist_m": 511
+   },
+   {
+    "ward": "Jnana Bharathi ward",
+    "ward_no": 129.0,
+    "population": 25889.0,
+    "sc_st_share": 0.16922244968905714,
+    "area_km2": 12.19,
+    "covered_share": 0.557,
+    "median_dist_m": 461
+   },
+   {
+    "ward": "Jayanagar East",
+    "ward_no": 170.0,
+    "population": 30846.0,
+    "sc_st_share": 0.1770732023601115,
+    "area_km2": 1.01,
+    "covered_share": 1.0,
+    "median_dist_m": 171
+   },
+   {
+    "ward": "Gurappanapalya",
+    "ward_no": 171.0,
+    "population": 35828.0,
+    "sc_st_share": 0.02894384280451044,
+    "area_km2": 0.68,
+    "covered_share": 0.703,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Chikkalsandra",
+    "ward_no": 183.0,
+    "population": 24677.0,
+    "sc_st_share": 0.02690764679661223,
+    "area_km2": 1.09,
+    "covered_share": 0.9,
+    "median_dist_m": 268
+   },
+   {
+    "ward": "Vasanthpura",
+    "ward_no": 197.0,
+    "population": 24522.0,
+    "sc_st_share": 0.11858739091428105,
+    "area_km2": 5.34,
+    "covered_share": 0.813,
+    "median_dist_m": 328
+   },
+   {
+    "ward": "J P Nagar",
+    "ward_no": 177.0,
+    "population": 28508.0,
+    "sc_st_share": 0.10362003648098779,
+    "area_km2": 1.79,
+    "covered_share": 0.763,
+    "median_dist_m": 316
+   },
+   {
+    "ward": "Madivala",
+    "ward_no": 172.0,
+    "population": 35155.0,
+    "sc_st_share": 0.09139524960887498,
+    "area_km2": 1.16,
+    "covered_share": 0.8,
+    "median_dist_m": 341
+   },
+   {
+    "ward": "Ramamurthy Nagar",
+    "ward_no": 26.0,
+    "population": 21999.0,
+    "sc_st_share": 0.16982590117732624,
+    "area_km2": 7.87,
+    "covered_share": 0.16,
+    "median_dist_m": 951
+   },
+   {
+    "ward": "Horamavu",
+    "ward_no": 25.0,
+    "population": 28167.0,
+    "sc_st_share": 0.2251926012709909,
+    "area_km2": 17.32,
+    "covered_share": 0.257,
+    "median_dist_m": 755
+   },
+   {
+    "ward": "Marathahalli",
+    "ward_no": 86.0,
+    "population": 22489.0,
+    "sc_st_share": 0.19565120725688115,
+    "area_km2": 3.1,
+    "covered_share": 0.477,
+    "median_dist_m": 561
+   },
+   {
+    "ward": "Hemmigepura",
+    "ward_no": 198.0,
+    "population": 24311.0,
+    "sc_st_share": 0.1775328040804574,
+    "area_km2": 28.59,
+    "covered_share": 0.343,
+    "median_dist_m": 665
+   }
+  ]
+ },
+ "frequent300_500m": {
+  "engine": "fallback-kdtree-polygon-sampling",
+  "radius_m": 500,
+  "n_stops": 865,
+  "n_wards": 198,
+  "population_weighted_share": 0.608,
+  "wards": [
+   {
+    "ward": "Chowdeswari Ward",
+    "ward_no": 2.0,
+    "population": 19626.0,
+    "sc_st_share": 0.14857841638642616,
+    "area_km2": 7.06,
+    "covered_share": 0.447,
+    "median_dist_m": 565
+   },
+   {
+    "ward": "Atturu",
+    "ward_no": 3.0,
+    "population": 24020.0,
+    "sc_st_share": 0.14929225645295588,
+    "area_km2": 10.15,
+    "covered_share": 0.273,
+    "median_dist_m": 840
+   },
+   {
+    "ward": "Yelahanka Satellite Town",
+    "ward_no": 4.0,
+    "population": 25782.0,
+    "sc_st_share": 0.16631758591265225,
+    "area_km2": 4.9,
+    "covered_share": 0.62,
+    "median_dist_m": 399
+   },
+   {
+    "ward": "Vijnanapura",
+    "ward_no": 51.0,
+    "population": 35087.0,
+    "sc_st_share": 0.19044090403853278,
+    "area_km2": 2.05,
+    "covered_share": 0.72,
+    "median_dist_m": 409
+   },
+   {
+    "ward": "Basavanapura",
+    "ward_no": 53.0,
+    "population": 22012.0,
+    "sc_st_share": 0.2017081591858986,
+    "area_km2": 6.28,
+    "covered_share": 0.267,
+    "median_dist_m": 767
+   },
+   {
+    "ward": "Hudi",
+    "ward_no": 54.0,
+    "population": 20700.0,
+    "sc_st_share": 0.22516908212560385,
+    "area_km2": 15.3,
+    "covered_share": 0.283,
+    "median_dist_m": 866
+   },
+   {
+    "ward": "Devasandra",
+    "ward_no": 55.0,
+    "population": 22057.0,
+    "sc_st_share": 0.16330416647776216,
+    "area_km2": 3.52,
+    "covered_share": 0.787,
+    "median_dist_m": 344
+   },
+   {
+    "ward": "A Narayanapura",
+    "ward_no": 56.0,
+    "population": 29420.0,
+    "sc_st_share": 0.20207341944255608,
+    "area_km2": 2.15,
+    "covered_share": 0.65,
+    "median_dist_m": 396
+   },
+   {
+    "ward": "Vijnana Nagar",
+    "ward_no": 81.0,
+    "population": 24757.0,
+    "sc_st_share": 0.16136850183786403,
+    "area_km2": 5.73,
+    "covered_share": 0.24,
+    "median_dist_m": 982
+   },
+   {
+    "ward": "HAL Airport",
+    "ward_no": 87.0,
+    "population": 33066.0,
+    "sc_st_share": 0.17997338656021292,
+    "area_km2": 6.8,
+    "covered_share": 0.39,
+    "median_dist_m": 592
+   },
+   {
+    "ward": "Dodda Bommasandra",
+    "ward_no": 10.0,
+    "population": 21640.0,
+    "sc_st_share": 0.16053604436229205,
+    "area_km2": 4.2,
+    "covered_share": 0.763,
+    "median_dist_m": 293
+   },
+   {
+    "ward": "Kuvempu Nagar",
+    "ward_no": 11.0,
+    "population": 25295.0,
+    "sc_st_share": 0.23336627792053766,
+    "area_km2": 7.59,
+    "covered_share": 0.45,
+    "median_dist_m": 534
+   },
+   {
+    "ward": "Jakkuru",
+    "ward_no": 5.0,
+    "population": 20964.0,
+    "sc_st_share": 0.18112001526426255,
+    "area_km2": 23.96,
+    "covered_share": 0.263,
+    "median_dist_m": 767
+   },
+   {
+    "ward": "Thanisandra",
+    "ward_no": 6.0,
+    "population": 20402.0,
+    "sc_st_share": 0.19953926085677876,
+    "area_km2": 9.97,
+    "covered_share": 0.41,
+    "median_dist_m": 649
+   },
+   {
+    "ward": "Byatarayanapura",
+    "ward_no": 7.0,
+    "population": 31400.0,
+    "sc_st_share": 0.14229299363057324,
+    "area_km2": 9.6,
+    "covered_share": 0.347,
+    "median_dist_m": 664
+   },
+   {
+    "ward": "Kodigehalli",
+    "ward_no": 8.0,
+    "population": 21635.0,
+    "sc_st_share": 0.14310145597411603,
+    "area_km2": 3.81,
+    "covered_share": 0.233,
+    "median_dist_m": 933
+   },
+   {
+    "ward": "Vidyaranyapura",
+    "ward_no": 9.0,
+    "population": 23136.0,
+    "sc_st_share": 0.1074948132780083,
+    "area_km2": 9.79,
+    "covered_share": 0.293,
+    "median_dist_m": 842
+   },
+   {
+    "ward": "Ullalu",
+    "ward_no": 130.0,
+    "population": 20332.0,
+    "sc_st_share": 0.19466850285264609,
+    "area_km2": 8.92,
+    "covered_share": 0.32,
+    "median_dist_m": 683
+   },
+   {
+    "ward": "Kengeri",
+    "ward_no": 159.0,
+    "population": 24870.0,
+    "sc_st_share": 0.10695617209489344,
+    "area_km2": 4.77,
+    "covered_share": 0.377,
+    "median_dist_m": 592
+   },
+   {
+    "ward": "Dodda Bidarakallu",
+    "ward_no": 40.0,
+    "population": 19349.0,
+    "sc_st_share": 0.2228022120006202,
+    "area_km2": 12.7,
+    "covered_share": 0.343,
+    "median_dist_m": 680
+   },
+   {
+    "ward": "Herohalli",
+    "ward_no": 72.0,
+    "population": 19668.0,
+    "sc_st_share": 0.13092332723205208,
+    "area_km2": 7.7,
+    "covered_share": 0.363,
+    "median_dist_m": 644
+   },
+   {
+    "ward": "Jalahalli",
+    "ward_no": 16.0,
+    "population": 29037.0,
+    "sc_st_share": 0.2552949684884802,
+    "area_km2": 5.16,
+    "covered_share": 0.51,
+    "median_dist_m": 490
+   },
+   {
+    "ward": "Rajarajeshwari Nagar",
+    "ward_no": 160.0,
+    "population": 23282.0,
+    "sc_st_share": 0.12503221372734302,
+    "area_km2": 11.35,
+    "covered_share": 0.487,
+    "median_dist_m": 536
+   },
+   {
+    "ward": "J P Park",
+    "ward_no": 17.0,
+    "population": 35174.0,
+    "sc_st_share": 0.11599476886336499,
+    "area_km2": 2.05,
+    "covered_share": 0.53,
+    "median_dist_m": 478
+   },
+   {
+    "ward": "Yeshwanthpura",
+    "ward_no": 37.0,
+    "population": 35972.0,
+    "sc_st_share": 0.11439452907817191,
+    "area_km2": 0.78,
+    "covered_share": 0.38,
+    "median_dist_m": 564
+   },
+   {
+    "ward": "HMT Ward",
+    "ward_no": 38.0,
+    "population": 29764.0,
+    "sc_st_share": 0.15800967611880123,
+    "area_km2": 5.21,
+    "covered_share": 0.867,
+    "median_dist_m": 320
+   },
+   {
+    "ward": "Lakshmi Devi Nagar",
+    "ward_no": 42.0,
+    "population": 25578.0,
+    "sc_st_share": 0.20611462975994996,
+    "area_km2": 1.33,
+    "covered_share": 0.733,
+    "median_dist_m": 317
+   },
+   {
+    "ward": "Laggere",
+    "ward_no": 69.0,
+    "population": 25370.0,
+    "sc_st_share": 0.07319668900275916,
+    "area_km2": 1.58,
+    "covered_share": 0.607,
+    "median_dist_m": 410
+   },
+   {
+    "ward": "Kottegepalya",
+    "ward_no": 73.0,
+    "population": 29100.0,
+    "sc_st_share": 0.09381443298969072,
+    "area_km2": 5.84,
+    "covered_share": 0.647,
+    "median_dist_m": 384
+   },
+   {
+    "ward": "Shettihalli",
+    "ward_no": 12.0,
+    "population": 28309.0,
+    "sc_st_share": 0.2451517185347416,
+    "area_km2": 8.97,
+    "covered_share": 0.337,
+    "median_dist_m": 746
+   },
+   {
+    "ward": "Mallasandra",
+    "ward_no": 13.0,
+    "population": 26253.0,
+    "sc_st_share": 0.11572010817811297,
+    "area_km2": 1.31,
+    "covered_share": 0.123,
+    "median_dist_m": 727
+   },
+   {
+    "ward": "Bagalakunte",
+    "ward_no": 14.0,
+    "population": 28306.0,
+    "sc_st_share": 0.08012435526036883,
+    "area_km2": 4.43,
+    "covered_share": 0.527,
+    "median_dist_m": 477
+   },
+   {
+    "ward": "T Dasarahalli",
+    "ward_no": 15.0,
+    "population": 26050.0,
+    "sc_st_share": 0.05953934740882917,
+    "area_km2": 0.88,
+    "covered_share": 0.937,
+    "median_dist_m": 308
+   },
+   {
+    "ward": "Chokkasandra",
+    "ward_no": 39.0,
+    "population": 30117.0,
+    "sc_st_share": 0.09808413852641365,
+    "area_km2": 4.0,
+    "covered_share": 0.767,
+    "median_dist_m": 337
+   },
+   {
+    "ward": "Peenya Industrial Area",
+    "ward_no": 41.0,
+    "population": 27467.0,
+    "sc_st_share": 0.11613936724068882,
+    "area_km2": 5.59,
+    "covered_share": 0.613,
+    "median_dist_m": 402
+   },
+   {
+    "ward": "Rajagopal Nagar",
+    "ward_no": 70.0,
+    "population": 28604.0,
+    "sc_st_share": 0.10383163193958887,
+    "area_km2": 2.18,
+    "covered_share": 0.313,
+    "median_dist_m": 649
+   },
+   {
+    "ward": "Hegganahalli",
+    "ward_no": 71.0,
+    "population": 30889.0,
+    "sc_st_share": 0.07789180614458222,
+    "area_km2": 1.96,
+    "covered_share": 0.633,
+    "median_dist_m": 315
+   },
+   {
+    "ward": "Vrisabhavathi Nagar",
+    "ward_no": 102.0,
+    "population": 34339.0,
+    "sc_st_share": 0.044264538862517834,
+    "area_km2": 0.99,
+    "covered_share": 0.817,
+    "median_dist_m": 372
+   },
+   {
+    "ward": "Nandini Layout",
+    "ward_no": 43.0,
+    "population": 34318.0,
+    "sc_st_share": 0.1447928200944111,
+    "area_km2": 1.41,
+    "covered_share": 0.857,
+    "median_dist_m": 288
+   },
+   {
+    "ward": "Marappana Palya",
+    "ward_no": 44.0,
+    "population": 34002.0,
+    "sc_st_share": 0.16404917357802482,
+    "area_km2": 2.05,
+    "covered_share": 0.473,
+    "median_dist_m": 522
+   },
+   {
+    "ward": "Nagapura",
+    "ward_no": 67.0,
+    "population": 35553.0,
+    "sc_st_share": 0.07988074142829016,
+    "area_km2": 1.79,
+    "covered_share": 0.947,
+    "median_dist_m": 224
+   },
+   {
+    "ward": "Mahalakshimpuram",
+    "ward_no": 68.0,
+    "population": 35976.0,
+    "sc_st_share": 0.043612408272181456,
+    "area_km2": 0.95,
+    "covered_share": 0.77,
+    "median_dist_m": 367
+   },
+   {
+    "ward": "Shakthi Ganapathi Nagar",
+    "ward_no": 74.0,
+    "population": 34530.0,
+    "sc_st_share": 0.172632493483927,
+    "area_km2": 0.7,
+    "covered_share": 0.937,
+    "median_dist_m": 341
+   },
+   {
+    "ward": "Shankar Matt",
+    "ward_no": 75.0,
+    "population": 35679.0,
+    "sc_st_share": 0.04450797387819165,
+    "area_km2": 1.08,
+    "covered_share": 0.423,
+    "median_dist_m": 553
+   },
+   {
+    "ward": "Aramane Nagara",
+    "ward_no": 35.0,
+    "population": 30397.0,
+    "sc_st_share": 0.08866006513800705,
+    "area_km2": 7.47,
+    "covered_share": 0.773,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Mattikere",
+    "ward_no": 36.0,
+    "population": 35882.0,
+    "sc_st_share": 0.14739981048993925,
+    "area_km2": 0.91,
+    "covered_share": 0.53,
+    "median_dist_m": 469
+   },
+   {
+    "ward": "Malleswaram",
+    "ward_no": 45.0,
+    "population": 36321.0,
+    "sc_st_share": 0.10627460697668016,
+    "area_km2": 1.81,
+    "covered_share": 0.643,
+    "median_dist_m": 423
+   },
+   {
+    "ward": "Rajamahal Guttahalli",
+    "ward_no": 64.0,
+    "population": 33964.0,
+    "sc_st_share": 0.12283594394064304,
+    "area_km2": 0.73,
+    "covered_share": 0.553,
+    "median_dist_m": 477
+   },
+   {
+    "ward": "Kadu Malleshwar Ward",
+    "ward_no": 65.0,
+    "population": 34053.0,
+    "sc_st_share": 0.02202449123425249,
+    "area_km2": 1.36,
+    "covered_share": 0.73,
+    "median_dist_m": 317
+   },
+   {
+    "ward": "Subramanya Nagar",
+    "ward_no": 66.0,
+    "population": 34883.0,
+    "sc_st_share": 0.03824212367055586,
+    "area_km2": 0.94,
+    "covered_share": 0.447,
+    "median_dist_m": 520
+   },
+   {
+    "ward": "Gayithri Nagar",
+    "ward_no": 76.0,
+    "population": 35389.0,
+    "sc_st_share": 0.03407838593913363,
+    "area_km2": 0.64,
+    "covered_share": 1.0,
+    "median_dist_m": 204
+   },
+   {
+    "ward": "Radhakrishna Temple Ward",
+    "ward_no": 18.0,
+    "population": 26211.0,
+    "sc_st_share": 0.14085689214451946,
+    "area_km2": 1.95,
+    "covered_share": 0.773,
+    "median_dist_m": 308
+   },
+   {
+    "ward": "Sanjaya Nagar",
+    "ward_no": 19.0,
+    "population": 24178.0,
+    "sc_st_share": 0.04487550665894615,
+    "area_km2": 1.54,
+    "covered_share": 0.947,
+    "median_dist_m": 229
+   },
+   {
+    "ward": "Ganga Nagar",
+    "ward_no": 20.0,
+    "population": 26256.0,
+    "sc_st_share": 0.11913467397928093,
+    "area_km2": 2.26,
+    "covered_share": 0.87,
+    "median_dist_m": 291
+   },
+   {
+    "ward": "Hebbala",
+    "ward_no": 21.0,
+    "population": 24161.0,
+    "sc_st_share": 0.15342907992218865,
+    "area_km2": 1.23,
+    "covered_share": 0.507,
+    "median_dist_m": 493
+   },
+   {
+    "ward": "Vishwanath Nagenahalli",
+    "ward_no": 22.0,
+    "population": 25697.0,
+    "sc_st_share": 0.10989609682064054,
+    "area_km2": 1.47,
+    "covered_share": 0.097,
+    "median_dist_m": 790
+   },
+   {
+    "ward": "Manorayanapalya",
+    "ward_no": 33.0,
+    "population": 34777.0,
+    "sc_st_share": 0.02895591914196164,
+    "area_km2": 0.81,
+    "covered_share": 0.437,
+    "median_dist_m": 573
+   },
+   {
+    "ward": "Gangenahalli",
+    "ward_no": 34.0,
+    "population": 24954.0,
+    "sc_st_share": 0.10250861585316984,
+    "area_km2": 1.09,
+    "covered_share": 0.437,
+    "median_dist_m": 537
+   },
+   {
+    "ward": "Jayachamarajendra Nagar",
+    "ward_no": 46.0,
+    "population": 30743.0,
+    "sc_st_share": 0.08902839670819374,
+    "area_km2": 0.89,
+    "covered_share": 0.587,
+    "median_dist_m": 437
+   },
+   {
+    "ward": "Kushal Nagar",
+    "ward_no": 31.0,
+    "population": 34046.0,
+    "sc_st_share": 0.1555542501321741,
+    "area_km2": 0.65,
+    "covered_share": 0.857,
+    "median_dist_m": 286
+   },
+   {
+    "ward": "Kaval Bairasandra",
+    "ward_no": 32.0,
+    "population": 26550.0,
+    "sc_st_share": 0.14489642184557439,
+    "area_km2": 1.59,
+    "covered_share": 0.447,
+    "median_dist_m": 582
+   },
+   {
+    "ward": "Devara Jeevanahalli",
+    "ward_no": 47.0,
+    "population": 33483.0,
+    "sc_st_share": 0.21467610429173012,
+    "area_km2": 1.37,
+    "covered_share": 0.373,
+    "median_dist_m": 630
+   },
+   {
+    "ward": "Muneshwara Nagar",
+    "ward_no": 48.0,
+    "population": 30508.0,
+    "sc_st_share": 0.21758227350203224,
+    "area_km2": 0.48,
+    "covered_share": 0.667,
+    "median_dist_m": 413
+   },
+   {
+    "ward": "Sagayarapuram",
+    "ward_no": 60.0,
+    "population": 34874.0,
+    "sc_st_share": 0.30326317600504676,
+    "area_km2": 0.77,
+    "covered_share": 1.0,
+    "median_dist_m": 229
+   },
+   {
+    "ward": "S K Garden",
+    "ward_no": 61.0,
+    "population": 33939.0,
+    "sc_st_share": 0.21550428710333244,
+    "area_km2": 1.31,
+    "covered_share": 0.393,
+    "median_dist_m": 582
+   },
+   {
+    "ward": "Pulikeshinagar",
+    "ward_no": 78.0,
+    "population": 28149.0,
+    "sc_st_share": 0.09062488898362286,
+    "area_km2": 1.72,
+    "covered_share": 0.85,
+    "median_dist_m": 231
+   },
+   {
+    "ward": "Nagavara",
+    "ward_no": 23.0,
+    "population": 35264.0,
+    "sc_st_share": 0.12726860254083486,
+    "area_km2": 2.06,
+    "covered_share": 0.61,
+    "median_dist_m": 421
+   },
+   {
+    "ward": "HBR Layout",
+    "ward_no": 24.0,
+    "population": 32156.0,
+    "sc_st_share": 0.14840154248040802,
+    "area_km2": 4.64,
+    "covered_share": 0.76,
+    "median_dist_m": 378
+   },
+   {
+    "ward": "Banasavadi",
+    "ward_no": 27.0,
+    "population": 31998.0,
+    "sc_st_share": 0.11506969185574098,
+    "area_km2": 3.46,
+    "covered_share": 0.747,
+    "median_dist_m": 348
+   },
+   {
+    "ward": "Kammanahalli",
+    "ward_no": 28.0,
+    "population": 34819.0,
+    "sc_st_share": 0.12188747522904161,
+    "area_km2": 1.03,
+    "covered_share": 0.643,
+    "median_dist_m": 355
+   },
+   {
+    "ward": "Kacharkanahalli",
+    "ward_no": 29.0,
+    "population": 29018.0,
+    "sc_st_share": 0.10042042869942794,
+    "area_km2": 1.72,
+    "covered_share": 0.503,
+    "median_dist_m": 499
+   },
+   {
+    "ward": "Kadugondanahalli",
+    "ward_no": 30.0,
+    "population": 34842.0,
+    "sc_st_share": 0.1135411285230469,
+    "area_km2": 0.71,
+    "covered_share": 0.96,
+    "median_dist_m": 289
+   },
+   {
+    "ward": "Lingarajapura",
+    "ward_no": 49.0,
+    "population": 32375.0,
+    "sc_st_share": 0.16376833976833977,
+    "area_km2": 0.89,
+    "covered_share": 0.677,
+    "median_dist_m": 415
+   },
+   {
+    "ward": "Maruthi Seva Nagar",
+    "ward_no": 59.0,
+    "population": 35811.0,
+    "sc_st_share": 0.23853006059590628,
+    "area_km2": 2.37,
+    "covered_share": 0.777,
+    "median_dist_m": 364
+   },
+   {
+    "ward": "Konena Agrahara",
+    "ward_no": 113.0,
+    "population": 29344.0,
+    "sc_st_share": 0.14459514721919303,
+    "area_km2": 2.12,
+    "covered_share": 0.523,
+    "median_dist_m": 467
+   },
+   {
+    "ward": "Benniganahalli",
+    "ward_no": 50.0,
+    "population": 31985.0,
+    "sc_st_share": 0.25927778646240424,
+    "area_km2": 4.92,
+    "covered_share": 0.383,
+    "median_dist_m": 575
+   },
+   {
+    "ward": "C V Raman Nagar",
+    "ward_no": 57.0,
+    "population": 29760.0,
+    "sc_st_share": 0.11256720430107527,
+    "area_km2": 3.58,
+    "covered_share": 0.257,
+    "median_dist_m": 867
+   },
+   {
+    "ward": "New Tippasandara",
+    "ward_no": 58.0,
+    "population": 34577.0,
+    "sc_st_share": 0.08288746854845706,
+    "area_km2": 3.34,
+    "covered_share": 0.04,
+    "median_dist_m": 1308
+   },
+   {
+    "ward": "Sarvagna Nagar",
+    "ward_no": 79.0,
+    "population": 34943.0,
+    "sc_st_share": 0.35721031393984487,
+    "area_km2": 3.66,
+    "covered_share": 0.417,
+    "median_dist_m": 574
+   },
+   {
+    "ward": "Hoysala Nagar",
+    "ward_no": 80.0,
+    "population": 35890.0,
+    "sc_st_share": 0.3063527444970744,
+    "area_km2": 2.05,
+    "covered_share": 0.887,
+    "median_dist_m": 295
+   },
+   {
+    "ward": "Jeevanbhima Nagar",
+    "ward_no": 88.0,
+    "population": 36152.0,
+    "sc_st_share": 0.23226930736888693,
+    "area_km2": 1.89,
+    "covered_share": 0.543,
+    "median_dist_m": 453
+   },
+   {
+    "ward": "Sampangiram Nagar",
+    "ward_no": 110.0,
+    "population": 33120.0,
+    "sc_st_share": 0.05670289855072464,
+    "area_km2": 4.45,
+    "covered_share": 0.97,
+    "median_dist_m": 259
+   },
+   {
+    "ward": "Ramaswamy Palya",
+    "ward_no": 62.0,
+    "population": 32400.0,
+    "sc_st_share": 0.22104938271604938,
+    "area_km2": 0.83,
+    "covered_share": 0.283,
+    "median_dist_m": 641
+   },
+   {
+    "ward": "Jayamahal",
+    "ward_no": 63.0,
+    "population": 24065.0,
+    "sc_st_share": 0.15254519011011844,
+    "area_km2": 1.44,
+    "covered_share": 0.867,
+    "median_dist_m": 312
+   },
+   {
+    "ward": "Halsoor",
+    "ward_no": 90.0,
+    "population": 35891.0,
+    "sc_st_share": 0.20450809395112982,
+    "area_km2": 1.68,
+    "covered_share": 0.62,
+    "median_dist_m": 391
+   },
+   {
+    "ward": "Bharathi Nagar",
+    "ward_no": 91.0,
+    "population": 32632.0,
+    "sc_st_share": 0.05509928904143172,
+    "area_km2": 0.78,
+    "covered_share": 0.18,
+    "median_dist_m": 735
+   },
+   {
+    "ward": "Shivaji Nagar",
+    "ward_no": 92.0,
+    "population": 35740.0,
+    "sc_st_share": 0.0514829322887521,
+    "area_km2": 0.43,
+    "covered_share": 0.82,
+    "median_dist_m": 418
+   },
+   {
+    "ward": "Vasanth Nagar",
+    "ward_no": 93.0,
+    "population": 25632.0,
+    "sc_st_share": 0.10225499375780275,
+    "area_km2": 3.12,
+    "covered_share": 0.66,
+    "median_dist_m": 409
+   },
+   {
+    "ward": "Shantala Nagar",
+    "ward_no": 111.0,
+    "population": 30225.0,
+    "sc_st_share": 0.13687344913151364,
+    "area_km2": 3.99,
+    "covered_share": 0.957,
+    "median_dist_m": 247
+   },
+   {
+    "ward": "Domlur",
+    "ward_no": 112.0,
+    "population": 34703.0,
+    "sc_st_share": 0.1623202604962107,
+    "area_km2": 1.75,
+    "covered_share": 0.62,
+    "median_dist_m": 417
+   },
+   {
+    "ward": "Agaram",
+    "ward_no": 114.0,
+    "population": 35632.0,
+    "sc_st_share": 0.35364279299506063,
+    "area_km2": 11.26,
+    "covered_share": 0.333,
+    "median_dist_m": 619
+   },
+   {
+    "ward": "Vannarpet",
+    "ward_no": 115.0,
+    "population": 35532.0,
+    "sc_st_share": 0.29739389845772823,
+    "area_km2": 0.74,
+    "covered_share": 0.067,
+    "median_dist_m": 966
+   },
+   {
+    "ward": "Nilasandra",
+    "ward_no": 116.0,
+    "population": 36279.0,
+    "sc_st_share": 0.17235866479230408,
+    "area_km2": 0.54,
+    "covered_share": 0.0,
+    "median_dist_m": 973
+   },
+   {
+    "ward": "Shanthi Nagar",
+    "ward_no": 117.0,
+    "population": 36426.0,
+    "sc_st_share": 0.1307582496019327,
+    "area_km2": 2.7,
+    "covered_share": 0.367,
+    "median_dist_m": 649
+   },
+   {
+    "ward": "Jogupalya",
+    "ward_no": 89.0,
+    "population": 34611.0,
+    "sc_st_share": 0.12224437317615787,
+    "area_km2": 0.91,
+    "covered_share": 0.477,
+    "median_dist_m": 517
+   },
+   {
+    "ward": "Chickpete",
+    "ward_no": 109.0,
+    "population": 33698.0,
+    "sc_st_share": 0.008991631550833877,
+    "area_km2": 0.71,
+    "covered_share": 0.54,
+    "median_dist_m": 489
+   },
+   {
+    "ward": "Cottonpete",
+    "ward_no": 120.0,
+    "population": 36582.0,
+    "sc_st_share": 0.09348860095128751,
+    "area_km2": 0.76,
+    "covered_share": 0.85,
+    "median_dist_m": 330
+   },
+   {
+    "ward": "Binnipete",
+    "ward_no": 121.0,
+    "population": 33946.0,
+    "sc_st_share": 0.5064219642962352,
+    "area_km2": 0.77,
+    "covered_share": 0.717,
+    "median_dist_m": 315
+   },
+   {
+    "ward": "Dattatreya Temple",
+    "ward_no": 77.0,
+    "population": 34236.0,
+    "sc_st_share": 0.10535693422128753,
+    "area_km2": 0.71,
+    "covered_share": 0.87,
+    "median_dist_m": 289
+   },
+   {
+    "ward": "Gandhinagar",
+    "ward_no": 94.0,
+    "population": 35310.0,
+    "sc_st_share": 0.17898612291135654,
+    "area_km2": 1.93,
+    "covered_share": 0.927,
+    "median_dist_m": 277
+   },
+   {
+    "ward": "Subhash Nagar",
+    "ward_no": 95.0,
+    "population": 35427.0,
+    "sc_st_share": 0.3336156039179157,
+    "area_km2": 1.32,
+    "covered_share": 0.943,
+    "median_dist_m": 298
+   },
+   {
+    "ward": "Okalipuram",
+    "ward_no": 96.0,
+    "population": 35875.0,
+    "sc_st_share": 0.18505923344947736,
+    "area_km2": 0.83,
+    "covered_share": 0.82,
+    "median_dist_m": 275
+   },
+   {
+    "ward": "Basaveshwara Nagar",
+    "ward_no": 100.0,
+    "population": 27002.0,
+    "sc_st_share": 0.05444041182134657,
+    "area_km2": 0.84,
+    "covered_share": 0.737,
+    "median_dist_m": 381
+   },
+   {
+    "ward": "Kamakshipalya",
+    "ward_no": 101.0,
+    "population": 25742.0,
+    "sc_st_share": 0.09031932250796364,
+    "area_km2": 0.91,
+    "covered_share": 0.947,
+    "median_dist_m": 324
+   },
+   {
+    "ward": "Shivanagara",
+    "ward_no": 107.0,
+    "population": 35979.0,
+    "sc_st_share": 0.03137941577031046,
+    "area_km2": 0.78,
+    "covered_share": 0.807,
+    "median_dist_m": 295
+   },
+   {
+    "ward": "Sriramamandir",
+    "ward_no": 108.0,
+    "population": 33613.0,
+    "sc_st_share": 0.03540296908934043,
+    "area_km2": 1.06,
+    "covered_share": 0.993,
+    "median_dist_m": 256
+   },
+   {
+    "ward": "Dayananda Nagar",
+    "ward_no": 97.0,
+    "population": 34595.0,
+    "sc_st_share": 0.3127908657320422,
+    "area_km2": 0.45,
+    "covered_share": 0.313,
+    "median_dist_m": 567
+   },
+   {
+    "ward": "Prakash Nagar",
+    "ward_no": 98.0,
+    "population": 35465.0,
+    "sc_st_share": 0.060172000563936276,
+    "area_km2": 0.56,
+    "covered_share": 0.757,
+    "median_dist_m": 357
+   },
+   {
+    "ward": "Rajaji Nagar",
+    "ward_no": 99.0,
+    "population": 33231.0,
+    "sc_st_share": 0.07270319882037857,
+    "area_km2": 0.86,
+    "covered_share": 1.0,
+    "median_dist_m": 197
+   },
+   {
+    "ward": "Kaveripura",
+    "ward_no": 103.0,
+    "population": 35256.0,
+    "sc_st_share": 0.04107102337190833,
+    "area_km2": 1.64,
+    "covered_share": 0.44,
+    "median_dist_m": 539
+   },
+   {
+    "ward": "Govindaraja Nagar",
+    "ward_no": 104.0,
+    "population": 25773.0,
+    "sc_st_share": 0.0990183525394793,
+    "area_km2": 0.77,
+    "covered_share": 0.993,
+    "median_dist_m": 255
+   },
+   {
+    "ward": "Agrahara Dasarahalli",
+    "ward_no": 105.0,
+    "population": 26857.0,
+    "sc_st_share": 0.13422943739062443,
+    "area_km2": 0.8,
+    "covered_share": 0.99,
+    "median_dist_m": 238
+   },
+   {
+    "ward": "Dr. Raj Kumar Ward",
+    "ward_no": 106.0,
+    "population": 24752.0,
+    "sc_st_share": 0.09882029734970911,
+    "area_km2": 0.99,
+    "covered_share": 0.917,
+    "median_dist_m": 240
+   },
+   {
+    "ward": "Marenahalli",
+    "ward_no": 125.0,
+    "population": 20068.0,
+    "sc_st_share": 0.0542654973091489,
+    "area_km2": 0.69,
+    "covered_share": 0.99,
+    "median_dist_m": 270
+   },
+   {
+    "ward": "Maruthi Mandir ward",
+    "ward_no": 126.0,
+    "population": 21784.0,
+    "sc_st_share": 0.062293426367976495,
+    "area_km2": 0.79,
+    "covered_share": 0.84,
+    "median_dist_m": 302
+   },
+   {
+    "ward": "Mudalapalya",
+    "ward_no": 127.0,
+    "population": 24487.0,
+    "sc_st_share": 0.05647894801323151,
+    "area_km2": 0.98,
+    "covered_share": 0.72,
+    "median_dist_m": 361
+   },
+   {
+    "ward": "Nagarabhavi",
+    "ward_no": 128.0,
+    "population": 20269.0,
+    "sc_st_share": 0.07232719917114806,
+    "area_km2": 1.6,
+    "covered_share": 0.403,
+    "median_dist_m": 653
+   },
+   {
+    "ward": "Nayandahalli",
+    "ward_no": 131.0,
+    "population": 22878.0,
+    "sc_st_share": 0.16950782411049917,
+    "area_km2": 2.07,
+    "covered_share": 0.417,
+    "median_dist_m": 581
+   },
+   {
+    "ward": "Kempapura Agrahara",
+    "ward_no": 122.0,
+    "population": 33736.0,
+    "sc_st_share": 0.053592601375385344,
+    "area_km2": 0.36,
+    "covered_share": 0.68,
+    "median_dist_m": 390
+   },
+   {
+    "ward": "Vijayanagar",
+    "ward_no": 123.0,
+    "population": 36077.0,
+    "sc_st_share": 0.043102253513318735,
+    "area_km2": 0.73,
+    "covered_share": 0.913,
+    "median_dist_m": 287
+   },
+   {
+    "ward": "Hosahalli",
+    "ward_no": 124.0,
+    "population": 32103.0,
+    "sc_st_share": 0.12509734292745225,
+    "area_km2": 0.89,
+    "covered_share": 0.32,
+    "median_dist_m": 635
+   },
+   {
+    "ward": "Attiguppe",
+    "ward_no": 132.0,
+    "population": 26806.0,
+    "sc_st_share": 0.05800940088039991,
+    "area_km2": 1.39,
+    "covered_share": 0.533,
+    "median_dist_m": 492
+   },
+   {
+    "ward": "Hampi Nagar",
+    "ward_no": 133.0,
+    "population": 30355.0,
+    "sc_st_share": 0.1290067534178883,
+    "area_km2": 1.11,
+    "covered_share": 0.767,
+    "median_dist_m": 345
+   },
+   {
+    "ward": "Bapuji Nagar",
+    "ward_no": 134.0,
+    "population": 36234.0,
+    "sc_st_share": 0.051774576364740296,
+    "area_km2": 0.68,
+    "covered_share": 0.603,
+    "median_dist_m": 431
+   },
+   {
+    "ward": "Gali Anjenaya Temple ward",
+    "ward_no": 157.0,
+    "population": 27264.0,
+    "sc_st_share": 0.08006895539906103,
+    "area_km2": 1.14,
+    "covered_share": 0.54,
+    "median_dist_m": 477
+   },
+   {
+    "ward": "Deepanjali Nagar",
+    "ward_no": 158.0,
+    "population": 30924.0,
+    "sc_st_share": 0.06929892640020696,
+    "area_km2": 2.09,
+    "covered_share": 0.58,
+    "median_dist_m": 455
+   },
+   {
+    "ward": "Padarayanapura",
+    "ward_no": 135.0,
+    "population": 35213.0,
+    "sc_st_share": 0.013858518160906483,
+    "area_km2": 0.31,
+    "covered_share": 0.003,
+    "median_dist_m": 742
+   },
+   {
+    "ward": "Jagajivanaramnagar",
+    "ward_no": 136.0,
+    "population": 33758.0,
+    "sc_st_share": 0.1680194324308312,
+    "area_km2": 0.63,
+    "covered_share": 0.83,
+    "median_dist_m": 311
+   },
+   {
+    "ward": "Rayapuram",
+    "ward_no": 137.0,
+    "population": 32949.0,
+    "sc_st_share": 0.3341527815715196,
+    "area_km2": 0.45,
+    "covered_share": 0.523,
+    "median_dist_m": 470
+   },
+   {
+    "ward": "Chalavadipalya",
+    "ward_no": 138.0,
+    "population": 25319.0,
+    "sc_st_share": 0.5023105177929618,
+    "area_km2": 0.4,
+    "covered_share": 1.0,
+    "median_dist_m": 265
+   },
+   {
+    "ward": "K R Market",
+    "ward_no": 139.0,
+    "population": 28514.0,
+    "sc_st_share": 0.3228238759907414,
+    "area_km2": 0.81,
+    "covered_share": 0.897,
+    "median_dist_m": 354
+   },
+   {
+    "ward": "Chamrajapet",
+    "ward_no": 140.0,
+    "population": 33398.0,
+    "sc_st_share": 0.04242769028085514,
+    "area_km2": 1.03,
+    "covered_share": 0.773,
+    "median_dist_m": 291
+   },
+   {
+    "ward": "Azad Nagar",
+    "ward_no": 141.0,
+    "population": 35741.0,
+    "sc_st_share": 0.08306986374192105,
+    "area_km2": 0.67,
+    "covered_share": 0.627,
+    "median_dist_m": 423
+   },
+   {
+    "ward": "Sudham Nagara",
+    "ward_no": 118.0,
+    "population": 32202.0,
+    "sc_st_share": 0.26852369418048566,
+    "area_km2": 1.01,
+    "covered_share": 0.943,
+    "median_dist_m": 274
+   },
+   {
+    "ward": "Dharmaraya Swamy Temple",
+    "ward_no": 119.0,
+    "population": 33199.0,
+    "sc_st_share": 0.0646103798307178,
+    "area_km2": 1.1,
+    "covered_share": 0.98,
+    "median_dist_m": 275
+   },
+   {
+    "ward": "Sunkenahalli",
+    "ward_no": 142.0,
+    "population": 36158.0,
+    "sc_st_share": 0.061092980806460535,
+    "area_km2": 1.49,
+    "covered_share": 0.967,
+    "median_dist_m": 271
+   },
+   {
+    "ward": "Vishveshwara Puram",
+    "ward_no": 143.0,
+    "population": 36093.0,
+    "sc_st_share": 0.05352838500540271,
+    "area_km2": 2.47,
+    "covered_share": 1.0,
+    "median_dist_m": 229
+   },
+   {
+    "ward": "Siddapura",
+    "ward_no": 144.0,
+    "population": 32194.0,
+    "sc_st_share": 0.14549294899670745,
+    "area_km2": 0.66,
+    "covered_share": 0.913,
+    "median_dist_m": 242
+   },
+   {
+    "ward": "Hombegowda Nagara",
+    "ward_no": 145.0,
+    "population": 36455.0,
+    "sc_st_share": 0.11521053353449458,
+    "area_km2": 1.41,
+    "covered_share": 0.953,
+    "median_dist_m": 221
+   },
+   {
+    "ward": "Jayanagar",
+    "ward_no": 153.0,
+    "population": 35963.0,
+    "sc_st_share": 0.11019659094068904,
+    "area_km2": 2.5,
+    "covered_share": 0.767,
+    "median_dist_m": 323
+   },
+   {
+    "ward": "Hanumanth Nagar",
+    "ward_no": 155.0,
+    "population": 35065.0,
+    "sc_st_share": 0.032710680165407104,
+    "area_km2": 0.99,
+    "covered_share": 0.693,
+    "median_dist_m": 300
+   },
+   {
+    "ward": "Srinagar",
+    "ward_no": 156.0,
+    "population": 36045.0,
+    "sc_st_share": 0.01187404633097517,
+    "area_km2": 0.8,
+    "covered_share": 0.43,
+    "median_dist_m": 576
+   },
+   {
+    "ward": "Basavanagudi",
+    "ward_no": 154.0,
+    "population": 36015.0,
+    "sc_st_share": 0.03095932250451201,
+    "area_km2": 1.17,
+    "covered_share": 0.673,
+    "median_dist_m": 425
+   },
+   {
+    "ward": "Girinagar",
+    "ward_no": 162.0,
+    "population": 34912.0,
+    "sc_st_share": 0.017157424381301557,
+    "area_km2": 1.77,
+    "covered_share": 0.66,
+    "median_dist_m": 349
+   },
+   {
+    "ward": "Katriguppe",
+    "ward_no": 163.0,
+    "population": 35736.0,
+    "sc_st_share": 0.020735392881128273,
+    "area_km2": 1.11,
+    "covered_share": 0.697,
+    "median_dist_m": 374
+   },
+   {
+    "ward": "Vidyapeeta ward",
+    "ward_no": 164.0,
+    "population": 34535.0,
+    "sc_st_share": 0.04685102070363399,
+    "area_km2": 34535.0,
+    "covered_share": 0.667,
+    "median_dist_m": 414
+   },
+   {
+    "ward": "Hosakerehalli",
+    "ward_no": 161.0,
+    "population": 21185.0,
+    "sc_st_share": 0.06971914090158131,
+    "area_km2": 1.34,
+    "covered_share": 0.56,
+    "median_dist_m": 424
+   },
+   {
+    "ward": "Ganesh Mandir ward",
+    "ward_no": 165.0,
+    "population": 23101.0,
+    "sc_st_share": 0.03597246872429765,
+    "area_km2": 1.63,
+    "covered_share": 0.73,
+    "median_dist_m": 345
+   },
+   {
+    "ward": "Karisandra",
+    "ward_no": 166.0,
+    "population": 30206.0,
+    "sc_st_share": 0.09733165596239157,
+    "area_km2": 1.1,
+    "covered_share": 0.847,
+    "median_dist_m": 329
+   },
+   {
+    "ward": "Yediyur",
+    "ward_no": 167.0,
+    "population": 34591.0,
+    "sc_st_share": 0.03732184672313608,
+    "area_km2": 1.23,
+    "covered_share": 0.857,
+    "median_dist_m": 292
+   },
+   {
+    "ward": "Banashankari Temple ward",
+    "ward_no": 180.0,
+    "population": 34022.0,
+    "sc_st_share": 0.08941273293751102,
+    "area_km2": 0.68,
+    "covered_share": 1.0,
+    "median_dist_m": 253
+   },
+   {
+    "ward": "Kumaraswamy Layout",
+    "ward_no": 181.0,
+    "population": 35384.0,
+    "sc_st_share": 0.05239656341849423,
+    "area_km2": 1.87,
+    "covered_share": 0.45,
+    "median_dist_m": 578
+   },
+   {
+    "ward": "Padmanabha Nagar",
+    "ward_no": 182.0,
+    "population": 25454.0,
+    "sc_st_share": 0.04954034729315628,
+    "area_km2": 1.68,
+    "covered_share": 0.59,
+    "median_dist_m": 441
+   },
+   {
+    "ward": "Lakkasandra",
+    "ward_no": 146.0,
+    "population": 28303.0,
+    "sc_st_share": 0.1760944069533265,
+    "area_km2": 1.29,
+    "covered_share": 0.863,
+    "median_dist_m": 315
+   },
+   {
+    "ward": "Adugodi",
+    "ward_no": 147.0,
+    "population": 29945.0,
+    "sc_st_share": 0.19342127233260978,
+    "area_km2": 1.6,
+    "covered_share": 0.41,
+    "median_dist_m": 564
+   },
+   {
+    "ward": "Ejipura",
+    "ward_no": 148.0,
+    "population": 29105.0,
+    "sc_st_share": 0.18570692320907062,
+    "area_km2": 1.61,
+    "covered_share": 0.517,
+    "median_dist_m": 491
+   },
+   {
+    "ward": "Koramangala",
+    "ward_no": 151.0,
+    "population": 35359.0,
+    "sc_st_share": 0.09836251025198677,
+    "area_km2": 3.71,
+    "covered_share": 0.81,
+    "median_dist_m": 282
+   },
+   {
+    "ward": "Suddagunte Palya",
+    "ward_no": 152.0,
+    "population": 35910.0,
+    "sc_st_share": 0.09724310776942356,
+    "area_km2": 1.74,
+    "covered_share": 0.69,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Sarakki",
+    "ward_no": 178.0,
+    "population": 26707.0,
+    "sc_st_share": 0.058112105440521214,
+    "area_km2": 1.34,
+    "covered_share": 0.63,
+    "median_dist_m": 413
+   },
+   {
+    "ward": "Jakkasandra",
+    "ward_no": 173.0,
+    "population": 24088.0,
+    "sc_st_share": 0.1396961142477582,
+    "area_km2": 1.52,
+    "covered_share": 0.983,
+    "median_dist_m": 275
+   },
+   {
+    "ward": "BTM Layout",
+    "ward_no": 176.0,
+    "population": 34436.0,
+    "sc_st_share": 0.05108026483912185,
+    "area_km2": 2.13,
+    "covered_share": 0.62,
+    "median_dist_m": 407
+   },
+   {
+    "ward": "Pattabhiram Nagar",
+    "ward_no": 168.0,
+    "population": 30989.0,
+    "sc_st_share": 0.05330923876214141,
+    "area_km2": 1.75,
+    "covered_share": 0.957,
+    "median_dist_m": 273
+   },
+   {
+    "ward": "Byrasandra",
+    "ward_no": 169.0,
+    "population": 30638.0,
+    "sc_st_share": 0.12533455186369868,
+    "area_km2": 0.87,
+    "covered_share": 0.727,
+    "median_dist_m": 332
+   },
+   {
+    "ward": "Shakambari Nagar",
+    "ward_no": 179.0,
+    "population": 23239.0,
+    "sc_st_share": 0.033090924738586,
+    "area_km2": 1.85,
+    "covered_share": 0.85,
+    "median_dist_m": 235
+   },
+   {
+    "ward": "Varthuru",
+    "ward_no": 149.0,
+    "population": 25067.0,
+    "sc_st_share": 0.22994375074799536,
+    "area_km2": 26.98,
+    "covered_share": 0.057,
+    "median_dist_m": 1613
+   },
+   {
+    "ward": "Bellanduru",
+    "ward_no": 150.0,
+    "population": 20526.0,
+    "sc_st_share": 0.2893403488258794,
+    "area_km2": 26.37,
+    "covered_share": 0.293,
+    "median_dist_m": 848
+   },
+   {
+    "ward": "Garudachar Playa",
+    "ward_no": 82.0,
+    "population": 20920.0,
+    "sc_st_share": 0.19115678776290632,
+    "area_km2": 6.8,
+    "covered_share": 0.627,
+    "median_dist_m": 421
+   },
+   {
+    "ward": "Kadugodi",
+    "ward_no": 83.0,
+    "population": 22205.0,
+    "sc_st_share": 0.21297005179013737,
+    "area_km2": 11.88,
+    "covered_share": 0.363,
+    "median_dist_m": 699
+   },
+   {
+    "ward": "Hagadur",
+    "ward_no": 84.0,
+    "population": 25915.0,
+    "sc_st_share": 0.14952730079104765,
+    "area_km2": 12.68,
+    "covered_share": 0.297,
+    "median_dist_m": 770
+   },
+   {
+    "ward": "Dodda Nekkundi",
+    "ward_no": 85.0,
+    "population": 22016.0,
+    "sc_st_share": 0.21011991279069767,
+    "area_km2": 12.12,
+    "covered_share": 0.583,
+    "median_dist_m": 446
+   },
+   {
+    "ward": "HSR Layout",
+    "ward_no": 174.0,
+    "population": 24749.0,
+    "sc_st_share": 0.12226756636631783,
+    "area_km2": 6.98,
+    "covered_share": 0.317,
+    "median_dist_m": 747
+   },
+   {
+    "ward": "Bommanahalli",
+    "ward_no": 175.0,
+    "population": 24307.0,
+    "sc_st_share": 0.11951289751923315,
+    "area_km2": 1.85,
+    "covered_share": 0.273,
+    "median_dist_m": 912
+   },
+   {
+    "ward": "Jaraganahalli",
+    "ward_no": 186.0,
+    "population": 23299.0,
+    "sc_st_share": 0.046268080175114815,
+    "area_km2": 1.28,
+    "covered_share": 0.733,
+    "median_dist_m": 360
+   },
+   {
+    "ward": "Puttenahalli",
+    "ward_no": 187.0,
+    "population": 20544.0,
+    "sc_st_share": 0.07588590342679127,
+    "area_km2": 2.87,
+    "covered_share": 0.54,
+    "median_dist_m": 469
+   },
+   {
+    "ward": "Bilekhalli",
+    "ward_no": 188.0,
+    "population": 22510.0,
+    "sc_st_share": 0.18871612616614838,
+    "area_km2": 4.24,
+    "covered_share": 0.263,
+    "median_dist_m": 899
+   },
+   {
+    "ward": "Hongasandra",
+    "ward_no": 189.0,
+    "population": 23058.0,
+    "sc_st_share": 0.07854107034434903,
+    "area_km2": 2.16,
+    "covered_share": 0.093,
+    "median_dist_m": 982
+   },
+   {
+    "ward": "Mangammanapalya",
+    "ward_no": 190.0,
+    "population": 27391.0,
+    "sc_st_share": 0.07582782665839144,
+    "area_km2": 3.52,
+    "covered_share": 0.36,
+    "median_dist_m": 684
+   },
+   {
+    "ward": "Singasandra",
+    "ward_no": 191.0,
+    "population": 21410.0,
+    "sc_st_share": 0.1449322746380196,
+    "area_km2": 9.42,
+    "covered_share": 0.107,
+    "median_dist_m": 1273
+   },
+   {
+    "ward": "Arakere",
+    "ward_no": 193.0,
+    "population": 25003.0,
+    "sc_st_share": 0.14274287085549733,
+    "area_km2": 6.45,
+    "covered_share": 0.27,
+    "median_dist_m": 844
+   },
+   {
+    "ward": "Uttarahalli",
+    "ward_no": 184.0,
+    "population": 21845.0,
+    "sc_st_share": 0.20183108262760358,
+    "area_km2": 8.99,
+    "covered_share": 0.133,
+    "median_dist_m": 1047
+   },
+   {
+    "ward": "Yelchenahalli",
+    "ward_no": 185.0,
+    "population": 28000.0,
+    "sc_st_share": 0.08417857142857142,
+    "area_km2": 1.58,
+    "covered_share": 0.487,
+    "median_dist_m": 523
+   },
+   {
+    "ward": "Begur",
+    "ward_no": 192.0,
+    "population": 19287.0,
+    "sc_st_share": 0.1885207652823145,
+    "area_km2": 18.8,
+    "covered_share": 0.13,
+    "median_dist_m": 1300
+   },
+   {
+    "ward": "Gottigere",
+    "ward_no": 194.0,
+    "population": 21526.0,
+    "sc_st_share": 0.20338195670352133,
+    "area_km2": 6.49,
+    "covered_share": 0.473,
+    "median_dist_m": 511
+   },
+   {
+    "ward": "Konankunte",
+    "ward_no": 195.0,
+    "population": 20181.0,
+    "sc_st_share": 0.05970962786779644,
+    "area_km2": 3.42,
+    "covered_share": 0.513,
+    "median_dist_m": 493
+   },
+   {
+    "ward": "Anjanapura",
+    "ward_no": 196.0,
+    "population": 21080.0,
+    "sc_st_share": 0.13742884250474383,
+    "area_km2": 11.92,
+    "covered_share": 0.1,
+    "median_dist_m": 1464
+   },
+   {
+    "ward": "Kempegowda Ward",
+    "ward_no": 1.0,
+    "population": 21866.0,
+    "sc_st_share": 0.10710692399158511,
+    "area_km2": 10.47,
+    "covered_share": 0.343,
+    "median_dist_m": 856
+   },
+   {
+    "ward": "K R Puram",
+    "ward_no": 52.0,
+    "population": 26485.0,
+    "sc_st_share": 0.11228997545780631,
+    "area_km2": 5.12,
+    "covered_share": 0.487,
+    "median_dist_m": 511
+   },
+   {
+    "ward": "Jnana Bharathi ward",
+    "ward_no": 129.0,
+    "population": 25889.0,
+    "sc_st_share": 0.16922244968905714,
+    "area_km2": 12.19,
+    "covered_share": 0.453,
+    "median_dist_m": 535
+   },
+   {
+    "ward": "Jayanagar East",
+    "ward_no": 170.0,
+    "population": 30846.0,
+    "sc_st_share": 0.1770732023601115,
+    "area_km2": 1.01,
+    "covered_share": 1.0,
+    "median_dist_m": 180
+   },
+   {
+    "ward": "Gurappanapalya",
+    "ward_no": 171.0,
+    "population": 35828.0,
+    "sc_st_share": 0.02894384280451044,
+    "area_km2": 0.68,
+    "covered_share": 0.703,
+    "median_dist_m": 368
+   },
+   {
+    "ward": "Chikkalsandra",
+    "ward_no": 183.0,
+    "population": 24677.0,
+    "sc_st_share": 0.02690764679661223,
+    "area_km2": 1.09,
+    "covered_share": 0.547,
+    "median_dist_m": 466
+   },
+   {
+    "ward": "Vasanthpura",
+    "ward_no": 197.0,
+    "population": 24522.0,
+    "sc_st_share": 0.11858739091428105,
+    "area_km2": 5.34,
+    "covered_share": 0.55,
+    "median_dist_m": 457
+   },
+   {
+    "ward": "J P Nagar",
+    "ward_no": 177.0,
+    "population": 28508.0,
+    "sc_st_share": 0.10362003648098779,
+    "area_km2": 1.79,
+    "covered_share": 0.7,
+    "median_dist_m": 361
+   },
+   {
+    "ward": "Madivala",
+    "ward_no": 172.0,
+    "population": 35155.0,
+    "sc_st_share": 0.09139524960887498,
+    "area_km2": 1.16,
+    "covered_share": 0.8,
+    "median_dist_m": 341
+   },
+   {
+    "ward": "Ramamurthy Nagar",
+    "ward_no": 26.0,
+    "population": 21999.0,
+    "sc_st_share": 0.16982590117732624,
+    "area_km2": 7.87,
+    "covered_share": 0.16,
+    "median_dist_m": 951
+   },
+   {
+    "ward": "Horamavu",
+    "ward_no": 25.0,
+    "population": 28167.0,
+    "sc_st_share": 0.2251926012709909,
+    "area_km2": 17.32,
+    "covered_share": 0.197,
+    "median_dist_m": 844
+   },
+   {
+    "ward": "Marathahalli",
+    "ward_no": 86.0,
+    "population": 22489.0,
+    "sc_st_share": 0.19565120725688115,
+    "area_km2": 3.1,
+    "covered_share": 0.477,
+    "median_dist_m": 561
+   },
+   {
+    "ward": "Hemmigepura",
+    "ward_no": 198.0,
+    "population": 24311.0,
+    "sc_st_share": 0.1775328040804574,
+    "area_km2": 28.59,
+    "covered_share": 0.157,
+    "median_dist_m": 1564
+   }
+  ]
+ }
+}

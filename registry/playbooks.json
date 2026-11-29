@@ -1,0 +1,2784 @@
+[
+ {
+  "id": "rwh_home",
+  "title": "Rooftop rainwater harvesting for an independent house",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes",
+   "built_environment"
+  ],
+  "problem": "Roof rain runs into drains while the household buys tankers or pumps a falling borewell.",
+  "scale": [
+   "household",
+   "building"
+  ],
+  "actors": [
+   "Owner",
+   "Plumber or RWH vendor",
+   "BWSSB (approval and penalty waiver)"
+  ],
+  "components": [
+   {
+    "item": "Gutters and downpipes",
+    "what": "Collect roof runoff",
+    "spec": "Sized to roof area; mesh guards against leaves"
+   },
+   {
+    "item": "First-flush diverter",
+    "what": "Discards the first few minutes of dirty rain",
+    "spec": "About 1 L per m² of roof"
+   },
+   {
+    "item": "Filter",
+    "what": "Sand, gravel and charcoal or a mesh cartridge before storage"
+   },
+   {
+    "item": "Sump or storage tank",
+    "what": "Stores water for use",
+    "spec": "Size from roof area x rainfall x runoff coefficient (about 0.8 for RCC)"
+   },
+   {
+    "item": "Recharge well or pit",
+    "what": "Sends overflow into the ground",
+    "spec": "Typically 0.9-1.2 m diameter, 3-6 m deep with perforated rings"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Measure the roof",
+    "detail": "Roof area in m² x 970 mm (city average annual rain) x 0.8 gives litres a year; 100 m² gives about 78,000 L."
+   },
+   {
+    "step": "Choose storage and recharge",
+    "detail": "Store for use where possible and send overflow to a recharge well; with no storage space, recharge only."
+   },
+   {
+    "step": "Install",
+    "detail": "Connect gutters to the diverter, filter, sump and overflow to the recharge well; keep sewage and septic pits at least 15 m away.",
+    "who": "Plumber or well digger"
+   },
+   {
+    "step": "Register",
+    "detail": "Inform BWSSB to stop the RWH penalty on the water bill.",
+    "who": "Owner"
+   },
+   {
+    "step": "Maintain",
+    "detail": "Clean gutters and filter before the monsoon (May) and after heavy storms; desilt the recharge well every 2-3 years."
+   }
+  ],
+  "cost": "About Rs 15,000-60,000 for a house (indicative)",
+  "time": "1-3 days",
+  "upkeep": "Twice-yearly cleaning",
+  "benefits": [
+   "Cuts tanker spending",
+   "Recharges shallow aquifers",
+   "Reduces street runoff"
+  ],
+  "downsides": [
+   "Recharge wells near sewage lines or polluted soil can carry contamination down",
+   "Small plots may lack space",
+   "Stored water needs mosquito-proof covers"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "BWSSB's Sir M. Visvesvaraya Rain Water Harvesting Theme Park in Jayanagar shows working models.",
+  "examples": [
+   "chennai_rwh",
+   "bengaluru_rwh_mandate",
+   "bengaluru_recharge_wells"
+  ],
+  "traditions": [
+   "mannu_vaddar_recharge_wells",
+   "kalyani_stepwells"
+  ],
+  "methods": [
+   "rwh_design"
+  ],
+  "rules": [
+   "BWSSB (Amendment) Act 2021 and RWH regulations: 60x40 ft plots and new 30x40 ft houses"
+  ],
+  "evidence_ids": [
+   "rwh_compliance_news"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "rwh_apartment_campus",
+  "title": "Rainwater harvesting and recharge for apartments, campuses and layouts",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes",
+   "flooding_drainage",
+   "built_environment"
+  ],
+  "problem": "Large paved sites send flash runoff to drains and depend on tankers in summer.",
+  "scale": [
+   "apartment",
+   "campus",
+   "ward"
+  ],
+  "actors": [
+   "Resident welfare association or facility manager",
+   "Hydrogeologist",
+   "BWSSB"
+  ],
+  "components": [
+   {
+    "item": "Roof collection to sumps",
+    "what": "Use roof water for flushing and gardening"
+   },
+   {
+    "item": "Recharge wells along paved areas",
+    "what": "Several wells sized to site runoff"
+   },
+   {
+    "item": "Permeable paving and swales",
+    "what": "Slow surface runoff from driveways and lawns"
+   },
+   {
+    "item": "Water meter and level logger",
+    "what": "Measure use and borewell levels to show the effect"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Water audit",
+    "detail": "Map roofs, paved areas, borewells, sumps and drains; estimate runoff and demand.",
+    "who": "Hydrogeologist"
+   },
+   {
+    "step": "Design",
+    "detail": "Combine roof storage for reuse with recharge wells away from STPs and sewage lines; add an overflow to the storm drain.",
+    "who": "Engineer"
+   },
+   {
+    "step": "Approve and fund",
+    "detail": "Agree cost-sharing at the RWA general body; seek CSR or BWSSB guidance.",
+    "who": "RWA"
+   },
+   {
+    "step": "Build",
+    "detail": "Dig recharge wells before the monsoon; line with perforated concrete rings.",
+    "who": "Well diggers"
+   },
+   {
+    "step": "Monitor",
+    "detail": "Log borewell levels monthly and publish them to residents.",
+    "who": "RWA"
+   }
+  ],
+  "cost": "Rs 1-10 lakh depending on site (indicative)",
+  "time": "1-3 months",
+  "upkeep": "Annual desilting; filter cleaning before monsoon",
+  "benefits": [
+   "Lower tanker bills",
+   "Higher borewell yields",
+   "Less flooding on nearby roads"
+  ],
+  "downsides": [
+   "Badly sited recharge can raise basement seepage",
+   "Benefits take a few monsoons to show in borewells"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "chennai_rwh",
+   "bengaluru_recharge_wells",
+   "jakkur_lake"
+  ],
+  "traditions": [
+   "mannu_vaddar_recharge_wells",
+   "kere_tank_cascades"
+  ],
+  "methods": [
+   "rwh_design",
+   "modflow"
+  ],
+  "rules": [
+   "BWSSB RWH rules",
+   "Karnataka building bylaws (RWH for new buildings)"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "recharge_wells_community",
+  "title": "Community recharge wells (the Million Wells approach)",
+  "topics": [
+   "groundwater_lakes",
+   "water_supply",
+   "traditional_knowledge"
+  ],
+  "problem": "Shallow aquifers are depleted while rain runs off streets and parks.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "Ward committee",
+   "Mannu Vaddar well diggers",
+   "GBA parks and roads",
+   "Citizen groups"
+  ],
+  "components": [
+   {
+    "item": "Recharge wells in parks, footpath edges and open spaces",
+    "what": "Shallow, ring-lined wells that take runoff"
+   },
+   {
+    "item": "Silt traps",
+    "what": "Settle sediment before water enters the well"
+   },
+   {
+    "item": "Well-digger contracts",
+    "what": "Fair pay and safety equipment for the traditional well-digging community"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map sites",
+    "detail": "Choose low points in parks and street edges away from sewers.",
+    "who": "Ward committee with a hydrogeologist"
+   },
+   {
+    "step": "Hire well diggers",
+    "detail": "Contract the local Mannu Vaddar community with safety gear.",
+    "who": "GBA or citizen group"
+   },
+   {
+    "step": "Dig before monsoon",
+    "detail": "Complete wells in March-May."
+   },
+   {
+    "step": "Maintain",
+    "detail": "Clean silt traps after storms; count wells and log nearby borewell levels."
+   }
+  ],
+  "cost": "About Rs 20,000-40,000 per well (indicative)",
+  "time": "Weeks",
+  "upkeep": "Silt trap cleaning",
+  "benefits": [
+   "Livelihoods for a traditional skill group",
+   "Cheap recharge at scale"
+  ],
+  "downsides": [
+   "Street runoff can carry oil and sewage; silt traps and siting matter",
+   "Digging is hazardous without safety measures"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_recharge_wells"
+  ],
+  "traditions": [
+   "mannu_vaddar_recharge_wells"
+  ],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "lake_restoration_wetland",
+  "title": "Lake restoration with a constructed wetland and a citizen trust",
+  "topics": [
+   "groundwater_lakes",
+   "wastewater_reuse",
+   "flooding_drainage",
+   "heat_greening"
+  ],
+  "problem": "Lakes are filled with sewage, encroached or fenced off, and disconnected from their cascades.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA lakes division",
+   "BWSSB",
+   "Lake trust or citizen group",
+   "Fishers and graziers"
+  ],
+  "components": [
+   {
+    "item": "Sewage diversion and STP",
+    "what": "Stop raw sewage entering the lake"
+   },
+   {
+    "item": "Constructed wetland",
+    "what": "Polishes treated water before it enters the lake"
+   },
+   {
+    "item": "Inlet and outlet repair",
+    "what": "Reconnect raja kaluves so the cascade works"
+   },
+   {
+    "item": "Desilting and bunds",
+    "what": "Restore capacity without hard concrete edges"
+   },
+   {
+    "item": "Native planting and islands",
+    "what": "Habitat for birds and fish"
+   },
+   {
+    "item": "Trust agreement",
+    "what": "Formal role for residents and traditional users"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Survey",
+    "detail": "Map the lake boundary, encroachments, inlets and water quality.",
+    "who": "GBA and citizens"
+   },
+   {
+    "step": "Stop sewage first",
+    "detail": "Divert or treat all inflows before spending on beautification.",
+    "who": "BWSSB"
+   },
+   {
+    "step": "Design for the cascade",
+    "detail": "Plan the lake as part of its valley, with flood storage.",
+    "who": "Engineer and ecologist"
+   },
+   {
+    "step": "Restore",
+    "detail": "Desilt, build the wetland, plant natives, keep soft edges.",
+    "who": "Contractor"
+   },
+   {
+    "step": "Steward",
+    "detail": "Sign a memorandum with a lake trust; keep fishing and grazing rights; publish monthly water tests.",
+    "who": "Trust"
+   }
+  ],
+  "cost": "Rs 5-50 crore per lake depending on size (indicative)",
+  "time": "1-3 years",
+  "upkeep": "Weed, wetland and inlet maintenance",
+  "benefits": [],
+  "downsides": [
+   "Fencing and paid entry can exclude fishers, washers and graziers",
+   "Beautification without sewage control fails (Bellandur)",
+   "Silt disposal is costly"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "jakkur_lake",
+   "kaikondrahalli_lake",
+   "bellandur_lake",
+   "kempegowda_tanks"
+  ],
+  "traditions": [
+   "kere_tank_cascades"
+  ],
+  "methods": [],
+  "rules": [
+   "Karnataka Tank Conservation and Development Authority Act 2014",
+   "Lake buffer rules (check current zoning regulations)"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "decentralised_stp_reuse",
+  "title": "Making apartment STPs work and reusing treated water",
+  "topics": [
+   "wastewater_reuse",
+   "water_supply"
+  ],
+  "problem": "Many apartment STPs are undersized or badly run, and most treated water is discharged rather than reused.",
+  "scale": [
+   "apartment",
+   "campus"
+  ],
+  "actors": [
+   "RWA",
+   "STP operator",
+   "KSPCB",
+   "BWSSB"
+  ],
+  "components": [
+   {
+    "item": "Capacity check",
+    "what": "Compare design capacity with actual flow"
+   },
+   {
+    "item": "Tertiary treatment",
+    "what": "Pressure sand and carbon filters, UV or chlorination for reuse"
+   },
+   {
+    "item": "Dual plumbing",
+    "what": "Separate lines for flushing and gardening"
+   },
+   {
+    "item": "Online monitoring",
+    "what": "Flow and quality sensors; publish results"
+   },
+   {
+    "item": "Sludge handling",
+    "what": "Dewatering and composting or co-processing"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Audit",
+    "detail": "Measure inflow, check outlet quality against KSPCB norms, list breakdowns.",
+    "who": "Independent engineer"
+   },
+   {
+    "step": "Fix capacity",
+    "detail": "Upgrade or add modules if flow exceeds design.",
+    "who": "Vendor"
+   },
+   {
+    "step": "Reuse plan",
+    "detail": "Flushing, gardening, car washing, construction; sell surplus to tankers or industry under BWSSB rules.",
+    "who": "RWA"
+   },
+   {
+    "step": "Operator contract",
+    "detail": "Pay for outcomes (outlet quality, uptime), not just hours.",
+    "who": "RWA"
+   },
+   {
+    "step": "Publish",
+    "detail": "Monthly quality results on a notice board or app.",
+    "who": "Operator"
+   }
+  ],
+  "cost": "Upgrades Rs 5-50 lakh (indicative); running cost per kL",
+  "time": "",
+  "upkeep": "Daily operation; monthly tests",
+  "benefits": [],
+  "downsides": [
+   "Energy and chemical costs",
+   "Odour and sludge if poorly run",
+   "Residents may reject reuse without trust in quality"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_apartment_stps",
+   "kc_valley",
+   "orange_county_gwrs",
+   "windhoek_dpr",
+   "israel_reuse"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "KSPCB consent conditions for STPs",
+   "BWSSB treated-water reuse rules"
+  ],
+  "evidence_ids": [
+   "dh_bwssb_reuse_2029"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "nrw_reduction",
+  "title": "Cutting leakage and non-revenue water",
+  "topics": [
+   "water_supply"
+  ],
+  "problem": "A quarter of piped water is lost to leaks, theft and meter errors.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "BWSSB",
+   "Contractors on performance terms",
+   "Ward engineers"
+  ],
+  "components": [
+   {
+    "item": "District metered areas (DMAs)",
+    "what": "Split the network into zones with bulk meters"
+   },
+   {
+    "item": "Pressure management",
+    "what": "Valves to cut night pressure and burst rates"
+   },
+   {
+    "item": "Active leak detection",
+    "what": "Acoustic loggers and step tests"
+   },
+   {
+    "item": "Customer meters",
+    "what": "Replace old and stuck meters"
+   },
+   {
+    "item": "Hydraulic model",
+    "what": "EPANET model of each zone"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Zone the network",
+    "detail": "Create DMAs with inlet meters."
+   },
+   {
+    "step": "Baseline",
+    "detail": "Measure night flows to estimate leakage per zone."
+   },
+   {
+    "step": "Target worst zones",
+    "detail": "Detect and repair leaks; manage pressure."
+   },
+   {
+    "step": "Pay for results",
+    "detail": "Contracts paid per MLD saved."
+   },
+   {
+    "step": "Publish",
+    "detail": "Report NRW by zone every quarter."
+   }
+  ],
+  "cost": "Varies; usually cheaper per MLD than new supply",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Upfront cost and disruption from digging",
+   "Gains slip back without sustained maintenance"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "phnom_penh_nrw",
+   "tokyo_leakage",
+   "bengaluru_ufw_cut",
+   "nagpur_24x7"
+  ],
+  "traditions": [],
+  "methods": [
+   "epanet"
+  ],
+  "rules": [],
+  "evidence_ids": [
+   "cw_bwssb_ufw"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "water_quality_testing",
+  "title": "Testing household and ward water, and what to do with the results",
+  "topics": [
+   "water_quality",
+   "public_health",
+   "water_supply"
+  ],
+  "problem": "Tap, borewell and tanker water can carry E. coli, nitrate, fluoride or metals, and most households never test.",
+  "scale": [
+   "household",
+   "apartment",
+   "ward"
+  ],
+  "actors": [
+   "Households and RWAs",
+   "BWSSB labs",
+   "NABL-accredited labs",
+   "Ward health officers"
+  ],
+  "components": [
+   {
+    "item": "What to test",
+    "what": "E. coli and total coliforms, nitrate, fluoride, TDS, hardness, iron, pH; add metals and uranium for borewells near industry or in hard-rock areas"
+   },
+   {
+    "item": "Where",
+    "what": "BWSSB labs and mobile vans for piped water; NABL-accredited labs for borewells and tankers; field kits for quick screening"
+   },
+   {
+    "item": "Standard",
+    "what": "Compare with IS 10500:2012 (e.g. nitrate 45 mg/L, fluoride 1.0 mg/L acceptable, 1.5 mg/L permissible)"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Sample correctly",
+    "detail": "Sterile bottle for bacteria; run the tap 2-3 minutes; test within 24 hours."
+   },
+   {
+    "step": "Test each source",
+    "detail": "Piped, borewell, tanker and stored water separately; test stored water in sumps and overhead tanks too."
+   },
+   {
+    "step": "Act on results",
+    "detail": "Bacteria: clean tanks, chlorinate or boil, find the leak (sewer next to pipe). Nitrate or fluoride: use another source or RO or ion exchange; boiling does not remove them."
+   },
+   {
+    "step": "Share",
+    "detail": "Post results (without personal details) to a ward map so patterns show."
+   },
+   {
+    "step": "Repeat",
+    "detail": "Test before and after monsoon."
+   }
+  ],
+  "cost": "About Rs 500-5,000 per sample depending on parameters (indicative)",
+  "time": "2-7 days for lab results",
+  "upkeep": "",
+  "benefits": [
+   "Finds contamination early",
+   "Builds a public quality map"
+  ],
+  "downsides": [
+   "One sample is a snapshot",
+   "Field kits are less accurate than labs",
+   "RO wastes 2-4 litres per litre and removes useful minerals"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "jal_jeevan_mission"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "IS 10500:2012 drinking water specification"
+  ],
+  "evidence_ids": [
+   "cgwb_quality_2024_blr",
+   "ratl_tap_study",
+   "cm_water_testing_guide"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "traditional_water_revival",
+  "title": "Reviving traditional water structures (kere, kalyani, katta, madaka)",
+  "topics": [
+   "traditional_knowledge",
+   "groundwater_lakes",
+   "water_supply"
+  ],
+  "problem": "Tanks, stepwells and seasonal check dams that once stored and recharged water are silted, encroached or forgotten.",
+  "scale": [
+   "ward",
+   "region"
+  ],
+  "actors": [
+   "Local community and elders",
+   "Panchayat or ward committee",
+   "Heritage and minor irrigation departments",
+   "NGOs"
+  ],
+  "components": [
+   {
+    "item": "Inventory",
+    "what": "Map surviving structures from old revenue maps and elders' knowledge"
+   },
+   {
+    "item": "Desilting",
+    "what": "Remove silt; reuse it on farms"
+   },
+   {
+    "item": "Inlet and catchment repair",
+    "what": "Restore feeder channels; stop sewage"
+   },
+   {
+    "item": "Community rules",
+    "what": "Who maintains, who uses, when"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Find and record",
+    "detail": "Survey with elders and old maps; photograph and geotag.",
+    "who": "Community"
+   },
+   {
+    "step": "Agree rules first",
+    "detail": "Decide upkeep and user rights before money is spent.",
+    "who": "Community"
+   },
+   {
+    "step": "Restore with local materials",
+    "detail": "Use traditional designs where they work.",
+    "who": "Local masons"
+   },
+   {
+    "step": "Maintain every year",
+    "detail": "Kattas are rebuilt each November-December; tanks desilted every few years."
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Revival fails without the institutions that ran them (qanat decline)",
+   "Concrete replacements often fail sooner",
+   "Burden can fall on one family"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "kudimaramathu",
+   "bengaluru_kalyani_revival",
+   "suranga_revival",
+   "alwar_johads",
+   "iran_qanat_decline",
+   "kempegowda_tanks"
+  ],
+  "traditions": [
+   "kere_tank_cascades",
+   "kalyani_stepwells",
+   "kattas",
+   "madakas",
+   "suranga",
+   "eri_tanks",
+   "johads"
+  ],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "sponge_neighbourhood",
+  "title": "Sponge measures for a flood-prone neighbourhood",
+  "topics": [
+   "flooding_drainage",
+   "groundwater_lakes",
+   "heat_greening"
+  ],
+  "problem": "Streets flood because valleys and drains are built over and paved surfaces send all rain to undersized drains.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA storm-water drain division",
+   "Ward engineers",
+   "Residents",
+   "Planners"
+  ],
+  "components": [
+   {
+    "item": "Protect valleys and drain buffers",
+    "what": "Keep primary and secondary drains and lake edges free of construction"
+   },
+   {
+    "item": "Retention and detention ponds",
+    "what": "Hold storm peaks in parks and playgrounds"
+   },
+   {
+    "item": "Bioswales and rain gardens",
+    "what": "Planted channels along roads"
+   },
+   {
+    "item": "Permeable paving",
+    "what": "For footpaths, parking and low-traffic lanes"
+   },
+   {
+    "item": "Drain-lake connections",
+    "what": "So the tank cascade stores flood water"
+   },
+   {
+    "item": "Early warning",
+    "what": "Rain gauges and level sensors linked to alerts (KSNDMC)"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Model the catchment",
+    "detail": "Run a SWMM model per valley with design storms and hotspots.",
+    "who": "Engineers"
+   },
+   {
+    "step": "Fix the worst hotspots",
+    "detail": "Remove choke points and encroachments at the 372 identified hotspots.",
+    "who": "GBA"
+   },
+   {
+    "step": "Add storage",
+    "detail": "Detention in parks and lakes before widening drains.",
+    "who": "GBA"
+   },
+   {
+    "step": "Green the streets",
+    "detail": "Swales and permeable surfaces as roads are rebuilt.",
+    "who": "GBA roads"
+   },
+   {
+    "step": "Warn and prepare",
+    "detail": "Ward flood plans with alerts and safe routes.",
+    "who": "GBA with KSNDMC"
+   }
+  ],
+  "cost": "Varies; sponge features are often cheaper than drain widening per m³ stored",
+  "time": "Years for a valley",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Needs land and maintenance",
+   "Standing water and mosquitoes if badly designed",
+   "Concrete-lined drains elsewhere can undo the benefit"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "sponge_cities",
+   "copenhagen_cloudburst",
+   "room_for_river",
+   "cheonggyecheon",
+   "bengaluru_rajakaluve",
+   "niigata_tambo_dam"
+  ],
+  "traditions": [
+   "kere_tank_cascades",
+   "coastal_paddy_storage"
+  ],
+  "methods": [
+   "swmm",
+   "idf_curves"
+  ],
+  "rules": [],
+  "evidence_ids": [
+   "wb_kwsrp_pid"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "source_segregation_ward",
+  "title": "Ward-level segregation, collection and processing",
+  "topics": [
+   "solid_waste"
+  ],
+  "problem": "Mixed waste goes to landfills; wet waste rots, dry recyclables are lost and waste pickers are excluded.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA and BSWML",
+   "Ward committees",
+   "Waste-picker cooperatives (e.g. Hasiru Dala)",
+   "Bulk generators",
+   "Households"
+  ],
+  "components": [
+   {
+    "item": "Three bins plus sanitary",
+    "what": "Wet, dry, reject and sanitary/hazardous, collected separately"
+   },
+   {
+    "item": "Compartmented vehicles",
+    "what": "Separate compartments so streams are not remixed"
+   },
+   {
+    "item": "Dry waste collection centre (DWCC)",
+    "what": "One per ward, run by waste pickers"
+   },
+   {
+    "item": "Ward-level composting or biogas",
+    "what": "For wet waste close to source"
+   },
+   {
+    "item": "Bulk generator rules",
+    "what": "Apartments and hotels process their own wet waste"
+   },
+   {
+    "item": "User fee and fines",
+    "what": "With rebates for compliant households"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Start with a few streets",
+    "detail": "Door-to-door awareness with collectors present.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Fix collection first",
+    "detail": "Separate vehicles and timings; refuse mixed waste only after collection works.",
+    "who": "BSWML"
+   },
+   {
+    "step": "Run DWCCs with waste pickers",
+    "detail": "Give space, ID cards and fees.",
+    "who": "GBA"
+   },
+   {
+    "step": "Process wet waste locally",
+    "detail": "Composting or biogas within the ward.",
+    "who": "GBA or contractor"
+   },
+   {
+    "step": "Publish ward scores",
+    "detail": "Segregation rates and landfill tonnes by ward.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "Mostly operating cost; DWCCs need land",
+  "time": "6-18 months per ward",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Enforcement before service breeds resentment",
+   "Contractors paid by tonne have an incentive to mix and dump"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "hasiru_dala",
+   "pune_swach",
+   "ambikapur_slrm",
+   "alappuzha_decentralised",
+   "indore_waste",
+   "kamikatsu"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "Solid Waste Management Rules 2016 (check the 2026 revision)",
+   "GBA waste bylaws and user fees"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "home_composting",
+  "title": "Home and community composting",
+  "topics": [
+   "solid_waste",
+   "household_action",
+   "urban_agriculture"
+  ],
+  "problem": "Wet waste is about 60% of household waste and most of it is landfilled.",
+  "scale": [
+   "household",
+   "apartment"
+  ],
+  "actors": [
+   "Households",
+   "Apartment staff",
+   "Compost vendors"
+  ],
+  "components": [
+   {
+    "item": "Bins",
+    "what": "Stacked terracotta pots (khamba), aerobic bins or pits"
+   },
+   {
+    "item": "Browns",
+    "what": "Dry leaves or cocopeat to balance wet waste"
+   },
+   {
+    "item": "Use",
+    "what": "Terrace and kitchen gardens"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Pick a method",
+    "detail": "Pots for flats, pits for houses, drum composters for apartments."
+   },
+   {
+    "step": "Layer",
+    "detail": "One part wet to two parts dry; turn weekly."
+   },
+   {
+    "step": "Harvest",
+    "detail": "Ready in 6-8 weeks; sieve and use."
+   }
+  ],
+  "cost": "Rs 1,000-3,000 for a home kit (indicative)",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Smell and flies if too wet",
+   "Needs a few minutes a day"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "oota_thota",
+   "alappuzha_decentralised"
+  ],
+  "traditions": [
+   "pit_composting"
+  ],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "biogas_wet_waste",
+  "title": "Biogas and compressed biogas (bio-CNG) from wet waste",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "problem": "Wet waste is landfilled or composted badly when it could make cooking gas or vehicle fuel.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA and BSWML",
+   "Plant operator",
+   "Gas buyer (city gas or fleet)"
+  ],
+  "components": [
+   {
+    "item": "Clean segregated feedstock",
+    "what": "Wet waste with under 5% plastic and inert"
+   },
+   {
+    "item": "Pre-processing",
+    "what": "Shredding and removal of contaminants"
+   },
+   {
+    "item": "Anaerobic digester",
+    "what": "Biomethanation; 1 tonne of wet waste yields roughly 50-100 m³ biogas (indicative)"
+   },
+   {
+    "item": "Gas upgrading",
+    "what": "Scrub CO2 and H2S to make bio-CNG"
+   },
+   {
+    "item": "Digestate handling",
+    "what": "Dewatered and sold as manure"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Secure feed",
+    "detail": "Contract supply from segregated wards and bulk generators.",
+    "who": "BSWML"
+   },
+   {
+    "step": "Choose scale",
+    "detail": "Small ward plants (1-5 tonnes a day) cut transport; large plants (100+ t/d) cut cost per tonne.",
+    "who": "GBA"
+   },
+   {
+    "step": "Contract on performance",
+    "detail": "Pay for tonnes processed and gas sold, with penalties for downtime.",
+    "who": "GBA"
+   },
+   {
+    "step": "Sell outputs",
+    "detail": "Gas to fleets or city gas; digestate to farmers.",
+    "who": "Operator"
+   },
+   {
+    "step": "Monitor",
+    "detail": "Publish throughput, uptime and odour complaints.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "Large plants about Rs 100-200 crore (e.g. the Rs 160 crore Bommanahalli CBG plant)",
+  "time": "1-2 years to build",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Contaminated feed stops digesters (several earlier city plants failed)",
+   "Odour and neighbour opposition",
+   "High capital cost; depends on gas price",
+   "Digestate needs a market"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "indore_waste",
+   "korea_vbwf"
+  ],
+  "traditions": [],
+  "methods": [
+   "anaerobic_digestion"
+  ],
+  "rules": [],
+  "evidence_ids": [
+   "dh_gba_biogas_2026"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "wte_incineration",
+  "title": "Waste-to-energy incineration and refuse-derived fuel: when and how",
+  "topics": [
+   "solid_waste",
+   "energy_power",
+   "air_quality"
+  ],
+  "problem": "Low-value plastics and dry rejects have no recycling market and end up in landfills or burnt in the open.",
+  "scale": [
+   "city",
+   "region"
+  ],
+  "actors": [
+   "GBA and KPCL",
+   "KSPCB",
+   "Waste pickers"
+  ],
+  "components": [
+   {
+    "item": "Residual feed only",
+    "what": "Non-recyclable dry rejects after segregation and recycling"
+   },
+   {
+    "item": "Emission controls",
+    "what": "Continuous monitoring of dioxins, furans, particulates and acid gases"
+   },
+   {
+    "item": "Ash management",
+    "what": "Tested bottom ash and safe disposal of fly ash"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Recycle first",
+    "detail": "Send recyclables to waste pickers and DWCCs before the plant.",
+    "who": "GBA"
+   },
+   {
+    "step": "Size to residuals",
+    "detail": "Do not size the plant so large that it needs recyclables or wet waste.",
+    "who": "GBA"
+   },
+   {
+    "step": "Monitor publicly",
+    "detail": "Live emissions display and independent audits.",
+    "who": "KSPCB"
+   },
+   {
+    "step": "Review the cost",
+    "detail": "Compare the power price and tipping fee with other options.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "Bidadi 11.5 MW: Rs 314.74 crore",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Mixed wet waste has low calorific value and burns poorly",
+   "Dioxins and heavy metals if controls fail",
+   "Locks in waste volumes and competes with recycling",
+   "Power from waste is expensive per unit"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "india_wte",
+   "bengaluru_bidadi_wte",
+   "sf_zero_waste"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "dh_bidadi_wte"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "bus_priority",
+  "title": "Rebuilding the bus system: priority lanes, frequency and fares",
+  "topics": [
+   "transport_traffic",
+   "air_quality"
+  ],
+  "problem": "Buses are stuck in car traffic, ridership fell even before COVID, and the city plans more roads.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "BMTC",
+   "Traffic police",
+   "GBA roads",
+   "DULT"
+  ],
+  "components": [
+   {
+    "item": "Bus priority lanes",
+    "what": "Camera-enforced lanes on the busiest corridors"
+   },
+   {
+    "item": "Signal priority",
+    "what": "Green extensions for buses at adaptive signals"
+   },
+   {
+    "item": "Fleet and frequency",
+    "what": "Enough buses for 5-10 minute headways on trunk routes"
+   },
+   {
+    "item": "Stops and access",
+    "what": "Footpaths, shelters and crossings to stops"
+   },
+   {
+    "item": "Fares and passes",
+    "what": "Simple, integrated with metro; free travel for women already exists (Shakti)"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Pick 10 corridors",
+    "detail": "Start with the highest bus volumes (e.g. Outer Ring Road).",
+    "who": "DULT and BMTC"
+   },
+   {
+    "step": "Enforce lanes",
+    "detail": "Cameras and fines, not cones.",
+    "who": "Traffic police"
+   },
+   {
+    "step": "Add buses",
+    "detail": "Lease electric buses on per-km contracts.",
+    "who": "BMTC"
+   },
+   {
+    "step": "Fix access",
+    "detail": "Footpaths within 500 m of stops; the twin's ward map shows where coverage is weakest.",
+    "who": "GBA"
+   },
+   {
+    "step": "Measure",
+    "detail": "Publish speeds, ridership and on-time data by route.",
+    "who": "BMTC"
+   }
+  ],
+  "cost": "Mostly fleet and operations",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Lanes fail without enforcement",
+   "Political pushback from car users",
+   "Operating subsidies needed"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_orr_bus_lane",
+   "curitiba_brt",
+   "bogota_transmilenio",
+   "ahmedabad_janmarg",
+   "shakti_free_bus",
+   "bmtc_decline_2017_22"
+  ],
+  "traditions": [],
+  "methods": [
+   "ward_stop_coverage",
+   "floating_catchment_2sfca"
+  ],
+  "rules": [],
+  "evidence_ids": [
+   "cag_bmtc_pa"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "adaptive_signals_junctions",
+  "title": "Adaptive signals with safer junction design",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "problem": "Junctions are the bottleneck and the most dangerous places for pedestrians.",
+  "scale": [
+   "city",
+   "ward"
+  ],
+  "actors": [
+   "Traffic police",
+   "GBA roads"
+  ],
+  "components": [
+   {
+    "item": "Adaptive signal control",
+    "what": "Timings respond to queues (BATCS)"
+   },
+   {
+    "item": "Pedestrian phases",
+    "what": "Guaranteed crossing time, refuges, raised crossings"
+   },
+   {
+    "item": "Geometric fixes",
+    "what": "Tighter corners, channelisers, bus bays outside the junction"
+   },
+   {
+    "item": "Independent evaluation",
+    "what": "Before and after travel times for all users"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Audit",
+    "detail": "Count vehicles and pedestrians; map crashes.",
+    "who": "Traffic police"
+   },
+   {
+    "step": "Redesign",
+    "detail": "Fix geometry and crossings before adding signals.",
+    "who": "GBA"
+   },
+   {
+    "step": "Tune for people too",
+    "detail": "Cap pedestrian waits; give buses priority.",
+    "who": "Traffic police"
+   },
+   {
+    "step": "Publish",
+    "detail": "Share data openly for evaluation.",
+    "who": "Traffic police"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Optimising for vehicles can lengthen pedestrian waits",
+   "Gains erode as traffic grows",
+   "Camera networks raise privacy questions"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_batcs",
+   "vision_zero"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "btp_batcs_award"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "complete_streets",
+  "title": "Complete streets: footpaths, cycle tracks, ducts and trees",
+  "topics": [
+   "roads_infrastructure",
+   "transport_traffic",
+   "heat_greening"
+  ],
+  "problem": "Footpaths are broken or missing, utilities dig roads up repeatedly and trees are lost.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA roads",
+   "BESCOM, BWSSB and telecom (utilities)",
+   "Urban designers"
+  ],
+  "components": [
+   {
+    "item": "Continuous footpaths",
+    "what": "At least 1.8 m clear, level, with ramps"
+   },
+   {
+    "item": "Utility ducts",
+    "what": "Lay cables and pipes once, under the footpath"
+   },
+   {
+    "item": "Cycle tracks where space allows",
+    "what": "Separated, not painted"
+   },
+   {
+    "item": "Street trees and swales",
+    "what": "Shade and stormwater"
+   },
+   {
+    "item": "Bus stops integrated",
+    "what": "Not blocking footpaths"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Design the whole street",
+    "detail": "Plan the full width at once.",
+    "who": "Urban designer"
+   },
+   {
+    "step": "Coordinate utilities",
+    "detail": "One dig for all agencies.",
+    "who": "GBA"
+   },
+   {
+    "step": "Protect trees",
+    "detail": "Design around existing trees.",
+    "who": "GBA forest cell"
+   },
+   {
+    "step": "Maintain",
+    "detail": "Assign each street to an engineer with a public contact.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "TenderSURE-type streets cost several crore per km (indicative)",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Higher cost per km than resurfacing",
+   "Encroachment of footpaths returns without enforcement"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "tender_sure",
+   "barcelona_superblocks",
+   "paris_velo"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "road_maintenance_performance",
+  "title": "Road maintenance paid for results, and when white-topping makes sense",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "problem": "Potholes recur because contracts pay for building, not for road condition; concrete overlays raise road levels.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "GBA roads",
+   "Contractors",
+   "Citizens reporting"
+  ],
+  "components": [
+   {
+    "item": "Performance-based contracts",
+    "what": "Pay contractors for keeping roads at a set condition for 5-10 years"
+   },
+   {
+    "item": "Pothole reporting with deadlines",
+    "what": "App or 311-style line with public status"
+   },
+   {
+    "item": "Drainage first",
+    "what": "Water ruins roads; fix camber and drains"
+   },
+   {
+    "item": "White-topping rules",
+    "what": "Mill old layers so levels do not rise; leave space for utilities"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Survey road condition",
+    "detail": "Rate every road; publish the map.",
+    "who": "GBA"
+   },
+   {
+    "step": "Bundle roads into contracts",
+    "detail": "Pay monthly against condition.",
+    "who": "GBA"
+   },
+   {
+    "step": "Set response times",
+    "detail": "e.g. 48 hours for potholes on arterials.",
+    "who": "GBA"
+   },
+   {
+    "step": "Check white-topping designs",
+    "detail": "Level, drainage and ducts before approval.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Needs capacity to measure condition",
+   "White-topping can flood houses and trap heat"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "chile_crema",
+   "nyc_311",
+   "fixmystreet",
+   "bbmp_pothole_app",
+   "kridl_works"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "congestion_pricing_parking",
+  "title": "Parking management and congestion pricing",
+  "topics": [
+   "transport_traffic",
+   "municipal_finance",
+   "air_quality"
+  ],
+  "problem": "Free kerb parking and free road space at peak times invite more car trips.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "GBA",
+   "Traffic police",
+   "DULT"
+  ],
+  "components": [
+   {
+    "item": "Paid on-street parking",
+    "what": "Priced by demand in commercial areas"
+   },
+   {
+    "item": "Congestion charge",
+    "what": "Fee to enter the core or busiest corridors at peak hours"
+   },
+   {
+    "item": "Revenue ring-fence",
+    "what": "Money goes to buses and footpaths"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Start with parking",
+    "detail": "Price kerb parking in the busiest areas.",
+    "who": "GBA"
+   },
+   {
+    "step": "Pilot a corridor charge",
+    "detail": "With cameras and exemptions for buses and emergency vehicles.",
+    "who": "DULT"
+   },
+   {
+    "step": "Spend visibly on buses",
+    "detail": "Announce what the money funds.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Equity: lower-income drivers pay a larger share of income",
+   "Political resistance",
+   "Needs good alternatives first"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "singapore_erp_coe",
+   "london_congestion",
+   "stockholm_congestion"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "urban_forest",
+  "title": "Growing the urban forest with native trees",
+  "topics": [
+   "heat_greening",
+   "built_environment"
+  ],
+  "problem": "Tree cover is about 15% and falling; about 19,000 trees were felled for projects in three years.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA forest cell",
+   "Residents",
+   "Tree Officer"
+  ],
+  "components": [
+   {
+    "item": "Tree census",
+    "what": "Species, girth, health and location of every tree"
+   },
+   {
+    "item": "Native species list",
+    "what": "e.g. honge, neem, jamun, banyan, peepal, mahua, arjuna"
+   },
+   {
+    "item": "Large planting pits",
+    "what": "Good soil volume and protection guards"
+   },
+   {
+    "item": "Protection and replacement",
+    "what": "Enforce the Tree Act; replant near felled trees"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Count",
+    "detail": "Complete the census with open data.",
+    "who": "GBA forest cell"
+   },
+   {
+    "step": "Plan by heat map",
+    "detail": "Plant first where it is hottest and greenery lowest.",
+    "who": "GBA"
+   },
+   {
+    "step": "Plant right",
+    "detail": "Natives in large pits; water for three summers.",
+    "who": "GBA and citizens"
+   },
+   {
+    "step": "Protect",
+    "detail": "Public notice and hearing before any felling.",
+    "who": "Tree Officer"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Dense small-forest plantings (Miyawaki) can fail without care and are no substitute for street trees",
+   "Exotic ornamental species give little shade or habitat"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_miyawaki",
+   "melbourne_urban_forest",
+   "medellin_green_corridors"
+  ],
+  "traditions": [
+   "devarakadu"
+  ],
+  "methods": [],
+  "rules": [
+   "Karnataka Preservation of Trees Act 1976"
+  ],
+  "evidence_ids": [
+   "dh_trees_axed_2026",
+   "dh_biodiversity_tree_cover"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "heat_action_cool_roofs",
+  "title": "Heat action plan and cool roofs",
+  "topics": [
+   "heat_greening",
+   "public_health",
+   "built_environment"
+  ],
+  "problem": "Heat waves are rising and tin- or concrete-roofed homes overheat.",
+  "scale": [
+   "household",
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA health",
+   "KSNDMC",
+   "Households"
+  ],
+  "components": [
+   {
+    "item": "Heat alerts",
+    "what": "Colour-coded warnings by IMD/KSNDMC"
+   },
+   {
+    "item": "Cool roofs",
+    "what": "White reflective coatings or lime wash on roofs"
+   },
+   {
+    "item": "Cooling points",
+    "what": "Water and shade at bus stops and markets"
+   },
+   {
+    "item": "Worker protection",
+    "what": "Shifted hours for outdoor workers"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map vulnerable people",
+    "detail": "Informal settlements, elderly, outdoor workers.",
+    "who": "GBA"
+   },
+   {
+    "step": "Coat roofs",
+    "detail": "Start with low-income housing.",
+    "who": "GBA"
+   },
+   {
+    "step": "Issue alerts",
+    "detail": "SMS and ward announcements.",
+    "who": "KSNDMC"
+   },
+   {
+    "step": "Track illness",
+    "detail": "Heat-related hospital visits.",
+    "who": "Health department"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Coatings need recoating every few years",
+   "Alerts without services do little"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "ahmedabad_hap",
+   "telangana_cool_roofs"
+  ],
+  "traditions": [],
+  "methods": [
+   "heat_action_plan"
+  ],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "green_building_large_projects",
+  "title": "Design standards for large projects: cool, green, water-wise and wildlife-friendly",
+  "topics": [
+   "built_environment",
+   "heat_greening",
+   "energy_power",
+   "water_supply",
+   "flooding_drainage"
+  ],
+  "problem": "Large buildings and campuses lock in decades of energy, water and heat impacts at design stage.",
+  "scale": [
+   "building",
+   "campus"
+  ],
+  "actors": [
+   "Developers and architects",
+   "BDA/GBA plan approval",
+   "SEIAA (environmental clearance)"
+  ],
+  "components": [
+   {
+    "item": "Passive cooling",
+    "what": "Orientation, deep shading, courtyards, jaalis, thermal mass, stack ventilation (as at Eastgate, Harare)"
+   },
+   {
+    "item": "Evaporative and radiant cooling",
+    "what": "Passive downdraught evaporative cooling (Torrent, Ahmedabad) or radiant slabs before air conditioning"
+   },
+   {
+    "item": "Biophilic and vertical greenery",
+    "what": "Planted terraces, sky gardens and facades irrigated with reused water (Singapore's Khoo Teck Puat, Oasia)"
+   },
+   {
+    "item": "Roofs",
+    "what": "Rooftop solar plus cool or green roofs"
+   },
+   {
+    "item": "Water",
+    "what": "RWH and recharge, STP reuse with dual plumbing, low-flow fixtures"
+   },
+   {
+    "item": "Site",
+    "what": "Permeable surfaces, native landscaping, protected trees and drains"
+   },
+   {
+    "item": "Wildlife",
+    "what": "Bird-safe glass, dark-sky lighting, green corridors to lakes and parks"
+   },
+   {
+    "item": "Construction waste",
+    "what": "Recycle debris; plan for disassembly"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Set targets at concept stage",
+    "detail": "Energy (kWh/m²/yr), water (L/person/day), heat, green cover.",
+    "who": "Architect"
+   },
+   {
+    "step": "Model",
+    "detail": "Daylight, thermal comfort and runoff before finalising the form.",
+    "who": "Consultant"
+   },
+   {
+    "step": "Certify",
+    "detail": "Comply with ECSBC and aim for IGBC or GRIHA ratings.",
+    "who": "Developer"
+   },
+   {
+    "step": "Approve with conditions",
+    "detail": "Make RWH, reuse, solar and tree protection approval conditions, with inspection at occupancy.",
+    "who": "GBA/BDA"
+   },
+   {
+    "step": "Monitor in use",
+    "detail": "Publish metered energy and water a year after occupancy.",
+    "who": "Owner"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Green features cost more upfront and need upkeep",
+   "Ratings at design stage can differ from performance in use",
+   "Glass towers marketed as green still overheat"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "khoo_teck_puat_hospital",
+   "oasia_hotel_downtown",
+   "eastgate_centre_harare",
+   "torrent_pdec_ahmedabad",
+   "singapore_hdb"
+  ],
+  "traditions": [
+   "courtyard_jaali_architecture",
+   "windcatchers",
+   "laterite_mud_buildings"
+  ],
+  "methods": [],
+  "rules": [
+   "Energy Conservation and Sustainable Building Code (ECSBC) 2024",
+   "EIA Notification 2006: environmental clearance above 20,000 m² built-up area",
+   "Karnataka building bylaws and zoning regulations"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "wildlife_crossings",
+  "title": "Making way for animals in roads, rail and metro projects",
+  "topics": [
+   "built_environment",
+   "roads_infrastructure"
+  ],
+  "problem": "Highways and corridors cut elephant and wildlife paths around Bannerghatta and the city's edges, causing deaths and conflict.",
+  "scale": [
+   "region",
+   "city"
+  ],
+  "actors": [
+   "NHAI and PWD",
+   "Forest department",
+   "Wildlife Institute of India",
+   "Project designers"
+  ],
+  "components": [
+   {
+    "item": "Underpasses and overpasses",
+    "what": "Sized for the target species"
+   },
+   {
+    "item": "Fencing to funnel animals",
+    "what": "Guides animals to crossings"
+   },
+   {
+    "item": "Elevated sections over corridors",
+    "what": "As on NH44 through Pench"
+   },
+   {
+    "item": "Small-animal culverts",
+    "what": "For reptiles, amphibians and small mammals"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map movement",
+    "detail": "Use forest data, camera traps and roadkill counts.",
+    "who": "Forest department"
+   },
+   {
+    "step": "Fix alignment early",
+    "detail": "Avoid corridors; elevate where unavoidable.",
+    "who": "Designer"
+   },
+   {
+    "step": "Build crossings with fencing",
+    "detail": "Both together.",
+    "who": "Contractor"
+   },
+   {
+    "step": "Monitor",
+    "detail": "Camera traps for at least three years.",
+    "who": "WII or university"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Higher construction cost",
+   "Crossings without fencing see little use"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "pench_nh44_underpasses",
+   "banff_wildlife_crossings"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "WII guidelines: Eco-friendly measures to mitigate impacts of linear infrastructure on wildlife (2016)",
+   "Wildlife (Protection) Act 1972"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "rooftop_solar_home",
+  "title": "Rooftop solar for homes and apartments",
+  "topics": [
+   "energy_power",
+   "built_environment",
+   "household_action"
+  ],
+  "problem": "Only a small share of BESCOM homes have rooftop solar despite subsidies.",
+  "scale": [
+   "household",
+   "apartment"
+  ],
+  "actors": [
+   "Owner or RWA",
+   "Empanelled vendor",
+   "BESCOM"
+  ],
+  "components": [
+   {
+    "item": "Panels and inverter",
+    "what": "Size to roof and sanctioned load; 1 kW needs about 8-10 m² of shade-free roof"
+   },
+   {
+    "item": "Net meter",
+    "what": "BESCOM bi-directional meter"
+   },
+   {
+    "item": "Subsidy",
+    "what": "PM Surya Ghar: Rs 30,000 (1 kW), Rs 60,000 (2 kW), Rs 78,000 (3 kW+)"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Register",
+    "detail": "On the PM Surya Ghar portal, then the BESCOM SRTPV portal.",
+    "who": "Owner"
+   },
+   {
+    "step": "Choose a vendor",
+    "detail": "Empanelled; ask for warranty and after-sales terms.",
+    "who": "Owner"
+   },
+   {
+    "step": "Install and inspect",
+    "detail": "BESCOM inspects and fits the net meter.",
+    "who": "Vendor and BESCOM"
+   },
+   {
+    "step": "Claim subsidy",
+    "detail": "Paid after commissioning.",
+    "who": "Owner"
+   },
+   {
+    "step": "For apartments",
+    "detail": "Use common-area load first; agree roof use at the general body.",
+    "who": "RWA"
+   }
+  ],
+  "cost": "About Rs 50,000-70,000 per kW before subsidy (indicative)",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Shading and roof rights in apartments",
+   "Free power under Gruha Jyothi reduces savings for small users",
+   "Vendor quality varies"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bescom_rooftop",
+   "gruha_jyothi"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "bescom_solar_2026"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "dog_population_rabies",
+  "title": "Humane dog population management and rabies elimination",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "problem": "About 2.8 lakh street dogs with uneven sterilisation (59-79% by zone) and thousands of bites a year.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA animal husbandry",
+   "ABC partner NGOs",
+   "Health department",
+   "Residents"
+  ],
+  "components": [
+   {
+    "item": "Animal birth control",
+    "what": "Catch, neuter, vaccinate and return, with ear notching"
+   },
+   {
+    "item": "Mass vaccination",
+    "what": "At least 70% coverage every year"
+   },
+   {
+    "item": "Waste control",
+    "what": "Reduce open food waste that sustains dogs"
+   },
+   {
+    "item": "Bite care",
+    "what": "Rabies vaccine and immunoglobulin at every primary health centre"
+   },
+   {
+    "item": "Feeding spots and institution rules",
+    "what": "Designated feeding spots; dogs kept out of schools and hospitals per the Supreme Court order"
+   },
+   {
+    "item": "Pet registration",
+    "what": "To stop abandonment"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Target low-coverage zones",
+    "detail": "Mahadevapura and Yelahanka first (59-67% neutered).",
+    "who": "GBA"
+   },
+   {
+    "step": "Contract on outcomes",
+    "detail": "Pay for verified sterilisations with welfare audits.",
+    "who": "GBA"
+   },
+   {
+    "step": "Vaccinate",
+    "detail": "Annual drives with tracking.",
+    "who": "GBA and NGOs"
+   },
+   {
+    "step": "Cut food waste",
+    "detail": "Link to waste segregation.",
+    "who": "BSWML"
+   },
+   {
+    "step": "Count again",
+    "detail": "Repeat the sight-resight survey every 3-4 years.",
+    "who": "GBA and WVS/NIVEDI"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Shelters at scale raise welfare and cost problems",
+   "Culling has failed elsewhere (Kerala)",
+   "Coverage gaps let populations rebound"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "jaipur_abc",
+   "mission_rabies_goa",
+   "sikkim_anti_rabies",
+   "bhutan_ndpm",
+   "bbmp_abc",
+   "kerala_culling",
+   "netherlands_dogs"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "Prevention of Cruelty to Animals Act 1960",
+   "Animal Birth Control Rules 2023",
+   "Supreme Court order of 7 Nov 2025 (In Re: City Hounded by Strays)"
+  ],
+  "evidence_ids": [
+   "bbmp_dog_survey_report_2023",
+   "sc_stray_order_2025",
+   "sc_stray_judgment_2026"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "stray_cattle_management",
+  "title": "Managing stray cattle and other free-roaming animals",
+  "topics": [
+   "stray_animals_onehealth",
+   "transport_traffic",
+   "farmer_welfare"
+  ],
+  "problem": "Owned cattle are let out to graze on market and street waste, blocking roads and causing crashes; unproductive animals are abandoned.",
+  "scale": [
+   "ward",
+   "city",
+   "state"
+  ],
+  "actors": [
+   "GBA animal husbandry",
+   "Traffic police",
+   "Dairy owners",
+   "Gaushalas",
+   "Animal welfare groups"
+  ],
+  "components": [
+   {
+    "item": "Licensing and tagging",
+    "what": "Register urban dairies; ear tags or microchips link cattle to owners"
+   },
+   {
+    "item": "Graded fines",
+    "what": "Rising fines for repeat release (proposed Rs 3,000 vs Rs 600)"
+   },
+   {
+    "item": "Pound and shelter capacity",
+    "what": "Enough space with water, fodder and vets"
+   },
+   {
+    "item": "Waste control",
+    "what": "Close open vegetable-waste dumps at markets"
+   },
+   {
+    "item": "Fodder and commons",
+    "what": "Restore gomala grazing land at the city edge"
+   },
+   {
+    "item": "Highway patrol and helpline",
+    "what": "As the Supreme Court directed for highways"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Count and register",
+    "detail": "Survey urban dairies and tag animals.",
+    "who": "GBA"
+   },
+   {
+    "step": "Fix market waste",
+    "detail": "Covered bins and daily pickup at markets.",
+    "who": "BSWML"
+   },
+   {
+    "step": "Enforce with fines",
+    "detail": "Escalate for repeat offenders.",
+    "who": "GBA and police"
+   },
+   {
+    "step": "Shelter humanely",
+    "detail": "Fund pounds and gaushalas with welfare inspections.",
+    "who": "State"
+   },
+   {
+    "step": "Plan for old animals",
+    "detail": "Support schemes for unproductive cattle so they are not abandoned.",
+    "who": "State animal husbandry"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Shelters overflow without a plan for unproductive animals (UP)",
+   "Cultural and legal limits on options",
+   "Owners reclaim and release again"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "up_stray_cattle_crisis"
+  ],
+  "traditions": [
+   "gomala_commons"
+  ],
+  "methods": [],
+  "rules": [
+   "Karnataka Cattle Trespass Act 1966",
+   "Karnataka Prevention of Slaughter and Preservation of Cattle Act 2020",
+   "Prevention of Cruelty to Animals Act 1960",
+   "Supreme Court order of 7 Nov 2025 on stray animals on highways"
+  ],
+  "evidence_ids": [
+   "dh_stray_cattle_2025",
+   "sc_stray_order_2025"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "community_kitchens",
+  "title": "Running subsidised community kitchens that people keep using",
+  "topics": [
+   "food_security",
+   "poverty_livelihoods",
+   "nutrition_health"
+  ],
+  "problem": "Subsidised canteens lose quality and footfall when the per-meal subsidy is not indexed and kitchens are not inspected.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA",
+   "Caterers",
+   "FSSAI/FDA",
+   "Ward committees"
+  ],
+  "components": [
+   {
+    "item": "Indexed subsidy",
+    "what": "Per-meal support that rises with food prices"
+   },
+   {
+    "item": "Quality contract",
+    "what": "Menu, nutrition and hygiene standards with penalties"
+   },
+   {
+    "item": "Digital tokens",
+    "what": "Count meals served to pay caterers accurately"
+   },
+   {
+    "item": "Feedback",
+    "what": "QR ratings at each canteen, published"
+   },
+   {
+    "item": "Location",
+    "what": "Near markets, hospitals, construction sites and bus hubs"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Set the true cost",
+    "detail": "Price a nutritious meal and pay caterers that amount.",
+    "who": "GBA"
+   },
+   {
+    "step": "Inspect monthly",
+    "detail": "Food safety checks with public results.",
+    "who": "FDA"
+   },
+   {
+    "step": "Pay per meal served",
+    "detail": "Verified by token data.",
+    "who": "GBA"
+   },
+   {
+    "step": "Adjust menus",
+    "detail": "Add millets and eggs where accepted; keep local tastes.",
+    "who": "Caterer"
+   },
+   {
+    "step": "Review locations",
+    "detail": "Move or add canteens where demand is.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Subsidy cost grows with use",
+   "Political branding makes them vulnerable to changes in government"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "indira_canteens",
+   "amma_canteens",
+   "belo_horizonte_food"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "Food Safety and Standards Act 2006"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "terrace_kitchen_gardens",
+  "title": "Terrace, balcony and community kitchen gardens",
+  "topics": [
+   "urban_agriculture",
+   "food_security",
+   "household_action",
+   "solid_waste"
+  ],
+  "problem": "Fresh vegetables are expensive and travel far, while terraces and wet waste go unused.",
+  "scale": [
+   "household",
+   "apartment",
+   "ward"
+  ],
+  "actors": [
+   "Households",
+   "RWAs",
+   "Horticulture department (Oota From Your Thota melas)"
+  ],
+  "components": [
+   {
+    "item": "Grow bags or raised beds",
+    "what": "Lightweight containers on waterproofed terraces"
+   },
+   {
+    "item": "Compost",
+    "what": "From home wet waste"
+   },
+   {
+    "item": "Drip or wick watering",
+    "what": "Using grey water or harvested rain where safe"
+   },
+   {
+    "item": "Seeds of local varieties",
+    "what": "Greens, beans, gourds, herbs"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Check the roof",
+    "detail": "Waterproofing and load; keep beds light.",
+    "who": "Owner"
+   },
+   {
+    "step": "Start small",
+    "detail": "Greens and herbs first.",
+    "who": "Household"
+   },
+   {
+    "step": "Close the loop",
+    "detail": "Compost kitchen waste; reuse rinse water.",
+    "who": "Household"
+   },
+   {
+    "step": "Share",
+    "detail": "Seed swaps and apartment community plots.",
+    "who": "RWA"
+   }
+  ],
+  "cost": "Rs 2,000-10,000 to start (indicative)",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Roof leaks if waterproofing is poor",
+   "Lead and contaminants if using untreated wastewater"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "oota_thota",
+   "havana_organoponicos",
+   "rosario_urban_ag"
+  ],
+  "traditions": [
+   "pit_composting"
+  ],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "food_waste_redistribution",
+  "title": "Redistributing surplus food and cutting food waste",
+  "topics": [
+   "food_security",
+   "solid_waste"
+  ],
+  "problem": "Weddings, hotels and caterers discard edible food while many people go hungry.",
+  "scale": [
+   "city",
+   "ward"
+  ],
+  "actors": [
+   "Food banks and NGOs",
+   "Hotels and caterers",
+   "FSSAI (Save Food Share Food)",
+   "GBA"
+  ],
+  "components": [
+   {
+    "item": "Surplus pickup network",
+    "what": "Apps or helplines connecting donors to food banks"
+   },
+   {
+    "item": "Cold chain",
+    "what": "Insulated boxes and vehicles"
+   },
+   {
+    "item": "Safety rules",
+    "what": "Time and temperature limits"
+   },
+   {
+    "item": "Bulk-generator duty",
+    "what": "Large kitchens report surplus and waste"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Register donors and receivers",
+    "detail": "Hotels, caterers, shelters.",
+    "who": "NGO network"
+   },
+   {
+    "step": "Set safety protocols",
+    "detail": "Collect within hours; check temperature.",
+    "who": "FSSAI guidance"
+   },
+   {
+    "step": "Count",
+    "detail": "Record kilograms redistributed and diverted from landfill.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Food safety liability worries donors",
+   "Logistics cost"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "france_food_waste_law"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "FSSAI (Recovery and Distribution of Surplus Food) Regulations 2019"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "weather_early_warning",
+  "title": "Using forecasts and early warnings in every ward",
+  "topics": [
+   "weather_climate",
+   "flooding_drainage",
+   "heat_greening",
+   "public_health"
+  ],
+  "problem": "Forecasts exist (IMD, KSNDMC) but rarely turn into action at street level before floods or heat waves.",
+  "scale": [
+   "ward",
+   "city",
+   "household"
+  ],
+  "actors": [
+   "KSNDMC and IMD",
+   "GBA disaster cell and ward engineers",
+   "Traffic police",
+   "RWAs and volunteers"
+  ],
+  "components": [
+   {
+    "item": "Forecast feed",
+    "what": "IMD and KSNDMC warnings plus an open forecast API on the dashboard (engine.adapters.weather)"
+   },
+   {
+    "item": "Impact thresholds",
+    "what": "e.g. 64.5 mm in 24 h = heavy rain; 35 °C = heat alert, each linked to actions"
+   },
+   {
+    "item": "Ward action cards",
+    "what": "Who clears which drain inlet, closes which underpass, opens which shelter"
+   },
+   {
+    "item": "Alert channels",
+    "what": "SMS, WhatsApp groups, ward loudspeakers"
+   },
+   {
+    "item": "Working rain gauges",
+    "what": "Maintained telemetry (CAG found 43-52% defective)"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map hotspots",
+    "detail": "Use the 372 flood hotspots and heat-vulnerable areas.",
+    "who": "GBA"
+   },
+   {
+    "step": "Agree thresholds and actions",
+    "detail": "Write one-page action cards per ward.",
+    "who": "GBA with KSNDMC"
+   },
+   {
+    "step": "Connect alerts",
+    "detail": "Automate messages to ward groups when thresholds are forecast.",
+    "who": "GBA"
+   },
+   {
+    "step": "Drill",
+    "detail": "Run a pre-monsoon drill each May.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Review after events",
+    "detail": "Record what flooded and update cards.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Alert fatigue if thresholds are too low",
+   "Hardware fails without maintenance budgets"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "odisha_cyclone_warning",
+   "karnataka_dm_preparedness",
+   "ahmedabad_hap",
+   "dolo_ado_flood_twin"
+  ],
+  "traditions": [],
+  "methods": [
+   "impact_forecasting",
+   "radar_nowcasting",
+   "open_meteo"
+  ],
+  "rules": [],
+  "evidence_ids": [
+   "cag_dm_2025"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "ward_participatory_budget",
+  "title": "Ward committees and participatory budgeting",
+  "topics": [
+   "municipal_finance",
+   "governance_data"
+  ],
+  "problem": "Budgets are decided centrally; social welfare and education allocations go unspent while wards cannot fix local problems.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "Corporations",
+   "Ward committees and area sabhas",
+   "Citizens",
+   "Civic groups"
+  ],
+  "components": [
+   {
+    "item": "Ward fund",
+    "what": "A fixed share of the budget for ward-chosen works"
+   },
+   {
+    "item": "Public works list",
+    "what": "Every work in the ward, with cost and status, online"
+   },
+   {
+    "item": "Ward committee meetings",
+    "what": "Monthly, minuted, with officials present"
+   },
+   {
+    "item": "Spending tracker",
+    "what": "Budget against actual by ward and function"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Publish ward budgets",
+    "detail": "Break the budget down by ward.",
+    "who": "Corporation"
+   },
+   {
+    "step": "Hold area sabhas",
+    "detail": "Collect and rank proposals.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Approve and fund",
+    "detail": "Include ranked works in the budget.",
+    "who": "Corporation council"
+   },
+   {
+    "step": "Track",
+    "detail": "Publish quarterly progress and spending.",
+    "who": "Corporation"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Capture by organised groups",
+   "Small funds can become token gestures"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "porto_alegre_pb",
+   "pune_pb",
+   "kerala_peoples_plan",
+   "bengaluru_ward_committees"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "Karnataka Municipal Corporations Act (ward committees)",
+   "Greater Bengaluru Governance Act 2024"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ },
+ {
+  "id": "urban_poor_graduation",
+  "title": "A graduation programme for the urban poor",
+  "topics": [
+   "poverty_livelihoods",
+   "food_security",
+   "housing_informal"
+  ],
+  "problem": "The poorest households are missed by schemes or cycle in and out of poverty.",
+  "scale": [
+   "ward",
+   "city",
+   "state"
+  ],
+  "actors": [
+   "State and GBA welfare departments",
+   "NGOs and self-help groups",
+   "Banks"
+  ],
+  "components": [
+   {
+    "item": "Targeting",
+    "what": "Find the poorest households using ward data and community mapping"
+   },
+   {
+    "item": "Consumption support",
+    "what": "Short-term cash or food (Anna Bhagya, Gruha Lakshmi)"
+   },
+   {
+    "item": "Asset or skills",
+    "what": "A productive asset, vending licence or job placement"
+   },
+   {
+    "item": "Savings and coaching",
+    "what": "Self-help groups and weekly mentoring for 18-24 months"
+   },
+   {
+    "item": "Link to services",
+    "what": "Health, ration, housing and children's schooling"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Identify",
+    "detail": "Use ward surveys, not only ration-card lists.",
+    "who": "NGO with GBA"
+   },
+   {
+    "step": "Support and coach",
+    "detail": "Combine cash with mentoring.",
+    "who": "NGO"
+   },
+   {
+    "step": "Connect to schemes",
+    "detail": "Enrol in existing guarantees and services.",
+    "who": "GBA"
+   },
+   {
+    "step": "Track graduation",
+    "detail": "Income, food security and assets after 2-3 years.",
+    "who": "Evaluator"
+   }
+  ],
+  "cost": "",
+  "time": "",
+  "upkeep": "",
+  "benefits": [],
+  "downsides": [
+   "Costly per household",
+   "Urban jobs are less stable than rural livestock assets"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "brac_graduation",
+   "kudumbashree",
+   "bolsa_familia",
+   "gruha_lakshmi",
+   "pm_svanidhi"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28c-playbooks"
+ }
+]

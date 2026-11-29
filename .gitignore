@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+outputs/
+dist/
+data_raw/*
+!data_raw/MANIFEST.md
+*.pdf
+*.zip
+.DS_Store
+.venv/

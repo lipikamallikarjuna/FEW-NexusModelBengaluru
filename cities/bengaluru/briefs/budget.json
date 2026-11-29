@@ -1,0 +1,404 @@
+{
+ "id": "budget",
+ "title": "City budget",
+ "topics": [
+  "municipal_finance",
+  "governance_data"
+ ],
+ "projects_now": [],
+ "playbooks": [
+  "ward_participatory_budget"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "Total receipts Rs 4,342.6 crore and payments Rs 4,341.2 crore for 2026-27 BE. Public Works is 56% of payments, Solid Waste Management 12%, Town Planning 11%, Social Welfare 7%. The 2025-26 column covers only Sept-March, after the corporation was formed.",
+    "source": "bncc_budget_2026_27",
+    "year": 2026
+   },
+   {
+    "text": "198 wards (2012) with Census 2011 population, SC/ST counts and area; 243 wards (2022) from KGIS.",
+    "source": "datameet_wards",
+    "year": 2022
+   },
+   {
+    "text": "Budget books for Bengaluru Central, North, South, East and West City Corporations, published 28 March 2026.",
+    "source": "opencity_gba_budgets_2026",
+    "year": 2026
+   },
+   {
+    "text": "Gap between 2025-26 estimates and 2026-27 projections is more than double across corporations; Brand Bengaluru utilisation under 50% in Central and West, about 65% in East and South.",
+    "source": "opencity_gba_budget_analysis",
+    "year": 2026
+   },
+   {
+    "text": "Total payments 2026-27 BE Rs 3,426.6 crore; Public Works Rs 2,077 crore (61%); SWM Rs 357 crore.",
+    "source": "bccc_budget_2026_27",
+    "year": 2026
+   },
+   {
+    "text": "Total payments 2026-27 BE Rs 3,826.0 crore; Public Works Rs 2,034 crore; SWM Rs 468 crore (function-wise abstract).",
+    "source": "bscc_budget_2026_27",
+    "year": 2026
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 187.1,
+    "share_pct": 5.5,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 274.4,
+    "share_pct": 7.1,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 191.0,
+    "share_pct": 4.4,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 248.8,
+    "share_pct": 6.5,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 133.8,
+    "share_pct": 2.8,
+    "shared": []
+   }
+  ],
+  "budget_note": "",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "TOTAL",
+    "budget_crore": 11882.63,
+    "actual_crore": 9397.74,
+    "variance_pct": -20.9,
+    "source": "BBMP budget tables"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Bengaluru property tax self-assessment",
+    "status": "worked",
+    "summary": "Collections rose after introduction"
+   },
+   {
+    "title": "Bengaluru ward committees",
+    "status": "mixed",
+    "summary": "Active in some wards; uneven elsewhere"
+   },
+   {
+    "title": "Kaikondrahalli lake citizen trust",
+    "status": "worked",
+    "summary": "Long-running example of co-management"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "ahmedabad_bond",
+    "title": "Ahmedabad municipal bond",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 31.7,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)",
+     "property_tax_registry (partial)"
+    ],
+    "lesson": "",
+    "intervention": "market",
+    "verification": "to_verify"
+   },
+   {
+    "case": "kerala_peoples_plan",
+    "title": "Kerala People's Plan Campaign",
+    "place": "Kerala, India",
+    "status": "worked",
+    "promise": 26.4,
+    "evidence": "descriptive",
+    "missing_here": [
+     "ward_committees (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pune_pb",
+    "title": "Pune participatory budgeting",
+    "place": "Pune, India",
+    "status": "mixed",
+    "promise": 24.0,
+    "evidence": "descriptive",
+    "missing_here": [
+     "ward_committees (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "nyc_311",
+    "title": "NYC 311 service requests",
+    "place": "New York, USA",
+    "status": "worked",
+    "promise": 23.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "fixmystreet",
+    "title": "FixMyStreet",
+    "place": "UK",
+    "status": "worked",
+    "promise": 22.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "porto_alegre_pb",
+    "title": "Porto Alegre participatory budgeting",
+    "place": "Porto Alegre, Brazil",
+    "status": "mixed",
+    "promise": 13.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "ward_committees (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": []
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "ahmedabad_bond",
+    "title": "Ahmedabad municipal bond",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 31.7,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)",
+     "property_tax_registry (partial)"
+    ],
+    "lesson": "",
+    "intervention": "market",
+    "verification": "to_verify"
+   },
+   {
+    "case": "kerala_peoples_plan",
+    "title": "Kerala People's Plan Campaign",
+    "place": "Kerala, India",
+    "status": "worked",
+    "promise": 26.4,
+    "evidence": "descriptive",
+    "missing_here": [
+     "ward_committees (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pune_pb",
+    "title": "Pune participatory budgeting",
+    "place": "Pune, India",
+    "status": "mixed",
+    "promise": 24.0,
+    "evidence": "descriptive",
+    "missing_here": [
+     "ward_committees (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "nyc_311",
+    "title": "NYC 311 service requests",
+    "place": "New York, USA",
+    "status": "worked",
+    "promise": 23.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "fixmystreet",
+    "title": "FixMyStreet",
+    "place": "UK",
+    "status": "worked",
+    "promise": 22.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "porto_alegre_pb",
+    "title": "Porto Alegre participatory budgeting",
+    "place": "Porto Alegre, Brazil",
+    "status": "mixed",
+    "promise": 13.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "ward_committees (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": [
+   {
+    "name": "Buy from farmer producer organisations or community-supported farms",
+    "saving_kg_month": 2.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": "Income effect for farmers matters more than the carbon effect"
+   },
+   {
+    "name": "Attend ward committee and budget consultations",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.56,
+    "feasible_high": 0.72,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Report potholes, garbage and broken lights",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.8,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Join a lake or tree group",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.5,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Support community dog sterilisation and vaccination",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "Function-wise budget allocation analysis",
+   "status": "in_twin"
+  },
+  {
+   "name": "Budget credibility (estimate vs actual variance)",
+   "status": "in_twin"
+  },
+  {
+   "name": "SALib global sensitivity analysis",
+   "status": "in_twin"
+  },
+  {
+   "name": "EMA Workbench (exploratory modelling and analysis)",
+   "status": "in_twin"
+  },
+  {
+   "name": "Open weather APIs (Open-Meteo)",
+   "status": "in_twin"
+  },
+  {
+   "name": "Generalized Global Sustainability Model (GGSM)",
+   "status": "to_couple"
+  },
+  {
+   "name": "Optimal control for policy design",
+   "status": "to_couple"
+  },
+  {
+   "name": "Pay-as-you-throw pricing",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 4,
+  "sourced_or_derived": 2
+ }
+}

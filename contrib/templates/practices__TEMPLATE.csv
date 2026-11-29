@@ -1,0 +1,2 @@
+id,name,domain,description,effects,cost,needs,who_can,caveat,traditional,topics,evidence_ids,contributor
+example_practice,Practice name,food,What a person does,rice_kg:scale:0.8;pulses_kg:add:0.2,no_cost,food_choice,Who can realistically do it,Limits or side effects,false,household_action;nutrition_health,my_source_id,your name

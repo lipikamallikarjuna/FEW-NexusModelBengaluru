@@ -1,0 +1,30 @@
+[
+ {
+  "title": "CAG Report No. 11 of 2025: Implementation of Smart City Mission, Karnataka",
+  "ai_summary": "7 cities; 68 of 135 goals achieved; 161 of 544 projects dropped; ICT systems underused",
+  "source": "Google AI Mode summary pasted by the student (27 Nov 2026)",
+  "status": "unverified",
+  "note": "Report page exists on cag.gov.in; figures come from AuditIndia via AI, so verify in the PDF"
+ },
+ {
+  "title": "CAG Report No. 12 of 2025: Jal Jeevan Mission, Karnataka",
+  "ai_summary": "Received Rs 11,189 crore of Rs 24,819 crore central allocation; 47.62 lakh of 72.14 lakh households with taps (Nov 2024)",
+  "source": "Google AI Mode summary pasted by the student (27 Nov 2026)",
+  "status": "unverified",
+  "note": "Verify in the PDF"
+ },
+ {
+  "title": "CAG Report No. 10 of 2025: Yettinahole Integrated Drinking Water Project",
+  "ai_summary": "Cost rose from Rs 8,323.5 crore (2012) to Rs 23,251.66 crore (2023); weir flows below the 24.01 TMC target; 67% of value with seven contractors",
+  "source": "Google AI Mode summary pasted by the student (27 Nov 2026)",
+  "status": "unverified",
+  "note": "Verify in the PDF"
+ },
+ {
+  "title": "GBA ward delimitation 2025 (369 wards) and GBA 2026 voter rolls (8,892,528 voters)",
+  "ai_summary": "Five corporations: Central 63, North 72, East 50, South 72, West 112 wards; voter counts as a population proxy (about 1.4-1.5 people per voter)",
+  "source": "Google AI Mode summary pasted by the student (27 Nov 2026)",
+  "status": "unverified",
+  "note": "OpenCity hosts the delimitation and voter rolls; download them to replace Census 2011 weights"
+ }
+]

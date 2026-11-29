@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengaluru city twin: problems, solutions and simulators</title>
+<meta name="description" content="An open, evidence-linked twin of Bengaluru for water, food, energy, waste, traffic, animals and more, from city level down to wards, streets and homes.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23257de0%22/%3E%3Cpath d=%22M9 20c3-6 11-6 14 0%22 stroke=%22white%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/">Bengaluru city twin <span>· Namma Kuteera</span></a>
+    <nav class="levels" aria-label="Levels">
+      <a href="#/city" data-nav="city">City</a>
+      <a href="#/constituencies" data-nav="constituencies">Constituencies</a>
+      <a href="#/wards" data-nav="wards">Wards</a>
+      <a href="#/streets" data-nav="streets">Streets &amp; bus stops</a>
+      <a href="#/household" data-nav="household">Home</a>
+      <a href="#/combine" data-nav="combine">Combine</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn" id="suggest" target="_blank" rel="noopener">Suggest a change</a>
+    <button id="theme" title="Switch light and dark theme" aria-label="Switch light and dark theme">Theme</button>
+  </div>
+  <div class="subbar"><div class="bar"><nav class="topics" id="topicnav" aria-label="Topics"></nav></div></div>
+</header>
+<main id="app"><p class="muted">Loading the twin…</p></main>
+<footer>
+  Working draft. Every number links to its source; items marked "to verify" have not yet been checked against a primary source.
+  Code MIT. Ward maps © DataMeet (CC BY-SA). Bus data from Vonter/bmtc-gtfs. <a href="#/about">About, methods and sources</a>.
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

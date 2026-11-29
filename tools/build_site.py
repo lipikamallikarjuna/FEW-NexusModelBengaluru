@@ -1,0 +1,164 @@
+"""Build the website's data files (site/data/*.json) from the registry, city data and models.
+
+Run after `citytwin.py build`:  python3 tools/build_site.py
+Everything the site shows comes from here, so the site never has numbers the twin does not."""
+import csv, json, math, os, sys
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+from engine.registry import Registry
+from engine import briefs as BR, transfer
+from engine.modules import water, waste, traffic, dogs, household as H
+from engine.adapters import flood
+
+OUT = os.path.join(HERE, "site", "data")
+RAW = os.path.join(HERE, "data_raw")
+CITY = os.path.join(HERE, "cities", "bengaluru")
+
+
+def dump(name, obj):
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, name)
+    json.dump(obj, open(p, "w"), separators=(",", ":"), ensure_ascii=False, default=float)
+    return os.path.getsize(p)
+
+
+# ---------------- geometry
+def _perp(p, a, b):
+    if a == b: return math.dist(p, a)
+    (x, y), (x1, y1), (x2, y2) = p, a, b
+    return abs((y2 - y1) * x - (x2 - x1) * y + x2 * y1 - y2 * x1) / math.dist(a, b)
+
+
+def simplify(pts, tol):
+    """Douglas-Peucker."""
+    if len(pts) < 4: return pts
+    dmax, idx = 0, 0
+    for i in range(1, len(pts) - 1):
+        d = _perp(pts[i], pts[0], pts[-1])
+        if d > dmax: dmax, idx = d, i
+    if dmax > tol:
+        return simplify(pts[:idx + 1], tol)[:-1] + simplify(pts[idx:], tol)
+    return [pts[0], pts[-1]]
+
+
+def rings(geom):
+    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+    return [p[0] for p in polys]
+
+
+def wards():
+    g = json.load(open(os.path.join(RAW, "wards", "bbmp_wards_2012_census2011.geojson")))
+    acc = json.load(open(os.path.join(CITY, "data", "ward_transit_access.json")))
+    look = {k: {w["ward_no"]: w for w in v["wards"]} for k, v in acc.items()}
+    out = []
+    for f in g["features"]:
+        pr = f["properties"]; no = pr["WARD_NO"]
+        rr = []
+        for r in rings(f["geometry"]):
+            s = simplify([(round(x, 5), round(y, 5)) for x, y in r], 0.0003)
+            if len(s) >= 4: rr.append([[round(x, 4), round(y, 4)] for x, y in s])
+        pop = pr["POP_TOTAL"]; area = pr["AREA_SQ_KM"]
+        a = lambda k, f2="covered_share": look[k].get(no, {}).get(f2)
+        out.append(dict(no=int(no), name=pr["WARD_NAME"].replace(" Ward", ""), ac=pr["ASS_CONST1"], pop=int(pop), sc=int(pr["POP_SC"]), st=int(pr["POP_ST"]),
+                        area=area, density=round(pop / area) if area else None, scst=round((pr["POP_SC"] + pr["POP_ST"]) / pop, 3) if pop else None,
+                        lat=round(pr["LAT"], 4), lon=round(pr["LON"], 4), cov500=a("all_500m"), cov300=a("all_300m"), covf100=a("frequent100_500m"), covf300=a("frequent300_500m"),
+                        dist=a("all_500m", "median_dist_m"), distf=a("frequent100_500m", "median_dist_m"), rings=rr))
+    return out
+
+
+def constituencies(ws):
+    acs = {}
+    for w in ws:
+        a = acs.setdefault(w["ac"], dict(name=w["ac"], wards=[], pop=0, area=0, scst_pop=0, cov500=0, covf100=0))
+        a["wards"].append(w["no"]); a["pop"] += w["pop"]; a["area"] += w["area"]; a["scst_pop"] += w["sc"] + w["st"]
+        a["cov500"] += (w["cov500"] or 0) * w["pop"]; a["covf100"] += (w["covf100"] or 0) * w["pop"]
+    for a in acs.values():
+        a["area"] = round(a["area"], 2); a["density"] = round(a["pop"] / a["area"]); a["scst"] = round(a["scst_pop"] / a["pop"], 3)
+        a["cov500"] = round(a["cov500"] / a["pop"], 3); a["covf100"] = round(a["covf100"] / a["pop"], 3); del a["scst_pop"]
+    return sorted(acs.values(), key=lambda a: a["name"])
+
+
+def stops():
+    out = []
+    for r in csv.DictReader(open(os.path.join(RAW, "gtfs", "bmtc_2026", "aggregated.csv"), encoding="utf-8")):
+        x, y = r["geometry"].replace("POINT (", "").rstrip(")").split()
+        out.append([round(float(x), 5), round(float(y), 5), int(float(r["trip_count"])), int(float(r["route_count"])), r["name"]])
+    return out
+
+
+# ---------------- registry content
+def content(reg, sens):
+    issues = [BR.brief(reg, k, sens, root=HERE) for k in BR.ISSUES]
+    for b in issues: b["config"] = {k: v for k, v in BR.ISSUES[b["id"]].items()}
+    ev = {e["id"]: dict(title=e["title"], url=e.get("url", ""), year=e.get("year"), type=e["type"], grade=e["evidence_grade"]) for e in reg.evidence}
+    topics = {t["id"]: dict(label=t["name"], group=t.get("group", ""), description=t.get("description", "")) for t in reg.topics}
+    cases = []
+    for c in reg.cases:
+        sc = {}
+        for t in c["topics"][:2]:
+            r, w = transfer.rank([c], reg.city, t)
+            row = (r or w or [None])[0]
+            if row: sc[t] = row["promise"]
+        cases.append(dict(id=c["id"], title=c["title"], place=c["place"], period=c.get("period", ""), topics=c["topics"], type=c["intervention_type"],
+                          status=c["outcome"]["status"], summary=c["outcome"]["summary"], lessons=c.get("lessons", ""), verification=c["verification"],
+                          evidence=c.get("evidence_ids", []), promise=max(sc.values()) if sc else None))
+    return dict(issues=issues, playbooks=reg.playbooks, projects=reg.projects, traditions=reg.traditions, cases=cases, evidence=ev, topics=topics,
+                practices=reg.practices, leads_count=len(reg.leads))
+
+
+def params(reg):
+    out = {}
+    for p in reg.parameters:
+        out.setdefault(p["module"], {})[p["id"]] = dict(value=p["value"], low=p.get("low"), high=p.get("high"), label=p.get("label", p["id"]), unit=p.get("unit", ""),
+                                                        status=p["status"], source=p.get("source", ""), kind=BR.kind(p["id"]))
+    return out
+
+
+# ---------------- trends (past data, each with a source id)
+def trends(reg):
+    bbmp = {}
+    for l in reg.budget_lines:
+        if l["body"] == "BBMP" and l["level"] == "function": bbmp.setdefault(l["year"], 0); bbmp[l["year"]] += l["amount_crore"]
+    T = dict(
+        dogs=dict(title="Street dogs counted and share neutered", unit="dogs", source="bbmp_dog_survey_report_2023",
+                  points=[dict(year=2019, value=310000, neutered=51.16), dict(year=2023, value=279335, neutered=71.85)]),
+        bmtc=dict(title="BMTC passengers per day (lakh)", unit="lakh/day", source="cag_bmtc_pa",
+                  points=[dict(year=2017, value=44.37), dict(year=2019, value=33.10), dict(year=2021, value=14.38)],
+                  note="2017-18 and 2019-20 annual figures; 2021 is the 2020-22 average"),
+        mode_share=dict(title="Share of motorised peak-hour trips by mode", unit="%", source="dult_cmp_2020_final",
+                        series={"Public transport": [[2015, 48], [2031, 36]], "Car and taxi": [[2015, 21], [2031, 30]]}, note="2031 is the CMP's business-as-usual projection"),
+        bbmp_budget=dict(title="BBMP payments by year (Rs crore)", unit="Rs crore", source="bbmp_budget_tables_2025_26",
+                         points=[dict(label=k, value=round(v)) for k, v in sorted(bbmp.items())]),
+        water_supply=dict(title="Cauvery supply (MLD)", unit="MLD", source="cw_bwssb_ufw",
+                          points=[dict(year=2023, value=1500), dict(year=2025, value=2275)], note="1,500 MLD before Stage V (approximate); 2,275 MLD after Stage V (Oct 2024)"),
+        nrw=dict(title="Unaccounted-for water (%)", unit="%", source="cw_bwssb_ufw", points=[dict(year=2026, value=26.5)], note="Earlier values (often cited as 30-40%) need a source"),
+        trees=dict(title="Tree cover and felling", unit="", source="dh_biodiversity_tree_cover", points=[dict(year=2024, value=14.7)], note="Tree cover 14.7%; about 19,000 trees felled in 2023-26"),
+    )
+    return T
+
+
+def fixtures(reg):
+    F = H.factors(reg.factors)
+    yrs = list(range(2026, 2036))
+    return dict(water=water.run(reg.params("water"), yrs), waste=waste.run(reg.params("waste"), yrs), traffic=traffic.run(reg.params("traffic"), yrs),
+                dogs=dogs.run(reg.params("dogs"), yrs), flood=flood._fallback(reg.params("flood")), household=H.footprint(reg.params("household"), F),
+                factors=F, flood_valleys=flood.VALLEYS)
+
+
+def main():
+    reg = Registry()
+    sens = json.load(open(os.path.join(CITY, "data", "sensitivity.json")))
+    ws = wards()
+    sizes = dict(wards=dump("wards.json", ws), constituencies=dump("constituencies.json", constituencies(ws)), stops=dump("stops.json", stops()),
+                 content=dump("content.json", content(reg, sens)), params=dump("params.json", params(reg)), sensitivity=dump("sensitivity.json", sens),
+                 trends=dump("trends.json", trends(reg)), fixtures=dump("model_fixtures.json", fixtures(reg)))
+    D = lambda f: json.load(open(os.path.join(CITY, "data", f)))
+    budget = dict(lines=[l for l in reg.budget_lines if l["level"] in ("function", "total")], variance=reg.budget_function_variance)
+    sizes["city"] = dump("city.json", dict(budget=budget, dog_zones=D("dog_census_2023_zones.json"), hces=D("hces_2023_24_karnataka_urban.json"),
+                                           sldc=D("sldc_snapshot_20261128.json"), rain=D("imd_district_rain_2026_postmonsoon.json"),
+                                           access_summary={k: {kk: vv for kk, vv in v.items() if kk != "wards"} for k, v in json.load(open(os.path.join(CITY, "data", "ward_transit_access.json"))).items()}))
+    for k, v in sizes.items(): print(f"{k:15s} {v / 1024:8.0f} KB")
+
+
+if __name__ == "__main__":
+    main()

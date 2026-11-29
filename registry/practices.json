@@ -1,0 +1,861 @@
+[
+ {
+  "id": "cook_to_need",
+  "name": "Cook to daily need and reuse leftovers",
+  "domain": "food",
+  "description": "Plan quantities; store and reuse extra food",
+  "effects": [
+   {
+    "parameter": "food_waste_pct",
+    "op": "scale",
+    "value": 0.6
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "time"
+  ],
+  "who_can": "Most households",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "fifo_kitchen",
+  "name": "First-in-first-out kitchen and no duplicate buying",
+  "domain": "food",
+  "description": "Check stock before buying; use oldest first",
+  "effects": [
+   {
+    "parameter": "food_waste_pct",
+    "op": "scale",
+    "value": 0.85
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "information"
+  ],
+  "who_can": "Most households",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "millet_swap",
+  "name": "Swap half of rice for millets (ragi, jowar)",
+  "domain": "food",
+  "description": "Ragi mudde, jowar roti or millet rice for some meals",
+  "effects": [
+   {
+    "parameter": "rice_kg",
+    "op": "scale",
+    "value": 0.5
+   },
+   {
+    "parameter": "other_cereals_kg",
+    "op": "add",
+    "value": 2.0
+   }
+  ],
+  "cost": "no_cost",
+  "needs": [
+   "food_choice",
+   "nearby_service"
+  ],
+  "who_can": "Households that choose their own food",
+  "caveat": "Rice has high farm-gate emissions because of paddy methane; millets also need less water",
+  "traditional": true,
+  "topics": [
+   "nutrition_health",
+   "traditional_knowledge",
+   "household_action"
+  ],
+  "evidence_ids": [
+   "vetter2017_india_food"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "less_mutton",
+  "name": "Halve mutton and replace with pulses or eggs",
+  "domain": "food",
+  "description": "Mutton is the highest-emission item in Indian diets",
+  "effects": [
+   {
+    "parameter": "mutton_kg",
+    "op": "scale",
+    "value": 0.5
+   },
+   {
+    "parameter": "pulses_kg",
+    "op": "add",
+    "value": 0.2
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "food_choice"
+  ],
+  "who_can": "Meat-eating households",
+  "caveat": "Protein and iron needs must still be met",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "vetter2017_india_food"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "local_seasonal",
+  "name": "Buy local and seasonal produce",
+  "domain": "food",
+  "description": "Weekly market, raitha santhe or farm box",
+  "effects": [
+   {
+    "parameter": "local_share",
+    "op": "set",
+    "value": 0.7
+   }
+  ],
+  "cost": "no_cost",
+  "needs": [
+   "nearby_service"
+  ],
+  "who_can": "Where markets are nearby",
+  "caveat": "Carbon gain is small because transport is a small share; the bigger gains are farmer income and freshness",
+  "traditional": false,
+  "topics": [
+   "farmer_welfare",
+   "urban_agriculture",
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household",
+   "poore2018_food"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "kitchen_garden",
+  "name": "Grow greens on a balcony or terrace",
+  "domain": "food",
+  "description": "Oota-from-your-thota style terrace garden with home compost",
+  "effects": [
+   {
+    "parameter": "vegetables_kg",
+    "op": "add",
+    "value": -0.5
+   }
+  ],
+  "cost": "small_cost",
+  "needs": [
+   "space",
+   "time"
+  ],
+  "who_can": "Homes with a balcony or terrace",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "urban_agriculture",
+   "traditional_knowledge",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "no_disposables",
+  "name": "Steel tiffin, bottles and leaf or areca plates instead of disposables",
+  "domain": "food",
+  "description": "Carry steel dabba and bottle; avoid disposable plates and aerosol drinks",
+  "effects": [
+   {
+    "parameter": "dry_waste_kg_day",
+    "op": "scale",
+    "value": 0.85
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [],
+  "who_can": "Almost everyone",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "solid_waste",
+   "traditional_knowledge",
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "lights_off",
+  "name": "Switch off lights and fans in empty rooms",
+  "domain": "energy",
+  "description": "Habit change",
+  "effects": [
+   {
+    "parameter": "electricity_kwh",
+    "op": "scale",
+    "value": 0.95
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [],
+  "who_can": "Everyone with a connection",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "efficient_appliances",
+  "name": "Choose 5-star appliances and LED lighting",
+  "domain": "energy",
+  "description": "When replacing appliances",
+  "effects": [
+   {
+    "parameter": "electricity_kwh",
+    "op": "scale",
+    "value": 0.8
+   }
+  ],
+  "cost": "large_cost",
+  "needs": [
+   "upfront_capital"
+  ],
+  "who_can": "Households replacing appliances",
+  "caveat": "Upfront cost is a barrier for low-income homes",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "sun_dry",
+  "name": "Dry clothes in the sun and iron less",
+  "domain": "energy",
+  "description": "Traditional practice",
+  "effects": [
+   {
+    "parameter": "electricity_kwh",
+    "op": "scale",
+    "value": 0.97
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "space"
+  ],
+  "who_can": "Most households",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "rooftop_solar",
+  "name": "Install rooftop solar",
+  "domain": "energy",
+  "description": "Net-metered rooftop system",
+  "effects": [
+   {
+    "parameter": "electricity_kwh",
+    "op": "scale",
+    "value": 0.3
+   }
+  ],
+  "cost": "large_cost",
+  "needs": [
+   "rooftop",
+   "home_ownership",
+   "upfront_capital"
+  ],
+  "who_can": "Owners of independent houses",
+  "caveat": "Not available to renters or most apartment dwellers",
+  "traditional": false,
+  "topics": [
+   "energy_power",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "pressure_cooker",
+  "name": "Pressure-cook and soak grains and pulses",
+  "domain": "energy",
+  "description": "Cuts cooking gas",
+  "effects": [
+   {
+    "parameter": "lpg_kg",
+    "op": "scale",
+    "value": 0.85
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [],
+  "who_can": "Most households",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "tap_off",
+  "name": "Turn taps off while washing, brushing and soaping",
+  "domain": "water",
+  "description": "Habit change",
+  "effects": [
+   {
+    "parameter": "water_lpcd",
+    "op": "scale",
+    "value": 0.9
+   }
+  ],
+  "cost": "no_cost",
+  "needs": [],
+  "who_can": "Everyone",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "short_bath",
+  "name": "Bucket bath or shorter shower",
+  "domain": "water",
+  "description": "Bucket bathing is a traditional water saver",
+  "effects": [
+   {
+    "parameter": "water_lpcd",
+    "op": "scale",
+    "value": 0.9
+   }
+  ],
+  "cost": "no_cost",
+  "needs": [],
+  "who_can": "Everyone",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "fix_leaks_overflow",
+  "name": "Fix leaks and stop overhead-tank overflow",
+  "domain": "water",
+  "description": "Float valve or alarm on the sump/tank",
+  "effects": [
+   {
+    "parameter": "water_lpcd",
+    "op": "scale",
+    "value": 0.95
+   }
+  ],
+  "cost": "small_cost",
+  "needs": [],
+  "who_can": "Households with tanks",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "shahbaz2022_household"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "greywater_reuse",
+  "name": "Reuse RO reject and rinse water for plants and floors",
+  "domain": "water",
+  "description": "Collect in buckets",
+  "effects": [
+   {
+    "parameter": "water_lpcd",
+    "op": "scale",
+    "value": 0.95
+   }
+  ],
+  "cost": "no_cost",
+  "needs": [
+   "time"
+  ],
+  "who_can": "Households with RO units or gardens",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "rwh_home",
+  "name": "Harvest rooftop rain into a recharge well or sump",
+  "domain": "water",
+  "description": "Recharge pit or well, ideally dug with traditional well-diggers",
+  "effects": [
+   {
+    "parameter": "water_lpcd",
+    "op": "scale",
+    "value": 0.9
+   }
+  ],
+  "cost": "large_cost",
+  "needs": [
+   "rooftop",
+   "home_ownership"
+  ],
+  "who_can": "Independent house owners and apartment associations",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "groundwater_lakes",
+   "traditional_knowledge",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "segregate_3way",
+  "name": "Segregate wet, dry and sanitary waste",
+  "domain": "waste",
+  "description": "Three bins at home",
+  "effects": [
+   {
+    "parameter": "segregates",
+    "op": "set",
+    "value": 1
+   }
+  ],
+  "cost": "no_cost",
+  "needs": [
+   "information"
+  ],
+  "who_can": "Everyone with door-to-door collection",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "solid_waste",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "home_compost",
+  "name": "Compost kitchen waste at home or in the apartment",
+  "domain": "waste",
+  "description": "Khamba or bin composting",
+  "effects": [
+   {
+    "parameter": "home_compost_share",
+    "op": "set",
+    "value": 0.8
+   }
+  ],
+  "cost": "small_cost",
+  "needs": [
+   "space",
+   "time"
+  ],
+  "who_can": "Homes with a little outdoor space or an apartment compost unit",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "solid_waste",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "raddiwala",
+  "name": "Give dry waste to the raddiwala or a dry waste centre",
+  "domain": "waste",
+  "description": "Keeps paper, metal and plastic in circulation and supports waste pickers",
+  "effects": [
+   {
+    "parameter": "dry_recycled_share",
+    "op": "set",
+    "value": 0.8
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "nearby_service"
+  ],
+  "who_can": "Most households",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "solid_waste",
+   "poverty_livelihoods",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "bus_metro_commute",
+  "name": "Shift a car or two-wheeler commute to bus or metro",
+  "domain": "mobility",
+  "description": "Moves half of car and two-wheeler km (city-average distances from CMP 2020) to bus and metro",
+  "effects": [
+   {
+    "parameter": "car_km",
+    "op": "scale",
+    "value": 0.5
+   },
+   {
+    "parameter": "two_wheeler_km",
+    "op": "scale",
+    "value": 0.5
+   },
+   {
+    "parameter": "bus_km",
+    "op": "add",
+    "value": 30
+   },
+   {
+    "parameter": "metro_km",
+    "op": "add",
+    "value": 31
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "nearby_service",
+   "safe_streets"
+  ],
+  "who_can": "People near a stop with a workable route",
+  "caveat": "Last-mile gaps and safety for women limit this",
+  "traditional": false,
+  "topics": [
+   "transport_traffic",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "walk_cycle_short",
+  "name": "Walk or cycle trips under 2 km",
+  "domain": "mobility",
+  "description": "Errands and school runs",
+  "effects": [
+   {
+    "parameter": "two_wheeler_km",
+    "op": "scale",
+    "value": 0.85
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "safe_streets",
+   "physical_ability"
+  ],
+  "who_can": "Where footpaths are usable",
+  "caveat": "Broken footpaths make this unsafe in many wards",
+  "traditional": false,
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "ev_two_wheeler",
+  "name": "Switch to an electric two-wheeler",
+  "domain": "mobility",
+  "description": "Charge at home",
+  "effects": [
+   {
+    "parameter": "two_wheeler_ev",
+    "op": "set",
+    "value": 1
+   }
+  ],
+  "cost": "large_cost",
+  "needs": [
+   "upfront_capital",
+   "own_vehicle"
+  ],
+  "who_can": "Two-wheeler owners with home charging",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "thrift_clothes",
+  "name": "Buy second-hand or swap clothes",
+  "domain": "goods",
+  "description": "Thrift stores, swaps, hand-me-downs",
+  "effects": [
+   {
+    "parameter": "secondhand_share",
+    "op": "set",
+    "value": 0.4
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "nearby_service"
+  ],
+  "who_can": "Most people",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "wrap_clothing"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "wear_longer_repair",
+  "name": "Wear clothes longer and use the local tailor for repairs",
+  "domain": "goods",
+  "description": "Extend garment life by about nine months",
+  "effects": [
+   {
+    "parameter": "garment_life_extended",
+    "op": "set",
+    "value": 1
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [],
+  "who_can": "Everyone",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "traditional_knowledge",
+   "poverty_livelihoods",
+   "household_action"
+  ],
+  "evidence_ids": [
+   "wrap_clothing"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "repair_not_replace",
+  "name": "Repair electronics and appliances locally",
+  "domain": "goods",
+  "description": "SP Road and neighbourhood repair shops",
+  "effects": [
+   {
+    "parameter": "dry_waste_kg_day",
+    "op": "scale",
+    "value": 0.95
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "nearby_service"
+  ],
+  "who_can": "Most people",
+  "caveat": "",
+  "traditional": true,
+  "topics": [
+   "traditional_knowledge",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "ward_committee",
+  "name": "Attend ward committee and budget consultations",
+  "domain": "civic",
+  "description": "Push for footpaths, lakes, waste and budget priorities",
+  "effects": [],
+  "cost": "no_cost",
+  "needs": [
+   "time",
+   "information"
+  ],
+  "who_can": "Residents with time; notice of meetings is often poor",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "governance_data",
+   "municipal_finance",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "report_civic_issues",
+  "name": "Report potholes, garbage and broken lights",
+  "domain": "civic",
+  "description": "Use the city app or 1533 helpline",
+  "effects": [],
+  "cost": "no_cost",
+  "needs": [
+   "information"
+  ],
+  "who_can": "Smartphone users",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "roads_infrastructure",
+   "governance_data",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "lake_group",
+  "name": "Join a lake or tree group",
+  "domain": "civic",
+  "description": "Volunteer with a lake trust or tree census",
+  "effects": [],
+  "cost": "no_cost",
+  "needs": [
+   "time"
+  ],
+  "who_can": "Anyone",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "groundwater_lakes",
+   "heat_greening",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "community_dog_care",
+  "name": "Support community dog sterilisation and vaccination",
+  "domain": "civic",
+  "description": "Report unsterilised dogs; work with ABC partners; avoid leaving food waste on streets",
+  "effects": [],
+  "cost": "no_cost",
+  "needs": [],
+  "who_can": "Anyone",
+  "caveat": "",
+  "traditional": false,
+  "topics": [
+   "stray_animals_onehealth",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "buy_from_fpo",
+  "name": "Buy from farmer producer organisations or community-supported farms",
+  "domain": "civic",
+  "description": "Direct farmer links",
+  "effects": [
+   {
+    "parameter": "local_share",
+    "op": "set",
+    "value": 0.8
+   }
+  ],
+  "cost": "no_cost",
+  "needs": [
+   "nearby_service"
+  ],
+  "who_can": "Where FPO outlets or farm boxes exist",
+  "caveat": "Income effect for farmers matters more than the carbon effect",
+  "traditional": false,
+  "topics": [
+   "farmer_welfare",
+   "household_action"
+  ],
+  "evidence_ids": [],
+  "verification": "to_verify",
+  "batch": "2026-11-27-nexus-literature"
+ }
+]

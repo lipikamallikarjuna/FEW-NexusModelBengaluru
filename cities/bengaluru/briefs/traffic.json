@@ -1,0 +1,697 @@
+{
+ "id": "traffic",
+ "title": "Traffic and mobility",
+ "topics": [
+  "transport_traffic",
+  "air_quality"
+ ],
+ "projects_now": [
+  {
+   "id": "metro_pink_line",
+   "name": "Namma Metro Pink Line (Kalena Agrahara-Nagawara, Phase 2)",
+   "agency": "BMRCL",
+   "status": "under_construction",
+   "progress": "Elevated section targeted for August 2026; full line by March 2027 (reported Aug 2026). Originally due in 2020.",
+   "concerns": [
+    "Repeated delays",
+    "Last-mile access and bus feeders"
+   ],
+   "cost_crore": null,
+   "end_year": 2027,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://businesstoday.in/latest/trends/photo/bengaluru-metros-pink-line-targets-august-15-launch-blue-line-airport-link-and-more-green-line-trains-all-details-548373-2026-08-10"
+   ]
+  },
+  {
+   "id": "metro_phase_3",
+   "name": "Namma Metro Phase 3 (Orange Line) and double-decker corridor",
+   "agency": "BMRCL (JICA loan)",
+   "status": "approved",
+   "progress": "Construction planned from June 2026, operations May 2031; network to reach about 222 km.",
+   "concerns": [
+    "Tree felling approvals",
+    "Delay pattern of earlier phases"
+   ],
+   "cost_crore": 15611,
+   "end_year": 2031,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fmetro-phase-3-construction-pushed-to-june-2026-3731413"
+   ]
+  },
+  {
+   "id": "metro_phase_3a",
+   "name": "Namma Metro Phase 3A (Hebbal-Sarjapur Road via CBD)",
+   "agency": "BMRCL",
+   "status": "approved",
+   "progress": "Expected to open by April 2033, two years later than planned.",
+   "concerns": [
+    "Competes for priority with the tunnel road on the same alignment"
+   ],
+   "cost_crore": null,
+   "end_year": 2033,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://deccanherald.com/india/karnataka/bengaluru/bengaluru-metro-phase-3a-station-alignment-and-cost-tweaks-push-deadline-back-by-two-years-4074038"
+   ]
+  },
+  {
+   "id": "tunnel_road_hebbal_silkboard",
+   "name": "North-south twin tunnel road (Hebbal-Central Silk Board)",
+   "agency": "B-SMILE (GBA)",
+   "status": "tendered",
+   "progress": "Lowest bids exceed the Rs 17,698 crore estimate; target moved from October 2026 to 2030; part of a proposed 40 km tunnel network (Rs 40,000 crore).",
+   "concerns": [
+    "Induced demand: more road space draws more car trips",
+    "Geology and heritage at Lalbagh",
+    "Parallel Metro Phase 3A",
+    "Cost and tolls"
+   ],
+   "cost_crore": 17698,
+   "end_year": 2030,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.thenewsminute.com/amp/story/karnataka/adani-group-lowest-bidder-for-both-packages-of-bengaluru-tunnel-road-project",
+    "https://www.newslaundry.com/2026/11/19/dk-shivakumars-lasting-legacy-a-bengaluru-tunnel-project-mired-in-questions"
+   ]
+  },
+  {
+   "id": "hebbal_short_tunnel",
+   "name": "Mehkri Circle-Hebbal short tunnel road",
+   "agency": "B-SMILE (GBA)",
+   "status": "under_construction",
+   "progress": "Foundation stone laid 28 June 2026; 18-month target.",
+   "concerns": [
+    "May shift the bottleneck to the next junction",
+    "Tree Act and approval shortcuts alleged"
+   ],
+   "cost_crore": 1139,
+   "end_year": 2027,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://swarajyamag.com/amp/story/news-brief/bengalurus-rs-17000-crore-tunnel-road-project-takes-off-as-cm-shivakumar-lays-foundation-stone-for-first-underground-corridor-at-hebbal",
+    "https://theprint.in/india/will-hebbal-tunnel-ease-bengaluru-traffic-or-just-shift-chokepoints-academics-activists-urge-govt-rethink/3063078/"
+   ]
+  },
+  {
+   "id": "elevated_corridors_bbc",
+   "name": "Elevated corridors, flyovers and the Bengaluru Business Corridor (peripheral ring road)",
+   "agency": "B-SMILE; BDA",
+   "status": "proposed",
+   "progress": "Tenders expected; a mobility roadmap was promised for November 2026.",
+   "concerns": [
+    "Road-heavy plan while buses decline",
+    "Tree loss (Old Madras Road DPR)",
+    "Land acquisition"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.business-standard.com/india-news/karnataka-bengaluru-traffic-problem-metro-tunnel-roads-infra-plan-126071000401_1.html"
+   ]
+  },
+  {
+   "id": "batcs_astram",
+   "name": "Adaptive signals (BATCS) and the ASTraM traffic platform",
+   "agency": "Bengaluru Traffic Police",
+   "status": "operational",
+   "progress": "Police report 20-33% shorter travel times on equipped corridors; 87% of violations (Jan-Jul 2025) captured by cameras.",
+   "concerns": [
+    "Results are police-reported",
+    "Signals tuned for vehicles can lengthen pedestrian waits",
+    "Surveillance and data governance"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://egov.eletsonline.com/2026/10/bengaluru-traffic-police-astram-mohua-award-data-driven-traffic-management/",
+    "https://www.thehansindia.com/karnataka/ai-cameras-tighten-traffic-monitoring-in-bengaluru-1014771"
+   ]
+  },
+  {
+   "id": "stray_cattle_pound",
+   "name": "Stray cattle impounding and fines",
+   "agency": "GBA animal husbandry; traffic police",
+   "status": "operational",
+   "progress": "1,211 cows and 323 calves impounded in 2022-23; police booked owners in 2026; a fine of Rs 3,000 was proposed.",
+   "concerns": [
+    "Owners reclaim and release cattle again",
+    "Little pound space",
+    "Animals feed on market and street waste"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/stray-cattle-continue-to-claim-road-space-despite-bbmp-action-3355512",
+    "https://newskarnataka.com/bengaluru/police-crack-down-on-stray-cattle-after-roads-turn-dangerous/29062026/"
+   ]
+  }
+ ],
+ "playbooks": [
+  "bus_priority",
+  "adaptive_signals_junctions",
+  "congestion_pricing_parking"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "91% of residents live within 500 m of a bus stop, but only 73% within 500 m of a stop with 100+ trips a day; coverage is weakly lower in wards with more SC/ST residents (r = -0.2). Least served: Mallasandra, Varthuru, Ramamurthy Nagar.",
+    "source": "vonter_bmtc_gtfs; datameet_wards"
+   },
+   {
+    "text": "Experts say barely 20-30% of the 2020 plan's objectives were met; the plan is being reworked with the master plan.",
+    "source": "print_cmp_review_2026",
+    "year": 2026
+   },
+   {
+    "text": "Routes, stops, timetables and fares; 4,655 aggregated stops; the source app has known timetable errors.",
+    "source": "vonter_bmtc_gtfs",
+    "year": 2026
+   },
+   {
+    "text": "Phase 1 peak-hour peak-direction traffic in 2021 was 6,429-8,852 against projections of about 15,000; land acquisition costs rose Rs 6,603.39 crore; farebox revenue Rs 1,758 crore against Rs 7,737 crore projected; combined bus and metro ridership below earlier bus-only ridership.",
+    "source": "cag_metro_7_2026",
+    "year": 2026
+   },
+   {
+    "text": "AI-based adaptive signal control deployed at 169 junctions under BATCS; ASTraM gives real-time congestion and incident data.",
+    "source": "btp_batcs_award",
+    "year": 2026
+   },
+   {
+    "text": "16.75-km Hebbal-Silk Board twin tunnel estimated at Rs 17,698 crore; lowest bids exceed the estimate; deadline moved from Oct 2026 to 2030; experts object on induced demand, geology at Lalbagh and the parallel Metro Phase 3A.",
+    "source": "tunnel_road_reporting",
+    "year": 2026
+   },
+   {
+    "text": "6,799 buses and 5,547 schedules (2022); ridership fell from 44.37 lakh/day (2017-18) to 33.10 lakh (2019-20) before COVID; unscientific schedule planning, 12.6-29.1% overaged buses, excess dead kilometres; operating cost ratio rose from 134% to 223%; no fare revision since 2014-15; 62% of BMTC land vacant over 15 years.",
+    "source": "cag_bmtc_pa",
+    "year": 2024
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 2077.1,
+    "share_pct": 60.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 1927.8,
+    "share_pct": 49.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 2443.8,
+    "share_pct": 56.3,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 2033.6,
+    "share_pct": 53.2,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 3270.5,
+    "share_pct": 69.1,
+    "shared": [
+     "Public Works"
+    ]
+   }
+  ],
+  "budget_note": "BMTC and BMRCL budgets are separate from the corporations.",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Public Works",
+    "budget_crore": 7318.43,
+    "actual_crore": 6309.57,
+    "variance_pct": -13.8,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Bengaluru Outer Ring Road bus priority lane",
+    "status": "mixed",
+    "summary": "Early speed gains; enforcement eroded"
+   },
+   {
+    "title": "Namma Metro",
+    "status": "ongoing",
+    "summary": "Ridership growing; last-mile and delays"
+   },
+   {
+    "title": "Comprehensive Mobility Plan 2020",
+    "status": "mixed",
+    "summary": "Experts estimate only 20-30% of objectives met by 2026; plan being reworked"
+   },
+   {
+    "title": "BMTC bus service decline (CAG audit 2017-22)",
+    "status": "failed",
+    "summary": "Daily ridership fell from 44.37 lakh (2017-18) to 33.10 lakh (2019-20) even before COVID; operating cost ratio rose from 134% to 223%; unscientific schedules, overaged fleet, excess dead km, no fare revision since 2014-15"
+   },
+   {
+    "title": "Namma Metro Phase 1 and 2 (CAG Report No. 7 of 2026)",
+    "status": "mixed",
+    "summary": "The network runs and carries riders, but Phase 1 peak traffic in 2021 was about half of projections, land costs rose Rs 6,603 crore, farebox revenue was under a quarter of projections, and combined bus and metro ridership fell below earlier bus ridership"
+   },
+   {
+    "title": "Bengaluru adaptive traffic signals (BATCS) and ASTraM",
+    "status": "new",
+    "summary": "Police report 20-33% shorter travel times on equipped corridors; no independent evaluation yet"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "bogota_ciclovia",
+    "title": "Bogota Ciclovia",
+    "place": "Bogota, Colombia",
+    "status": "worked",
+    "promise": 36.7,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "delhi_cng",
+    "title": "Delhi CNG public transport",
+    "place": "Delhi, India",
+    "status": "worked",
+    "promise": 36.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "beijing_clean_air",
+    "title": "Beijing clean air action",
+    "place": "Beijing, China",
+    "status": "worked",
+    "promise": 25.7,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "curitiba_brt",
+    "title": "Curitiba integrated bus network",
+    "place": "Curitiba, Brazil",
+    "status": "worked",
+    "promise": 25.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "dedicated_agency (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "london_ulez",
+    "title": "London Ultra Low Emission Zone",
+    "place": "London, UK",
+    "status": "worked",
+    "promise": 25.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "to_verify"
+   },
+   {
+    "case": "singapore_erp_coe",
+    "title": "Singapore road pricing and vehicle quotas",
+    "place": "Singapore",
+    "status": "worked",
+    "promise": 24.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)",
+     "transit_network (partial)"
+    ],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": [
+   {
+    "case": "delhi_smog_towers",
+    "title": "Delhi smog towers",
+    "place": "Delhi, India",
+    "status": "failed",
+    "promise": 6.8,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "Control sources, not ambient air",
+    "intervention": "technology",
+    "verification": "to_verify"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "bogota_ciclovia",
+    "title": "Bogota Ciclovia",
+    "place": "Bogota, Colombia",
+    "status": "worked",
+    "promise": 36.7,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "delhi_cng",
+    "title": "Delhi CNG public transport",
+    "place": "Delhi, India",
+    "status": "worked",
+    "promise": 36.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "beijing_clean_air",
+    "title": "Beijing clean air action",
+    "place": "Beijing, China",
+    "status": "worked",
+    "promise": 25.7,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "curitiba_brt",
+    "title": "Curitiba integrated bus network",
+    "place": "Curitiba, Brazil",
+    "status": "worked",
+    "promise": 25.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "dedicated_agency (partial)",
+     "political_continuity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "london_ulez",
+    "title": "London Ultra Low Emission Zone",
+    "place": "London, UK",
+    "status": "worked",
+    "promise": 25.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "to_verify"
+   },
+   {
+    "case": "singapore_erp_coe",
+    "title": "Singapore road pricing and vehicle quotas",
+    "place": "Singapore",
+    "status": "worked",
+    "promise": 24.5,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)",
+     "transit_network (partial)"
+    ],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": [
+   {
+    "name": "Shift a car or two-wheeler commute to bus or metro",
+    "saving_kg_month": 3.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.35,
+    "feasible_high": 0.4,
+    "traditional": false,
+    "caveat": "Last-mile gaps and safety for women limit this"
+   },
+   {
+    "name": "Switch to an electric two-wheeler",
+    "saving_kg_month": 0.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.03,
+    "feasible_mid": 0.28,
+    "feasible_high": 0.81,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Walk or cycle trips under 2 km",
+    "saving_kg_month": 0.3,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.42,
+    "feasible_mid": 0.42,
+    "feasible_high": 0.42,
+    "traditional": false,
+    "caveat": "Broken footpaths make this unsafe in many wards"
+   }
+  ]
+ },
+ "model": {
+  "metric": "Peak-hour speed in 2035 (km/h)",
+  "baseline": 7.17,
+  "model": "traffic"
+ },
+ "suggested_package": {
+  "metric": "Peak-hour speed in 2035 (km/h)",
+  "baseline": 7.17,
+  "with_package": 26.05,
+  "change_pct": 263.4,
+  "moves": [
+   {
+    "id": "pricing_reduction_pct",
+    "label": "Peak car-trip reduction from pricing",
+    "current": 0,
+    "target": 25,
+    "status": "assumption"
+   },
+   {
+    "id": "pt_share_pct",
+    "label": "Public transport share of trips",
+    "current": 32,
+    "target": 48,
+    "status": "sourced"
+   }
+  ],
+  "left_out": [
+   "Road widening is left out: evidence on induced demand shows added capacity fills up, and this traffic model does not yet represent that."
+  ]
+ },
+ "methods": [
+  {
+   "name": "BPR volume-delay function",
+   "status": "in_twin"
+  },
+  {
+   "name": "Function-wise budget allocation analysis",
+   "status": "in_twin"
+  },
+  {
+   "name": "OSMnx network access to GTFS stops",
+   "status": "in_twin"
+  },
+  {
+   "name": "Population-weighted ward coverage of transit stops",
+   "status": "in_twin"
+  },
+  {
+   "name": "LandGEM",
+   "status": "catalogued"
+  },
+  {
+   "name": "Vehicle routing optimisation for collection",
+   "status": "catalogued"
+  },
+  {
+   "name": "LEAP",
+   "status": "catalogued"
+  },
+  {
+   "name": "Four-step travel demand model",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 9,
+  "sourced_or_derived": 2,
+  "strongest_levers": [
+   {
+    "label": "Peak car-trip reduction from pricing",
+    "share_of_variance": 0.16,
+    "status": "assumption",
+    "value": 0,
+    "range": [
+     0,
+     25
+    ],
+    "get_from": "",
+    "kind": "lever"
+   },
+   {
+    "label": "Road capacity growth",
+    "share_of_variance": 0.14,
+    "status": "placeholder",
+    "value": 1,
+    "range": [
+     0,
+     3
+    ],
+    "get_from": "",
+    "kind": "lever"
+   },
+   {
+    "label": "Public transport share of trips",
+    "share_of_variance": 0.13,
+    "status": "sourced",
+    "value": 32,
+    "range": [
+     32,
+     48
+    ],
+    "get_from": "greenpeace_blr_mobility (draft CMP, all trips) — CMP 2020 final gives 48% of motorised peak-hour trips for 2015 (dult_cmp_2020_final); CAG shows BMTC ridership falling 2017-20",
+    "kind": "both"
+   }
+  ],
+  "most_influential_unknowns": [
+   {
+    "label": "Vehicle-trip growth",
+    "share_of_variance": 0.47,
+    "status": "placeholder",
+    "value": 5,
+    "range": [
+     2,
+     8
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "Observed average peak speed (calibration target)",
+    "share_of_variance": 0.14,
+    "status": "placeholder",
+    "value": 18,
+    "range": [
+     14,
+     24
+    ],
+    "get_from": "Source from TomTom Traffic Index or city traffic police",
+    "kind": "unknown"
+   },
+   {
+    "label": "Public transport share of trips",
+    "share_of_variance": 0.13,
+    "status": "sourced",
+    "value": 32,
+    "range": [
+     32,
+     48
+    ],
+    "get_from": "greenpeace_blr_mobility (draft CMP, all trips) — CMP 2020 final gives 48% of motorised peak-hour trips for 2015 (dult_cmp_2020_final); CAG shows BMTC ridership falling 2017-20",
+    "kind": "both"
+   },
+   {
+    "label": "Peak volume-to-capacity ratio",
+    "share_of_variance": 0.03,
+    "status": "placeholder",
+    "value": 1.15,
+    "range": [
+     0.9,
+     1.4
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "Free-flow speed",
+    "share_of_variance": 0.03,
+    "status": "placeholder",
+    "value": 40,
+    "range": [
+     30,
+     50
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   }
+  ],
+  "needs_data": [
+   "Vehicle-trip growth",
+   "Observed average peak speed (calibration target)"
+  ]
+ }
+}

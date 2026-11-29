@@ -1,0 +1,715 @@
+[
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "cauvery_stage_5",
+  "name": "Cauvery Water Supply Scheme Stage V",
+  "topics": [
+   "water_supply"
+  ],
+  "agency": "BWSSB (JICA loan)",
+  "place": "110 villages added to the city in 2007",
+  "status": "operational",
+  "start_year": 2015,
+  "end_year": 2024,
+  "cost_crore": null,
+  "funding": "JICA loan and state",
+  "description": "775 MLD of Cauvery water for the outer areas.",
+  "progress": "Commissioned October 2024; the city now draws about 2,275 MLD from the Cauvery.",
+  "concerns": [
+   "Pumping energy over 100 km and 300 m of lift",
+   "Distribution networks in new areas still incomplete"
+  ],
+  "related_cases": [
+   "bengaluru_cauvery_5"
+  ],
+  "related_playbooks": [
+   "nrw_reduction"
+  ],
+  "evidence_ids": [
+   "cw_bwssb_ufw"
+  ],
+  "sources": [
+   "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/bengaluru-cuts-unaccounted-for-water-to-26.5-per-cent/97583"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "cauvery_stage_6",
+  "name": "Cauvery Water Supply Scheme Stage VI",
+  "topics": [
+   "water_supply"
+  ],
+  "agency": "BWSSB",
+  "place": "Satellite towns: Nelamangala, Devanahalli, Hosakote, Chikkabanavara and others",
+  "status": "approved",
+  "start_year": 2026,
+  "end_year": null,
+  "cost_crore": 6939,
+  "funding": "State; JICA loan agreement (Bengaluru Water Supply Expansion Project, Feb 2026)",
+  "description": "A further 500 MLD from the Cauvery, with solar-powered pumping stations.",
+  "progress": "Cabinet approval at Rs 6,939 crore; DPR prepared.",
+  "concerns": [
+   "Adds supply before demand management and reuse are exhausted",
+   "Interstate water allocation limits"
+  ],
+  "related_playbooks": [
+   "nrw_reduction",
+   "decentralised_stp_reuse",
+   "rwh_apartment_campus"
+  ],
+  "evidence_ids": [
+   "dh_cauvery6_cabinet"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/india/karnataka/karnataka-cabinet-okays-rs-6939-crore-cauvery-stage-6-to-add-500-mld-water-3913310",
+   "https://www.mofa.go.jp/mofaj/gaiko/oda/files/100979737.pdf"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "bwssb_ufw_reduction",
+  "name": "Reducing unaccounted-for water",
+  "topics": [
+   "water_supply"
+  ],
+  "agency": "BWSSB",
+  "status": "partly_operational",
+  "start_year": null,
+  "end_year": null,
+  "description": "Leak detection, meter replacement and network repairs.",
+  "progress": "Unaccounted-for water reported down to 26.5%, saving about 200 MLD.",
+  "concerns": [
+   "Figure is self-reported; an independent water audit would confirm it"
+  ],
+  "related_cases": [
+   "phnom_penh_nrw",
+   "tokyo_leakage"
+  ],
+  "related_playbooks": [
+   "nrw_reduction"
+  ],
+  "evidence_ids": [
+   "cw_bwssb_ufw"
+  ],
+  "sources": [
+   "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/bengaluru-cuts-unaccounted-for-water-to-26.5-per-cent/97583"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "bwssb_stp_expansion",
+  "name": "Sewage treatment expansion and treated-water reuse",
+  "topics": [
+   "wastewater_reuse",
+   "water_supply"
+  ],
+  "agency": "BWSSB",
+  "status": "under_construction",
+  "start_year": 2024,
+  "end_year": 2029,
+  "description": "New STPs (including a 150 MLD Vrishabhavathi plant) to take capacity to 2,511 MLD; treated water piped to industry (Peenya) and to lakes.",
+  "progress": "About half of treated water from decentralised STPs is used today.",
+  "concerns": [
+   "Treated water quality and monitoring",
+   "No dual plumbing in most buildings"
+  ],
+  "related_cases": [
+   "bengaluru_apartment_stps",
+   "kc_valley",
+   "orange_county_gwrs",
+   "windhoek_dpr"
+  ],
+  "related_playbooks": [
+   "decentralised_stp_reuse",
+   "lake_restoration_wetland"
+  ],
+  "evidence_ids": [
+   "dh_bwssb_reuse_2029"
+  ],
+  "sources": [
+   "https://deccanherald.com/india/karnataka/bengaluru/bwssb-to-nearly-double-treated-water-capacity-by-2029-4099524"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "rwh_mandate",
+  "name": "Mandatory rainwater harvesting with water-bill penalties",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes",
+   "built_environment"
+  ],
+  "agency": "BWSSB",
+  "status": "operational",
+  "start_year": 2009,
+  "end_year": null,
+  "description": "RWH required for 60x40 ft and larger plots and for new 30x40 ft houses; penalty added to the water bill until a system is installed.",
+  "progress": "About 1.8-2.1 lakh properties compliant; about 42,000 pay penalties instead; BWSSB built RWH at about 3,000 public locations.",
+  "concerns": [
+   "Many owners prefer paying the fine",
+   "No routine check that installed systems work",
+   "Data on eligible properties are incomplete"
+  ],
+  "related_cases": [
+   "chennai_rwh"
+  ],
+  "related_playbooks": [
+   "rwh_home",
+   "rwh_apartment_campus"
+  ],
+  "evidence_ids": [
+   "rwh_compliance_news"
+  ],
+  "sources": [
+   "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/only-1-in-5-bengaluru-homes-adopt-rainwater-harvesting/52728",
+   "https://citizenmatters.in/bengaluru-rainwater-harvesting-bwssb-kscst-water/"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "wb_water_resilience",
+  "name": "Bengaluru Water Resilience Project (Karnataka Water Security and Resilience Program)",
+  "topics": [
+   "flooding_drainage",
+   "water_supply",
+   "wastewater_reuse",
+   "groundwater_lakes"
+  ],
+  "agency": "GBA (storm drains, lakes) and BWSSB (STPs, sewers)",
+  "status": "under_construction",
+  "start_year": 2026,
+  "end_year": 2031,
+  "cost_crore": 5000,
+  "funding": "World Bank USD 426 million (about Rs 3,500 crore) Program-for-Results plus about Rs 1,500 crore from the state",
+  "description": "Storm-water drain remodelling, lake-drain connections at about 183 lakes, sewer connections, STPs, smart meters; payments tied to nine results indicators.",
+  "progress": "Drain works launched (foundation stone at Gunjur, Mahadevapura); GBA working with IISc and IIT Madras.",
+  "concerns": [
+   "Concrete-lined drains can speed floods downstream and kill drain ecology",
+   "Encroachment clearance is politically hard"
+  ],
+  "related_cases": [
+   "bengaluru_rajakaluve",
+   "sponge_cities",
+   "room_for_river"
+  ],
+  "related_playbooks": [
+   "sponge_neighbourhood",
+   "lake_restoration_wetland"
+  ],
+  "evidence_ids": [
+   "wb_kwsrp_2025",
+   "wb_kwsrp_pid"
+  ],
+  "sources": [
+   "https://www.worldbank.org/en/news/press-release/2025/06/24/new-world-bank-program-to-improve-water-security-for-over-4-million-people-in-india-s-tech-hub-bengaluru",
+   "https://www.projectstoday.com/Project-Infographics/Monthly-Magazine/GBA-to-lead-implementation-of-Bengaluru-Water-Resilience-Project"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "metro_pink_line",
+  "name": "Namma Metro Pink Line (Kalena Agrahara-Nagawara, Phase 2)",
+  "topics": [
+   "transport_traffic"
+  ],
+  "agency": "BMRCL",
+  "status": "under_construction",
+  "start_year": 2017,
+  "end_year": 2027,
+  "description": "21.3 km line: 7.5 km elevated and 13.76 km underground.",
+  "progress": "Elevated section targeted for August 2026; full line by March 2027 (reported Aug 2026). Originally due in 2020.",
+  "concerns": [
+   "Repeated delays",
+   "Last-mile access and bus feeders"
+  ],
+  "related_cases": [
+   "namma_metro",
+   "bangalore_metro_ph1_2"
+  ],
+  "related_playbooks": [
+   "bus_priority"
+  ],
+  "sources": [
+   "https://businesstoday.in/latest/trends/photo/bengaluru-metros-pink-line-targets-august-15-launch-blue-line-airport-link-and-more-green-line-trains-all-details-548373-2026-08-10"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "metro_phase_3",
+  "name": "Namma Metro Phase 3 (Orange Line) and double-decker corridor",
+  "topics": [
+   "transport_traffic"
+  ],
+  "agency": "BMRCL (JICA loan)",
+  "status": "approved",
+  "start_year": 2026,
+  "end_year": 2031,
+  "cost_crore": 15611,
+  "funding": "JICA about Rs 6,775 crore",
+  "description": "44.65 km: JP Nagar 4th Phase-Kadabagere and Hosahalli-Magadi Road, with a road-metro double-decker.",
+  "progress": "Construction planned from June 2026, operations May 2031; network to reach about 222 km.",
+  "concerns": [
+   "Tree felling approvals",
+   "Delay pattern of earlier phases"
+  ],
+  "related_cases": [
+   "namma_metro",
+   "bangalore_metro_ph1_2"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fmetro-phase-3-construction-pushed-to-june-2026-3731413"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "metro_phase_3a",
+  "name": "Namma Metro Phase 3A (Hebbal-Sarjapur Road via CBD)",
+  "topics": [
+   "transport_traffic"
+  ],
+  "agency": "BMRCL",
+  "status": "approved",
+  "start_year": null,
+  "end_year": 2033,
+  "description": "37.8 km corridor along the same north-south axis as the proposed tunnel road.",
+  "progress": "Expected to open by April 2033, two years later than planned.",
+  "concerns": [
+   "Competes for priority with the tunnel road on the same alignment"
+  ],
+  "related_cases": [
+   "namma_metro"
+  ],
+  "sources": [
+   "https://deccanherald.com/india/karnataka/bengaluru/bengaluru-metro-phase-3a-station-alignment-and-cost-tweaks-push-deadline-back-by-two-years-4074038"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "tunnel_road_hebbal_silkboard",
+  "name": "North-south twin tunnel road (Hebbal-Central Silk Board)",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "agency": "B-SMILE (GBA)",
+  "status": "tendered",
+  "start_year": 2026,
+  "end_year": 2030,
+  "cost_crore": 17698,
+  "funding": "State (BOOT/annuity under discussion); tolled",
+  "description": "16.75 km twin tunnel for cars.",
+  "progress": "Lowest bids exceed the Rs 17,698 crore estimate; target moved from October 2026 to 2030; part of a proposed 40 km tunnel network (Rs 40,000 crore).",
+  "concerns": [
+   "Induced demand: more road space draws more car trips",
+   "Geology and heritage at Lalbagh",
+   "Parallel Metro Phase 3A",
+   "Cost and tolls"
+  ],
+  "related_cases": [
+   "london_congestion",
+   "cheonggyecheon"
+  ],
+  "related_playbooks": [
+   "bus_priority",
+   "congestion_pricing_parking"
+  ],
+  "evidence_ids": [
+   "tunnel_road_reporting"
+  ],
+  "sources": [
+   "https://www.thenewsminute.com/amp/story/karnataka/adani-group-lowest-bidder-for-both-packages-of-bengaluru-tunnel-road-project",
+   "https://www.newslaundry.com/2026/11/19/dk-shivakumars-lasting-legacy-a-bengaluru-tunnel-project-mired-in-questions"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "hebbal_short_tunnel",
+  "name": "Mehkri Circle-Hebbal short tunnel road",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "agency": "B-SMILE (GBA)",
+  "status": "under_construction",
+  "start_year": 2026,
+  "end_year": 2027,
+  "cost_crore": 1139,
+  "funding": "State",
+  "description": "About 2.2-2.5 km three-lane twin tunnel at Hebbal junction, toll-free.",
+  "progress": "Foundation stone laid 28 June 2026; 18-month target.",
+  "concerns": [
+   "May shift the bottleneck to the next junction",
+   "Tree Act and approval shortcuts alleged"
+  ],
+  "related_playbooks": [
+   "adaptive_signals_junctions"
+  ],
+  "sources": [
+   "https://swarajyamag.com/amp/story/news-brief/bengalurus-rs-17000-crore-tunnel-road-project-takes-off-as-cm-shivakumar-lays-foundation-stone-for-first-underground-corridor-at-hebbal",
+   "https://theprint.in/india/will-hebbal-tunnel-ease-bengaluru-traffic-or-just-shift-chokepoints-academics-activists-urge-govt-rethink/3063078/"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "elevated_corridors_bbc",
+  "name": "Elevated corridors, flyovers and the Bengaluru Business Corridor (peripheral ring road)",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "agency": "B-SMILE; BDA",
+  "status": "proposed",
+  "start_year": null,
+  "end_year": null,
+  "description": "A 133 km flyover network, about 75 km of elevated corridor tenders and the Business Corridor (reported as 74-123 km) in a Rs 1.5 lakh crore mobility plan.",
+  "progress": "Tenders expected; a mobility roadmap was promised for November 2026.",
+  "concerns": [
+   "Road-heavy plan while buses decline",
+   "Tree loss (Old Madras Road DPR)",
+   "Land acquisition"
+  ],
+  "related_cases": [
+   "bmtc_decline_2017_22"
+  ],
+  "related_playbooks": [
+   "bus_priority",
+   "complete_streets"
+  ],
+  "sources": [
+   "https://www.business-standard.com/india-news/karnataka-bengaluru-traffic-problem-metro-tunnel-roads-infra-plan-126071000401_1.html"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "white_topping",
+  "name": "White-topping (concrete overlay) of arterial roads",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "agency": "B-SMILE (GBA)",
+  "status": "under_construction",
+  "start_year": 2019,
+  "end_year": null,
+  "cost_crore": 3000,
+  "description": "Concrete overlay on bitumen roads; DPR for 450 km at about Rs 3,000 crore in 2026-27; another 125 km at 51% progress in January 2026.",
+  "progress": "Ongoing across corporations.",
+  "concerns": [
+   "Raises road levels so water flows into homes",
+   "Heat absorption",
+   "Utility cuts after concreting",
+   "Cost per km"
+  ],
+  "related_cases": [
+   "tender_sure",
+   "chile_crema"
+  ],
+  "related_playbooks": [
+   "road_maintenance_performance",
+   "complete_streets"
+  ],
+  "sources": [
+   "https://www.business-standard.com/india-news/karnataka-bengaluru-traffic-problem-metro-tunnel-roads-infra-plan-126071000401_1.html",
+   "https://citizenmatters.in/explained-how-bengaluru-is-losing-its-green-cover-to-infrastructure-projects/"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "batcs_astram",
+  "name": "Adaptive signals (BATCS) and the ASTraM traffic platform",
+  "topics": [
+   "transport_traffic"
+  ],
+  "agency": "Bengaluru Traffic Police",
+  "status": "operational",
+  "start_year": 2023,
+  "end_year": null,
+  "description": "AI-based adaptive signal control at 169 junctions, AI enforcement cameras, real-time congestion and incident data.",
+  "progress": "Police report 20-33% shorter travel times on equipped corridors; 87% of violations (Jan-Jul 2025) captured by cameras.",
+  "concerns": [
+   "Results are police-reported",
+   "Signals tuned for vehicles can lengthen pedestrian waits",
+   "Surveillance and data governance"
+  ],
+  "related_playbooks": [
+   "adaptive_signals_junctions"
+  ],
+  "evidence_ids": [
+   "btp_batcs_award"
+  ],
+  "sources": [
+   "https://egov.eletsonline.com/2026/10/bengaluru-traffic-police-astram-mohua-award-data-driven-traffic-management/",
+   "https://www.thehansindia.com/karnataka/ai-cameras-tighten-traffic-monitoring-in-bengaluru-1014771"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "bidadi_wte_plant",
+  "name": "Bidadi waste-to-energy plant",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "agency": "GBA and KPCL; BSWML supplies waste",
+  "status": "operational",
+  "start_year": 2019,
+  "end_year": 2024,
+  "cost_crore": 314.74,
+  "description": "11.5 MW plant burning segregated dry rejects (refuse-derived fuel), about 600 tonnes a day at full load.",
+  "progress": "1.68 lakh tonnes processed and 54.29 million units generated since June 2024.",
+  "concerns": [
+   "Emissions monitoring and ash disposal",
+   "Pull on recyclables away from waste pickers",
+   "Needs steady segregated feed"
+  ],
+  "related_cases": [
+   "india_wte"
+  ],
+  "related_playbooks": [
+   "wte_incineration",
+   "source_segregation_ward"
+  ],
+  "evidence_ids": [
+   "dh_bidadi_wte"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/india/karnataka/bengaluru/bswml-to-send-500-metric-tonnes-of-dry-waste-to-bidadi-plant-by-nov-end-3789420"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "gba_biogas_plan",
+  "name": "Biogas and compressed biogas from wet waste",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "agency": "GBA; BSWML; corporations",
+  "status": "proposed",
+  "start_year": 2026,
+  "end_year": null,
+  "description": "Biogas from up to 3,000 tonnes a day of wet waste via the comprehensive waste tender and decentralised plants; a Rs 160 crore CBG plant at Bommanahalli (foundation Nov 2026).",
+  "progress": "Kasa-Rasa plant at Koramangala running; land of 2-3 acres per corporation being sought.",
+  "concerns": [
+   "Earlier city biomethanation plants failed on contaminated feed",
+   "Digestate needs a market"
+  ],
+  "related_cases": [
+   "indore_waste"
+  ],
+  "related_playbooks": [
+   "biogas_wet_waste",
+   "source_segregation_ward"
+  ],
+  "evidence_ids": [
+   "dh_gba_biogas_2026"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/india/karnataka/bengaluru/steps-to-establish-more-biogas-plants-in-gba-limits-maheshwar-rao-3931665",
+   "https://theprint.in/india/pm-modi-to-lay-foundation-stone-for-rs-160-crore-compressed-biogas-plant-tejasvi-surya/3096394/"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "bescom_rooftop_solar",
+  "name": "Rooftop solar under PM Surya Ghar and BESCOM net metering",
+  "topics": [
+   "energy_power",
+   "built_environment"
+  ],
+  "agency": "BESCOM; MNRE",
+  "status": "operational",
+  "start_year": 2024,
+  "end_year": null,
+  "description": "Central subsidy (Rs 30,000 for 1 kW, Rs 60,000 for 2 kW, Rs 78,000 for 3 kW+) with BESCOM approvals and net metering.",
+  "progress": "About 22,219 installations (about 460 MWp) in Bengaluru by April 2026; only about 7% of 75,000 applications installed.",
+  "concerns": [
+   "Free power under Gruha Jyothi weakens the incentive",
+   "Apartment roof rights",
+   "Vendor quality"
+  ],
+  "related_cases": [
+   "bescom_rooftop",
+   "gruha_jyothi"
+  ],
+  "related_playbooks": [
+   "rooftop_solar_home"
+  ],
+  "evidence_ids": [
+   "bescom_solar_2026"
+  ],
+  "sources": [
+   "https://bioenergytimes.com/?p=17317",
+   "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbescom-region-fails-to-warm-up-to-solar-scheme-3753040"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "stray_cattle_pound",
+  "name": "Stray cattle impounding and fines",
+  "topics": [
+   "stray_animals_onehealth",
+   "transport_traffic"
+  ],
+  "agency": "GBA animal husbandry; traffic police",
+  "status": "operational",
+  "start_year": null,
+  "end_year": null,
+  "description": "Cattle picked up and kept at the pound (Osman Khan Road) for up to seven days under the Karnataka Cattle Trespass Act 1966; owners pay Rs 600 to reclaim.",
+  "progress": "1,211 cows and 323 calves impounded in 2022-23; police booked owners in 2026; a fine of Rs 3,000 was proposed.",
+  "concerns": [
+   "Owners reclaim and release cattle again",
+   "Little pound space",
+   "Animals feed on market and street waste"
+  ],
+  "related_playbooks": [
+   "stray_cattle_management"
+  ],
+  "evidence_ids": [
+   "dh_stray_cattle_2025"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/india/karnataka/bengaluru/stray-cattle-continue-to-claim-road-space-despite-bbmp-action-3355512",
+   "https://newskarnataka.com/bengaluru/police-crack-down-on-stray-cattle-after-roads-turn-dangerous/29062026/"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "gba_dog_shelters",
+  "name": "Dog shelters and institutional-area compliance after the Supreme Court order",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "agency": "GBA and corporations",
+  "status": "partly_operational",
+  "start_year": 2025,
+  "end_year": null,
+  "description": "New dog pounds, an animal crematorium and removal of dogs from schools, hospitals and transit hubs after sterilisation and vaccination, as the 7 Nov 2025 order requires.",
+  "progress": "GBA scouting sites for pounds (Nov 2025); the court refused to modify its order (19 May 2026).",
+  "concerns": [
+   "Shelter capacity and welfare",
+   "Sterilisation and vaccination coverage still uneven by zone"
+  ],
+  "related_cases": [
+   "bbmp_abc",
+   "jaipur_abc",
+   "mission_rabies_goa"
+  ],
+  "related_playbooks": [
+   "dog_population_rabies"
+  ],
+  "evidence_ids": [
+   "sc_stray_order_2025",
+   "sc_stray_judgment_2026"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-a-city-of-strays-and-too-few-shelters-3807360"
+  ],
+  "verification": "verified"
+ },
+ {
+  "batch": "2026-11-28b-current-projects",
+  "as_of": "2026-11-28",
+  "id": "tree_census",
+  "name": "City tree census",
+  "topics": [
+   "heat_greening"
+  ],
+  "agency": "Forest cell (GBA); citizen groups",
+  "status": "partly_operational",
+  "start_year": 2023,
+  "end_year": null,
+  "description": "Count and map of trees, ordered by the High Court in 2014.",
+  "progress": "Census under way with reported errors in species and mapping; citizen censuses at lakes fill gaps.",
+  "concerns": [
+   "Data quality",
+   "About 19,000 trees felled in three years for projects"
+  ],
+  "related_cases": [
+   "bengaluru_miyawaki",
+   "melbourne_urban_forest"
+  ],
+  "related_playbooks": [
+   "urban_forest"
+  ],
+  "evidence_ids": [
+   "dh_trees_axed_2026",
+   "dh_biodiversity_tree_cover"
+  ],
+  "sources": [
+   "https://citizenmatters.in/?p=81312"
+  ],
+  "verification": "verified"
+ },
+ {
+  "id": "indira_canteens_now",
+  "name": "Indira Canteens (subsidised meals)",
+  "topics": [
+   "food_security",
+   "poverty_livelihoods"
+  ],
+  "agency": "GBA and corporations",
+  "status": "operational",
+  "start_year": 2017,
+  "end_year": null,
+  "cost_crore": null,
+  "funding": "Corporation and state subsidy",
+  "description": "About 198 canteens selling breakfast at Rs 5 and lunch and dinner at Rs 10, with the rest of the cost subsidised.",
+  "progress": "Complaints about quality and falling footfall; food safety notices at three kitchens (Aug 2026); GBA considering Nandini outlets in canteen premises.",
+  "concerns": [
+   "Food quality and hygiene",
+   "Under-funding of the per-meal subsidy",
+   "Canteens active only 2-3 hours a day"
+  ],
+  "related_cases": [
+   "indira_canteens",
+   "amma_canteens"
+  ],
+  "related_playbooks": [
+   "community_kitchens"
+  ],
+  "sources": [
+   "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fgba-mulls-running-nandini-outlets-at-indira-canteens-3825832",
+   "https://thelogicalindian.com/indira-canteens-bengaluru-fda-notice-121951/"
+  ],
+  "verification": "verified",
+  "as_of": "2026-11-28",
+  "batch": "2026-11-28e-new-topics-food"
+ }
+]

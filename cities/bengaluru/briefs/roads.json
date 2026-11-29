@@ -1,0 +1,406 @@
+{
+ "id": "roads",
+ "title": "Roads and footpaths",
+ "topics": [
+  "roads_infrastructure"
+ ],
+ "projects_now": [
+  {
+   "id": "white_topping",
+   "name": "White-topping (concrete overlay) of arterial roads",
+   "agency": "B-SMILE (GBA)",
+   "status": "under_construction",
+   "progress": "Ongoing across corporations.",
+   "concerns": [
+    "Raises road levels so water flows into homes",
+    "Heat absorption",
+    "Utility cuts after concreting",
+    "Cost per km"
+   ],
+   "cost_crore": 3000,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.business-standard.com/india-news/karnataka-bengaluru-traffic-problem-metro-tunnel-roads-infra-plan-126071000401_1.html",
+    "https://citizenmatters.in/explained-how-bengaluru-is-losing-its-green-cover-to-infrastructure-projects/"
+   ]
+  },
+  {
+   "id": "tunnel_road_hebbal_silkboard",
+   "name": "North-south twin tunnel road (Hebbal-Central Silk Board)",
+   "agency": "B-SMILE (GBA)",
+   "status": "tendered",
+   "progress": "Lowest bids exceed the Rs 17,698 crore estimate; target moved from October 2026 to 2030; part of a proposed 40 km tunnel network (Rs 40,000 crore).",
+   "concerns": [
+    "Induced demand: more road space draws more car trips",
+    "Geology and heritage at Lalbagh",
+    "Parallel Metro Phase 3A",
+    "Cost and tolls"
+   ],
+   "cost_crore": 17698,
+   "end_year": 2030,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.thenewsminute.com/amp/story/karnataka/adani-group-lowest-bidder-for-both-packages-of-bengaluru-tunnel-road-project",
+    "https://www.newslaundry.com/2026/11/19/dk-shivakumars-lasting-legacy-a-bengaluru-tunnel-project-mired-in-questions"
+   ]
+  },
+  {
+   "id": "hebbal_short_tunnel",
+   "name": "Mehkri Circle-Hebbal short tunnel road",
+   "agency": "B-SMILE (GBA)",
+   "status": "under_construction",
+   "progress": "Foundation stone laid 28 June 2026; 18-month target.",
+   "concerns": [
+    "May shift the bottleneck to the next junction",
+    "Tree Act and approval shortcuts alleged"
+   ],
+   "cost_crore": 1139,
+   "end_year": 2027,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://swarajyamag.com/amp/story/news-brief/bengalurus-rs-17000-crore-tunnel-road-project-takes-off-as-cm-shivakumar-lays-foundation-stone-for-first-underground-corridor-at-hebbal",
+    "https://theprint.in/india/will-hebbal-tunnel-ease-bengaluru-traffic-or-just-shift-chokepoints-academics-activists-urge-govt-rethink/3063078/"
+   ]
+  },
+  {
+   "id": "elevated_corridors_bbc",
+   "name": "Elevated corridors, flyovers and the Bengaluru Business Corridor (peripheral ring road)",
+   "agency": "B-SMILE; BDA",
+   "status": "proposed",
+   "progress": "Tenders expected; a mobility roadmap was promised for November 2026.",
+   "concerns": [
+    "Road-heavy plan while buses decline",
+    "Tree loss (Old Madras Road DPR)",
+    "Land acquisition"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.business-standard.com/india-news/karnataka-bengaluru-traffic-problem-metro-tunnel-roads-infra-plan-126071000401_1.html"
+   ]
+  }
+ ],
+ "playbooks": [
+  "complete_streets",
+  "road_maintenance_performance"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "Only 24,014 works (28%) completed; works split to stay under Rs 2 crore; unspent funds accumulated to Rs 17,320 crore by end of 2020-21.",
+    "source": "cag_kridl",
+    "year": 2022
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 2077.1,
+    "share_pct": 60.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 1927.8,
+    "share_pct": 49.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 2443.8,
+    "share_pct": 56.3,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 2033.6,
+    "share_pct": 53.2,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 3270.5,
+    "share_pct": 69.1,
+    "shared": [
+     "Public Works"
+    ]
+   }
+  ],
+  "budget_note": "Public Works also carries drains and transport works.",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Public Works",
+    "budget_crore": 7318.43,
+    "actual_crore": 6309.57,
+    "variance_pct": -13.8,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "TenderSURE street redesign",
+    "status": "mixed",
+    "summary": "Good streets built; high cost and slow spread"
+   },
+   {
+    "title": "Bengaluru pothole reporting apps",
+    "status": "mixed",
+    "summary": "Reports flow; repair quality and recurrence remain issues"
+   },
+   {
+    "title": "Comprehensive Mobility Plan 2020",
+    "status": "mixed",
+    "summary": "Experts estimate only 20-30% of objectives met by 2026; plan being reworked"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "chile_crema",
+    "title": "Performance-based road maintenance contracts",
+    "place": "Chile",
+    "status": "worked",
+    "promise": 27.4,
+    "evidence": "descriptive",
+    "missing_here": [
+     "regulatory_capacity (partial)"
+    ],
+    "lesson": "Pay for outcomes such as pavement condition",
+    "intervention": "market",
+    "verification": "to_verify"
+   },
+   {
+    "case": "madurai_plastic_roads",
+    "title": "Plastic-modified bitumen roads",
+    "place": "Madurai, India",
+    "status": "new",
+    "promise": 23.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Uses low-value plastic; check microplastic release",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pench_nh44_underpasses",
+    "title": "NH44 wildlife underpasses through Pench",
+    "place": "Madhya Pradesh and Maharashtra, India",
+    "status": "worked",
+    "promise": 46.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Plan crossings with wildlife data before alignment is fixed",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "ahmedabad_tp",
+    "title": "Gujarat town planning schemes",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 33.0,
+    "evidence": "descriptive",
+    "missing_here": [
+     "land_records (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "nyc_311",
+    "title": "NYC 311 service requests",
+    "place": "New York, USA",
+    "status": "worked",
+    "promise": 23.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "fixmystreet",
+    "title": "FixMyStreet",
+    "place": "UK",
+    "status": "worked",
+    "promise": 22.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": [
+   {
+    "case": "kridl_works",
+    "title": "Karnataka Rural Infrastructure Development Limited works delivery (CAG)",
+    "place": "Karnataka, India",
+    "status": "failed",
+    "promise": 9.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Nomination-based execution without completion tracking leaks money and time",
+    "intervention": "institution",
+    "verification": "verified"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "chile_crema",
+    "title": "Performance-based road maintenance contracts",
+    "place": "Chile",
+    "status": "worked",
+    "promise": 27.4,
+    "evidence": "descriptive",
+    "missing_here": [
+     "regulatory_capacity (partial)"
+    ],
+    "lesson": "Pay for outcomes such as pavement condition",
+    "intervention": "market",
+    "verification": "to_verify"
+   },
+   {
+    "case": "madurai_plastic_roads",
+    "title": "Plastic-modified bitumen roads",
+    "place": "Madurai, India",
+    "status": "new",
+    "promise": 23.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Uses low-value plastic; check microplastic release",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pench_nh44_underpasses",
+    "title": "NH44 wildlife underpasses through Pench",
+    "place": "Madhya Pradesh and Maharashtra, India",
+    "status": "worked",
+    "promise": 46.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Plan crossings with wildlife data before alignment is fixed",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "ahmedabad_tp",
+    "title": "Gujarat town planning schemes",
+    "place": "Ahmedabad, India",
+    "status": "worked",
+    "promise": 33.0,
+    "evidence": "descriptive",
+    "missing_here": [
+     "land_records (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "nyc_311",
+    "title": "NYC 311 service requests",
+    "place": "New York, USA",
+    "status": "worked",
+    "promise": 23.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "fixmystreet",
+    "title": "FixMyStreet",
+    "place": "UK",
+    "status": "worked",
+    "promise": 22.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [],
+  "household": []
+ },
+ "model": null,
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "Four-step travel demand model",
+   "status": "catalogued"
+  },
+  {
+   "name": "MATSim",
+   "status": "catalogued"
+  },
+  {
+   "name": "SUMO",
+   "status": "catalogued"
+  },
+  {
+   "name": "Highway Capacity Manual level of service",
+   "status": "catalogued"
+  },
+  {
+   "name": "Accessibility analysis and the 15-minute city",
+   "status": "catalogued"
+  },
+  {
+   "name": "Space syntax",
+   "status": "catalogued"
+  },
+  {
+   "name": "Safe System and Vision Zero",
+   "status": "catalogued"
+  },
+  {
+   "name": "iRAP road safety star ratings",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 0,
+  "sourced_or_derived": 0
+ }
+}

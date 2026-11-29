@@ -1,0 +1,36 @@
+{
+ "batches": [
+  "2026-11-27-nexus-literature",
+  "2026-11-27b-city-data",
+  "2026-11-27c-model-adapters",
+  "2026-11-27d-city-documents",
+  "2026-11-28-power-household-factors",
+  "2026-11-28b-current-projects",
+  "2026-11-28c-playbooks",
+  "2026-11-28d-traditions",
+  "2026-11-28e-new-topics-food"
+ ],
+ "counts": {
+  "topics": 26,
+  "methods": 268,
+  "cases": 208,
+  "evidence": 139,
+  "factors": 44,
+  "practices": 31,
+  "projects": 21,
+  "playbooks": 31,
+  "traditions": 27,
+  "capabilities": 29,
+  "city": 1,
+  "parameters": 137,
+  "budget_lines": 163,
+  "budget_variance": 5,
+  "cities/bengaluru/budget_function_variance.json": 13,
+  "cities/bengaluru/data/dog_census_2023_zones.json": 9,
+  "cities/bengaluru/data/ward_transit_access.json": 1,
+  "registry/leads.json": 194,
+  "cities/bengaluru/data/hces_2023_24_karnataka_urban.json": 1,
+  "cities/bengaluru/data/sldc_snapshot_20261128.json": 1,
+  "cities/bengaluru/data/imd_district_rain_2026_postmonsoon.json": 1
+ }
+}

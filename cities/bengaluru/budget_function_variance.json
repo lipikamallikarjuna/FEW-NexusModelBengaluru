@@ -1,0 +1,119 @@
+[
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Council",
+  "budget_crore": 13.45,
+  "actual_crore": 3.03,
+  "variance_pct": -77.5,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "General Administration",
+  "budget_crore": 673.42,
+  "actual_crore": 490.4,
+  "variance_pct": -27.2,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Revenue",
+  "budget_crore": 558.79,
+  "actual_crore": 370.58,
+  "variance_pct": -33.7,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Town Planning and Regulation",
+  "budget_crore": 72.63,
+  "actual_crore": 11.15,
+  "variance_pct": -84.6,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Public Works",
+  "budget_crore": 7318.43,
+  "actual_crore": 6309.57,
+  "variance_pct": -13.8,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Solid Waste Management",
+  "budget_crore": 2043.82,
+  "actual_crore": 1546.27,
+  "variance_pct": -24.3,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Public Health-General",
+  "budget_crore": 241.3,
+  "actual_crore": 167.47,
+  "variance_pct": -30.6,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Public Health-Medical",
+  "budget_crore": 103.32,
+  "actual_crore": 70.31,
+  "variance_pct": -31.9,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Horticulture",
+  "budget_crore": 129.85,
+  "actual_crore": 214.15,
+  "variance_pct": 64.9,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Urban Forestry",
+  "budget_crore": 57.15,
+  "actual_crore": 36.13,
+  "variance_pct": -36.8,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Public Education",
+  "budget_crore": 152.61,
+  "actual_crore": 78.93,
+  "variance_pct": -48.3,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "Social Welfare",
+  "budget_crore": 517.86,
+  "actual_crore": 99.73,
+  "variance_pct": -80.7,
+  "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "function": "TOTAL",
+  "budget_crore": 11882.63,
+  "actual_crore": 9397.74,
+  "variance_pct": -20.9,
+  "source": "BBMP budget tables"
+ }
+]

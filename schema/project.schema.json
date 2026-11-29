@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/project.schema.json",
+  "title": "project",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "topics",
+    "agency",
+    "status",
+    "description",
+    "verification",
+    "as_of"
+  ],
+  "additionalProperties": false,
+  "description": "A current or planned project in the city (what is being done now)",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "agency": {
+      "type": "string",
+      "minLength": 1
+    },
+    "place": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved",
+        "tendered",
+        "under_construction",
+        "partly_operational",
+        "operational",
+        "stalled",
+        "cancelled",
+        "completed"
+      ]
+    },
+    "start_year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "end_year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Expected or actual completion"
+    },
+    "cost_crore": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "funding": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "progress": {
+      "type": "string"
+    },
+    "concerns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "related_cases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "related_playbooks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://"
+      }
+    },
+    "verification": {
+      "enum": [
+        "verified",
+        "to_verify"
+      ],
+      "description": "verified = checked against a primary or strong secondary source"
+    },
+    "as_of": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch": {
+      "type": "string"
+    }
+  }
+}

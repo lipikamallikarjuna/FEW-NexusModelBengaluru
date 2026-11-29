@@ -1,0 +1,26 @@
+name: "Update a current Bengaluru project"
+description: "Update a current Bengaluru project"
+labels: ["project", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+  - type: input
+    id: project
+    attributes:
+      label: "Project (id or name)"
+      placeholder: "e.g. cauvery_stage_6"
+    validations:
+      required: true
+  - type: textarea
+    id: update
+    attributes:
+      label: "What changed (status, cost, dates, concerns)?"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Source links (official documents preferred)"
+    validations:
+      required: true

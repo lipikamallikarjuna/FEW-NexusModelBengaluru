@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/method.schema.json",
+  "title": "method",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "family",
+    "kind",
+    "description",
+    "topics",
+    "maturity",
+    "twin_status",
+    "verification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "enum": [
+        "engineering",
+        "hydrology",
+        "ecology",
+        "statistics",
+        "optimisation",
+        "simulation",
+        "systems",
+        "economics",
+        "finance",
+        "social_science",
+        "participatory",
+        "health",
+        "spatial",
+        "data_ai",
+        "ethics_philosophy",
+        "governance",
+        "traditional_knowledge",
+        "accounting_standards"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "model",
+        "method",
+        "framework",
+        "tool",
+        "index",
+        "standard",
+        "practice"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "description": "Developer, author or tradition"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "scale": {
+      "type": "string"
+    },
+    "access": {
+      "type": "string"
+    },
+    "maturity": {
+      "enum": [
+        "established",
+        "emerging",
+        "historical",
+        "traditional"
+      ]
+    },
+    "twin_status": {
+      "enum": [
+        "in_twin",
+        "to_couple",
+        "catalogued"
+      ]
+    },
+    "use_in_city": {
+      "type": "string"
+    },
+    "verification": {
+      "enum": [
+        "verified",
+        "to_verify"
+      ],
+      "description": "verified = checked against a primary or strong secondary source"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "batch": {
+      "type": "string"
+    }
+  }
+}

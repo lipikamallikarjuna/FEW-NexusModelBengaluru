@@ -1,0 +1,44 @@
+name: "Add a traditional or local practice"
+description: "Add a traditional or local practice"
+labels: ["tradition", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+  - type: input
+    id: name
+    attributes:
+      label: "Name (and local names)"
+      placeholder: "e.g. Kattas (Tulu: katta)"
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: "Where is it practised?"
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: "How does it work?"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: "Is it still practised?"
+      options:
+        - "living"
+        - "declining"
+        - "lost"
+        - "revived"
+        - "adapted"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Sources, or who in the community knows it (no personal phone numbers here)"
+    validations:
+      required: false

@@ -1,0 +1,12 @@
+# Optional: real engines behind the adapters (the twin runs without them, using fallbacks)
+pypsa>=0.30
+highspy
+otoole
+pyswmm
+wntr
+flopy
+osmnx
+geopandas
+mesa>=3
+SALib
+ema_workbench

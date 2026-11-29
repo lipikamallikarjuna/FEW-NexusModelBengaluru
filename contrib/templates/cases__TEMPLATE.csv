@@ -1,0 +1,2 @@
+id,title,city,country,level,period,topics,intervention_type,description,status,summary,context_place,preconditions,mechanism,lessons,cost_class,evidence_grade,evidence_ids,sources,verification,contributor
+example_case_id,Short title,City name,Country,city,2019-,solid_waste;poverty_livelihoods,programme,What was done,worked,What happened (with numbers if the source gives them),pune,waste_picker_organisations;cooperatives,How it works,What others should learn,medium,descriptive,my_source_id,,to_verify,your name

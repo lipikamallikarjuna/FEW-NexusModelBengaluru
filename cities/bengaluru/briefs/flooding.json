@@ -1,0 +1,535 @@
+{
+ "id": "flooding",
+ "title": "Flooding and drains",
+ "topics": [
+  "flooding_drainage"
+ ],
+ "projects_now": [
+  {
+   "id": "wb_water_resilience",
+   "name": "Bengaluru Water Resilience Project (Karnataka Water Security and Resilience Program)",
+   "agency": "GBA (storm drains, lakes) and BWSSB (STPs, sewers)",
+   "status": "under_construction",
+   "progress": "Drain works launched (foundation stone at Gunjur, Mahadevapura); GBA working with IISc and IIT Madras.",
+   "concerns": [
+    "Concrete-lined drains can speed floods downstream and kill drain ecology",
+    "Encroachment clearance is politically hard"
+   ],
+   "cost_crore": 5000,
+   "end_year": 2031,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.worldbank.org/en/news/press-release/2025/06/24/new-world-bank-program-to-improve-water-security-for-over-4-million-people-in-india-s-tech-hub-bengaluru",
+    "https://www.projectstoday.com/Project-Infographics/Monthly-Magazine/GBA-to-lead-implementation-of-Bengaluru-Water-Resilience-Project"
+   ]
+  }
+ ],
+ "playbooks": [
+  "sponge_neighbourhood"
+ ],
+ "traditions": [
+  "tambo_dam",
+  "kere_tank_cascades",
+  "coastal_paddy_storage",
+  "ahar_pyne"
+ ],
+ "issue": {
+  "facts": [
+   {
+    "text": "USD 426 million Program-for-Results loan to improve water security for over 4 million Bengaluru residents: pipes, smart meters, storm drains and lakes.",
+    "source": "wb_kwsrp_2025",
+    "year": 2025
+   },
+   {
+    "text": "World Bank financing USD 426 million plus USD 180 million government contribution; 372 flood hotspots identified; flooding driven by rising rainfall intensity and an incomplete storm-water network.",
+    "source": "wb_kwsrp_pid",
+    "year": 2024
+   },
+   {
+    "text": "Covers 2013-18. No robust storm water policy; drains documented differently by agencies; water bodies and drains not inter-connected, causing frequent flooding; mandatory rainwater harvesting not adopted; sewage flowing in storm drains.",
+    "source": "cag_2021_stormwater",
+    "year": 2021
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 2077.1,
+    "share_pct": 60.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 1927.8,
+    "share_pct": 49.6,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 2443.8,
+    "share_pct": 56.3,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 2033.6,
+    "share_pct": 53.2,
+    "shared": [
+     "Public Works"
+    ]
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 3270.5,
+    "share_pct": 69.1,
+    "shared": [
+     "Public Works"
+    ]
+   }
+  ],
+  "budget_note": "Storm-water drains sit inside Public Works, shared with roads.",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Public Works",
+    "budget_crore": 7318.43,
+    "actual_crore": 6309.57,
+    "variance_pct": -13.8,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Bengaluru storm-drain encroachment clearance",
+    "status": "mixed",
+    "summary": "Partial clearance; legal and political pushback"
+   },
+   {
+    "title": "Bengaluru storm water management (CAG audit 2013-18)",
+    "status": "failed",
+    "summary": "Audit found no robust policy, drains and lakes not inter-connected, mandatory rainwater harvesting not adopted, and sewage in storm drains; frequent flooding"
+   },
+   {
+    "title": "Bengaluru's historic tank cascades",
+    "status": "abandoned",
+    "summary": "Many tanks lost to urbanisation; survivors anchor lake revival"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "niigata_tambo_dam",
+    "title": "Paddy-field dams (tambo dam) for flood control",
+    "place": "Niigata, Japan",
+    "status": "worked",
+    "promise": 24.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Existing farmland can act as flood storage if farmers are paid or recognised for it",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   },
+   {
+    "case": "cheonggyecheon",
+    "title": "Cheonggyecheon stream restoration",
+    "place": "Seoul, South Korea",
+    "status": "worked",
+    "promise": 20.9,
+    "evidence": "descriptive",
+    "missing_here": [
+     "political_continuity (partial)",
+     "transit_network (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "room_for_river",
+    "title": "Room for the River",
+    "place": "Netherlands",
+    "status": "worked",
+    "promise": 16.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "land_availability (absent)",
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "sponge_cities",
+    "title": "Sponge City programme",
+    "place": "China",
+    "status": "mixed",
+    "promise": 16.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "dolo_ado_flood_twin",
+    "title": "Flood digital twin for anticipatory action (Dolo Ado)",
+    "place": "Dolo Ado, Ethiopia",
+    "status": "new",
+    "promise": 16.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "copenhagen_cloudburst",
+    "title": "Copenhagen Cloudburst Plan",
+    "place": "Copenhagen, Denmark",
+    "status": "ongoing",
+    "promise": 8.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": [
+   {
+    "case": "chennai_floods_2015",
+    "title": "Chennai floods and lost water bodies",
+    "place": "Chennai, India",
+    "status": "failed",
+    "promise": 8.0,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "Protect valleys and tanks",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "cheonggyecheon",
+    "title": "Cheonggyecheon stream restoration",
+    "place": "Seoul, South Korea",
+    "status": "worked",
+    "promise": 20.9,
+    "evidence": "descriptive",
+    "missing_here": [
+     "political_continuity (partial)",
+     "transit_network (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "room_for_river",
+    "title": "Room for the River",
+    "place": "Netherlands",
+    "status": "worked",
+    "promise": 16.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "land_availability (absent)",
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "sponge_cities",
+    "title": "Sponge City programme",
+    "place": "China",
+    "status": "mixed",
+    "promise": 16.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "dolo_ado_flood_twin",
+    "title": "Flood digital twin for anticipatory action (Dolo Ado)",
+    "place": "Dolo Ado, Ethiopia",
+    "status": "new",
+    "promise": 16.1,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
+    "case": "copenhagen_cloudburst",
+    "title": "Copenhagen Cloudburst Plan",
+    "place": "Copenhagen, Denmark",
+    "status": "ongoing",
+    "promise": 8.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "komadugu_yobe_dams",
+    "title": "Komadugu Yobe basin dams",
+    "place": "Komadugu Yobe basin, Nigeria",
+    "status": "failed",
+    "promise": 5.6,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "Downstream livelihoods depend on natural floods",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [
+   {
+    "case": "niigata_tambo_dam",
+    "title": "Paddy-field dams (tambo dam) for flood control",
+    "place": "Niigata, Japan",
+    "status": "worked",
+    "promise": 24.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Existing farmland can act as flood storage if farmers are paid or recognised for it",
+    "intervention": "traditional_practice",
+    "verification": "to_verify"
+   }
+  ],
+  "household": [
+   {
+    "name": "Turn taps off while washing, brushing and soaping",
+    "saving_kg_month": 0.6,
+    "water_lpcd": 13.5,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Bucket bath or shorter shower",
+    "saving_kg_month": 0.6,
+    "water_lpcd": 13.5,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Harvest rooftop rain into a recharge well or sump",
+    "saving_kg_month": 0.6,
+    "water_lpcd": 13.5,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.02,
+    "feasible_mid": 0.12,
+    "feasible_high": 0.42,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Fix leaks and stop overhead-tank overflow",
+    "saving_kg_month": 0.3,
+    "water_lpcd": 6.8,
+    "landfill_kg_day": 0.0,
+    "cost": "small_cost",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Reuse RO reject and rinse water for plants and floors",
+    "saving_kg_month": 0.3,
+    "water_lpcd": 6.8,
+    "landfill_kg_day": 0.0,
+    "cost": "no_cost",
+    "feasible_low": 0.5,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": {
+  "metric": "Mean drain overflow ratio in a design storm",
+  "baseline": 1.7,
+  "model": "flood"
+ },
+ "suggested_package": {
+  "metric": "Mean drain overflow ratio in a design storm",
+  "baseline": 1.7,
+  "with_package": 0.79,
+  "change_pct": -53.3,
+  "moves": [
+   {
+    "id": "drain_capacity_gain",
+    "label": "Increase in primary drain capacity",
+    "current": 0.0,
+    "target": 0.5,
+    "status": "assumption"
+   },
+   {
+    "id": "rwh_capture_share",
+    "label": "Share of storm captured by rainwater harvesting and sponge measures",
+    "current": 0.0,
+    "target": 0.3,
+    "status": "assumption"
+   }
+  ],
+  "left_out": []
+ },
+ "methods": [
+  {
+   "name": "Urban water balance accounting",
+   "status": "in_twin"
+  },
+  {
+   "name": "Rational method for peak runoff",
+   "status": "in_twin"
+  },
+  {
+   "name": "SWMM",
+   "status": "to_couple"
+  },
+  {
+   "name": "WEAP",
+   "status": "catalogued"
+  },
+  {
+   "name": "SWAT",
+   "status": "catalogued"
+  },
+  {
+   "name": "HEC-RAS",
+   "status": "catalogued"
+  },
+  {
+   "name": "HEC-HMS",
+   "status": "catalogued"
+  },
+  {
+   "name": "MIKE+ / InfoWorks ICM",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 6,
+  "sourced_or_derived": 0,
+  "strongest_levers": [
+   {
+    "label": "Increase in primary drain capacity",
+    "share_of_variance": 0.1,
+    "status": "assumption",
+    "value": 0.0,
+    "range": [
+     0,
+     0.5
+    ],
+    "get_from": "",
+    "kind": "lever"
+   },
+   {
+    "label": "Share of storm captured by rainwater harvesting and sponge measures",
+    "share_of_variance": 0.08,
+    "status": "assumption",
+    "value": 0.0,
+    "range": [
+     0,
+     0.3
+    ],
+    "get_from": "",
+    "kind": "lever"
+   }
+  ],
+  "most_influential_unknowns": [
+   {
+    "label": "Design storm intensity (1-hour)",
+    "share_of_variance": 0.45,
+    "status": "placeholder",
+    "value": 60,
+    "range": [
+     40,
+     100
+    ],
+    "get_from": "IMD / KSNDMC IDF curves for Bengaluru",
+    "kind": "unknown"
+   },
+   {
+    "label": "Areal reduction and routing attenuation",
+    "share_of_variance": 0.28,
+    "status": "assumption",
+    "value": 0.6,
+    "range": [
+     0.4,
+     0.8
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "IDF duration exponent",
+    "share_of_variance": 0.11,
+    "status": "assumption",
+    "value": 0.67,
+    "range": [
+     0.5,
+     0.8
+    ],
+    "get_from": "Typical Indian IDF relations; fit from IMD data",
+    "kind": "unknown"
+   }
+  ],
+  "needs_data": [
+   "Design storm intensity (1-hour)",
+   "Areal reduction and routing attenuation",
+   "IDF duration exponent"
+  ]
+ }
+}

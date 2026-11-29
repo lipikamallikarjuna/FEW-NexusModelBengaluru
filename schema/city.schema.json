@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/city.schema.json",
+  "title": "city",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "country",
+    "context",
+    "capabilities"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 1
+    },
+    "population_millions": {
+      "type": "number"
+    },
+    "area_km2": {
+      "type": "number"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "income_level": {
+          "enum": [
+            "low",
+            "lower_middle",
+            "upper_middle",
+            "high"
+          ],
+          "description": "World Bank class of the country"
+        },
+        "climate": {
+          "enum": [
+            "tropical_wet",
+            "tropical_savanna",
+            "arid",
+            "semi_arid",
+            "humid_subtropical",
+            "mediterranean",
+            "temperate_oceanic",
+            "continental",
+            "polar"
+          ]
+        },
+        "city_size": {
+          "enum": [
+            "small",
+            "medium",
+            "large",
+            "mega"
+          ],
+          "description": "<1 M, 1-5 M, 5-10 M, >10 M people"
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "governance_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Implementation and enforcement capacity"
+        },
+        "informality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Share of informal housing, work and services"
+        },
+        "fiscal_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Own revenue and borrowing ability of the implementing body"
+        },
+        "decentralisation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Authority of the local government over the sector"
+        },
+        "water_stress": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "civic_participation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "present",
+          "partial",
+          "absent",
+          "unknown"
+        ]
+      }
+    },
+    "priority_topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

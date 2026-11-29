@@ -1,0 +1,37 @@
+[
+ {
+  "body": "BBMP",
+  "year": "2019-20",
+  "receipts_pct": 41,
+  "expenditure_pct": 42,
+  "source": "janaagraha2025_bbmp"
+ },
+ {
+  "body": "BBMP",
+  "year": "2020-21",
+  "receipts_pct": null,
+  "expenditure_pct": 31,
+  "source": "janaagraha2025_bbmp"
+ },
+ {
+  "body": "BBMP",
+  "year": "2021-22",
+  "receipts_pct": 5,
+  "expenditure_pct": -12,
+  "source": "janaagraha2025_bbmp"
+ },
+ {
+  "body": "BBMP",
+  "year": "2022-23",
+  "receipts_pct": null,
+  "expenditure_pct": 13,
+  "source": "janaagraha2025_bbmp"
+ },
+ {
+  "body": "BBMP",
+  "year": "2023-24",
+  "receipts_pct": 23,
+  "expenditure_pct": 21,
+  "source": "janaagraha2025_bbmp"
+ }
+]

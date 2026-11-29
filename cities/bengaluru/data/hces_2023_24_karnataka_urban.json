@@ -1,0 +1,120 @@
+{
+ "source": "hces_2023_24_report",
+ "state": "Karnataka",
+ "sector": "Urban",
+ "year": "2023-24",
+ "mpce": {
+  "without_imputation": 8076,
+  "with_imputation": 8169,
+  "rural_without": 4903,
+  "rural_with": 5068,
+  "urban_2022_23": 7666
+ },
+ "fractiles": [
+  {
+   "range": "0-5",
+   "mpce": 2556
+  },
+  {
+   "range": "5-10",
+   "mpce": 3400
+  },
+  {
+   "range": "10-20",
+   "mpce": 4120
+  },
+  {
+   "range": "20-30",
+   "mpce": 4918
+  },
+  {
+   "range": "30-40",
+   "mpce": 5648
+  },
+  {
+   "range": "40-50",
+   "mpce": 6450
+  },
+  {
+   "range": "50-60",
+   "mpce": 7383
+  },
+  {
+   "range": "60-70",
+   "mpce": 8472
+  },
+  {
+   "range": "70-80",
+   "mpce": 9936
+  },
+  {
+   "range": "80-90",
+   "mpce": 12244
+  },
+  {
+   "range": "90-95",
+   "mpce": 15469
+  },
+  {
+   "range": "95-100",
+   "mpce": 21748
+  }
+ ],
+ "deciles": {
+  "P10": 3648,
+  "P20": 4529,
+  "P30": 5289,
+  "P40": 5994,
+  "P50": 6914,
+  "P60": 7899,
+  "P70": 9110,
+  "P80": 10867,
+  "P90": 14033
+ },
+ "by_household_type": {
+  "self_employed": 6905,
+  "regular_wage_salary": 9800,
+  "casual_labour": 5653,
+  "others": 10108
+ },
+ "categories_rs_per_person_month": {
+  "cereal": 290.39,
+  "gram": 13.87,
+  "pulses": 104.69,
+  "sugar": 35.1,
+  "salt": 4.51,
+  "milk and milk products": 366.7,
+  "vegetables": 258.37,
+  "fruits (fresh)": 230.82,
+  "fruits (dry)": 105.87,
+  "egg, fish and meat": 316.29,
+  "edible oil": 121.77,
+  "spices": 182.56,
+  "beverages, processed food etc.": 1010.95,
+  "pan, tobacco and intoxicants": 234.26,
+  "fuel and light": 344.73,
+  "toilet articles": 243.33,
+  "other household consumables": 195.16,
+  "education": 508.44,
+  "medical (hospitalisation)": 161.71,
+  "medical (non-hospitalisation)": 240.82,
+  "conveyance": 673.54,
+  "consumer services excl. conveyance": 404.46,
+  "entertainment": 146.46,
+  "rent": 967.3,
+  "other taxes and cesses": 31.78,
+  "clothing and bedding": 315.29,
+  "footwear": 58.93,
+  "durable goods": 507.5
+ },
+ "food_total": 3041.91,
+ "nonfood_total": 5033.72,
+ "cereals_kg_per_person_month": {
+  "rice": 4.879,
+  "wheat": 1.357,
+  "coarse_grains": 1.113,
+  "other": 0.031,
+  "total": 7.38
+ },
+ "gini": 0.29
+}

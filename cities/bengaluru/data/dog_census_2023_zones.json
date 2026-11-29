@@ -1,0 +1,83 @@
+[
+ {
+  "zone": "East",
+  "dogs": 37685,
+  "ci95": "36993-38377",
+  "neutered_pct": 71.75,
+  "area_km2": 90.57,
+  "dogs_per_km2": 416.09,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "West",
+  "dogs": 22025,
+  "ci95": "21493-22557",
+  "neutered_pct": 79.48,
+  "area_km2": 50.1,
+  "dogs_per_km2": 439.62,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "South",
+  "dogs": 23241,
+  "ci95": "22692-23790",
+  "neutered_pct": 77.32,
+  "area_km2": 61.08,
+  "dogs_per_km2": 380.5,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "Dasarahalli",
+  "dogs": 21221,
+  "ci95": "20700-21742",
+  "neutered_pct": 77.46,
+  "area_km2": 27.83,
+  "dogs_per_km2": 762.52,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "RR Nagar",
+  "dogs": 41266,
+  "ci95": "40541-41991",
+  "neutered_pct": 67.64,
+  "area_km2": 115.4,
+  "dogs_per_km2": 357.59,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "Bommanahalli",
+  "dogs": 39183,
+  "ci95": "38475-39891",
+  "neutered_pct": 72.18,
+  "area_km2": 99.34,
+  "dogs_per_km2": 394.43,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "Yalahanka",
+  "dogs": 36343,
+  "ci95": "35679-37007",
+  "neutered_pct": 66.5,
+  "area_km2": 98.52,
+  "dogs_per_km2": 368.89,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "Mahadevapura",
+  "dogs": 58341,
+  "ci95": "57513-59229",
+  "neutered_pct": 59.34,
+  "area_km2": 169.71,
+  "dogs_per_km2": 343.77,
+  "source": "bbmp_dog_survey_report_2023"
+ },
+ {
+  "zone": "TOTAL",
+  "dogs": 279335,
+  "ci95": "277450-281220",
+  "neutered_pct": 71.81,
+  "area_km2": 712.55,
+  "dogs_per_km2": 392.02,
+  "source": "bbmp_dog_survey_report_2023"
+ }
+]

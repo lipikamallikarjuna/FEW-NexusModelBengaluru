@@ -1,0 +1,8 @@
+# Core (the twin runs with these)
+jsonschema>=4.20
+numpy>=1.26
+scipy>=1.11
+networkx>=3.2
+openpyxl>=3.1
+pandas>=2.1
+pytest>=8

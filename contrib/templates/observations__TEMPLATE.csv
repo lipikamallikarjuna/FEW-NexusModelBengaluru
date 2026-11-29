@@ -1,0 +1,2 @@
+module,parameter,value,date,source,low,high,contributor
+waste,generation_kg_pc,0.45,2026-11-30,my_source_id,0.4,0.5,your name

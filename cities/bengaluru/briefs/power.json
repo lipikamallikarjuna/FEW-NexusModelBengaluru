@@ -1,0 +1,498 @@
+{
+ "id": "power",
+ "title": "Power",
+ "topics": [
+  "energy_power"
+ ],
+ "projects_now": [
+  {
+   "id": "bescom_rooftop_solar",
+   "name": "Rooftop solar under PM Surya Ghar and BESCOM net metering",
+   "agency": "BESCOM; MNRE",
+   "status": "operational",
+   "progress": "About 22,219 installations (about 460 MWp) in Bengaluru by April 2026; only about 7% of 75,000 applications installed.",
+   "concerns": [
+    "Free power under Gruha Jyothi weakens the incentive",
+    "Apartment roof rights",
+    "Vendor quality"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://bioenergytimes.com/?p=17317",
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbescom-region-fails-to-warm-up-to-solar-scheme-3753040"
+   ]
+  },
+  {
+   "id": "bidadi_wte_plant",
+   "name": "Bidadi waste-to-energy plant",
+   "agency": "GBA and KPCL; BSWML supplies waste",
+   "status": "operational",
+   "progress": "1.68 lakh tonnes processed and 54.29 million units generated since June 2024.",
+   "concerns": [
+    "Emissions monitoring and ash disposal",
+    "Pull on recyclables away from waste pickers",
+    "Needs steady segregated feed"
+   ],
+   "cost_crore": 314.74,
+   "end_year": 2024,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/bswml-to-send-500-metric-tonnes-of-dry-waste-to-bidadi-plant-by-nov-end-3789420"
+   ]
+  },
+  {
+   "id": "gba_biogas_plan",
+   "name": "Biogas and compressed biogas from wet waste",
+   "agency": "GBA; BSWML; corporations",
+   "status": "proposed",
+   "progress": "Kasa-Rasa plant at Koramangala running; land of 2-3 acres per corporation being sought.",
+   "concerns": [
+    "Earlier city biomethanation plants failed on contaminated feed",
+    "Digestate needs a market"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/steps-to-establish-more-biogas-plants-in-gba-limits-maheshwar-rao-3931665",
+    "https://theprint.in/india/pm-modi-to-lay-foundation-stone-for-rs-160-crore-compressed-biogas-plant-tejasvi-surya/3096394/"
+   ]
+  }
+ ],
+ "playbooks": [
+  "rooftop_solar_home"
+ ],
+ "traditions": [],
+ "issue": {
+  "facts": [
+   {
+    "text": "At 07:48 on 28 Nov 2026 Karnataka drew 15,381 MW; 48% came from central stations and 17% from solar, wind and other renewables; BESCOM (Bengaluru) was 6,200 MW.",
+    "source": "sldc_snapshot_20261128"
+   },
+   {
+    "text": "22,219 rooftop installations (about 460 MWp) in Bengaluru (Apr 2026); only about 7% of 75,000 PM Surya Ghar applications became installations; subsidy Rs 30,000 for 1 kW, 60,000 for 2 kW, 78,000 for 3 kW+.",
+    "source": "bescom_solar_2026",
+    "year": 2026
+   },
+   {
+    "text": "Procedure under the Karnataka Electricity Grid Code 2025 for energising new or modified grid elements.",
+    "source": "kptcl_ftc_2026",
+    "year": 2026
+   },
+   {
+    "text": "Forecasting and deviation-settlement rules for wind, solar and hybrid sellers.",
+    "source": "kptcl_fsdsm_2026",
+    "year": 2026
+   },
+   {
+    "text": "Karnataka 28 Nov 2026 05:45: demand 12,294 MW, coal 65.8% of modelled in-state mix, 675 gCO2/kWh, importing about 5,450 MW. Free and student keys allow 100 calls a day.",
+    "source": "energy_atlas",
+    "year": 2026
+   },
+   {
+    "text": "Approved project cost Rs 1,378 crore, awarded Rs 1,721 crore, spent Rs 1,489 crore by ESCOMs (60% GoI grant, 30% loans, 10% own funds).",
+    "source": "cag_ipds_karnataka",
+    "year": 2024
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 0,
+    "share_pct": 0.0,
+    "shared": []
+   }
+  ],
+  "budget_note": "Electricity is run by BESCOM and KPTCL, outside the corporation budgets.",
+  "budget_vs_actual_2023_24": [],
+  "bengaluru_cases": [
+   {
+    "title": "BESCOM rooftop solar net metering",
+    "status": "mixed",
+    "summary": "Growth slower than targets; tariff changes affected uptake"
+   },
+   {
+    "title": "Bidadi waste-to-energy plant",
+    "status": "new",
+    "summary": "1.68 lakh tonnes processed and 54 million units generated by late 2025; long-term emissions and economics not yet public"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "bangladesh_shs",
+    "title": "Bangladesh solar home systems",
+    "place": "Bangladesh",
+    "status": "worked",
+    "promise": 46.6,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "market",
+    "verification": "to_verify"
+   },
+   {
+    "case": "powering_livelihoods",
+    "title": "Powering Livelihoods (CEEW and Villgro)",
+    "place": "India",
+    "status": "worked",
+    "promise": 38.2,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "ujjwala",
+    "title": "Ujjwala clean cooking gas",
+    "place": "India",
+    "status": "mixed",
+    "promise": 31.5,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "jyotigram",
+    "title": "Jyotigram feeder separation",
+    "place": "Gujarat, India",
+    "status": "worked",
+    "promise": 30.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "metering (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "gujarat_sky",
+    "title": "Suryashakti Kisan Yojana (solar buyback)",
+    "place": "Gujarat, India",
+    "status": "mixed",
+    "promise": 30.1,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "metering (partial)",
+     "cooperatives (partial)"
+    ],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "verified"
+   },
+   {
+    "case": "rajasthan_offgrid_pumps",
+    "title": "Off-grid solar pumps in Rajasthan",
+    "place": "Rajasthan, India",
+    "status": "mixed",
+    "promise": 27.5,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Grid-connected buyback beats off-grid giveaways",
+    "intervention": "subsidy",
+    "verification": "verified"
+   }
+  ],
+  "failures": []
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "bangladesh_shs",
+    "title": "Bangladesh solar home systems",
+    "place": "Bangladesh",
+    "status": "worked",
+    "promise": 46.6,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "market",
+    "verification": "to_verify"
+   },
+   {
+    "case": "powering_livelihoods",
+    "title": "Powering Livelihoods (CEEW and Villgro)",
+    "place": "India",
+    "status": "worked",
+    "promise": 38.2,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "ujjwala",
+    "title": "Ujjwala clean cooking gas",
+    "place": "India",
+    "status": "mixed",
+    "promise": 31.5,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
+    "case": "jyotigram",
+    "title": "Jyotigram feeder separation",
+    "place": "Gujarat, India",
+    "status": "worked",
+    "promise": 30.6,
+    "evidence": "descriptive",
+    "missing_here": [
+     "metering (partial)"
+    ],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "gujarat_sky",
+    "title": "Suryashakti Kisan Yojana (solar buyback)",
+    "place": "Gujarat, India",
+    "status": "mixed",
+    "promise": 30.1,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "metering (partial)",
+     "cooperatives (partial)"
+    ],
+    "lesson": "",
+    "intervention": "pricing",
+    "verification": "verified"
+   },
+   {
+    "case": "rajasthan_offgrid_pumps",
+    "title": "Off-grid solar pumps in Rajasthan",
+    "place": "Rajasthan, India",
+    "status": "mixed",
+    "promise": 27.5,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Grid-connected buyback beats off-grid giveaways",
+    "intervention": "subsidy",
+    "verification": "verified"
+   }
+  ],
+  "community_and_ward": [],
+  "household": [
+   {
+    "name": "Install rooftop solar",
+    "saving_kg_month": 19.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.0,
+    "feasible_mid": 0.05,
+    "feasible_high": 0.38,
+    "traditional": false,
+    "caveat": "Not available to renters or most apartment dwellers"
+   },
+   {
+    "name": "Choose 5-star appliances and LED lighting",
+    "saving_kg_month": 5.6,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "large_cost",
+    "feasible_low": 0.1,
+    "feasible_mid": 0.4,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": "Upfront cost is a barrier for low-income homes"
+   },
+   {
+    "name": "Switch off lights and fans in empty rooms",
+    "saving_kg_month": 1.4,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Pressure-cook and soak grains and pulses",
+    "saving_kg_month": 1.1,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Dry clothes in the sun and iron less",
+    "saving_kg_month": 0.8,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.6,
+    "feasible_high": 0.9,
+    "traditional": true,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": {
+  "metric": "Power-system CO2 on a modelled day (t)",
+  "baseline": 146054.0,
+  "model": "power"
+ },
+ "suggested_package": null,
+ "methods": [
+  {
+   "name": "24-hour merit-order dispatch",
+   "status": "in_twin"
+  },
+  {
+   "name": "Bass diffusion model",
+   "status": "in_twin"
+  },
+  {
+   "name": "Mesa agent-based modelling",
+   "status": "in_twin"
+  },
+  {
+   "name": "Least-cost hourly dispatch (linear programme)",
+   "status": "in_twin"
+  },
+  {
+   "name": "PyPSA",
+   "status": "to_couple"
+  },
+  {
+   "name": "OSeMOSYS",
+   "status": "to_couple"
+  },
+  {
+   "name": "Generalized Global Sustainability Model (GGSM)",
+   "status": "to_couple"
+  },
+  {
+   "name": "Water pumping and treatment as dispatchable electricity load",
+   "status": "to_couple"
+  }
+ ],
+ "trust": {
+  "parameters": 17,
+  "sourced_or_derived": 7,
+  "strongest_levers": [],
+  "most_influential_unknowns": [
+   {
+    "label": "Peak demand",
+    "share_of_variance": 0.46,
+    "status": "placeholder",
+    "value": 18000,
+    "range": [
+     15000,
+     21000
+    ],
+    "get_from": "SLDC/KPTCL daily reports",
+    "kind": "unknown"
+   },
+   {
+    "label": "Hydro availability (reservoir-limited)",
+    "share_of_variance": 0.29,
+    "status": "placeholder",
+    "value": 0.5,
+    "range": [
+     0.2,
+     0.9
+    ],
+    "get_from": "KPCL reservoir levels",
+    "kind": "unknown"
+   },
+   {
+    "label": "Mean wind capacity factor (day)",
+    "share_of_variance": 0.26,
+    "status": "placeholder",
+    "value": 0.2,
+    "range": [
+     0.08,
+     0.45
+    ],
+    "get_from": "NIWE / SLDC",
+    "kind": "unknown"
+   },
+   {
+    "label": "Thermal minimum stable load",
+    "share_of_variance": 0.1,
+    "status": "assumption",
+    "value": 0.4,
+    "range": [
+     0.3,
+     0.55
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "Solar output at noon as share of capacity",
+    "share_of_variance": 0.01,
+    "status": "placeholder",
+    "value": 0.75,
+    "range": [
+     0.6,
+     0.85
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   }
+  ],
+  "needs_data": [
+   "Peak demand",
+   "Hydro availability (reservoir-limited)",
+   "Mean wind capacity factor (day)",
+   "Thermal minimum stable load"
+  ]
+ }
+}

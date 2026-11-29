@@ -1,0 +1,844 @@
+[
+ {
+  "id": "kere_tank_cascades",
+  "name": "Tank (kere) cascades of the Bengaluru plateau",
+  "local_names": [
+   "kere",
+   "raja kaluve"
+  ],
+  "region": "Bengaluru and southern Karnataka",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "flooding_drainage",
+   "water_supply",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "storage",
+   "recharge",
+   "flood buffer",
+   "irrigation"
+  ],
+  "how_it_works": "Chains of earthen tanks along valleys, each overflowing into the next through raja kaluves (feeder channels), store monsoon rain, recharge wells and buffer floods.",
+  "what_it_achieved": "Supplied the city and its farms for centuries; the city once had several hundred tanks.",
+  "status": "declining",
+  "why_declined": "Piped Cauvery water made tanks look unnecessary; tank beds were built over and channels encroached or turned into sewers.",
+  "modern_adaptation": "Lake restoration with treated-water wetlands (Jakkur) and drain-lake reconnection under the World Bank programme.",
+  "bengaluru_relevance": "The backbone of any flood and recharge plan: restore the cascade, not single lakes.",
+  "cautions": "",
+  "related_cases": [
+   "kempegowda_tanks",
+   "jakkur_lake",
+   "kaikondrahalli_lake"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "kalyani_stepwells",
+  "name": "Kalyanis (temple stepwells and tanks)",
+  "local_names": [
+   "kalyani",
+   "pushkarini"
+  ],
+  "region": "Karnataka",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "traditional_knowledge",
+   "water_supply"
+  ],
+  "functions": [
+   "recharge",
+   "storage",
+   "heritage"
+  ],
+  "how_it_works": "Stepped stone tanks that collect rain and groundwater, often beside temples, used for water, rituals and cooling.",
+  "what_it_achieved": "Local water and recharge in dense neighbourhoods.",
+  "status": "revived",
+  "why_declined": "Neglect, silting and dumping.",
+  "modern_adaptation": "Citizen-led kalyani clean-ups and recharge.",
+  "bengaluru_relevance": "Small, visible recharge points in old neighbourhoods.",
+  "cautions": "",
+  "related_cases": [
+   "bengaluru_kalyani_revival"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "mannu_vaddar_recharge_wells",
+  "name": "Open and recharge wells dug by the Mannu Vaddar community",
+  "local_names": [
+   "Mannu Vaddar",
+   "bhavi"
+  ],
+  "region": "Bengaluru",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "water_supply",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "recharge",
+   "livelihood"
+  ],
+  "how_it_works": "A traditional well-digging community digs ring-lined shallow wells by hand; now used to recharge shallow aquifers with rooftop and street runoff.",
+  "what_it_achieved": "The Million Wells campaign links an old skill to city recharge.",
+  "status": "revived",
+  "why_declined": "Borewells and piped water replaced open wells.",
+  "modern_adaptation": "Recharge wells in homes, parks and campuses.",
+  "bengaluru_relevance": "Cheap, fast recharge with local livelihoods.",
+  "cautions": "",
+  "related_cases": [
+   "bengaluru_recharge_wells"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "kattas",
+  "name": "Kattas: seasonal check dams of the Tulu Nadu coast",
+  "local_names": [
+   "katta"
+  ],
+  "region": "Dakshina Kannada, Udupi (Karnataka) and Kasaragod (Kerala)",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "water_supply",
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "recharge",
+   "irrigation"
+  ],
+  "how_it_works": "Temporary dams of mud, stones, wood and sand built across streams in November-December after the monsoon; a series of them keeps streams flowing four to six weeks longer and recharges nearby wells.",
+  "what_it_achieved": "Summer irrigation for areca and paddy and recharge of open wells.",
+  "status": "revived",
+  "why_declined": "Borewells, the labour and skill needed every year, and unequal cost-sharing between farmers.",
+  "modern_adaptation": "Revived in villages such as Yethadukka after borewells failed; newer versions use sandbags, tin or fibre sheets and cement rings.",
+  "bengaluru_relevance": "Model for seasonal, low-cost check structures on Bengaluru's peri-urban streams and nalas.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [
+   "https://www.downtoearth.org.in/water/kattas-and-madakas-decline-of-traditional-water-conservation-methods-69489",
+   "https://www.thenewsminute.com/article/how-kerala-farmers-are-reviving-age-old-practice-kattas-check-dams-141432",
+   "https://www.deccanherald.com/india/karnataka/water-conservation-kattas-in-the-coast-920819.html"
+  ],
+  "verification": "verified",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "madakas",
+  "name": "Madakas: earthen percolation ponds at watershed bottlenecks",
+  "local_names": [
+   "madaka"
+  ],
+  "region": "Dakshina Kannada, Udupi and Kasaragod",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "recharge",
+   "irrigation"
+  ],
+  "how_it_works": "An earthen wall at a natural bottleneck on a slope impounds large volumes of rain; water percolates to recharge the aquifer and irrigates paddy when the monsoon is late.",
+  "what_it_achieved": "More than 3,000 madakas were estimated in the three coastal districts a few decades ago.",
+  "status": "declining",
+  "why_declined": "Neglect and loss of collective maintenance.",
+  "modern_adaptation": "Revival proposed together with kattas: a madaka at the top of a watershed and kattas below.",
+  "bengaluru_relevance": "Shows the value of storage at the top of a catchment.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [
+   "https://www.downtoearth.org.in/water/kattas-and-madakas-decline-of-traditional-water-conservation-methods-69489"
+  ],
+  "verification": "verified",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "suranga",
+  "name": "Suranga: horizontal tunnel wells in laterite",
+  "local_names": [
+   "suranga",
+   "thurangam"
+  ],
+  "region": "Kasaragod and Dakshina Kannada",
+  "country": "India",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "supply"
+  ],
+  "how_it_works": "Hand-dug horizontal tunnels into laterite hillsides that drain groundwater by gravity into small ponds; the laterite needs no lining.",
+  "what_it_achieved": "Year-round gravity-fed water for small farms in a semi-critical groundwater area.",
+  "status": "declining",
+  "why_declined": "Borewells and the decline of tunnel-digging skills.",
+  "modern_adaptation": "Documented and revived in parts of Kasaragod.",
+  "bengaluru_relevance": "Not suited to Bengaluru's granite, but a lesson in working with local geology.",
+  "cautions": "",
+  "related_cases": [
+   "suranga_revival"
+  ],
+  "evidence_ids": [],
+  "sources": [
+   "https://www.bioone.org/doi/10.1659/MRD-JOURNAL-D-19-00065.1"
+  ],
+  "verification": "verified",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "coastal_paddy_storage",
+  "name": "Monsoon paddy fields as water storage and recharge (Mangaluru and Udupi)",
+  "local_names": [
+   "gadde",
+   "bayalu"
+  ],
+  "region": "Dakshina Kannada and Udupi",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "flooding_drainage",
+   "food_security",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "recharge",
+   "flood buffer",
+   "food"
+  ],
+  "how_it_works": "Bunded monsoon paddy fields hold standing rainwater for weeks like shallow wetlands, letting it soak into the laterite and slowing runoff; they use water only in the cropping seasons.",
+  "what_it_achieved": "Kept water tables up and reduced floods across the coastal plain.",
+  "status": "declining",
+  "why_declined": "Paddy is being converted to areca plantations, which need water all year, and wetlands and paddy are being filled for real estate, which blocks underground flows and lowers water tables.",
+  "modern_adaptation": "Japan's paddy-field dams pay farmers to hold storm water in fields; similar recognition could keep coastal paddy in place.",
+  "bengaluru_relevance": "Bengaluru's peri-urban farmland and wetlands play the same role; zoning should keep them.",
+  "cautions": "Irrigated dry-season paddy does the opposite: in Punjab it is a main driver of groundwater depletion. Flooded paddy also emits methane.",
+  "related_cases": [
+   "niigata_tambo_dam"
+  ],
+  "evidence_ids": [],
+  "sources": [
+   "https://www.downtoearth.org.in/news/water/water-crisis-is-bengaluru-s-fate-in-store-for-mangaluru-and-shivamogga--95420",
+   "https://doaj.org/article/aa74d29811d04047b6a48a9eae3ab779"
+  ],
+  "verification": "verified",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "devarakadu",
+  "name": "Devarakadu: sacred groves of Kodagu",
+  "local_names": [
+   "devarakadu"
+  ],
+  "region": "Kodagu",
+  "country": "India",
+  "topics": [
+   "heat_greening",
+   "traditional_knowledge",
+   "groundwater_lakes"
+  ],
+  "functions": [
+   "biodiversity",
+   "springs"
+  ],
+  "how_it_works": "Patches of forest protected by custom as belonging to local deities; no felling or hunting.",
+  "what_it_achieved": "Biodiversity refuges and springs.",
+  "status": "declining",
+  "why_declined": "Encroachment and weakening of custom.",
+  "modern_adaptation": "Community and forest department protection.",
+  "bengaluru_relevance": "Model for protected native groves in city parks and campuses.",
+  "cautions": "",
+  "related_cases": [
+   "devarakadu"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "akkadi_saalu",
+  "name": "Akkadi saalu: mixed-row cropping",
+  "local_names": [
+   "akkadi saalu"
+  ],
+  "region": "Karnataka",
+  "country": "India",
+  "topics": [
+   "food_security",
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "food",
+   "soil"
+  ],
+  "how_it_works": "Rows of pulses, oilseeds and vegetables between rows of ragi or other millets; spreads risk and feeds the soil.",
+  "what_it_achieved": "Diverse diets and resilience to dry spells.",
+  "status": "revived",
+  "why_declined": "Monocropping for markets.",
+  "modern_adaptation": "Promoted by organic farming groups.",
+  "bengaluru_relevance": "Peri-urban farms supplying the city.",
+  "cautions": "",
+  "related_cases": [
+   "akkadi_saalu_revival"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "ragi_millet_diets",
+  "name": "Ragi and millet-based diets",
+  "local_names": [
+   "ragi mudde",
+   "jolada rotti"
+  ],
+  "region": "Karnataka and the Deccan",
+  "country": "India",
+  "topics": [
+   "food_security",
+   "nutrition_health",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "food",
+   "water saving"
+  ],
+  "how_it_works": "Ragi mudde, rotti and millet dishes as staples; millets need far less water than rice.",
+  "what_it_achieved": "Nutritious, drought-tolerant staples.",
+  "status": "revived",
+  "why_declined": "Subsidised rice and wheat in the ration system and urban tastes.",
+  "modern_adaptation": "Millets in ration shops and school meals; Odisha Millets Mission.",
+  "bengaluru_relevance": "Urban Karnataka households still eat about 1.1 kg of coarse grains per person a month (HCES 2023-24).",
+  "cautions": "",
+  "related_cases": [
+   "odisha_millets",
+   "dds_millets"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "gomala_commons",
+  "name": "Gomala: village grazing commons",
+  "local_names": [
+   "gomala"
+  ],
+  "region": "Karnataka",
+  "country": "India",
+  "topics": [
+   "stray_animals_onehealth",
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "fodder"
+  ],
+  "how_it_works": "Common land set aside in each village for grazing cattle.",
+  "what_it_achieved": "Fodder for village cattle without street grazing.",
+  "status": "declining",
+  "why_declined": "Gomala land allotted for layouts and institutions as cities expanded.",
+  "modern_adaptation": "Protect remaining gomala at the city edge for urban dairies.",
+  "bengaluru_relevance": "Loss of commons is one reason cattle graze on city streets and market waste.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "pit_composting",
+  "name": "Pit and pot composting of household waste",
+  "local_names": [
+   "gobbara gundi",
+   "khamba"
+  ],
+  "region": "India",
+  "country": "India",
+  "topics": [
+   "solid_waste",
+   "urban_agriculture",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "waste",
+   "soil"
+  ],
+  "how_it_works": "Kitchen and garden waste composted in backyard pits or stacked clay pots (khamba) and returned to the soil.",
+  "what_it_achieved": "Little wet waste left the home.",
+  "status": "living",
+  "why_declined": "Small urban homes and municipal collection.",
+  "modern_adaptation": "Khamba pots, aerobic bins and community composting.",
+  "bengaluru_relevance": "Wet waste is most household waste; home composting cuts collection and landfill.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "leaf_plates_reuse",
+  "name": "Leaf plates, steel tiffins and repair culture",
+  "local_names": [
+   "ele",
+   "patravali"
+  ],
+  "region": "India",
+  "country": "India",
+  "topics": [
+   "solid_waste",
+   "household_action",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "waste reduction"
+  ],
+  "how_it_works": "Areca and banana leaf plates, steel vessels and repair of clothes and goods kept waste low.",
+  "what_it_achieved": "Very little non-biodegradable waste.",
+  "status": "declining",
+  "why_declined": "Cheap disposables and plastics.",
+  "modern_adaptation": "Areca-plate businesses, steel-plate banks for events, repair cafes.",
+  "bengaluru_relevance": "Plate banks for weddings and events cut dry waste.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "clay_copper_storage",
+  "name": "Clay pots, copper vessels and cloth filtering for drinking water",
+  "local_names": [
+   "madike"
+  ],
+  "region": "India",
+  "country": "India",
+  "topics": [
+   "water_quality",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "storage",
+   "cooling"
+  ],
+  "how_it_works": "Water stored in clay pots (cooled by evaporation) or copper vessels and strained through cloth.",
+  "what_it_achieved": "Cool water; copper has some antibacterial effect; cloth filtering removes particles and some guinea-worm larvae historically.",
+  "status": "living",
+  "why_declined": "",
+  "modern_adaptation": "Still common; ceramic filters are a modern relative.",
+  "bengaluru_relevance": "Low-cost storage, but not treatment.",
+  "cautions": "None of these removes nitrate, fluoride or most bacteria reliably; test the water and boil or treat when needed.",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "courtyard_jaali_architecture",
+  "name": "Courtyard houses, jaalis and thick walls",
+  "local_names": [
+   "thotti mane",
+   "jaali"
+  ],
+  "region": "South India (thotti mane, Chettinad houses)",
+  "country": "India",
+  "topics": [
+   "built_environment",
+   "heat_greening",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "cooling",
+   "daylight"
+  ],
+  "how_it_works": "Central open courtyards draw hot air up and out; perforated screens (jaali) shade while letting air through; thick lime-plastered walls and tiled roofs add thermal mass.",
+  "what_it_achieved": "Comfortable indoor temperatures without fans or air conditioning.",
+  "status": "declining",
+  "why_declined": "Small plots, concrete boxes and air conditioning.",
+  "modern_adaptation": "Climate-responsive architecture, courtyards in apartments, jaali facades.",
+  "bengaluru_relevance": "Bengaluru's mild climate suits passive design very well.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "windcatchers",
+  "name": "Windcatchers (badgir) and yakhchal ice houses",
+  "local_names": [
+   "badgir",
+   "yakhchal"
+  ],
+  "region": "Iran and the Gulf",
+  "country": "Iran",
+  "topics": [
+   "built_environment",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "cooling"
+  ],
+  "how_it_works": "Towers catch breezes and push them down into rooms, often over water; domed ice houses kept ice through summer.",
+  "what_it_achieved": "Cooling in very hot, dry climates without power.",
+  "status": "adapted",
+  "why_declined": "Air conditioning.",
+  "modern_adaptation": "Inspiration for passive downdraught and stack ventilation in modern buildings.",
+  "bengaluru_relevance": "Principle used at Torrent Research Centre (Ahmedabad).",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "laterite_mud_buildings",
+  "name": "Laterite, mud and the Laurie Baker approach",
+  "local_names": [],
+  "region": "Kerala and coastal Karnataka",
+  "country": "India",
+  "topics": [
+   "built_environment",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "low-carbon building",
+   "cooling"
+  ],
+  "how_it_works": "Local laterite blocks, mud, lime and rat-trap bond brick walls; brick jaalis and sloping tiled roofs for monsoon runoff.",
+  "what_it_achieved": "Cheap, cool buildings with low embodied energy.",
+  "status": "adapted",
+  "why_declined": "Cement and steel became the norm.",
+  "modern_adaptation": "Compressed stabilised earth blocks (CSEB), rat-trap bond and filler slabs.",
+  "bengaluru_relevance": "CSEB and rat-trap bond suit low-rise housing in Bengaluru.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "eri_tanks",
+  "name": "Eri tank systems with kudimaramathu (community upkeep)",
+  "local_names": [
+   "eri",
+   "kudimaramathu"
+  ],
+  "region": "Tamil Nadu",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "irrigation",
+   "recharge"
+  ],
+  "how_it_works": "Cascading irrigation tanks maintained by villagers through collective labour (kudimaramathu).",
+  "what_it_achieved": "Irrigation and recharge across thousands of villages.",
+  "status": "revived",
+  "why_declined": "State took over maintenance; collective labour faded.",
+  "modern_adaptation": "Kudimaramathu scheme revived desilting.",
+  "bengaluru_relevance": "Shows community upkeep rules matter as much as structures.",
+  "cautions": "",
+  "related_cases": [
+   "kudimaramathu"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "johads",
+  "name": "Johads: earthen check dams",
+  "local_names": [
+   "johad"
+  ],
+  "region": "Alwar, Rajasthan",
+  "country": "India",
+  "topics": [
+   "groundwater_lakes",
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "recharge"
+  ],
+  "how_it_works": "Crescent-shaped earthen bunds that hold monsoon runoff so it soaks in.",
+  "what_it_achieved": "Revived rivers such as the Arvari after community rebuilding.",
+  "status": "revived",
+  "why_declined": "Neglect.",
+  "modern_adaptation": "Tarun Bharat Sangh revival.",
+  "bengaluru_relevance": "Low-cost catchment recharge at the city edge.",
+  "cautions": "",
+  "related_cases": [
+   "alwar_johads"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "zabo",
+  "name": "Zabo integrated farming",
+  "local_names": [
+   "zabo",
+   "ruza"
+  ],
+  "region": "Kikruma, Nagaland",
+  "country": "India",
+  "topics": [
+   "food_security",
+   "groundwater_lakes",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "food",
+   "water"
+  ],
+  "how_it_works": "Forest protects the catchment, ponds store runoff, which flows through cattle yards to paddy fields and fishponds below.",
+  "what_it_achieved": "Combines forestry, livestock, water and rice in one system.",
+  "status": "living",
+  "why_declined": "",
+  "modern_adaptation": "Studied as an agroecology model.",
+  "bengaluru_relevance": "Ideas for linking urban farms, ponds and composting.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "bamboo_drip",
+  "name": "Bamboo drip irrigation",
+  "local_names": [],
+  "region": "Meghalaya",
+  "country": "India",
+  "topics": [
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "irrigation"
+  ],
+  "how_it_works": "Bamboo pipes carry spring water down slopes, splitting into smaller channels that drip at plant roots.",
+  "what_it_achieved": "Efficient irrigation of betel and pepper on steep slopes.",
+  "status": "living",
+  "why_declined": "",
+  "modern_adaptation": "Low-cost drip lessons.",
+  "bengaluru_relevance": "Kitchen and terrace gardens can use simple gravity drip.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "ahar_pyne",
+  "name": "Ahar-pyne flood water harvesting",
+  "local_names": [],
+  "region": "South Bihar",
+  "country": "India",
+  "topics": [
+   "farmer_welfare",
+   "flooding_drainage",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "irrigation",
+   "flood use"
+  ],
+  "how_it_works": "Channels (pyne) divert river floodwater into embanked catchment basins (ahar) for irrigation.",
+  "what_it_achieved": "Irrigation in a region with poor groundwater.",
+  "status": "declining",
+  "why_declined": "Breakdown of collective maintenance.",
+  "modern_adaptation": "",
+  "bengaluru_relevance": "Using flood water as a resource.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "phad",
+  "name": "Phad community irrigation",
+  "local_names": [],
+  "region": "Northern Maharashtra",
+  "country": "India",
+  "topics": [
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "irrigation",
+   "water sharing"
+  ],
+  "how_it_works": "Diversion weirs and canals with rotating crop blocks (phads) managed by farmer committees.",
+  "what_it_achieved": "Equitable sharing of scarce water.",
+  "status": "declining",
+  "why_declined": "",
+  "modern_adaptation": "",
+  "bengaluru_relevance": "Rules for sharing scarce water between users.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "qanat",
+  "name": "Qanats (kariz)",
+  "local_names": [
+   "qanat",
+   "kariz"
+  ],
+  "region": "Iran and the Middle East",
+  "country": "Iran",
+  "topics": [
+   "water_supply",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "supply"
+  ],
+  "how_it_works": "Gently sloping tunnels tap groundwater at the foot of hills and carry it by gravity to villages.",
+  "what_it_achieved": "Sustainable supply for millennia.",
+  "status": "declining",
+  "why_declined": "Deep tube wells lowered water tables and the institutions that maintained qanats faded.",
+  "modern_adaptation": "",
+  "bengaluru_relevance": "Sustainable yield matters more than technology.",
+  "cautions": "",
+  "related_cases": [
+   "iran_qanat_decline"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "subak",
+  "name": "Subak water temples",
+  "local_names": [],
+  "region": "Bali",
+  "country": "Indonesia",
+  "topics": [
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "water sharing",
+   "irrigation"
+  ],
+  "how_it_works": "Water temples coordinate irrigation schedules across rice terraces, managing pests and sharing water.",
+  "what_it_achieved": "UNESCO-recognised cultural landscape with cooperative water management.",
+  "status": "living",
+  "why_declined": "",
+  "modern_adaptation": "",
+  "bengaluru_relevance": "Coordination institutions for shared water.",
+  "cautions": "",
+  "related_cases": [],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "chinampas",
+  "name": "Chinampas: floating farm plots",
+  "local_names": [],
+  "region": "Mexico City valley",
+  "country": "Mexico",
+  "topics": [
+   "urban_agriculture",
+   "groundwater_lakes",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "food",
+   "wetland"
+  ],
+  "how_it_works": "Raised plots built from lake mud and plants between canals; very productive and self-watering.",
+  "what_it_achieved": "Fed Tenochtitlan.",
+  "status": "declining",
+  "why_declined": "Drained lakes and urban growth.",
+  "modern_adaptation": "Revival in Xochimilco.",
+  "bengaluru_relevance": "Floating wetlands and lake-edge farming.",
+  "cautions": "",
+  "related_cases": [
+   "alvarado_lagoon"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "tambo_dam",
+  "name": "Paddy-field dams (tambo dam)",
+  "local_names": [
+   "tambo dam"
+  ],
+  "region": "Niigata",
+  "country": "Japan",
+  "topics": [
+   "flooding_drainage",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "flood buffer"
+  ],
+  "how_it_works": "Boards on paddy outlets slow drainage so fields store storm rain and cut downstream flood peaks.",
+  "what_it_achieved": "Low-cost flood storage using existing farmland.",
+  "status": "adapted",
+  "why_declined": "",
+  "modern_adaptation": "Promoted by prefectures with farmer participation.",
+  "bengaluru_relevance": "Peri-urban farmland as flood storage.",
+  "cautions": "",
+  "related_cases": [
+   "niigata_tambo_dam"
+  ],
+  "evidence_ids": [],
+  "sources": [],
+  "verification": "to_verify",
+  "batch": "2026-11-28d-traditions"
+ }
+]

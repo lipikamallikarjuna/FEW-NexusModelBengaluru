@@ -1,0 +1,118 @@
+[
+ {
+  "id": "metering",
+  "description": "Water and power connections metered and billed by volume"
+ },
+ {
+  "id": "volumetric_tariffs",
+  "description": "Tariffs that rise with use"
+ },
+ {
+  "id": "utility_autonomy",
+  "description": "Utility can set tariffs, hire and invest with accountability"
+ },
+ {
+  "id": "regulatory_capacity",
+  "description": "Independent regulator able to enforce contracts"
+ },
+ {
+  "id": "enforcement_capacity",
+  "description": "Rules are inspected and penalties applied"
+ },
+ {
+  "id": "segregation_at_source",
+  "description": "Households separate wet, dry and sanitary waste"
+ },
+ {
+  "id": "waste_picker_organisations",
+  "description": "Organised waste pickers (e.g., Hasiru Dala)"
+ },
+ {
+  "id": "cooperatives",
+  "description": "Working cooperatives of producers or workers"
+ },
+ {
+  "id": "community_groups",
+  "description": "Active resident and lake groups"
+ },
+ {
+  "id": "ngo_partners",
+  "description": "Capable NGOs and civic-tech groups"
+ },
+ {
+  "id": "ward_committees",
+  "description": "Functioning ward committees"
+ },
+ {
+  "id": "open_data",
+  "description": "Government data published openly (much via civil society)"
+ },
+ {
+  "id": "gis_base_maps",
+  "description": "Up-to-date base maps"
+ },
+ {
+  "id": "property_tax_registry",
+  "description": "Complete, mapped property tax register"
+ },
+ {
+  "id": "land_records",
+  "description": "Clear, digitised land records"
+ },
+ {
+  "id": "land_availability",
+  "description": "Public land available for new facilities"
+ },
+ {
+  "id": "digital_payments",
+  "description": "Widespread UPI and digital payments"
+ },
+ {
+  "id": "transit_network",
+  "description": "Metro and bus network with reasonable coverage"
+ },
+ {
+  "id": "dedicated_agency",
+  "description": "A single accountable agency for the sector"
+ },
+ {
+  "id": "political_continuity",
+  "description": "Policies survive changes of leadership"
+ },
+ {
+  "id": "borrowing_capacity",
+  "description": "Ability to raise loans or bonds"
+ },
+ {
+  "id": "tariff_reform_ability",
+  "description": "Tariffs can be revised regularly"
+ },
+ {
+  "id": "sewerage_network",
+  "description": "Sewer coverage"
+ },
+ {
+  "id": "stp_capacity",
+  "description": "Sewage treatment capacity meeting standards"
+ },
+ {
+  "id": "public_trust",
+  "description": "Public trust in government programmes"
+ },
+ {
+  "id": "research_institutions",
+  "description": "Universities and research centres (e.g., IISc)"
+ },
+ {
+  "id": "vet_capacity",
+  "description": "Veterinary teams and surgical capacity for animal programmes"
+ },
+ {
+  "id": "community_land_rights",
+  "description": "Recognised collective land rights"
+ },
+ {
+  "id": "street_vendor_act",
+  "description": "Vending zones and committees under the 2014 Act"
+ }
+]

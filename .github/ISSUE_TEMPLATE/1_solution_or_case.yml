@@ -1,0 +1,46 @@
+name: "Suggest a solution or case (worked, failed, new)"
+description: "Suggest a solution or case (worked, failed, new)"
+labels: ["case", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Everything is reviewed before it enters the twin; new entries start as 'to_verify'. Please do not post personal details of private individuals."
+  - type: input
+    id: title
+    attributes:
+      label: "What was done, and where?"
+      placeholder: "e.g. Ward-level composting in Alappuzha, Kerala"
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: "How did it turn out?"
+      options:
+        - "worked"
+        - "failed"
+        - "mixed"
+        - "new (too early)"
+        - "revived"
+        - "abandoned"
+        - "ongoing"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What was done and what happened (numbers if you have them)"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Sources (links to reports, papers, news). AI summaries are not sources."
+    validations:
+      required: true
+  - type: textarea
+    id: bengaluru
+    attributes:
+      label: "Could it work in Bengaluru? What would be needed?"
+    validations:
+      required: false

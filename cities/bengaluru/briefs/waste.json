@@ -1,0 +1,639 @@
+{
+ "id": "waste",
+ "title": "Waste and landfills",
+ "topics": [
+  "solid_waste"
+ ],
+ "projects_now": [
+  {
+   "id": "bidadi_wte_plant",
+   "name": "Bidadi waste-to-energy plant",
+   "agency": "GBA and KPCL; BSWML supplies waste",
+   "status": "operational",
+   "progress": "1.68 lakh tonnes processed and 54.29 million units generated since June 2024.",
+   "concerns": [
+    "Emissions monitoring and ash disposal",
+    "Pull on recyclables away from waste pickers",
+    "Needs steady segregated feed"
+   ],
+   "cost_crore": 314.74,
+   "end_year": 2024,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/bswml-to-send-500-metric-tonnes-of-dry-waste-to-bidadi-plant-by-nov-end-3789420"
+   ]
+  },
+  {
+   "id": "gba_biogas_plan",
+   "name": "Biogas and compressed biogas from wet waste",
+   "agency": "GBA; BSWML; corporations",
+   "status": "proposed",
+   "progress": "Kasa-Rasa plant at Koramangala running; land of 2-3 acres per corporation being sought.",
+   "concerns": [
+    "Earlier city biomethanation plants failed on contaminated feed",
+    "Digestate needs a market"
+   ],
+   "cost_crore": null,
+   "end_year": null,
+   "as_of": "2026-11-28",
+   "sources": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/steps-to-establish-more-biogas-plants-in-gba-limits-maheshwar-rao-3931665",
+    "https://theprint.in/india/pm-modi-to-lay-foundation-stone-for-rs-160-crore-compressed-biogas-plant-tejasvi-surya/3096394/"
+   ]
+  }
+ ],
+ "playbooks": [
+  "source_segregation_ward",
+  "home_composting",
+  "biogas_wet_waste",
+  "wte_incineration"
+ ],
+ "traditions": [
+  "pit_composting",
+  "leaf_plates_reuse"
+ ],
+ "issue": {
+  "facts": [
+   {
+    "text": "DPR tipping fee about Rs 1,398 per tonne, revised to Rs 2,151; BSWML approved Rs 2,565 (North package) and Rs 2,151 (South package).",
+    "source": "tnm_bswml_tipping",
+    "year": 2026
+   },
+   {
+    "text": "GBA plans biogas from up to 3,000 tonnes a day of wet waste through the comprehensive waste tender and decentralised plants needing 2-3 acres per corporation; Kasa-Rasa plant at Koramangala.",
+    "source": "dh_gba_biogas_2026",
+    "year": 2026
+   },
+   {
+    "text": "Bidadi waste-to-energy plant (GBA and KPCL, Rs 314.74 crore, 11.5 MW) processed 1.68 lakh tonnes and generated 54.29 million units since June 2024; it takes segregated dry rejects (RDF).",
+    "source": "dh_bidadi_wte",
+    "year": 2025
+   },
+   {
+    "text": "Accepted rate Rs 660 per tonne of legacy waste bio-mined and disposed (Kolkata, 2023).",
+    "source": "ngt_kolkata_biomining",
+    "year": 2023
+   },
+   {
+    "text": "Bengaluru generates 5,500-6,000 tonnes of waste a day; households about 4,000-4,500 tonnes.",
+    "source": "cw_bswml_generation",
+    "year": 2023
+   },
+   {
+    "text": "Nearly 20 lakh tonnes of legacy waste at Mandur to be processed at an estimated Rs 95 crore (about Rs 475 per tonne).",
+    "source": "dh_mandur_biomining",
+    "year": 2022
+   }
+  ]
+ },
+ "now": {
+  "spend_2026_27": [
+   {
+    "body": "Bengaluru Central City Corporation",
+    "year": "2026-27",
+    "total_crore": 3426.6,
+    "crore": 357.1,
+    "share_pct": 10.4,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru East City Corporation",
+    "year": "2026-27",
+    "total_crore": 3890.0,
+    "crore": 428.8,
+    "share_pct": 11.0,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru North City Corporation",
+    "year": "2026-27",
+    "total_crore": 4341.2,
+    "crore": 538.9,
+    "share_pct": 12.4,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru South City Corporation",
+    "year": "2026-27",
+    "total_crore": 3826.0,
+    "crore": 468.2,
+    "share_pct": 12.2,
+    "shared": []
+   },
+   {
+    "body": "Bengaluru West City Corporation",
+    "year": "2026-27",
+    "total_crore": 4732.7,
+    "crore": 515.4,
+    "share_pct": 10.9,
+    "shared": []
+   }
+  ],
+  "budget_note": "",
+  "budget_vs_actual_2023_24": [
+   {
+    "body": "BBMP",
+    "year": "2023-24",
+    "function": "Solid Waste Management",
+    "budget_crore": 2043.82,
+    "actual_crore": 1546.27,
+    "variance_pct": -24.3,
+    "source": "bbmp_budget_tables_2024_25 (BE) and bbmp_budget_tables_2025_26 (actuals)"
+   }
+  ],
+  "bengaluru_cases": [
+   {
+    "title": "Hasiru Dala and dry waste collection centres",
+    "status": "worked",
+    "summary": "Recognised model for informal-sector integration"
+   },
+   {
+    "title": "Mandur landfill crisis",
+    "status": "failed",
+    "summary": "Landfill closed after protests; waste moved elsewhere"
+   },
+   {
+    "title": "BBMP solid waste management (CAG audit 2013)",
+    "status": "failed",
+    "summary": "No notified SWM policy and no reliable data on waste generated"
+   },
+   {
+    "title": "Waste processing tender and tipping fee escalation (BSWML)",
+    "status": "new",
+    "summary": "Tipping fee rose from about Rs 1,398/t (DPR) to Rs 2,151-2,565/t; probe sought"
+   },
+   {
+    "title": "Bidadi waste-to-energy plant",
+    "status": "new",
+    "summary": "1.68 lakh tonnes processed and 54 million units generated by late 2025; long-term emissions and economics not yet public"
+   }
+  ]
+ },
+ "elsewhere": {
+  "transferable": [
+   {
+    "case": "ambikapur_slrm",
+    "title": "Ambikapur solid and liquid resource management",
+    "place": "Ambikapur, India",
+    "status": "worked",
+    "promise": 41.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pune_swach",
+    "title": "SWaCH waste-picker cooperative",
+    "place": "Pune, India",
+    "status": "worked",
+    "promise": 39.9,
+    "evidence": "descriptive",
+    "missing_here": [
+     "cooperatives (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "alappuzha_decentralised",
+    "title": "Alappuzha decentralised waste management",
+    "place": "Alappuzha, Kerala, India",
+    "status": "worked",
+    "promise": 36.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "rwanda_bag_ban",
+    "title": "Rwanda plastic bag ban",
+    "place": "Rwanda",
+    "status": "worked",
+    "promise": 34.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "indore_devguradia",
+    "title": "Indore Devguradia legacy dump biomining",
+    "place": "Indore, India",
+    "status": "worked",
+    "promise": 30.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
+    "case": "indore_waste",
+    "title": "Indore segregated collection system",
+    "place": "Indore, India",
+    "status": "worked",
+    "promise": 30.3,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)",
+     "political_continuity (partial)",
+     "segregation_at_source (partial)"
+    ],
+    "lesson": "Leadership continuity and daily enforcement",
+    "intervention": "programme",
+    "verification": "to_verify"
+   }
+  ],
+  "failures": [
+   {
+    "case": "ghazipur_collapse",
+    "title": "Ghazipur landfill collapse",
+    "place": "Delhi, India",
+    "status": "failed",
+    "promise": 6.7,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   },
+   {
+    "case": "deonar_fires",
+    "title": "Deonar dumping ground fires",
+    "place": "Mumbai, India",
+    "status": "failed",
+    "promise": 6.1,
+    "evidence": "news",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "infrastructure",
+    "verification": "to_verify"
+   }
+  ]
+ },
+ "solutions": {
+  "city_and_state": [
+   {
+    "case": "ambikapur_slrm",
+    "title": "Ambikapur solid and liquid resource management",
+    "place": "Ambikapur, India",
+    "status": "worked",
+    "promise": 41.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "pune_swach",
+    "title": "SWaCH waste-picker cooperative",
+    "place": "Pune, India",
+    "status": "worked",
+    "promise": 39.9,
+    "evidence": "descriptive",
+    "missing_here": [
+     "cooperatives (partial)"
+    ],
+    "lesson": "",
+    "intervention": "institution",
+    "verification": "to_verify"
+   },
+   {
+    "case": "alappuzha_decentralised",
+    "title": "Alappuzha decentralised waste management",
+    "place": "Alappuzha, Kerala, India",
+    "status": "worked",
+    "promise": 36.0,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "rwanda_bag_ban",
+    "title": "Rwanda plastic bag ban",
+    "place": "Rwanda",
+    "status": "worked",
+    "promise": 34.2,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "regulation",
+    "verification": "to_verify"
+   },
+   {
+    "case": "indore_devguradia",
+    "title": "Indore Devguradia legacy dump biomining",
+    "place": "Indore, India",
+    "status": "worked",
+    "promise": 30.8,
+    "evidence": "descriptive",
+    "missing_here": [
+     "borrowing_capacity (partial)"
+    ],
+    "lesson": "",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
+    "case": "indore_waste",
+    "title": "Indore segregated collection system",
+    "place": "Indore, India",
+    "status": "worked",
+    "promise": 30.3,
+    "evidence": "descriptive",
+    "missing_here": [
+     "enforcement_capacity (partial)",
+     "political_continuity (partial)",
+     "segregation_at_source (partial)"
+    ],
+    "lesson": "Leadership continuity and daily enforcement",
+    "intervention": "programme",
+    "verification": "to_verify"
+   }
+  ],
+  "community_and_ward": [
+   {
+    "case": "kamikatsu",
+    "title": "Kamikatsu zero waste",
+    "place": "Kamikatsu, Japan",
+    "status": "worked",
+    "promise": 18.1,
+    "evidence": "descriptive",
+    "missing_here": [
+     "segregation_at_source (partial)"
+    ],
+    "lesson": "Works at small scale with strong norms",
+    "intervention": "community",
+    "verification": "to_verify"
+   }
+  ],
+  "household": [
+   {
+    "name": "Compost kitchen waste at home or in the apartment",
+    "saving_kg_month": 6.3,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.216,
+    "cost": "small_cost",
+    "feasible_low": 0.15,
+    "feasible_mid": 0.42,
+    "feasible_high": 0.72,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Segregate wet, dry and sanitary waste",
+    "saving_kg_month": 3.9,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.135,
+    "cost": "no_cost",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.8,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Wear clothes longer and use the local tailor for repairs",
+    "saving_kg_month": 2.7,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Buy second-hand or swap clothes",
+    "saving_kg_month": 2.6,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Give dry waste to the raddiwala or a dry waste centre",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.09,
+    "cost": "saves_money",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": true,
+    "caveat": ""
+   },
+   {
+    "name": "Repair electronics and appliances locally",
+    "saving_kg_month": 0.0,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.006,
+    "cost": "saves_money",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.7,
+    "feasible_high": 0.8,
+    "traditional": true,
+    "caveat": ""
+   }
+  ]
+ },
+ "model": {
+  "metric": "Waste landfilled per day in 2035 (t)",
+  "baseline": 5597.62,
+  "model": "waste"
+ },
+ "suggested_package": {
+  "metric": "Waste landfilled per day in 2035 (t)",
+  "baseline": 5597.62,
+  "with_package": 2922.29,
+  "change_pct": -47.8,
+  "moves": [
+   {
+    "id": "segregation_pct",
+    "label": "Segregated at source",
+    "current": 40,
+    "target": 70,
+    "status": "placeholder"
+   },
+   {
+    "id": "wet_processed_pct",
+    "label": "Segregated wet waste processed",
+    "current": 50,
+    "target": 90,
+    "status": "placeholder"
+   },
+   {
+    "id": "dry_recovery_pct",
+    "label": "Segregated dry waste recovered",
+    "current": 40,
+    "target": 70,
+    "status": "placeholder"
+   }
+  ],
+  "left_out": []
+ },
+ "methods": [
+  {
+   "name": "IPCC first-order decay model for landfill methane",
+   "status": "in_twin"
+  },
+  {
+   "name": "Biomining and bioremediation of legacy dumps",
+   "status": "in_twin"
+  },
+  {
+   "name": "Bass diffusion model",
+   "status": "in_twin"
+  },
+  {
+   "name": "Function-wise budget allocation analysis",
+   "status": "in_twin"
+  },
+  {
+   "name": "Mesa agent-based modelling",
+   "status": "in_twin"
+  },
+  {
+   "name": "SALib global sensitivity analysis",
+   "status": "in_twin"
+  },
+  {
+   "name": "Optimal control for policy design",
+   "status": "to_couple"
+  },
+  {
+   "name": "Waste characterisation studies (ASTM D5231)",
+   "status": "catalogued"
+  }
+ ],
+ "trust": {
+  "parameters": 11,
+  "sourced_or_derived": 2,
+  "strongest_levers": [
+   {
+    "label": "Segregated at source",
+    "share_of_variance": 0.47,
+    "status": "placeholder",
+    "value": 40,
+    "range": [
+     20,
+     70
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Segregated wet waste processed",
+    "share_of_variance": 0.23,
+    "status": "placeholder",
+    "value": 50,
+    "range": [
+     20,
+     90
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Segregated dry waste recovered",
+    "share_of_variance": 0.06,
+    "status": "placeholder",
+    "value": 40,
+    "range": [
+     20,
+     70
+    ],
+    "get_from": "",
+    "kind": "both"
+   }
+  ],
+  "most_influential_unknowns": [
+   {
+    "label": "Segregated at source",
+    "share_of_variance": 0.47,
+    "status": "placeholder",
+    "value": 40,
+    "range": [
+     20,
+     70
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Segregated wet waste processed",
+    "share_of_variance": 0.23,
+    "status": "placeholder",
+    "value": 50,
+    "range": [
+     20,
+     90
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Population",
+    "share_of_variance": 0.2,
+    "status": "placeholder",
+    "value": 14.0,
+    "range": [
+     12,
+     15
+    ],
+    "get_from": "Census projection to be sourced",
+    "kind": "unknown"
+   },
+   {
+    "label": "Segregated dry waste recovered",
+    "share_of_variance": 0.06,
+    "status": "placeholder",
+    "value": 40,
+    "range": [
+     20,
+     70
+    ],
+    "get_from": "",
+    "kind": "both"
+   },
+   {
+    "label": "Waste per person",
+    "share_of_variance": 0.04,
+    "status": "derived",
+    "value": 0.41,
+    "range": [
+     0.39,
+     0.43
+    ],
+    "get_from": "cw_bswml_generation: 5,500-6,000 t/day / ~14 million people",
+    "kind": "unknown"
+   }
+  ],
+  "needs_data": [
+   "Segregated at source",
+   "Segregated wet waste processed",
+   "Population",
+   "Segregated dry waste recovered"
+  ]
+ }
+}

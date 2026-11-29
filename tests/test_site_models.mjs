@@ -1,0 +1,30 @@
+// Checks the website's JavaScript models against the Python twin (site/data/model_fixtures.json).
+// Run: node tests/test_site_models.mjs
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import * as M from "../site/js/models.js";
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const fx = JSON.parse(fs.readFileSync(path.join(root, "site/data/model_fixtures.json")));
+const P = JSON.parse(fs.readFileSync(path.join(root, "site/data/params.json")));
+const vals = (m) => Object.fromEntries(Object.entries(P[m]).map(([k, v]) => [k, v.value]));
+const years = M.YEARS(2026, 2035);
+let fails = 0, checks = 0;
+const close = (a, b, label) => { checks++; const ok = Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)); if (!ok) { fails++; console.log("MISMATCH", label, a, b); } };
+
+for (const [m, fn, keys] of [["water", M.water, ["demand_mld", "delivered_mld", "reuse_mld", "groundwater_mld", "supply_gap_mld", "energy_gwh"]],
+  ["waste", M.waste, ["waste_tpd", "processed_pct", "landfilled_tpd", "legacy_waste_mt", "landfill_ch4_kt"]],
+  ["traffic", M.traffic, ["vc_ratio", "peak_speed_kmh", "suppressed_peak_trips_pct"]],
+  ["dogs", M.dogs, ["dog_population", "sterilised_pct", "bites_per_yr"]]]) {
+  const js = fn(vals(m), years);
+  fx[m].forEach((row, i) => keys.forEach((k) => close(js[i][k], row[k], `${m} ${row.year} ${k}`)));
+}
+const fl = M.flood(vals("flood"), fx.flood_valleys);
+const near = (a, b, tol, label) => { checks++; if (Math.abs(a - b) > tol) { fails++; console.log("MISMATCH", label, a, b); } };
+for (const [v, o] of Object.entries(fx.flood.valleys)) near(fl[v].overflow_ratio, o.overflow_ratio, 0.005, `flood ${v}`);   // python rounds to 2 dp
+const hh = M.footprint(vals("household"), fx.factors);
+near(hh.kgco2e_month, fx.household.kgco2e_month, 0.051, "household total");          // python rounds to 1 dp
+for (const [k, v] of Object.entries(fx.household.by_domain)) near(hh.by_domain[k], v, 0.051, `household ${k}`);
+console.log(`${checks - fails}/${checks} checks match the Python models`);
+process.exit(fails ? 1 : 0);

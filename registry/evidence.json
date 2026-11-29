@@ -1,0 +1,2495 @@
+[
+ {
+  "id": "bengaluru_falling_short_by_500_mld_water_cm",
+  "title": "Bengaluru falling short by 500 MLD water: CM",
+  "authors": "Deccan Herald",
+  "year": "2025",
+  "type": "news",
+  "place": "Bengaluru",
+  "numbers": "Demand 2,600 MLD; Cauvery 1,450 MLD; borewells 650 MLD; shortfall 500 MLD",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-falling-short-by-500-mld-water-cm-2942294"
+ },
+ {
+  "id": "promise_of_cauvery_stage_v",
+  "title": "Promise of Cauvery Stage V",
+  "authors": "Citizen Matters",
+  "year": "2025",
+  "type": "news",
+  "place": "Bengaluru",
+  "numbers": "Stage V 775 MLD, inaugurated 16 Oct 2024; demand 150-200 lpcd vs supply 100-125 lpcd (2021)",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://citizenmatters.in/promise-of-cauvery-stage-v-bengalureans-to-be-worry-free/"
+ },
+ {
+  "id": "what_s_causing_bengaluru_s_water_crisis_well_labs_urban_wate",
+  "title": "What's causing Bengaluru's water crisis (WELL Labs urban water balance)",
+  "authors": "The Wire",
+  "year": "2024",
+  "type": "news",
+  "place": "Bengaluru",
+  "numbers": "Groundwater use 1,372 MLD; Cauvery 1,460 MLD; domestic demand 1,890 MLD",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://thewire.in/environment/whats-causing-bengalurus-water-crisis"
+ },
+ {
+  "id": "bwssb_to_upgrade_three_cauvery_pumping_stations",
+  "title": "BWSSB to upgrade three Cauvery pumping stations",
+  "authors": "Deccan Herald",
+  "year": "2019",
+  "type": "news",
+  "place": "Bengaluru",
+  "numbers": "Cauvery water pumped up to 450 m from TK Halli",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://www.deccanherald.com/city/bwssb-to-upgrade-three-cauvery-pumping-stations-762674.html"
+ },
+ {
+  "id": "should_bengalureans_worry_about_the_cauvery_water_tariff_hik",
+  "title": "Should Bengalureans worry about the Cauvery water tariff hike?",
+  "authors": "Citizen Matters",
+  "year": "2025",
+  "type": "news",
+  "place": "Bengaluru",
+  "numbers": "BWSSB spends about Rs 90 crore a month on electricity",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://citizenmatters.in/?p=84384"
+ },
+ {
+  "id": "udupi_to_get_24x7_water_supply",
+  "title": "Udupi to get 24x7 water supply",
+  "authors": "Deccan Herald",
+  "year": "2019",
+  "type": "news",
+  "place": "Udupi",
+  "numbers": "Varahi 40 MLD; existing WTP 27.24 MLD; Swarna inflow stops by late January",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://www.deccanherald.com/udupi-get-24x7-water-supply-709459.html"
+ },
+ {
+  "id": "green_surge_renewables_dominate_karnataka_s_power_mix",
+  "title": "Green Surge: Renewables dominate Karnataka's power mix",
+  "authors": "Renewable Watch",
+  "year": "2026",
+  "type": "news",
+  "place": "Karnataka",
+  "numbers": "37,876.82 MW installed (Feb 2026): thermal 10,815; nuclear 698; solar 11,030; wind 8,501; large hydro 3,689; bio 1,917; small hydro 1,285",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://renewablewatch.in/2026/04/21/green-surge-renewables-dominate-karnatakas-power-mix/"
+ },
+ {
+  "id": "karnataka_s_renewable_surge_meets_a_reliability_wall",
+  "title": "Karnataka's renewable surge meets a reliability wall",
+  "authors": "Down To Earth",
+  "year": "2026",
+  "type": "news",
+  "place": "Karnataka",
+  "numbers": "About 500 hours of shortage despite high renewable capacity; evening peak mismatch",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://www.downtoearth.org.in/energy/karnatakas-renewable-surge-meets-a-reliability-wall-why-a-power-rich-state-still-faces-500-hours-of-shortage"
+ },
+ {
+  "id": "karnataka_targets_66_gw_power_capacity_by_2030",
+  "title": "Karnataka targets 66 GW power capacity by 2030",
+  "authors": "Tribune India",
+  "year": "2026",
+  "type": "news",
+  "place": "Karnataka",
+  "numbers": "From over 39 GW to 66 GW by 2030, mostly clean energy",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "news",
+  "batch": "2026-v0.1-site",
+  "url": "https://www.tribuneindia.com/news/business/karnataka-targets-66-gw-power-capacity-by-2030-energy-department-additional-chief-secretary-gaurav-gupta/"
+ },
+ {
+  "id": "reducing_carbon_emissions_through_energy_efficiency_desalina",
+  "title": "Reducing carbon emissions through energy efficiency (desalination)",
+  "authors": "PUB Singapore",
+  "year": "n.d.",
+  "type": "report",
+  "place": "Singapore",
+  "numbers": "Desalination about 3.5 kWh/m3 today; target 2.0 kWh/m3",
+  "notes": "Starter entry; news coverage of official figures. Replace with the primary document where possible.",
+  "evidence_grade": "descriptive",
+  "batch": "2026-v0.1-site",
+  "url": "https://pub.gov.sg/Public/WaterLoop/Sustainability/3Rs"
+ },
+ {
+  "id": "nisal2022_ggsm",
+  "title": "Integrated model for food-energy-water (FEW) nexus to study global sustainability: the generalized global sustainability model (GGSM)",
+  "authors": "Nisal A, Diwekar U, Hanumante N, Shastri Y, Cabezas H",
+  "year": 2022,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "15-compartment model: a Lotka-Volterra food web (producers, herbivores, carnivores, humans) inside a price-setting economy with an energy producer, industry, water and a simple legal system. Re-parameterised on 1950-2020 population, GDP, CO2 and NOx. Scenarios: population growth alone is supportable if per-capita consumption is flat; rising consumption depletes primary producers and emissions rise sharply. Preliminary optimal control over six policy levers (discharge fee, carbon tax, plant and animal prices, water price, biofuel conversion) minimising variance in Fisher information.",
+  "use_note": "Core modelling precedent; cite for the compartment-plus-economy approach and the optimal-control policy framing. The published peer review is a lesson for our paper: the reviewer called the main result obvious, asked for numbers and policy recommendations, and suggested a methodology framing.",
+  "topics": [
+   "climate_risk",
+   "food_security",
+   "energy_power",
+   "water_supply"
+  ],
+  "place": "Global",
+  "numbers": "Validation 1950-2019; projections to 2150; data at zenodo.org/record/6331602",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113600",
+  "doi": "10.1371/journal.pone.0267403"
+ },
+ {
+  "id": "shah2023_wefe",
+  "title": "Water-energy-food-environment nexus in action: global review of precepts and practice",
+  "authors": "Shah T",
+  "year": 2023,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Reviews groundwater governance in Iran, Saudi Arabia, Mexico, China, Bangladesh and India. Proposes three groundwater sub-economies (diesel unregulated; electric regulated; electric unregulated) and argues the electric-unregulated one (about 300 million HP of pumps irrigating 50-52 Mha) is where energy prices never signal scarcity. Says nexus research is technically rich but ignores the politics of subsidy reform; favours pragmatic workarounds such as Barind's prepaid metering and Gujarat's SKY solar buyback.",
+  "use_note": "Central for the case registry (several cases) and for our argument that preconditions and political feasibility must be coded, not assumed.",
+  "topics": [
+   "groundwater_lakes",
+   "energy_power",
+   "farmer_welfare"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.cambridge.org/core/journals/cambridge-prisms-water/article/waterenergyfoodenvironment-nexus-in-action-global-review-of-precepts-and-practice/B80431BE788D3F87AEEE82E19216FA48",
+  "doi": "10.1017/wat.2023.6"
+ },
+ {
+  "id": "dodorico2018_few",
+  "title": "The global food-energy-water nexus",
+  "authors": "D'Odorico P, Davis KF, Rosa L, et al.",
+  "year": 2018,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Long review of food, water and energy systems, virtual water trade and resilience. Roughly a quarter of food for human consumption is lost or wasted. Consumption-side levers (waste reduction, diet change, crop water management, crop redistribution) each have maximum water savings of the same order, about 10-24%. Discusses circular nitrogen and wastewater nutrient recovery.",
+  "use_note": "Use for household and food-system levers and for the claim that demand-side measures are comparable in size to supply-side ones.",
+  "topics": [
+   "food_security",
+   "water_supply",
+   "household_action"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2017RG000591",
+  "doi": "10.1029/2017RG000591"
+ },
+ {
+  "id": "leck2015_tracing",
+  "title": "Tracing the water-energy-food nexus: description, theory and practice",
+  "authors": "Leck H, Conway D, Bradshaw M, Rees J",
+  "year": 2015,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Argues many nexus aims pre-date the term and have long met barriers: cross-disciplinary work, complexity, political economy and incompatible institutions. Warns the ambition to capture everything could become the agenda's downfall; better modelling and recognition of interdependencies could help.",
+  "use_note": "Use in the introduction to position the twin as an operational (not only descriptive) nexus tool; supports coding institutions and politics.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://eprints.lse.ac.uk/63385/",
+  "doi": "10.1111/gec3.12222",
+  "local_file": "uploads/72db207f-Water_energy_food.pdf"
+ },
+ {
+  "id": "wicaksono2017_review",
+  "title": "Water, energy, and food nexus: review of global implementation and simulation model development",
+  "authors": "Wicaksono A, Jeong G, Kang D",
+  "year": 2017,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Reviews where nexus management has been implemented and which simulation models exist; finds gaps in feedback analysis, optimisation and visualisation; says stakeholder involvement and policy integration are needed.",
+  "use_note": "Use to justify the twin's feedback coupling, optimisation and visual layer.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "doi": "10.2166/wp.2017.214"
+ },
+ {
+  "id": "finley2014_few",
+  "title": "The nexus of food, energy, and water",
+  "authors": "Finley JW, Seiber JN",
+  "year": 2014,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Short editorial framing: feeding 9+ billion requires secure food, energy and water under climate change and a greener economy.",
+  "use_note": "Background citation only.",
+  "topics": [
+   "food_security"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "doi": "10.1021/jf501496r"
+ },
+ {
+  "id": "shahbaz2022_household",
+  "title": "Food, energy, and water nexus at household level: do sustainable household consumption practices promote cleaner environment?",
+  "authors": "Shahbaz P, ul Haq S, Abbas A, et al.",
+  "year": 2022,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Survey of 1,424 Pakistani respondents. Factor analysis grouped 35 household practices into food (14), energy (12) and water (9). An ordered probit found more sustainable practice among women, urban, more educated, larger and higher-income households, and those aware of climate change.",
+  "use_note": "Basis for the household practice library and the adoption-determinants layer. Context is Pakistan, so effect sizes need Bengaluru checking.",
+  "topics": [
+   "household_action"
+  ],
+  "place": "Pakistan",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "doi": "10.3390/ijerph191912945"
+ },
+ {
+  "id": "vetter2017_india_food",
+  "title": "Greenhouse gas emissions from agricultural food production to supply Indian diets: implications for climate change mitigation",
+  "authors": "Vetter SH, Sapkota TB, Hillier J, et al.",
+  "year": 2017,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Cool Farm Tool estimates of farm-gate emissions for Indian commodities: rice and livestock dominate; most cereals other than rice, fruits and vegetables are under 1 kg CO2e/kg.",
+  "use_note": "Source of India-specific food factors (farm-gate only; excludes processing, transport, retail and cooking).",
+  "topics": [
+   "food_security",
+   "household_action"
+  ],
+  "place": "India",
+  "numbers": "Rice 5.65; mutton 45.54; milk 2.42; poultry 2.59; eggs 2.59; wheat 0.34; other cereals 0.43; lentils 0.38; other pulses 0.75; potato 0.22; tomato 0.15; onion 0.10 kg CO2e/kg",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5268357"
+ },
+ {
+  "id": "green2018_india_diets",
+  "title": "Greenhouse gas emissions and water footprints of typical dietary patterns in India",
+  "authors": "Green RF, Joy EJM, Harris F, et al.",
+  "year": 2018,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Five Indian dietary patterns; the rice-and-meat pattern had about 0.77 kg CO2e per person per day (31%) more than the rice-and-low-diversity reference; rice-based diets emit more, wheat-based diets use more blue water.",
+  "use_note": "Use to check the household food module against published diet-level totals.",
+  "topics": [
+   "nutrition_health",
+   "household_action"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6137647",
+  "doi": "10.1016/j.scitotenv.2018.06.258"
+ },
+ {
+  "id": "poore2018_food",
+  "title": "Reducing food's environmental impacts through producers and consumers",
+  "authors": "Poore J, Nemecek T",
+  "year": 2018,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Meta-analysis of about 38,700 farms and 40 products giving full life-cycle footprints per kg, per protein and per kcal.",
+  "use_note": "Global life-cycle factors; load values from the Our World in Data CSV into factors (not yet loaded - see data tasks).",
+  "topics": [
+   "food_security",
+   "household_action"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+  "doi": "10.1126/science.aaq0216"
+ },
+ {
+  "id": "brouwer2022_handbook",
+  "title": "Handbook on the Water-Energy-Food Nexus",
+  "authors": "Brouwer F (ed.)",
+  "year": 2022,
+  "type": "book",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Edited handbook on interlinkages, policy coherence and transdisciplinary methods; some open-access chapters.",
+  "use_note": "Mine chapters for cases and methods; cite chapters individually.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "farah2022_law",
+  "title": "Water-energy-food nexus in international law: a legal analysis",
+  "authors": "Farah PD, Ibrahim IA",
+  "year": 2022,
+  "type": "book",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Argues global legal guidelines should be combined with basin-specific agreements; law alone cannot resolve nexus trade-offs.",
+  "use_note": "Use for the governance and legal layer (Cauvery basin context).",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4243774"
+ },
+ {
+  "id": "salam2017_book",
+  "title": "Water-Energy-Food Nexus: Principles and Practices (AGU Geophysical Monograph 229)",
+  "authors": "Salam PA, Shrestha S, Pandey VP, Anal AK (eds.)",
+  "year": 2017,
+  "type": "book",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Chapters include a seven-question guideline for nexus modelling (Daher et al.), a review of tools (Shinde), the urban nexus and SDGs (Storey et al.), and country cases.",
+  "use_note": "Get the Daher et al. and Shinde chapters: both are method inventories.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "campana2022_renewables",
+  "title": "Renewable energies in the context of the water-food-energy nexus",
+  "authors": "Campana PE, Lawford R",
+  "year": 2022,
+  "type": "book",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Chapter on floating PV, PV water pumping and agrivoltaics, and land competition between energy and food.",
+  "use_note": "Source for agrivoltaics and floating PV methods.",
+  "topics": [
+   "energy_power",
+   "urban_agriculture"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "pal2023_models",
+  "title": "A short review of various models of sustainable development",
+  "authors": "Pal RK",
+  "year": 2023,
+  "type": "paper",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Introductory summary of the three-pillar, capital-stock (World Bank 1994), prism (Spangenberg & Bonniot 1998) and egg models.",
+  "use_note": "Low-tier venue (self-described peer review). Cite the original authors of each model instead.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "local_file": "uploads/e8a680ef-IRJMETS51200084239.pdf"
+ },
+ {
+  "id": "willard2010_models",
+  "title": "3 sustainability models",
+  "authors": "Willard B",
+  "year": 2010,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Blog contrasting the three-legged stool, overlapping circles and nested-dependencies models; argues the economy sits inside society, which sits inside the environment.",
+  "use_note": "Teaching framing only.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://sustainabilityadvantage.com"
+ },
+ {
+  "id": "fao_wefe",
+  "title": "Water-energy-food nexus (FAO programme pages and publications)",
+  "authors": "FAO",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "FAO approach separates natural resources from the goals pursued with them; publications include the 2014 nexus approach paper and the 2023 SOLAW21 groundwater governance review.",
+  "use_note": "Get SOLAW21 groundwater report (2023) and the 2014 paper.",
+  "topics": [
+   "groundwater_lakes"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.fao.org/land-water/water/water-governance/water-energy-food-nexus/en/"
+ },
+ {
+  "id": "iwmi_wfe",
+  "title": "Water-food-energy nexus research group (IWMI)",
+  "authors": "IWMI",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Solar irrigation, small hydro, dashboards and scorecards, gender-equitable access; recent brief on a flood digital twin for anticipatory action in Dolo Ado, Ethiopia.",
+  "use_note": "Get the Dolo Ado flood digital twin brief (Nov 2026) as a twin precedent and the solar.iwmi.org SKY studies.",
+  "topics": [
+   "energy_power",
+   "flooding_drainage"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.iwmi.org"
+ },
+ {
+  "id": "wef2025_nexus",
+  "title": "Tackling the energy, food and water nexus - here are the key priorities",
+  "authors": "Ghosh A, Nelson J (World Economic Forum)",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Op-ed: Mission Kakatiya tank revival in Telangana replenished groundwater and cut farm power use; CEEW mapped India in 5x5 km pixels for siting; Suryamitra solar skilling; Powering Livelihoods supported 34,000 clean-energy livelihoods; Alvarado lagoon restoration in Mexico with floating farms.",
+  "use_note": "Leads only; verify each claim in the primary reports (CEEW).",
+  "topics": [
+   "energy_power",
+   "farmer_welfare"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.weforum.org"
+ },
+ {
+  "id": "barrett2014_ecomkt",
+  "title": "The water-energy-food nexus: interlinked solutions for interlinked challenges",
+  "authors": "Barrett K (Ecosystem Marketplace)",
+  "year": 2014,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Examples: New York City protecting Catskill watersheds instead of building filtration; dams in Nigeria's Komadugu Yobe basin removed floods farmers relied on; India linking solar pump subsidies to drip irrigation.",
+  "use_note": "Leads; Catskills and Komadugu Yobe need primary sources.",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.ecosystemmarketplace.com"
+ },
+ {
+  "id": "jpi_urban2022_fwe",
+  "title": "What is the food-water-energy nexus? (SUGI-FWE projects)",
+  "authors": "Dickinson K (JPI Urban Europe / CityChangers)",
+  "year": 2022,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Urban nexus examples from 15 SUGI-FWE projects: Amman spends about 40% of city energy pumping water; Brussels uses abattoir waste heat for hydroponics; aquaponics reuse; citizen-science data tools.",
+  "use_note": "Mine the SUGI-FWE project outputs (CRUNCH, FUSE, CITYFOOD) for urban methods.",
+  "topics": [
+   "urban_agriculture",
+   "water_supply"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://jpi-urbaneurope.eu"
+ },
+ {
+  "id": "futureearth_wef",
+  "title": "Water-Energy-Food Nexus Knowledge-Action Network",
+  "authors": "Future Earth",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Network for transdisciplinary nexus research and sustainable pathways.",
+  "use_note": "Possible collaborators; not evidence.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://futureearth.org"
+ },
+ {
+  "id": "cornell_wri_wef",
+  "title": "The Water-Energy-Food (WEF) nexus programme",
+  "authors": "NY State Water Resources Institute, Cornell",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Programme on water risks of New York's energy and food portfolios, including environmental-justice review of policies.",
+  "use_note": "Local (Cornell) contact for the student; EJ framing transferable.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://cals.cornell.edu/water-resources-institute"
+ },
+ {
+  "id": "webber_group",
+  "title": "Energy-water-food nexus research (Webber Energy Group, UT Austin)",
+  "authors": "Webber Energy Group",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Projects on water treatment and pumping as dispatchable electricity load, biogas from urban food waste and water use of energy.",
+  "use_note": "Method idea: schedule Cauvery pumping to solar hours.",
+  "topics": [
+   "water_supply",
+   "energy_power"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://webberenergygroup.com"
+ },
+ {
+  "id": "umd_fewture",
+  "title": "Global FEWture Alliance",
+  "authors": "University of Maryland",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Community-driven FEW, climate and health research-to-action.",
+  "use_note": "Possible collaborators.",
+  "topics": [
+   "public_health"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://globalfewture.umd.edu"
+ },
+ {
+  "id": "watercalc_orgs",
+  "title": "Who is working on the water-energy-food nexus",
+  "authors": "Water Footprint Calculator (GRACE)",
+  "year": 2022,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "List of organisations working on the nexus (UCS, WWF, FAO, UN-Water, OECD, GEF, NSF INFEWS, NREL, EC).",
+  "use_note": "Directory for further searches.",
+  "topics": [
+   "household_action"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://watercalculator.org"
+ },
+ {
+  "id": "ec_wefe",
+  "title": "Water-Energy-Food-Ecosystem nexus (EU International Partnerships)",
+  "authors": "European Commission",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Nexus Regional Dialogues programme (GIZ, BMZ, EU); JRC position paper on WEFE and SDGs.",
+  "use_note": "Get the JRC position paper and the Nexus Regional Dialogues case material.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://international-partnerships.ec.europa.eu"
+ },
+ {
+  "id": "usgs_few",
+  "title": "The global food-energy-water nexus (USGS publication record)",
+  "authors": "USGS",
+  "year": 2018,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Publication record for D'Odorico et al. 2018.",
+  "use_note": "Duplicate of dodorico2018_few; cite the journal.",
+  "topics": [
+   "food_security"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.usgs.gov"
+ },
+ {
+  "id": "sciencedirect_topic",
+  "title": "Water-food-energy nexus (ScienceDirect topic page)",
+  "authors": "Elsevier",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Topic index pointing to a bibliometric review of water footprint research (Zhang et al. 2017), a review of water-related energy use in the food system and the renewables chapter.",
+  "use_note": "Index only; follow to the papers.",
+  "topics": [
+   "food_security"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.sciencedirect.com"
+ },
+ {
+  "id": "sumas2026_tourism",
+  "title": "5 examples of sustainable tourism around the world",
+  "authors": "SUMAS",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Bhutan's Sustainable Development Fee (halved from USD 200 to 100 per night in 2023, fixed to Aug 2027); Costa Rica's payments for environmental services and ~60% forest cover; Slovenia's GSTC-based certification.",
+  "use_note": "Marketing page citing government sources; use only as leads.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://sumas.ch"
+ },
+ {
+  "id": "dosomething2023",
+  "title": "Around the (sustainability) world in 6 ways",
+  "authors": "DoSomething.org",
+  "year": 2023,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Youth-oriented blog: Costa Rica forest payments, Sweden recycling, Japan's mottainai ethic, New Zealand and Zambia.",
+  "use_note": "Leads only.",
+  "topics": [
+   "household_action"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://dosomething.org"
+ },
+ {
+  "id": "greenhabitat_ecovillages",
+  "title": "Sustainable communities: models for resilient and thriving societies",
+  "authors": "Green Habitat Initiative",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Ecovillages (Lammas, Earthaven, Sieben Linden, Bafut, Khonoma in Nagaland) and trends (smart cities, circular and regenerative development).",
+  "use_note": "Leads; Khonoma needs a primary source.",
+  "topics": [
+   "traditional_knowledge"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.greenhabitat.ng"
+ },
+ {
+  "id": "aimultiple2026_cases",
+  "title": "Top 12+ successful sustainability case studies",
+  "authors": "Arslan E (AIMultiple)",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Corporate examples (UPS route optimisation, IKEA supplier code, GE digital wind farms, H&M take-back, Tata Power rooftops, Delta fuel council).",
+  "use_note": "Corporate and promotional; only the methods transfer (route optimisation for waste trucks, cross-team KPI councils).",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://aimultiple.com/sustainability-case-studies"
+ },
+ {
+  "id": "aspentech_models",
+  "title": "Sustainability models (process simulation library)",
+  "authors": "AspenTech",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Vendor library of industrial process models (carbon capture, hydrogen, bio-feedstocks, recycling).",
+  "use_note": "Industrial scale; not used for the city twin.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.aspentech.com"
+ },
+ {
+  "id": "oxford_gsm",
+  "title": "Global Sustainability Model",
+  "authors": "Oxford Economics",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Input-output footprint model covering industrial links among 90+ countries.",
+  "use_note": "Commercial; method precedent for IO footprints.",
+  "topics": [
+   "climate_risk"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://www.oxfordeconomics.com"
+ },
+ {
+  "id": "cea_v20_2024",
+  "title": "CO2 Baseline Database for the Indian Power Sector, Version 20.0",
+  "authors": "Central Electricity Authority",
+  "year": 2024,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Weighted average grid emission factor 0.727 t CO2/MWh for FY 2023-24 (0.716 in 2022-23). Version 22 for FY 2025-26 exists but could not be fetched here.",
+  "use_note": "Use for household and city electricity emissions; update to v22 when the file is attached.",
+  "topics": [
+   "energy_power",
+   "household_action"
+  ],
+  "place": "India",
+  "numbers": "0.713 (2019-20), 0.703, 0.715, 0.716, 0.727 (2023-24) t CO2/MWh",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://cea.nic.in/wp-content/uploads/2021/03/User_Guide_Version_20.0.pdf"
+ },
+ {
+  "id": "indiaghgp2015_transport",
+  "title": "India specific road transport emission factors (Version 1.0)",
+  "authors": "India GHG Program",
+  "year": 2015,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Emission factors by vehicle type and engine size; scooters under 110 cc 0.0334 kg CO2/km.",
+  "use_note": "Load the full table (cars, autos, buses) into factors; only scooter is loaded so far.",
+  "topics": [
+   "transport_traffic",
+   "household_action"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://indiaghgp.org/sites/default/files/Road%20Transport%20Technical%20Paper.pdf"
+ },
+ {
+  "id": "wrap_clothing",
+  "title": "Valuing our clothes",
+  "authors": "WRAP",
+  "year": 2012,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "modelled",
+  "key_points": "Extending the active life of UK clothing by nine months would cut carbon, water and waste footprints by about 20-30%.",
+  "use_note": "UK study; use as a relative factor with a caveat.",
+  "topics": [
+   "solid_waste",
+   "household_action"
+  ],
+  "place": "UK",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "url": "https://wrap.ngo"
+ },
+ {
+  "id": "ipcc2006_stationary",
+  "title": "2006 IPCC Guidelines, Vol. 2 Energy, Ch. 2 Stationary combustion",
+  "authors": "IPCC",
+  "year": 2006,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Default CO2 emission factor for LPG 63.1 t/TJ; with a net calorific value of 47.3 MJ/kg this gives about 2.98 kg CO2 per kg LPG.",
+  "use_note": "Derived LPG factor.",
+  "topics": [
+   "energy_power",
+   "household_action"
+  ],
+  "place": "",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "bncc_budget_2026_27",
+  "title": "Bengaluru North City Corporation: Revised Budget Estimates 2025-26 and Budget Estimates 2026-27",
+  "authors": "Bengaluru North City Corporation",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Total receipts Rs 4,342.6 crore and payments Rs 4,341.2 crore for 2026-27 BE. Public Works is 56% of payments, Solid Waste Management 12%, Town Planning 11%, Social Welfare 7%. The 2025-26 column covers only Sept-March, after the corporation was formed.",
+  "use_note": "Primary source for the budget module (function-level totals).",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "local_file": "uploads/2c89fc20-final-bncc-budget-for-print-26.03.2026.pdf"
+ },
+ {
+  "id": "janaagraha2025_bbmp",
+  "title": "BBMP Budget 2025-26: Janaagraha analysis",
+  "authors": "Singh A (Janaagraha)",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "BBMP 2025-26 BE outlay Rs 19,927 crore (48% above 2024-25 BE); 65% capital. Public Works 72% of function-wise spending, Solid Waste Management 12%, Urban Forestry 0.3%. Budget variance rose to 23% (receipts) and 21% (expenditure) in 2023-24. About 98 lakh tonnes of legacy waste. Rs 73,600 crore of transport projects via an SPV, mostly tunnels and road widening, little for walking or public transport.",
+  "use_note": "Secondary analysis of BBMP budget books; use for 2025-26 shares and the budget-credibility (variance) indicator.",
+  "topics": [
+   "municipal_finance",
+   "solid_waste",
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27-nexus-literature",
+  "local_file": "uploads/2731158f-Janaagrahas-analysis-of-BBMP-Budget-2025_26.pdf"
+ },
+ {
+  "id": "opencity_gba_budgets_2026",
+  "title": "GBA Corporation Budgets 2026-27 (budget books of the five corporations)",
+  "authors": "OpenCity.in",
+  "year": 2026,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Budget books for Bengaluru Central, North, South, East and West City Corporations, published 28 March 2026.",
+  "use_note": "Download all five PDFs; North is already parsed.",
+  "url": "https://data.opencity.in/dataset/gba-corporation-budgets-2026-27",
+  "numbers": "",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "opencity_gba_budget_analysis",
+  "title": "Analysis: GBA Budgets 2026-27",
+  "authors": "OpenCity.in",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Gap between 2025-26 estimates and 2026-27 projections is more than double across corporations; Brand Bengaluru utilisation under 50% in Central and West, about 65% in East and South.",
+  "use_note": "Use for budget credibility across corporations.",
+  "url": "https://opencity.in/analysis-gba-budgets-2026-27/",
+  "numbers": "",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "print_becc_2026",
+  "title": "Bengaluru East City Corpn presents maiden budget of Rs 3,889.98 cr",
+  "authors": "PTI / ThePrint",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "East outlay Rs 3,889.98 crore for 2026-27.",
+  "use_note": "Total until the budget book is parsed.",
+  "url": "https://theprint.in/india/bengaluru-east-city-corpn-presents-maiden-budget-of-rs-3889-98-cr-focus-on-infra-healthcare/2890217",
+  "numbers": "",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "print_bscc_2026",
+  "title": "Bengaluru South Corporation presents Rs 3,825.95 crore maiden budget",
+  "authors": "PTI / ThePrint",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "South outlay Rs 3,825.95 crore; receipts Rs 3,826.43 crore.",
+  "use_note": "Total until the budget book is parsed.",
+  "url": "https://theprint.in/india/bengaluru-south-corporation-presents-rs-3825-95-crore-maiden-budget/2891149",
+  "numbers": "",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "bwcc_highlights_2026",
+  "title": "Bengaluru West City Corporation budget 2026-27: key highlights",
+  "authors": "Bengaluru West City Corporation",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Total revenue for 2026-27 estimated at Rs 4,732.81 crore.",
+  "use_note": "Total until the budget book is parsed.",
+  "url": "https://data.opencity.in/dataset/6442ea62-7f2d-49c2-9de1-320d6a5c1de1/resource/990b19ad-72d7-420e-93ec-306cf025b790/download/key-highlights-of-the-2026-english.pdf",
+  "numbers": "",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "hans_gba_interim_2025",
+  "title": "Greater Bengaluru Authority presents Rs 7,977 cr interim budget estimate",
+  "authors": "The Hans India",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Interim allocation: East 1,766, West 1,710.6, North 1,599.6, Central 1,478.4, South 1,423.2 crore.",
+  "use_note": "Use for 2025-26 split across corporations.",
+  "url": "https://assets.thehansindia.com/news/cities/bengaluru/greater-bluru-authority-presents-7977-cr-interim-budget-estimate-1014325",
+  "numbers": "",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "bbmp_dog_census_2023",
+  "title": "BBMP street dog survey 2023 (press note and ward data)",
+  "authors": "BBMP Animal Husbandry; OpenCity",
+  "year": 2023,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Sight-resight survey in all wards, 11 July to 2 August 2023: 2,79,335 street dogs, 71.85% neutered, versus about 3.10 lakh and 51.16% in 2019. The 2013 census reported 1.85 lakh.",
+  "use_note": "Calibration data for the dog model.",
+  "url": "https://data.opencity.in/dataset/04eb9f7a-5880-4e35-afce-1547eb330ceb/resource/251396d3-ab9f-4c97-bd58-bf4967c5b93c/download/press-note-english.pdf",
+  "numbers": "2023: 279,335 dogs, 71.85% neutered; 2019: ~310,000, 51.16%; 2013: ~185,000",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "dh_dog_bites",
+  "title": "The challenge of managing street dogs",
+  "authors": "Deccan Herald",
+  "year": 2022,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "17,610 people bitten by dogs (strays and pets) in Bengaluru in 2021-22, excluding many private-hospital cases. A later editorial cites about 35,000 bites a year.",
+  "use_note": "Bite rate range for the dog module.",
+  "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fthe-challenge-of-managing-street-dogs-1194927.html",
+  "numbers": "",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "dh_mandur_biomining",
+  "title": "Biomining of Mandur landfill begins",
+  "authors": "Deccan Herald",
+  "year": 2022,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Nearly 20 lakh tonnes of legacy waste at Mandur to be processed at an estimated Rs 95 crore (about Rs 475 per tonne).",
+  "use_note": "Biomining unit cost.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/biomining-of-mandur-landfill-begins-file-sent-to-udd-for-approval-1107154.html",
+  "numbers": "",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "ngt_kolkata_biomining",
+  "title": "NGT filing: Kolkata biomining accepted rate",
+  "authors": "National Green Tribunal record",
+  "year": 2023,
+  "type": "law",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Accepted rate Rs 660 per tonne of legacy waste bio-mined and disposed (Kolkata, 2023).",
+  "use_note": "Comparator for biomining cost.",
+  "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/1758345771_pagenumber.pdf",
+  "numbers": "",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "tnm_bswml_tipping",
+  "title": "BJP seeks probe into alleged irregularities in Bengaluru waste management tender",
+  "authors": "The News Minute",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "DPR tipping fee about Rs 1,398 per tonne, revised to Rs 2,151; BSWML approved Rs 2,565 (North package) and Rs 2,151 (South package).",
+  "use_note": "Processing cost range; also a governance warning.",
+  "url": "https://www.thenewsminute.com/karnataka/bjp-seeks-probe-into-alleged-irregularities-in-bengaluru-waste-management-tender",
+  "numbers": "",
+  "topics": [
+   "solid_waste",
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "cw_bswml_generation",
+  "title": "BSWML releases tenders to streamline waste management",
+  "authors": "Construction World",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Bengaluru generates 5,500-6,000 tonnes of waste a day; households about 4,000-4,500 tonnes.",
+  "use_note": "Waste generation calibration.",
+  "url": "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/bswml-releases-tenders-to-streamline-waste-management-/39000",
+  "numbers": "",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "dult_cmp_2020",
+  "title": "Comprehensive Mobility Plan for Bengaluru (final report 2020)",
+  "authors": "DULT",
+  "year": 2020,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "City mobility plan; target to raise public transport mode share from about 30% to 73% by 2035.",
+  "use_note": "Download for mode shares, trip lengths and indicators.",
+  "url": "https://data.opencity.in/dataset/7c5d56b4-3cc7-407a-842a-5cacd28a46f3/resource/538f7e60-4546-4573-aafb-0a1da8787293/download/dult-comprehensive-mobility-plan-2020.pdf",
+  "numbers": "",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "print_cmp_review_2026",
+  "title": "Bengaluru reworks mobility plan 6 years on",
+  "authors": "ThePrint",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Experts say barely 20-30% of the 2020 plan's objectives were met; the plan is being reworked with the master plan.",
+  "use_note": "Outcome of CMP 2020.",
+  "url": "https://theprint.in/india/bengaluru-reworks-mobility-plan-6-years-on-but-big-ticket-projects-may-limit-its-options/3077432/",
+  "numbers": "",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "greenpeace_blr_mobility",
+  "title": "Bengaluru mobility report (citing draft CMP 2019)",
+  "authors": "Greenpeace India",
+  "year": 2022,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Public transport (bus and metro) share about 32% per the draft CMP; buses carried more than 3.6 million trips a day.",
+  "use_note": "Public transport share parameter.",
+  "url": "https://www.greenpeace.org/static/planet4-india-stateless/2022/10/e2cb9b42-bengaluru-report-final-1.pdf",
+  "numbers": "",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "cag_2021_stormwater",
+  "title": "Performance audit of management of storm water in Bengaluru Urban area (Report 2 of 2021)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2021,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Covers 2013-18. No robust storm water policy; drains documented differently by agencies; water bodies and drains not inter-connected, causing frequent flooding; mandatory rainwater harvesting not adopted; sewage flowing in storm drains.",
+  "use_note": "Primary source of documented failures for flooding and drainage.",
+  "url": "https://cag.gov.in/en/audit-report/details/114419",
+  "numbers": "",
+  "topics": [
+   "flooding_drainage",
+   "groundwater_lakes",
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "cag_2014_swm_bbmp",
+  "title": "Performance audit of solid waste management in BBMP (Report 5 of 2014, chapter 4)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2014,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "No notified SWM policy and no reliable data on waste generated, leaving management without direction.",
+  "use_note": "Documented failure; baseline for waste governance.",
+  "url": "https://cag.gov.in/uploads/download_audit_report/2014/Karnataka_Report_5_2014_chap_4.pdf",
+  "numbers": "",
+  "topics": [
+   "solid_waste",
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "cag_2018_swm_ulb",
+  "title": "Performance audit of solid waste management in urban local bodies, Karnataka (Report 4 of 2018)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2018,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Covers 2012-17 across Karnataka ULBs: planning, institutions, funds, segregation and processing.",
+  "use_note": "Download for state-wide failure evidence.",
+  "url": "https://cag.gov.in/en/audit-report/details/48495",
+  "numbers": "",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "dc_gba_west_population",
+  "title": "Greater Bengaluru Authority with 5 corporations takes over",
+  "authors": "Deccan Chronicle",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "West City Corporation has the largest population, 2.6 million.",
+  "use_note": "Population of corporations (others to source).",
+  "url": "https://www.deccanchronicle.com/southern-states/karnataka/greater-bengaluru-authority-with-5-corporations-takes-over-bengalurus-governance-1901108",
+  "numbers": "",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-27b-city-data"
+ },
+ {
+  "id": "bccc_budget_2026_27",
+  "title": "Bengaluru Central City Corporation budget 2026-27 (function-wise abstracts, workbook)",
+  "authors": "BCCC (workbook compiled from the budget book, June 2026)",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Total payments 2026-27 BE Rs 3,426.6 crore; Public Works Rs 2,077 crore (61%); SWM Rs 357 crore.",
+  "use_note": "Workbook is a third-party extraction of the budget book; cross-check against the PDF.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "data_raw/budgets/bccc_2026_27.xlsx"
+ },
+ {
+  "id": "bscc_budget_2026_27",
+  "title": "Bengaluru South City Corporation: Revised Budget Estimates 2025-26 and Budget Estimates 2026-27",
+  "authors": "BSCC",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Total payments 2026-27 BE Rs 3,826.0 crore; Public Works Rs 2,034 crore; SWM Rs 468 crore (function-wise abstract).",
+  "use_note": "Primary budget book.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/469afa0d-bscc-budget-2026-27-print.pdf"
+ },
+ {
+  "id": "becc_budget_2026_27",
+  "title": "Bengaluru East City Corporation: Revised Budget Estimates 2025-26 and Budget Estimates 2026-27",
+  "authors": "BECC",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Total payments 2026-27 BE Rs 3,890.0 crore; Public Works Rs 1,928 crore; Town Planning Rs 674 crore; SWM Rs 429 crore.",
+  "use_note": "Primary budget book.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/3f1b1d49-final_book-becc_bud2627.pdf"
+ },
+ {
+  "id": "bwcc_finpos_2026_27",
+  "title": "Bengaluru West City Corporation financial position 2026-27 (budget book p.3, CSV)",
+  "authors": "BWCC",
+  "year": 2026,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Revenue payments Rs 1,739.5 crore, capital payments Rs 2,834.7 crore, extraordinary payments Rs 158.6 crore (2026-27 BE).",
+  "use_note": "Function-wise abstract still needed for West.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "data_raw/budgets/bwcc_financial_position_2026_27.csv"
+ },
+ {
+  "id": "bbmp_budget_tables_2024_25",
+  "title": "BBMP Budget Book Tables 2024-25 (Excel)",
+  "authors": "BBMP",
+  "year": 2024,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Function-wise abstracts with Accounts 2022-23, BE 2023-24, RE 2023-24, BE 2024-25, plus coded line items.",
+  "use_note": "Source of BE 2023-24 for the variance check.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "data_raw/budgets/bbmp_budget_tables_2024_25.xlsx"
+ },
+ {
+  "id": "bbmp_budget_tables_2025_26",
+  "title": "BBMP Budget Book Tables 2025-26 (Excel)",
+  "authors": "BBMP",
+  "year": 2025,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Function-wise abstracts with Accounts 2023-24, BE 2024-25, RE 2024-25, BE 2025-26, plus coded line items.",
+  "use_note": "Source of actual 2023-24 spending by function.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "data_raw/budgets/bbmp_budget_tables_2025_26.xlsx"
+ },
+ {
+  "id": "bbmp_dog_survey_report_2023",
+  "title": "Report on BBMP Street Dog Estimate Survey 2023 (BBMP, WVS and ICAR-NIVEDI)",
+  "authors": "BBMP; Worldwide Veterinary Service; ICAR-NIVEDI",
+  "year": 2023,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Sight-resight survey of all wards; 2,79,335 dogs (95% CI 2,77,450-2,81,220), 71.8% neutered, 392 dogs per km2; Mahadevapura lowest neutering (59%) and largest count; Dasarahalli densest (763/km2).",
+  "use_note": "Scanned report (OCR needed for ward tables); zone table loaded from CSV.",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "Bengaluru",
+  "numbers": "Zones: East 37,685; West 22,025; South 23,241; Dasarahalli 21,221; RR Nagar 41,266; Bommanahalli 39,183; Yelahanka 36,343; Mahadevapura 58,341",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/a24d3c4b-03083c6e-e3e0-4f26-a7d4-febd6e2ed8fd.pdf"
+ },
+ {
+  "id": "vonter_bmtc_gtfs",
+  "title": "bmtc-gtfs: unofficial GTFS of BMTC services (from the Namma BMTC 2.0 app)",
+  "authors": "Vonter (GitHub)",
+  "year": 2026,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Routes, stops, timetables and fares; 4,655 aggregated stops; the source app has known timetable errors.",
+  "use_note": "Used for ward-level stop access; treat frequencies as indicative.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "url": "https://github.com/Vonter/bmtc-gtfs"
+ },
+ {
+  "id": "datameet_wards",
+  "title": "Municipal Spatial Data: Bangalore ward maps (2012 wards with Census 2011 population; 2022 delimitation)",
+  "authors": "DataMeet",
+  "year": 2022,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "198 wards (2012) with Census 2011 population, SC/ST counts and area; 243 wards (2022) from KGIS.",
+  "use_note": "Population base for access analysis (2011 counts; update with current estimates).",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "url": "https://github.com/datameet/Municipal_Spatial_Data"
+ },
+ {
+  "id": "dult_cmp_2020_final",
+  "title": "Comprehensive Mobility Plan for Bengaluru, Final Report 2020",
+  "authors": "DULT, Government of Karnataka",
+  "year": 2020,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Base year 2015: public transport 48% of motorised peak-hour trips, two-wheelers 24%, car/taxi 21%, auto 8%; trip rate 1.24 (incl. walk); average trip length 2W 9.8 km, car 10.2 km, bus 12 km; BAU 2031 public transport falls to 36%.",
+  "use_note": "Primary source for mode shares and trip lengths.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/64e6a9f3-538f7e60-4546-4573-aafb-0a1da8787293.pdf"
+ },
+ {
+  "id": "govind_cmp_tracker",
+  "title": "Understanding the Comprehensive Mobility Plan for Bengaluru 2020 (project geo-referencing)",
+  "authors": "Govind A (GitHub)",
+  "year": 2021,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "172 CMP projects geo-referenced and 218 queued (Dec 2021): junctions, foot-over-bridges, interchanges, parking, station access.",
+  "use_note": "Use to track CMP implementation spatially.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "url": "https://github.com/anirudhgovind/bangalore-cmp-2020"
+ },
+ {
+  "id": "cag_bmtc_pa",
+  "title": "Performance Audit on Functioning of Bengaluru Metropolitan Transport Corporation (2017-18 to 2021-22)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "6,799 buses and 5,547 schedules (2022); ridership fell from 44.37 lakh/day (2017-18) to 33.10 lakh (2019-20) before COVID; unscientific schedule planning, 12.6-29.1% overaged buses, excess dead kilometres; operating cost ratio rose from 134% to 223%; no fare revision since 2014-15; 62% of BMTC land vacant over 15 years.",
+  "use_note": "Documented decline of the bus system; inputs for the transport module.",
+  "topics": [
+   "transport_traffic",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/de9d1a1a-BMTC-CAG-Report-English-0675eb03cefc943.49495445_1.pdf"
+ },
+ {
+  "id": "cag_dm_2025",
+  "title": "Disaster Management in Karnataka (Report No. 8 of 2025, period 2018-23)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Floods every year 2018-22; all 31 districts drought-declared in 2023 with estimated crop loss Rs 65,594 crore; response force vacancies 67-96%; 43-52% of telemetric rain gauges/weather stations defective; flood-forecasting investment of Rs 2.45 crore ineffective.",
+  "use_note": "Failures in climate-risk preparedness.",
+  "topics": [
+   "climate_risk",
+   "flooding_drainage",
+   "farmer_welfare"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/901128b9-REPORT-8-OF-2025---ENGLISH-0694389fd547e10.69426873_1.pdf"
+ },
+ {
+  "id": "cag_pds_2024",
+  "title": "Supply Chain Management of the Public Distribution System, Karnataka (Report No. 5 of 2024)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "PDS serves 5.26 crore beneficiaries under 1.53 crore ration cards with 26.04 lakh MT of grain a year.",
+  "use_note": "Read for leakage and storage findings.",
+  "topics": [
+   "food_security"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/6f73ad47-Public-Distribution-System-Report-5-English-0675bfdfa295c34.77186163.pdf"
+ },
+ {
+  "id": "cag_public_health_2024",
+  "title": "Public Health Infrastructure and Management of Health Services, Karnataka (Report No. 8 of 2024)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Shortage of about 45-53% of doctors/specialists in places; buildings worth Rs 228 crore not completed or handed over; health budget averaged about 4.3% of the state budget.",
+  "use_note": "Health-system capacity gaps.",
+  "topics": [
+   "public_health"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/PUBLIC-HEALTH-Report-No_-8-Eng-0675bff96bd2ca2_88544443.pdf"
+ },
+ {
+  "id": "cag_73rd_2024",
+  "title": "Implementation of the 73rd Constitutional Amendment Act, Karnataka (Report No. 10 of 2024)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Audit of decentralisation to rural local bodies (functions, funds, functionaries).",
+  "use_note": "Governance precondition evidence (rural; urban counterpart is the 74th amendment).",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/Constitutional-Amendment-Act-Eng-Report-10-compressed-0675c042be230e3_76713805.pdf"
+ },
+ {
+  "id": "cag_kridl",
+  "title": "Performance Audit on Karnataka Rural Infrastructure Development Limited",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2022,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Only 24,014 works (28%) completed; works split to stay under Rs 2 crore; unspent funds accumulated to Rs 17,320 crore by end of 2020-21.",
+  "use_note": "Failure of a state works agency.",
+  "topics": [
+   "roads_infrastructure",
+   "governance_data"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/cf4246c7-CAG-Report-on-Performance-Audit-on-Karnataka-Rural-Infrastructure-Development-Limited-063f87d42028da6.60340196.pdf"
+ },
+ {
+  "id": "cag_ipds_karnataka",
+  "title": "Implementation of the Integrated Power Development Scheme, Karnataka",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Approved project cost Rs 1,378 crore, awarded Rs 1,721 crore, spent Rs 1,489 crore by ESCOMs (60% GoI grant, 30% loans, 10% own funds).",
+  "use_note": "Urban distribution upgrade outcomes.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/4afa9620-FINAL-IPADS-ENG-FOR-PRINT-069451e728f3563.16713623.pdf"
+ },
+ {
+  "id": "cag_primary_education_2024",
+  "title": "Functioning of Primary Educational Institutions in Karnataka (Report No. 6 of 2024)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Audit of primary schools: infrastructure, teachers, outcomes.",
+  "use_note": "Social infrastructure context.",
+  "topics": [
+   "poverty_livelihoods"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/6db504a1-PRIMARY-EDUATION-Report-No.-6-Eng-0675bfc96174733.79140937.pdf"
+ },
+ {
+  "id": "cag_monuments",
+  "title": "Preservation and Conservation of State Protected Historical Monuments and Antiquities in Karnataka",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "1,453 notified protected monuments (844 state-protected) as of March 2022.",
+  "use_note": "Heritage and traditional infrastructure (kalyanis, tanks).",
+  "topics": [
+   "traditional_knowledge"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/a4396364-Performance-Audit-on-Archeology-English-0675eb4ce3d13d2.13618931.pdf"
+ },
+ {
+  "id": "cag_rpwd",
+  "title": "Implementation of the Rights of Persons with Disabilities Act 2016, Karnataka",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Audit of disability rights implementation (accessibility of buildings and transport).",
+  "use_note": "Accessibility dimension for transport and public space.",
+  "topics": [
+   "transport_traffic",
+   "public_health"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/dba19b35-Full-Report-English-0669f99609b85c9.31581287.pdf"
+ },
+ {
+  "id": "cag_odisha_wmua",
+  "title": "Performance Audit on Waste Management in Urban Areas, Odisha (year ended March 2021)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2022,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "State-level urban waste audit (comparator state).",
+  "use_note": "Failure and practice evidence for the waste registry.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Odisha",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/31ee7703-AR_PA_WMUA_3822_Press_ENGLISH-06389b99513da66.36402405.pdf"
+ },
+ {
+  "id": "cag_up_swm_2025",
+  "title": "Solid Waste Management in Urban Areas, Uttar Pradesh (Report No. 1 of 2025)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "State-level urban SWM audit (comparator state).",
+  "use_note": "Failure and practice evidence for the waste registry.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Uttar Pradesh",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/a4e5d46c-Report-No.-1-UP-Solid-Waste-Mgt_English-_signed_20-06-2025-0689b2a336d2085.44753065.pdf"
+ },
+ {
+  "id": "msw_deep_dive",
+  "title": "Municipal Solid Waste Management in India: Policy and Technology Pathways for Climate Action (Deep Dive Report)",
+  "authors": "(see report)",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Policy and technology pathways for municipal waste and climate.",
+  "use_note": "Mine for processing technologies, costs and emission factors.",
+  "topics": [
+   "solid_waste",
+   "climate_risk"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/d85fdc59-Deep-Dive-Report_for-Municipal_Solid_Waste.pdf"
+ },
+ {
+  "id": "itf_income_inequality_mobility",
+  "title": "Income Inequality, Social Inclusion and Mobility",
+  "authors": "International Transport Forum (OECD)",
+  "year": 2017,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Lower-income groups face fewer transport options, worse service and worse travel conditions.",
+  "use_note": "Equity framing for transport and the access analysis.",
+  "topics": [
+   "transport_traffic",
+   "poverty_livelihoods"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/a2480221-income-inequality-social-inclusion-mobility.pdf"
+ },
+ {
+  "id": "xvfc_urban_infra",
+  "title": "Study for the XV Finance Commission on Urban Infrastructure and Resilience (draft final report)",
+  "authors": "XV Finance Commission study",
+  "year": 2020,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Urban infrastructure investment needs and resilience building by ULBs.",
+  "use_note": "Benchmarks for budget-against-need.",
+  "topics": [
+   "municipal_finance",
+   "climate_risk"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/a6c25395-Urban_infrastructure_development_and_resilience_building_by_ULBs.pdf"
+ },
+ {
+  "id": "thomsen_drt_2026",
+  "title": "Reimagining rural transit: model-based insights into demand-responsive transportation",
+  "authors": "Thomsen N, Liedtke G, et al.",
+  "year": 2026,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Model-based assessment of demand-responsive transport for rural areas.",
+  "use_note": "Method for peripheral wards with poor bus coverage.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Germany",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/e40bcc99-s11116-026-10746-6.pdf"
+ },
+ {
+  "id": "newmark_gtfs_accuracy",
+  "title": "Assessing GTFS Accuracy (Project 2017)",
+  "authors": "Newmark GL (Mineta Transportation Institute)",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Methods to assess how well GTFS schedules match operations.",
+  "use_note": "Validation method for the BMTC feed.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "USA",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/b96b67fb-2017-Newmark-Public-Transit-Statistical-Analysis.pdf"
+ },
+ {
+  "id": "kuriakose_metro_access",
+  "title": "Developing Metro Rail-Based Accessibility in India: Existing Challenges and Prospects",
+  "authors": "Kuriakose PN",
+  "year": 2025,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Metro accessibility challenges across Indian cities (Transportation Research Procedia 82).",
+  "use_note": "Context for metro last-mile analysis.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/ef77d5c2-1-s2.0-S2352146524003624-main.pdf"
+ },
+ {
+  "id": "kapai_nagpur_2sfca",
+  "title": "Measuring Service Gaps and Spatial Inequalities in Public Transit Access to Essential Urban Services: Evidence from Nagpur, India",
+  "authors": "Kapai NA, Bahadure P",
+  "year": 2026,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Transit-network floating-catchment framework on hexagonal grids; central areas well served, periphery deficient; inequality highest for higher education and green space.",
+  "use_note": "Method template for Bengaluru service access (health, schools, parks).",
+  "topics": [
+   "transport_traffic",
+   "public_health"
+  ],
+  "place": "Nagpur",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "url": "https://doi.org/10.1177/03611981261491709"
+ },
+ {
+  "id": "liu_gtfs2stn",
+  "title": "Analyzing Transit Systems Using GTFS by Generating Spatiotemporal Transit Networks (GTFS2STN)",
+  "authors": "Liu D, Guo J, Gu Y, ..., Brakewood C",
+  "year": 2025,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Open tool converting GTFS into spatiotemporal networks for isochrones and travel-time variability; journey times within ~12% MAPE of Google Maps.",
+  "use_note": "Method for time-based access in Bengaluru.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Nashville",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "url": "https://doi.org/10.3390/info16010024"
+ },
+ {
+  "id": "prakash2025_water",
+  "title": "Building Bengaluru's water future: identifying challenges and a strategic blueprint for sustainable management",
+  "authors": "Prakash A",
+  "year": 2025,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Bengaluru water challenges and a strategic blueprint (Water Policy).",
+  "use_note": "Verified from the AI-generated list (title differs slightly); fetch full text.",
+  "topics": [
+   "water_supply"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "url": "https://doi.org/10.2166/wp.2025.086"
+ },
+ {
+  "id": "cag_ngo_chennai_swm",
+  "title": "Solid Waste Management programme (Citizen consumer and civic Action Group, Chennai)",
+  "authors": "CAG (Chennai NGO; not the auditor)",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Advocacy for decentralised zero-waste, waste-picker inclusion, EPR and the plastics treaty; opposes incineration.",
+  "use_note": "NGO perspective; different organisation from the Comptroller and Auditor General.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Chennai",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "url": "https://www.cag.org.in"
+ },
+ {
+  "id": "auditindia_index",
+  "title": "AuditIndia: index of CAG reports",
+  "authors": "AuditIndia (third-party site)",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Index of CAG reports with summaries; 72 opened and page-cited, 1,391 records marked imported and unverified.",
+  "use_note": "Use only to find reports; cite the CAG originals (cag.gov.in). Some summaries look machine-generated.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-27d-city-documents",
+  "local_file": "uploads/a0d9e5e4-attachment.txt"
+ },
+ {
+  "id": "bwcc_budget_2026_27_workbook",
+  "title": "Bengaluru West City Corporation budget 2026-27 (function-wise abstracts, workbook)",
+  "authors": "BWCC (workbook compiled from the budget book, June 2026)",
+  "year": 2026,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Total payments 2026-27 BE Rs 4,732.7 crore; Public Works Rs 3,270 crore (69%); SWM Rs 515 crore; Social Welfare Rs 209 crore.",
+  "use_note": "Third-party extraction of the budget book (page 6); cross-check against the PDF. 2025-26 columns cover only 2 Sep 2025 to 31 Mar 2026.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "data_raw/budgets/bwcc_2026_27.xlsx"
+ },
+ {
+  "id": "gba_budget_2026_27",
+  "title": "Greater Bengaluru Authority budget 2026-27 (approved by the GBA Executive Committee, 20 March 2026)",
+  "authors": "GBA (as reported by Deccan Herald)",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "GBA's own budget: receipts Rs 1,767.91 crore, expenditure Rs 1,767.55 crore, largely government grants, loans and contributions; separate from the five corporations' budgets.",
+  "use_note": "Get the GBA budget document itself for heads of account.",
+  "topics": [
+   "municipal_finance",
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/gba-eyes-rs-1767-crore-revenue-as-new-fiscal-begins-leans-on-govt-support-3959921"
+ },
+ {
+  "id": "bbmp_line_items_2016_2021",
+  "title": "BBMP budget line items (department, head, code): 2016-17, 2019-20, 2020-21",
+  "authors": "BBMP via OpenCity",
+  "year": 2020,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Coded payment and receipt lines with accounts, budget and revised estimates (about 1,500 lines a year).",
+  "use_note": "Long time series by department and work; five of the shared files were the same 2016-17 table.",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "data_raw/budgets/bbmp_line_items/"
+ },
+ {
+  "id": "cea_v22",
+  "title": "CO2 Baseline Database for the Indian Power Sector, Version 22.0",
+  "authors": "Central Electricity Authority",
+  "year": 2026,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Weighted average grid emission rate including RE and captive: 0.678 tCO2/MWh in 2025-26 (0.729 in 2023-24, 0.712 in 2024-25); excluding RE 0.823; combined margin 0.708.",
+  "use_note": "Use the weighted average (incl. RE) for consumption footprints; combined margin for project additionality.",
+  "topics": [
+   "energy_power",
+   "climate_risk"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "data_raw/energy/cea_co2_baseline_v22.xlsx"
+ },
+ {
+  "id": "indiaghgp_road_2015",
+  "title": "India Specific Road Transport Emission Factors (Version 1.0)",
+  "authors": "India GHG Program (WRI India, CII, TERI)",
+  "year": 2015,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Motorcycles 0.029-0.054 kg CO2/km by engine size; scooters 0.033-0.035; CNG auto 0.108 kg CO2/km; petrol hatchback under 1400 cc 0.130; intra-city bus 0.0152 kg CO2/passenger-km.",
+  "use_note": "Tank-to-wheel factors, 2015 fleet; update with newer ARAI fuel efficiency.",
+  "topics": [
+   "transport_traffic",
+   "climate_risk"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/4ca570e7-Road_Transport_Technical_Paper.pdf"
+ },
+ {
+  "id": "indiaghgp_rail_2015",
+  "title": "India Specific Rail Transport Emission Factors (Version 1.0)",
+  "authors": "India GHG Program",
+  "year": 2015,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Indian Railways passenger transport about 0.008 kg CO2/passenger-km (suburban 0.007976, 2014-15).",
+  "use_note": "Not a metro factor; metro needs BMRCL traction energy and ridership.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/c771e7e2-Rail_Transport_Emission.pdf"
+ },
+ {
+  "id": "indiaghgp_air_2015",
+  "title": "India Specific Air Transport Emission Factors (Version 1.0)",
+  "authors": "India GHG Program",
+  "year": 2015,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Domestic air passenger and freight factors.",
+  "use_note": "For high-income household travel footprints.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "India",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/e50b0595-AIR_Transport_Emission.pdf"
+ },
+ {
+  "id": "owid_food_ghg",
+  "title": "Greenhouse gas emissions per kilogram of food product (Poore and Nemecek 2018, via Our World in Data)",
+  "authors": "Poore J, Nemecek T; Our World in Data",
+  "year": 2018,
+  "type": "dataset",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Global median life-cycle emissions (land use to retail) for 37 products, e.g. rice 4.45, milk 3.15, poultry 9.87, lamb and mutton 39.72, eggs 4.67 kg CO2e/kg.",
+  "use_note": "Global medians; the India-specific farm-gate set (Vetter 2017) stays the default and OWID is kept as an alternative.",
+  "topics": [
+   "food_security",
+   "climate_risk"
+  ],
+  "place": "Global",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "data_raw/food/owid_ghg_per_kg_food.csv"
+ },
+ {
+  "id": "hces_2023_24_report",
+  "title": "Survey on Household Consumption Expenditure: 2023-24 (NSS Report No. 592)",
+  "authors": "NSO, MoSPI",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Karnataka urban MPCE Rs 8,076 (Rs 8,169 with imputation); food 37.7% of spending; rent Rs 967, conveyance Rs 674; cereals 7.38 kg/person/month (rice 4.88, wheat 1.36, coarse grains 1.11); Gini 0.290.",
+  "use_note": "Primary source for consumption segments and food basket.",
+  "topics": [
+   "poverty_livelihoods",
+   "food_security"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/948ab6c4-Final_Report_HCES_2023-24L.pdf"
+ },
+ {
+  "id": "sldc_snapshot_20261128",
+  "title": "Karnataka SLDC live dashboard snapshot, 28 Nov 2026 07:48",
+  "authors": "KPTCL State Load Dispatch Centre",
+  "year": 2026,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "State demand 15,381 MW: central generating stations (drawal) 7,486, thermal 2,767, thermal IPP 1,077, hydro 1,206, solar 1,093, wind 960, other NCE 620; BESCOM 6,200 MW of 13,265 MW across ESCOMs (47%).",
+  "use_note": "One morning reading; daily load curves needed for the power model.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "url": "https://kptclsldc.in/Load_Wind.aspx"
+ },
+ {
+  "id": "kptcl_ftc_2026",
+  "title": "Circular: First Time Charging (FTC) procedure (KPTCL, 15 June 2026)",
+  "authors": "KPTCL",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Procedure under the Karnataka Electricity Grid Code 2025 for energising new or modified grid elements.",
+  "use_note": "Regulatory context for adding solar, storage and substations.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/d3d51f42-Circular_-_FTC.pdf"
+ },
+ {
+  "id": "kptcl_fsdsm_2026",
+  "title": "Procedure for forecasting, scheduling and deviation settlement of wind and solar generation (2026 regulations)",
+  "authors": "KPTCL SLDC",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Forecasting and deviation-settlement rules for wind, solar and hybrid sellers.",
+  "use_note": "Constraint for renewable integration scenarios.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/e73dd6c6-FSDSM_PROCEDURE.pdf"
+ },
+ {
+  "id": "kptcl_amr_re",
+  "title": "Procedure for metering, communication, monitoring and reporting of renewable energy plants of obligated entities (AMR)",
+  "authors": "KPTCL SLDC",
+  "year": 2024,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Metering procedure for captive renewable plants (at least 250 kW) counted towards RPO under KERC regulations.",
+  "use_note": "Data source path for captive solar.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/ff11f2c7-AMR-Procedure_of_Metering_website.pdf"
+ },
+ {
+  "id": "imd_district_rain_2026_pm",
+  "title": "State-wise distribution of districts by rainfall category, 1 Oct to 27 Nov 2026",
+  "authors": "India Meteorological Department",
+  "year": 2026,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Karnataka: of 31 districts, 14 large deficient, 11 deficient, 6 normal, none excess, in the 2026 post-monsoon season to 27 Nov.",
+  "use_note": "Drought signal for water and food scenarios.",
+  "topics": [
+   "climate_risk",
+   "water_supply",
+   "farmer_welfare"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "local_file": "uploads/c022633f-DISTRICT_DISTRIBUTION_STATEWISE_COUNTRY_INDIA_cd.pdf"
+ },
+ {
+  "id": "cag_metro_7_2026",
+  "title": "Implementation of Phase 1 and Phase 2 of Bangalore Metro Rail Project by BMRCL (Report No. 7 of 2026)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2026,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Phase 1 peak-hour peak-direction traffic in 2021 was 6,429-8,852 against projections of about 15,000; land acquisition costs rose Rs 6,603.39 crore; farebox revenue Rs 1,758 crore against Rs 7,737 crore projected; combined bus and metro ridership below earlier bus-only ridership.",
+  "use_note": "Verified from the CAG press release (10 Aug 2026). Download the full report (13 MB) from cag.gov.in.",
+  "topics": [
+   "transport_traffic",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "url": "https://cag.gov.in/en/audit-report/details/125921"
+ },
+ {
+  "id": "energy_atlas",
+  "title": "India Energy Atlas (energymap.in): live state demand, fuel mix, IEX prices; API and MCP connector",
+  "authors": "India Energy Atlas (private)",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Karnataka 28 Nov 2026 05:45: demand 12,294 MW, coal 65.8% of modelled in-state mix, 675 gCO2/kWh, importing about 5,450 MW. Free and student keys allow 100 calls a day.",
+  "use_note": "Third-party aggregator of SLDC and CEA data; cite primary sources where possible. Could be connected to Claude as a custom connector.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "numbers": "",
+  "batch": "2026-11-28-power-household-factors",
+  "url": "https://www.energymap.in/developer/mcp"
+ },
+ {
+  "id": "wb_kwsrp_2025",
+  "title": "World Bank approves Karnataka Water Security and Resilience Program for Bengaluru (press release, 24 June 2025)",
+  "authors": "World Bank",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "USD 426 million Program-for-Results loan to improve water security for over 4 million Bengaluru residents: pipes, smart meters, storm drains and lakes.",
+  "use_note": "Official programme source; the Program Information Document lists 372 flood hotspots.",
+  "topics": [
+   "flooding_drainage",
+   "water_supply",
+   "wastewater_reuse"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.worldbank.org/en/news/press-release/2025/06/24/new-world-bank-program-to-improve-water-security-for-over-4-million-people-in-india-s-tech-hub-bengaluru"
+ },
+ {
+  "id": "wb_kwsrp_pid",
+  "title": "Karnataka Water Security and Resilience Program (P506272), Program Information Document",
+  "authors": "World Bank",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "World Bank financing USD 426 million plus USD 180 million government contribution; 372 flood hotspots identified; flooding driven by rising rainfall intensity and an incomplete storm-water network.",
+  "use_note": "Design document; disbursement is tied to results indicators.",
+  "topics": [
+   "flooding_drainage",
+   "water_supply"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://documents1.worldbank.org/curated/en/099081924070541760/pdf/P506272-f781a5eb-bb21-4147-9823-4ab4c39d0cdc.pdf"
+ },
+ {
+  "id": "dh_bwssb_reuse_2029",
+  "title": "BWSSB to nearly double treated water capacity by 2029 (Deccan Herald, 5 Aug 2026)",
+  "authors": "Ramesh S (Deccan Herald)",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Sewage treatment capacity to rise to 2,511 MLD; only about half of treated water from decentralised STPs is used; treated water to go to industry and lakes.",
+  "use_note": "Current reuse plan.",
+  "topics": [
+   "wastewater_reuse"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://deccanherald.com/india/karnataka/bengaluru/bwssb-to-nearly-double-treated-water-capacity-by-2029-4099524"
+ },
+ {
+  "id": "cw_bwssb_ufw",
+  "title": "Bengaluru cuts unaccounted-for water to 26.5 per cent (Construction World)",
+  "authors": "Construction World",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Unaccounted-for water cut to 26.5%, saving nearly 200 MLD; Cauvery Stage V (775 MLD) commissioned Oct 2024; Stage VI (500 MLD) under consideration.",
+  "use_note": "Replaces the 30% placeholder for non-revenue water; confirm with BWSSB's water audit.",
+  "topics": [
+   "water_supply"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/bengaluru-cuts-unaccounted-for-water-to-26.5-per-cent/97583"
+ },
+ {
+  "id": "dh_cauvery6_cabinet",
+  "title": "Karnataka cabinet okays Rs 6,939 crore Cauvery Stage 6 to add 500 MLD (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Cabinet approved Cauvery Stage 6 at Rs 6,939 crore to bring an additional 500 MLD; earlier schemes supply 2,275 MLD.",
+  "use_note": "Approval status of the next supply project.",
+  "topics": [
+   "water_supply"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.deccanherald.com/india/karnataka/karnataka-cabinet-okays-rs-6939-crore-cauvery-stage-6-to-add-500-mld-water-3913310"
+ },
+ {
+  "id": "rwh_compliance_news",
+  "title": "Rainwater harvesting compliance in Bengaluru (Construction World; Deccan Herald editorial)",
+  "authors": "Construction World; Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "RWH mandatory for 60x40 ft plots (2011) and new 30x40 ft houses; penalty 50% of the water bill for three months then 100% (domestic); about 1.8-2.1 lakh properties compliant; about 42,000 pay penalties instead.",
+  "use_note": "Compliance data are incomplete (Citizen Matters).",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes",
+   "built_environment"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.constructionworld.in/urban-infrastructure/wastewater-and-sewage-treatment/only-1-in-5-bengaluru-homes-adopt-rainwater-harvesting/52728"
+ },
+ {
+  "id": "cgwb_quality_2024_blr",
+  "title": "Groundwater contamination in Bengaluru Urban (CGWB Annual Groundwater Quality Report 2024, as raised in Parliament)",
+  "authors": "Mohan PC (MP), citing CGWB",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Over 45% of shallow wells in Bengaluru Urban district reported with nitrate up to 400 mg/L against a 45 mg/L limit; fluoride and uranium also reported in Karnataka.",
+  "use_note": "Get the CGWB report tables directly.",
+  "topics": [
+   "water_quality",
+   "groundwater_lakes"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://eparlib.sansad.in/bitstream/123456789/2992480/1/3484.pdf"
+ },
+ {
+  "id": "ratl_tap_study",
+  "title": "Ramaiah Advanced Testing Laboratory study of Bengaluru tap and groundwater (via Citizen Matters)",
+  "authors": "RATL; Citizen Matters",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "All 80 BWSSB tap samples showed some contamination (22 with E. coli); 150 groundwater samples showed metals and nitrate.",
+  "use_note": "Single study; repeat sampling needed.",
+  "topics": [
+   "water_quality",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://citizenmatters.in/?p=9057"
+ },
+ {
+  "id": "cm_water_testing_guide",
+  "title": "Is your water safe? How Bengaluru residents can check water quality (Citizen Matters)",
+  "authors": "Citizen Matters",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "BWSSB tests Cauvery water monthly at three labs and runs mobile testing vans; NABL-accredited private labs and the rural drinking water department also test.",
+  "use_note": "Practical routes for household testing.",
+  "topics": [
+   "water_quality"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://citizenmatters.in/is-your-water-safe-to-consume-how-can-you-check-your-water-quality-in-bengaluru"
+ },
+ {
+  "id": "dh_trees_axed_2026",
+  "title": "Cost of Bengaluru's growth: 19,000 trees axed in three years (Deccan Herald, 5 Jul 2026)",
+  "authors": "Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "About 19,000 trees felled in three years for infrastructure and development.",
+  "use_note": "Tree loss from projects.",
+  "topics": [
+   "heat_greening"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/cost-of-b-luru-s-growth-19-000-trees-axed-in-3-yrs-4062477"
+ },
+ {
+  "id": "dh_biodiversity_tree_cover",
+  "title": "Status of the Garden City's biodiversity (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Tree cover is 14.7%, concentrated in a few parks and reserve forests.",
+  "use_note": "Baseline tree cover.",
+  "topics": [
+   "heat_greening"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://deccanherald.com/india/karnataka/bengaluru/status-of-garden-citys-biodiversity-3200572"
+ },
+ {
+  "id": "dh_stray_cattle_2025",
+  "title": "Stray cattle continue to claim road space despite BBMP action (Deccan Herald, Jan 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Under the Karnataka Cattle Trespass Act 1966, pound staff can impound stray cattle for up to seven days; owners pay Rs 600 to reclaim; 1,211 cows and 323 calves impounded in 2022-23 (77% more than the year before).",
+  "use_note": "Scale of stray cattle; a higher fine of Rs 3,000 was proposed.",
+  "topics": [
+   "stray_animals_onehealth",
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/stray-cattle-continue-to-claim-road-space-despite-bbmp-action-3355512"
+ },
+ {
+  "id": "sc_stray_order_2025",
+  "title": "Supreme Court order of 7 November 2025 on free-roaming dogs in institutions and stray animals on highways (In Re: City Hounded by Strays)",
+  "authors": "Supreme Court of India",
+  "year": 2025,
+  "type": "law",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Dogs to be removed from schools, hospitals, bus stands and railway stations after sterilisation and vaccination, and premises fenced; stray cattle and other animals to be removed from highways and kept in shelters or gaushalas; highway patrols and helplines.",
+  "use_note": "Binding order; pleas to modify it were dismissed on 19 May 2026.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "India",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://api.sci.gov.in/supremecourt/2025/41706/41706_2025_3_301_65687_FinalOrder_07-Nov-2025.pdf"
+ },
+ {
+  "id": "sc_stray_judgment_2026",
+  "title": "Supreme Court judgment of 19 May 2026 dismissing applications to modify the 7 November 2025 directions",
+  "authors": "Supreme Court of India",
+  "year": 2026,
+  "type": "law",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Applications seeking modification, recall or stay of the November 2025 directions dismissed; compliance status of states reviewed.",
+  "use_note": "Current legal position; read with the ABC Rules 2023.",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "India",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://api.sci.gov.in/supremecourt/2025/41706/41706_2025_2_1501_71480_Judgement_19-May-2026.pdf"
+ },
+ {
+  "id": "dh_bidadi_wte",
+  "title": "BSWML to send 500 tonnes of dry waste to Bidadi plant (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Bidadi waste-to-energy plant (GBA and KPCL, Rs 314.74 crore, 11.5 MW) processed 1.68 lakh tonnes and generated 54.29 million units since June 2024; it takes segregated dry rejects (RDF).",
+  "use_note": "Operating data for the city's first WtE plant.",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bswml-to-send-500-metric-tonnes-of-dry-waste-to-bidadi-plant-by-nov-end-3789420"
+ },
+ {
+  "id": "dh_gba_biogas_2026",
+  "title": "Steps to establish more biogas plants in GBA limits (Deccan Herald, Mar 2026)",
+  "authors": "Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "GBA plans biogas from up to 3,000 tonnes a day of wet waste through the comprehensive waste tender and decentralised plants needing 2-3 acres per corporation; Kasa-Rasa plant at Koramangala.",
+  "use_note": "Plan stage; check tender documents.",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/steps-to-establish-more-biogas-plants-in-gba-limits-maheshwar-rao-3931665"
+ },
+ {
+  "id": "bescom_solar_2026",
+  "title": "Rooftop solar in Bengaluru: installations and PM Surya Ghar take-up (Bioenergy Times; Deccan Herald)",
+  "authors": "Bioenergy Times; Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "22,219 rooftop installations (about 460 MWp) in Bengaluru (Apr 2026); only about 7% of 75,000 PM Surya Ghar applications became installations; subsidy Rs 30,000 for 1 kW, 60,000 for 2 kW, 78,000 for 3 kW+.",
+  "use_note": "Adoption gap between applications and installations.",
+  "topics": [
+   "energy_power",
+   "built_environment"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://bioenergytimes.com/?p=17317"
+ },
+ {
+  "id": "btp_batcs_award",
+  "title": "Bengaluru Traffic Police wins MoHUA urban transport award for ASTraM (Elets eGov, Oct 2026)",
+  "authors": "Elets eGov",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "AI-based adaptive signal control deployed at 169 junctions under BATCS; ASTraM gives real-time congestion and incident data.",
+  "use_note": "Police-reported results; independent evaluation needed.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://egov.eletsonline.com/2026/10/bengaluru-traffic-police-astram-mohua-award-data-driven-traffic-management/"
+ },
+ {
+  "id": "tunnel_road_reporting",
+  "title": "Bengaluru tunnel road project: bids, costs and objections (The News Minute; Newslaundry; Deccan Herald)",
+  "authors": "Various",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "16.75-km Hebbal-Silk Board twin tunnel estimated at Rs 17,698 crore; lowest bids exceed the estimate; deadline moved from Oct 2026 to 2030; experts object on induced demand, geology at Lalbagh and the parallel Metro Phase 3A.",
+  "use_note": "Contested project; track cabinet decisions.",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-28b-current-projects",
+  "url": "https://www.thenewsminute.com/amp/story/karnataka/adani-group-lowest-bidder-for-both-packages-of-bengaluru-tunnel-road-project"
+ }
+]

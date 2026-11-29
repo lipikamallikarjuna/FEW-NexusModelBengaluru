@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "citytwin/practice.schema.json",
+  "title": "practice",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "domain",
+    "description",
+    "effects",
+    "cost",
+    "verification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "enum": [
+        "food",
+        "energy",
+        "water",
+        "waste",
+        "mobility",
+        "goods",
+        "civic"
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "parameter",
+          "op",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+          },
+          "op": {
+            "enum": [
+              "set",
+              "add",
+              "scale"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Changes to household-module parameters when a person adopts the practice (empty for civic actions)"
+    },
+    "cost": {
+      "enum": [
+        "saves_money",
+        "no_cost",
+        "small_cost",
+        "large_cost"
+      ]
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "time",
+          "space",
+          "home_ownership",
+          "rooftop",
+          "upfront_capital",
+          "own_vehicle",
+          "food_choice",
+          "physical_ability",
+          "nearby_service",
+          "reliable_supply",
+          "safe_streets",
+          "information"
+        ]
+      }
+    },
+    "who_can": {
+      "type": "string"
+    },
+    "caveat": {
+      "type": "string"
+    },
+    "traditional": {
+      "type": "boolean"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "verification": {
+      "enum": [
+        "verified",
+        "to_verify"
+      ],
+      "description": "verified = checked against a primary or strong secondary source"
+    },
+    "batch": {
+      "type": "string"
+    }
+  }
+}

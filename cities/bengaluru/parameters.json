@@ -1,0 +1,1764 @@
+[
+ {
+  "id": "demand_2026_mld",
+  "module": "water",
+  "label": "Demand in 2026",
+  "value": 2600,
+  "unit": "MLD",
+  "status": "sourced",
+  "source": "Chief Minister of Karnataka, 2025 (Deccan Herald)",
+  "notes": ""
+ },
+ {
+  "id": "cauvery_mld",
+  "module": "water",
+  "label": "Cauvery supply before Stage V",
+  "value": 1450,
+  "unit": "MLD",
+  "status": "sourced",
+  "source": "Govt of Karnataka (Deccan Herald; The Hindu)",
+  "notes": ""
+ },
+ {
+  "id": "stage5_mld",
+  "module": "water",
+  "label": "Cauvery Stage V capacity",
+  "value": 775,
+  "unit": "MLD",
+  "status": "sourced",
+  "source": "Citizen Matters 2025",
+  "notes": ""
+ },
+ {
+  "id": "stage5_uptake_pct",
+  "module": "water",
+  "label": "Stage V uptake",
+  "value": 60,
+  "unit": "%",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 30,
+  "high": 100
+ },
+ {
+  "id": "stage6_mld",
+  "module": "water",
+  "label": "Cauvery Stage VI (planned)",
+  "value": 500,
+  "unit": "MLD",
+  "status": "sourced",
+  "source": "Deccan Herald 2026",
+  "notes": ""
+ },
+ {
+  "id": "stage6_on",
+  "module": "water",
+  "label": "Stage VI built by 2030 (1 = yes)",
+  "value": 1,
+  "unit": "flag",
+  "status": "assumption",
+  "source": "",
+  "notes": ""
+ },
+ {
+  "id": "demand_growth_pct",
+  "module": "water",
+  "label": "Demand growth",
+  "value": 2.5,
+  "unit": "%/yr",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 1,
+  "high": 4
+ },
+ {
+  "id": "demand_cut_pct",
+  "module": "water",
+  "label": "Demand cut from conservation",
+  "value": 0,
+  "unit": "%",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 30
+ },
+ {
+  "id": "nrw_pct",
+  "module": "water",
+  "label": "Non-revenue water",
+  "value": 26.5,
+  "unit": "%",
+  "status": "sourced",
+  "source": "cw_bwssb_ufw (BWSSB-reported unaccounted-for water; confirm with a water audit)",
+  "notes": "",
+  "low": 20,
+  "high": 40,
+  "history": [
+   {
+    "value": 30,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "Replace with a BWSSB audit"
+   }
+  ],
+  "last_updated": "2026-11-28b-current-projects"
+ },
+ {
+  "id": "reuse_pct",
+  "module": "water",
+  "label": "Treated wastewater reused",
+  "value": 5,
+  "unit": "% of sewage",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 50
+ },
+ {
+  "id": "rwh_mld",
+  "module": "water",
+  "label": "Rainwater harvesting",
+  "value": 30,
+  "unit": "MLD",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 200
+ },
+ {
+  "id": "gw_safe_mld",
+  "module": "water",
+  "label": "Sustainable groundwater yield",
+  "value": 700,
+  "unit": "MLD",
+  "status": "assumption",
+  "source": "Borewells ~650 MLD (Govt); total groundwater use ~1,372 MLD (WELL Labs)",
+  "notes": "",
+  "low": 500,
+  "high": 900
+ },
+ {
+  "id": "kwh_cauvery",
+  "module": "water",
+  "label": "Energy per m3 of Cauvery water",
+  "value": 2.0,
+  "unit": "kWh/m3",
+  "status": "derived",
+  "source": "450 m lift (BWSSB) with pump losses",
+  "notes": "",
+  "low": 1.6,
+  "high": 2.4
+ },
+ {
+  "id": "population_m",
+  "module": "waste",
+  "label": "Population",
+  "value": 14.0,
+  "unit": "million",
+  "status": "placeholder",
+  "source": "Census projection to be sourced",
+  "notes": "",
+  "low": 12,
+  "high": 15
+ },
+ {
+  "id": "generation_kg_pc",
+  "module": "waste",
+  "label": "Waste per person",
+  "value": 0.41,
+  "unit": "kg/person/day",
+  "status": "derived",
+  "source": "cw_bswml_generation: 5,500-6,000 t/day / ~14 million people",
+  "notes": "",
+  "low": 0.39,
+  "high": 0.43,
+  "history": [
+   {
+    "value": 0.45,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-27b-city-data"
+ },
+ {
+  "id": "segregation_pct",
+  "module": "waste",
+  "label": "Segregated at source",
+  "value": 40,
+  "unit": "%",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 20,
+  "high": 70
+ },
+ {
+  "id": "wet_share_pct",
+  "module": "waste",
+  "label": "Wet (organic) share",
+  "value": 60,
+  "unit": "%",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 50,
+  "high": 70
+ },
+ {
+  "id": "wet_processed_pct",
+  "module": "waste",
+  "label": "Segregated wet waste processed",
+  "value": 50,
+  "unit": "%",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 20,
+  "high": 90
+ },
+ {
+  "id": "dry_recovery_pct",
+  "module": "waste",
+  "label": "Segregated dry waste recovered",
+  "value": 40,
+  "unit": "%",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 20,
+  "high": 70
+ },
+ {
+  "id": "legacy_mt",
+  "module": "waste",
+  "label": "Legacy dumpsite waste",
+  "value": 9.8,
+  "unit": "million t",
+  "status": "sourced",
+  "source": "janaagraha2025_bbmp (approx. 98 lakh tonnes, BBMP 2025-26 budget)",
+  "notes": "",
+  "low": 8,
+  "high": 12
+ },
+ {
+  "id": "biomining_mt_per_yr",
+  "module": "waste",
+  "label": "Biomining rate",
+  "value": 0.3,
+  "unit": "million t/yr",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 1.5
+ },
+ {
+  "id": "legacy_undecayed_frac",
+  "module": "waste",
+  "label": "Share of legacy-dump carbon not yet decayed",
+  "value": 0.5,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0.3,
+  "high": 0.7
+ },
+ {
+  "id": "doc_frac",
+  "module": "waste",
+  "label": "Degradable organic carbon in landfilled waste",
+  "value": 0.15,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "IPCC default range",
+  "notes": "",
+  "low": 0.1,
+  "high": 0.2
+ },
+ {
+  "id": "k_decay",
+  "module": "waste",
+  "label": "First-order decay rate",
+  "value": 0.17,
+  "unit": "1/yr",
+  "status": "placeholder",
+  "source": "IPCC default for food waste, wet tropical",
+  "notes": "",
+  "low": 0.1,
+  "high": 0.4
+ },
+ {
+  "id": "free_flow_kmh",
+  "module": "traffic",
+  "label": "Free-flow speed",
+  "value": 40,
+  "unit": "km/h",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 30,
+  "high": 50
+ },
+ {
+  "id": "peak_speed_obs_kmh",
+  "module": "traffic",
+  "label": "Observed average peak speed (calibration target)",
+  "value": 18,
+  "unit": "km/h",
+  "status": "placeholder",
+  "source": "Source from TomTom Traffic Index or city traffic police",
+  "notes": "",
+  "low": 14,
+  "high": 24
+ },
+ {
+  "id": "vc_max",
+  "module": "traffic",
+  "label": "Highest sustained v/c before trips shift time, mode or are dropped",
+  "value": 1.6,
+  "unit": "ratio",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 1.3,
+  "high": 2.0
+ },
+ {
+  "id": "vc_ratio",
+  "module": "traffic",
+  "label": "Peak volume-to-capacity ratio",
+  "value": 1.15,
+  "unit": "ratio",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0.9,
+  "high": 1.4
+ },
+ {
+  "id": "vehicle_growth_pct",
+  "module": "traffic",
+  "label": "Vehicle-trip growth",
+  "value": 5,
+  "unit": "%/yr",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 2,
+  "high": 8
+ },
+ {
+  "id": "pt_share_pct",
+  "module": "traffic",
+  "label": "Public transport share of trips",
+  "value": 32,
+  "unit": "%",
+  "status": "sourced",
+  "source": "greenpeace_blr_mobility (draft CMP, all trips) — CMP 2020 final gives 48% of motorised peak-hour trips for 2015 (dult_cmp_2020_final); CAG shows BMTC ridership falling 2017-20",
+  "notes": "",
+  "low": 32,
+  "high": 48,
+  "history": [
+   {
+    "value": 45,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   },
+   {
+    "value": 32,
+    "date": "initial",
+    "status": "sourced",
+    "source": "greenpeace_blr_mobility citing draft CMP 2019 (bus + metro)"
+   }
+  ],
+  "last_updated": "2026-11-27d-city-documents"
+ },
+ {
+  "id": "pricing_reduction_pct",
+  "module": "traffic",
+  "label": "Peak car-trip reduction from pricing",
+  "value": 0,
+  "unit": "%",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 25
+ },
+ {
+  "id": "capacity_growth_pct",
+  "module": "traffic",
+  "label": "Road capacity growth",
+  "value": 1,
+  "unit": "%/yr",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 3
+ },
+ {
+  "id": "dog_population",
+  "module": "dogs",
+  "label": "Free-roaming dogs",
+  "value": 279335,
+  "unit": "dogs",
+  "status": "sourced",
+  "source": "bbmp_dog_census_2023 (2023 count; model starts in 2026 from this value)",
+  "notes": "",
+  "low": 250000,
+  "high": 310000,
+  "history": [
+   {
+    "value": 280000,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "City dog census to be sourced"
+   }
+  ],
+  "last_updated": "2026-11-27b-city-data"
+ },
+ {
+  "id": "carrying_capacity",
+  "module": "dogs",
+  "label": "Carrying capacity (food and shelter)",
+  "value": 500000,
+  "unit": "dogs",
+  "status": "placeholder",
+  "source": "Linked to waste on streets",
+  "notes": "",
+  "low": 350000,
+  "high": 650000
+ },
+ {
+  "id": "birth_rate",
+  "module": "dogs",
+  "label": "Recruits (surviving pups) per fertile dog per year",
+  "value": 0.97,
+  "unit": "1/yr",
+  "status": "derived",
+  "source": "Fitted so the model reproduces the 2019 and 2023 censuses (exactly identified: 2 targets, 2 unknowns)",
+  "notes": "",
+  "low": 0.7,
+  "high": 1.2,
+  "history": [
+   {
+    "value": 0.9,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "Chosen so the 2026 population is roughly stable under current sterilisation; check against dog-ecology studies"
+   }
+  ],
+  "last_updated": "2026-11-27b-city-data"
+ },
+ {
+  "id": "inflow_per_yr",
+  "module": "dogs",
+  "label": "Abandoned or strayed pets joining the street population",
+  "value": 5000,
+  "unit": "dogs/yr",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 20000
+ },
+ {
+  "id": "death_rate",
+  "module": "dogs",
+  "label": "Death and removal rate",
+  "value": 0.2,
+  "unit": "1/yr",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0.15,
+  "high": 0.3
+ },
+ {
+  "id": "sterilised_pct",
+  "module": "dogs",
+  "label": "Share sterilised",
+  "value": 71.85,
+  "unit": "%",
+  "status": "sourced",
+  "source": "bbmp_dog_census_2023",
+  "notes": "",
+  "low": 60,
+  "high": 78,
+  "history": [
+   {
+    "value": 50,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-27b-city-data"
+ },
+ {
+  "id": "sterilisations_per_yr",
+  "module": "dogs",
+  "label": "Sterilisations per year",
+  "value": 46000,
+  "unit": "dogs/yr",
+  "status": "derived",
+  "source": "Fitted to the 2019-2023 census change; check against BBMP ABC records",
+  "notes": "",
+  "low": 30000,
+  "high": 60000,
+  "history": [
+   {
+    "value": 30000,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-27b-city-data"
+ },
+ {
+  "id": "vaccination_pct",
+  "module": "dogs",
+  "label": "Share vaccinated against rabies",
+  "value": 40,
+  "unit": "%",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 20,
+  "high": 80
+ },
+ {
+  "id": "bites_per_1000_dogs",
+  "module": "dogs",
+  "label": "Bites per 1,000 dogs per year",
+  "value": 60,
+  "unit": "bites",
+  "status": "derived",
+  "source": "dh_dog_bites: 17,610 bites in 2021-22 / ~295,000 dogs (includes pet bites; under-reported)",
+  "notes": "",
+  "low": 60,
+  "high": 125,
+  "history": [
+   {
+    "value": 80,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-27b-city-data"
+ },
+ {
+  "id": "waste_food_cut_pct",
+  "module": "dogs",
+  "label": "Cut in street food waste",
+  "value": 0,
+  "unit": "%",
+  "status": "assumption",
+  "source": "Links to the waste module",
+  "notes": "",
+  "low": 0,
+  "high": 50
+ },
+ {
+  "id": "household_size",
+  "module": "household",
+  "label": "Persons per household",
+  "value": 3.6,
+  "unit": "persons",
+  "status": "placeholder",
+  "source": "Census / NFHS-5 Bengaluru Urban",
+  "notes": "",
+  "low": 3,
+  "high": 4.5
+ },
+ {
+  "id": "rice_kg",
+  "module": "household",
+  "label": "Rice",
+  "value": 4.879,
+  "unit": "kg/person/month",
+  "status": "sourced",
+  "source": "hces_2023_24_report (Karnataka urban), Statement 5U",
+  "notes": "",
+  "low": 2,
+  "high": 8,
+  "history": [
+   {
+    "value": 4.5,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "HCES 2023-24 urban Karnataka"
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "wheat_kg",
+  "module": "household",
+  "label": "Wheat and atta",
+  "value": 1.357,
+  "unit": "kg/person/month",
+  "status": "sourced",
+  "source": "hces_2023_24_report (Karnataka urban), Statement 5U",
+  "notes": "",
+  "low": 1,
+  "high": 6,
+  "history": [
+   {
+    "value": 3.0,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "HCES 2023-24"
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "other_cereals_kg",
+  "module": "household",
+  "label": "Ragi, jowar and other cereals",
+  "value": 1.144,
+  "unit": "kg/person/month",
+  "status": "sourced",
+  "source": "hces_2023_24_report (Karnataka urban), Statement 5U: coarse grains 1.113 + other cereals 0.031",
+  "notes": "",
+  "low": 0,
+  "high": 4,
+  "history": [
+   {
+    "value": 0.5,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "HCES 2023-24"
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "pulses_kg",
+  "module": "household",
+  "label": "Pulses",
+  "value": 0.9,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 0.5,
+  "high": 1.5
+ },
+ {
+  "id": "vegetables_kg",
+  "module": "household",
+  "label": "Vegetables",
+  "value": 6.0,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 3,
+  "high": 9
+ },
+ {
+  "id": "fruit_kg",
+  "module": "household",
+  "label": "Fruit",
+  "value": 2.5,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 1,
+  "high": 5
+ },
+ {
+  "id": "milk_kg",
+  "module": "household",
+  "label": "Milk and curd",
+  "value": 6.0,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 3,
+  "high": 10
+ },
+ {
+  "id": "chicken_kg",
+  "module": "household",
+  "label": "Chicken",
+  "value": 0.6,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 0,
+  "high": 2
+ },
+ {
+  "id": "mutton_kg",
+  "module": "household",
+  "label": "Mutton",
+  "value": 0.15,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 0,
+  "high": 1
+ },
+ {
+  "id": "eggs_kg",
+  "module": "household",
+  "label": "Eggs",
+  "value": 0.4,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 0,
+  "high": 1
+ },
+ {
+  "id": "oil_kg",
+  "module": "household",
+  "label": "Edible oil",
+  "value": 0.9,
+  "unit": "kg/person/month",
+  "status": "placeholder",
+  "source": "HCES 2023-24",
+  "notes": "",
+  "low": 0.5,
+  "high": 1.5
+ },
+ {
+  "id": "food_waste_pct",
+  "module": "household",
+  "label": "Edible food wasted at home",
+  "value": 10,
+  "unit": "%",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 3,
+  "high": 20
+ },
+ {
+  "id": "local_share",
+  "module": "household",
+  "label": "Share of food bought local and seasonal",
+  "value": 0.3,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 1
+ },
+ {
+  "id": "electricity_kwh",
+  "module": "household",
+  "label": "Household electricity use",
+  "value": 150,
+  "unit": "kWh/household/month",
+  "status": "placeholder",
+  "source": "BESCOM domestic consumption data",
+  "notes": "",
+  "low": 60,
+  "high": 400
+ },
+ {
+  "id": "lpg_kg",
+  "module": "household",
+  "label": "LPG use",
+  "value": 9.0,
+  "unit": "kg/household/month",
+  "status": "placeholder",
+  "source": "About one 14.2 kg cylinder per 6-7 weeks",
+  "notes": "",
+  "low": 4,
+  "high": 15
+ },
+ {
+  "id": "water_lpcd",
+  "module": "household",
+  "label": "Household water use",
+  "value": 135,
+  "unit": "L/person/day",
+  "status": "assumption",
+  "source": "CPHEEO design norm for metro cities, not measured use",
+  "notes": "",
+  "low": 50,
+  "high": 250
+ },
+ {
+  "id": "home_pump_kwh_m3",
+  "module": "household",
+  "label": "Energy to lift water to the overhead tank",
+  "value": 0.3,
+  "unit": "kWh/m3",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0.1,
+  "high": 0.6
+ },
+ {
+  "id": "bus_km",
+  "module": "household",
+  "label": "Bus travel",
+  "value": 140,
+  "unit": "km/person/month",
+  "status": "derived",
+  "source": "dult_cmp_2020_final: 0.91 x 48% public transport x 12 km x 30, minus metro share (city average, 2015)",
+  "notes": "",
+  "low": 50,
+  "high": 400,
+  "history": [
+   {
+    "value": 100,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "BMTC ridership / CMP 2020"
+   }
+  ],
+  "last_updated": "2026-11-27d-city-documents"
+ },
+ {
+  "id": "metro_km",
+  "module": "household",
+  "label": "Metro travel",
+  "value": 17,
+  "unit": "km/person/month",
+  "status": "assumption",
+  "source": "Split of public-transport km to metro; update with BMRCL ridership",
+  "notes": "",
+  "low": 5,
+  "high": 150,
+  "history": [
+   {
+    "value": 40,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "BMRCL ridership"
+   }
+  ],
+  "last_updated": "2026-11-27d-city-documents"
+ },
+ {
+  "id": "auto_km",
+  "module": "household",
+  "label": "Auto-rickshaw and cab",
+  "value": 8,
+  "unit": "km/person/month",
+  "status": "derived",
+  "source": "dult_cmp_2020_final: 0.91 x 8% auto x 3.7 km x 30",
+  "notes": "",
+  "low": 4,
+  "high": 60,
+  "history": [
+   {
+    "value": 40,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-27d-city-documents"
+ },
+ {
+  "id": "two_wheeler_km",
+  "module": "household",
+  "label": "Two-wheeler travel",
+  "value": 64,
+  "unit": "km/person/month",
+  "status": "derived",
+  "source": "dult_cmp_2020_final: 0.91 motorised trips/person/day x 24% two-wheeler share x 9.8 km x 30 days (city average, base year 2015)",
+  "notes": "",
+  "low": 30,
+  "high": 300,
+  "history": [
+   {
+    "value": 300,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "CMP 2020 household survey"
+   }
+  ],
+  "last_updated": "2026-11-27d-city-documents"
+ },
+ {
+  "id": "car_km",
+  "module": "household",
+  "label": "Car travel",
+  "value": 58,
+  "unit": "km/person/month",
+  "status": "derived",
+  "source": "dult_cmp_2020_final: 0.91 x 21% car/taxi x 10.2 km x 30 (city average)",
+  "notes": "",
+  "low": 20,
+  "high": 600,
+  "history": [
+   {
+    "value": 80,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "CMP 2020 household survey"
+   }
+  ],
+  "last_updated": "2026-11-27d-city-documents"
+ },
+ {
+  "id": "two_wheeler_ev",
+  "module": "household",
+  "label": "Two-wheeler is electric (1 = yes)",
+  "value": 0,
+  "unit": "flag",
+  "status": "assumption",
+  "source": "",
+  "notes": ""
+ },
+ {
+  "id": "ev_kwh_per_km",
+  "module": "household",
+  "label": "Electric two-wheeler energy use",
+  "value": 0.03,
+  "unit": "kWh/km",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0.02,
+  "high": 0.05
+ },
+ {
+  "id": "garments_per_year",
+  "module": "household",
+  "label": "New garments bought",
+  "value": 15,
+  "unit": "items/person/year",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 5,
+  "high": 40
+ },
+ {
+  "id": "garment_kg",
+  "module": "household",
+  "label": "Average garment weight",
+  "value": 0.35,
+  "unit": "kg",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0.2,
+  "high": 0.6
+ },
+ {
+  "id": "secondhand_share",
+  "module": "household",
+  "label": "Share of garments bought second-hand",
+  "value": 0.0,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 1
+ },
+ {
+  "id": "secondhand_displacement",
+  "module": "household",
+  "label": "New purchases avoided per second-hand purchase",
+  "value": 0.6,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "Rebound: not every second-hand item replaces a new one",
+  "notes": "",
+  "low": 0.3,
+  "high": 1
+ },
+ {
+  "id": "garment_life_extended",
+  "module": "household",
+  "label": "Garments worn about nine months longer (1 = yes)",
+  "value": 0,
+  "unit": "flag",
+  "status": "assumption",
+  "source": "",
+  "notes": ""
+ },
+ {
+  "id": "wet_kg_day",
+  "module": "household",
+  "label": "Wet (kitchen) waste",
+  "value": 0.27,
+  "unit": "kg/person/day",
+  "status": "placeholder",
+  "source": "60% of 0.45 kg/person/day city figure",
+  "notes": "",
+  "low": 0.15,
+  "high": 0.4
+ },
+ {
+  "id": "dry_waste_kg_day",
+  "module": "household",
+  "label": "Dry waste",
+  "value": 0.15,
+  "unit": "kg/person/day",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0.05,
+  "high": 0.3
+ },
+ {
+  "id": "sanitary_kg_day",
+  "module": "household",
+  "label": "Sanitary and reject waste",
+  "value": 0.03,
+  "unit": "kg/person/day",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0.01,
+  "high": 0.06
+ },
+ {
+  "id": "segregates",
+  "module": "household",
+  "label": "Household segregates waste (1 = yes)",
+  "value": 0,
+  "unit": "flag",
+  "status": "assumption",
+  "source": "",
+  "notes": ""
+ },
+ {
+  "id": "home_compost_share",
+  "module": "household",
+  "label": "Share of wet waste composted at home",
+  "value": 0.0,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 1
+ },
+ {
+  "id": "dry_recycled_share",
+  "module": "household",
+  "label": "Share of dry waste recycled (raddiwala, dry waste centre)",
+  "value": 0.2,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 1
+ },
+ {
+  "id": "landfill_kgco2e_per_kg_wet",
+  "module": "household",
+  "label": "Lifetime landfill methane per kg wet waste",
+  "value": 0.97,
+  "unit": "kg CO2e/kg",
+  "status": "derived",
+  "source": "IPCC FOD with DOC 0.15, DOCf 0.5, MCF 0.8, F 0.5, OX 0.1, GWP100 CH4 27 (same assumptions as the waste module)",
+  "notes": "",
+  "low": 0.5,
+  "high": 1.5
+ },
+ {
+  "id": "domestic_share_of_demand",
+  "module": "household",
+  "label": "Domestic share of city water demand",
+  "value": 0.75,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "BWSSB billing by category",
+  "notes": "",
+  "low": 0.6,
+  "high": 0.85
+ },
+ {
+  "id": "seg_low_share",
+  "module": "household",
+  "label": "Population share: lower-income households",
+  "value": 0.3,
+  "unit": "fraction",
+  "status": "sourced",
+  "source": "Definition: bottom 30% of persons by MPCE (hces_2023_24_report (Karnataka urban))",
+  "notes": "",
+  "low": 0.2,
+  "high": 0.5,
+  "history": [
+   {
+    "value": 0.35,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "HCES MPCE distribution"
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "seg_mid_share",
+  "module": "household",
+  "label": "Population share: middle-income households",
+  "value": 0.5,
+  "unit": "fraction",
+  "status": "sourced",
+  "source": "Definition: 30th-80th percentile by MPCE",
+  "notes": "",
+  "low": 0.3,
+  "high": 0.6,
+  "history": [
+   {
+    "value": 0.45,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "seg_high_share",
+  "module": "household",
+  "label": "Population share: higher-income households",
+  "value": 0.2,
+  "unit": "fraction",
+  "status": "sourced",
+  "source": "Definition: top 20% by MPCE",
+  "notes": "",
+  "low": 0.1,
+  "high": 0.3,
+  "history": [
+   {
+    "value": 0.2,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "seg_low_mult",
+  "module": "household",
+  "label": "Footprint multiplier: lower-income",
+  "value": 0.5,
+  "unit": "x",
+  "status": "derived",
+  "source": "hces_2023_24_report (Karnataka urban), Statement 2U: mean MPCE of bottom 30% / Rs 8,076",
+  "notes": "",
+  "low": 0.3,
+  "high": 0.8,
+  "history": [
+   {
+    "value": 0.55,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "Consumption by MPCE decile"
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "seg_mid_mult",
+  "module": "household",
+  "label": "Footprint multiplier: middle-income",
+  "value": 0.94,
+  "unit": "x",
+  "status": "derived",
+  "source": "hces_2023_24_report (Karnataka urban), Statement 2U: mean MPCE of 30-80% / Rs 8,076",
+  "notes": "",
+  "history": [
+   {
+    "value": 1.0,
+    "date": "initial",
+    "status": "assumption",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "seg_high_mult",
+  "module": "household",
+  "label": "Footprint multiplier: higher-income",
+  "value": 1.91,
+  "unit": "x",
+  "status": "derived",
+  "source": "hces_2023_24_report (Karnataka urban), Statement 2U: mean MPCE of top 20% / Rs 8,076",
+  "notes": "",
+  "low": 1.5,
+  "high": 4,
+  "history": [
+   {
+    "value": 2.2,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-28-power-household-factors"
+ },
+ {
+  "id": "biomining_cost_rs_per_t",
+  "module": "budget",
+  "label": "Biomining cost per tonne of legacy waste",
+  "value": 475,
+  "unit": "Rs/t",
+  "status": "derived",
+  "source": "dh_mandur_biomining: Rs 95 crore for ~20 lakh t (Kolkata comparator Rs 660/t: ngt_kolkata_biomining)",
+  "notes": "",
+  "low": 400,
+  "high": 700,
+  "history": [
+   {
+    "value": 800,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "Tender rates from city corporations"
+   }
+  ],
+  "last_updated": "2026-11-27b-city-data"
+ },
+ {
+  "id": "sterilisation_cost_rs",
+  "module": "budget",
+  "label": "Cost per dog sterilisation and vaccination",
+  "value": 1650,
+  "unit": "Rs/dog",
+  "status": "placeholder",
+  "source": "AWBI/ABC Rules rate or city tenders",
+  "notes": "",
+  "low": 1000,
+  "high": 2500
+ },
+ {
+  "id": "bncc_population_m",
+  "module": "budget",
+  "label": "Population of Bengaluru North City Corporation",
+  "value": 2.5,
+  "unit": "million",
+  "status": "placeholder",
+  "source": "GBA delimitation notification",
+  "notes": "",
+  "low": 1.5,
+  "high": 3.5
+ },
+ {
+  "id": "pt_share_base_pct",
+  "module": "traffic",
+  "label": "Public transport share when the base v/c was observed",
+  "value": 32,
+  "unit": "%",
+  "status": "sourced",
+  "source": "greenpeace_blr_mobility",
+  "notes": "Mode shift is measured relative to this"
+ },
+ {
+  "id": "processing_fee_rs_per_t",
+  "module": "budget",
+  "label": "Waste processing tipping fee",
+  "value": 2151,
+  "unit": "Rs/t",
+  "status": "sourced",
+  "source": "tnm_bswml_tipping (South package; North Rs 2,565)",
+  "low": 1398,
+  "high": 2565
+ },
+ {
+  "id": "cap_solar_mw",
+  "module": "power",
+  "label": "Solar capacity",
+  "value": 11030,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "Installed capacity carried over from the v0.1 site (Feb 2026); re-check against CEA/KPTCL installed-capacity reports"
+ },
+ {
+  "id": "cap_wind_mw",
+  "module": "power",
+  "label": "Wind capacity",
+  "value": 8501,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "Installed capacity carried over from the v0.1 site (Feb 2026); re-check against CEA/KPTCL installed-capacity reports"
+ },
+ {
+  "id": "cap_hydro_mw",
+  "module": "power",
+  "label": "Large hydro capacity",
+  "value": 3689,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "Installed capacity carried over from the v0.1 site (Feb 2026); re-check against CEA/KPTCL installed-capacity reports"
+ },
+ {
+  "id": "cap_small_hydro_mw",
+  "module": "power",
+  "label": "Small hydro capacity",
+  "value": 1285,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "Installed capacity carried over from the v0.1 site (Feb 2026); re-check against CEA/KPTCL installed-capacity reports"
+ },
+ {
+  "id": "cap_bio_mw",
+  "module": "power",
+  "label": "Biomass and cogeneration capacity",
+  "value": 1917,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "Installed capacity carried over from the v0.1 site (Feb 2026); re-check against CEA/KPTCL installed-capacity reports"
+ },
+ {
+  "id": "cap_thermal_mw",
+  "module": "power",
+  "label": "Thermal capacity",
+  "value": 10815,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "Installed capacity carried over from the v0.1 site (Feb 2026); re-check against CEA/KPTCL installed-capacity reports"
+ },
+ {
+  "id": "cap_nuclear_mw",
+  "module": "power",
+  "label": "Nuclear capacity",
+  "value": 698,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "Installed capacity carried over from the v0.1 site (Feb 2026); re-check against CEA/KPTCL installed-capacity reports"
+ },
+ {
+  "id": "cap_imports_mw",
+  "module": "power",
+  "label": "Import limit",
+  "value": 3000,
+  "unit": "MW",
+  "status": "assumption",
+  "source": "",
+  "low": 0,
+  "high": 6000
+ },
+ {
+  "id": "peak_demand_mw",
+  "module": "power",
+  "label": "Peak demand",
+  "value": 18000,
+  "unit": "MW",
+  "status": "placeholder",
+  "source": "SLDC/KPTCL daily reports",
+  "low": 15000,
+  "high": 21000
+ },
+ {
+  "id": "solar_cf_peak",
+  "module": "power",
+  "label": "Solar output at noon as share of capacity",
+  "value": 0.75,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "",
+  "low": 0.6,
+  "high": 0.85
+ },
+ {
+  "id": "wind_cf_mean",
+  "module": "power",
+  "label": "Mean wind capacity factor (day)",
+  "value": 0.2,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "NIWE / SLDC",
+  "low": 0.08,
+  "high": 0.45
+ },
+ {
+  "id": "thermal_avail",
+  "module": "power",
+  "label": "Thermal availability",
+  "value": 0.8,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "",
+  "low": 0.6,
+  "high": 0.9
+ },
+ {
+  "id": "hydro_avail",
+  "module": "power",
+  "label": "Hydro availability (reservoir-limited)",
+  "value": 0.5,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "KPCL reservoir levels",
+  "low": 0.2,
+  "high": 0.9
+ },
+ {
+  "id": "thermal_min_load",
+  "module": "power",
+  "label": "Thermal minimum stable load",
+  "value": 0.4,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "low": 0.3,
+  "high": 0.55
+ },
+ {
+  "id": "battery_mw",
+  "module": "power",
+  "label": "Battery power",
+  "value": 0,
+  "unit": "MW",
+  "status": "assumption",
+  "source": "",
+  "low": 0,
+  "high": 5000
+ },
+ {
+  "id": "battery_mwh",
+  "module": "power",
+  "label": "Battery energy",
+  "value": 0,
+  "unit": "MWh",
+  "status": "assumption",
+  "source": "",
+  "low": 0,
+  "high": 20000
+ },
+ {
+  "id": "battery_eff",
+  "module": "power",
+  "label": "Battery round-trip efficiency",
+  "value": 0.85,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": ""
+ },
+ {
+  "id": "energy_demand_mwh",
+  "module": "clews",
+  "label": "Annual electricity demand (target year)",
+  "value": 90000000.0,
+  "unit": "MWh",
+  "status": "placeholder",
+  "source": "CEA 20th EPS for Karnataka",
+  "low": 75000000.0,
+  "high": 110000000.0
+ },
+ {
+  "id": "peak_demand_mw",
+  "module": "clews",
+  "label": "Peak demand (target year)",
+  "value": 22000,
+  "unit": "MW",
+  "status": "placeholder",
+  "source": "CEA EPS",
+  "low": 18000,
+  "high": 26000
+ },
+ {
+  "id": "reserve_margin",
+  "module": "clews",
+  "label": "Planning reserve margin",
+  "value": 1.15,
+  "unit": "x",
+  "status": "assumption",
+  "source": ""
+ },
+ {
+  "id": "max_solar_rooftop_mw",
+  "module": "clews",
+  "label": "Rooftop solar potential",
+  "value": 6000,
+  "unit": "MW",
+  "status": "placeholder",
+  "source": "rooftop potential studies",
+  "low": 3000,
+  "high": 12000
+ },
+ {
+  "id": "max_wind_mw",
+  "module": "clews",
+  "label": "Wind deployable by the target year",
+  "value": 18000,
+  "unit": "MW",
+  "status": "placeholder",
+  "source": "NIWE potential and build rates",
+  "low": 12000,
+  "high": 30000
+ },
+ {
+  "id": "max_solar_ground_mw",
+  "module": "clews",
+  "label": "Ground-mounted solar deployable by the target year",
+  "value": 25000,
+  "unit": "MW",
+  "status": "placeholder",
+  "source": "",
+  "low": 15000,
+  "high": 40000
+ },
+ {
+  "id": "max_agrivoltaic_mw",
+  "module": "clews",
+  "label": "Agrivoltaic potential",
+  "value": 5000,
+  "unit": "MW",
+  "status": "placeholder",
+  "source": "",
+  "low": 0,
+  "high": 15000
+ },
+ {
+  "id": "design_intensity_mm_h",
+  "module": "flood",
+  "label": "Design storm intensity (1-hour)",
+  "value": 60,
+  "unit": "mm/h",
+  "status": "placeholder",
+  "source": "IMD / KSNDMC IDF curves for Bengaluru",
+  "low": 40,
+  "high": 100
+ },
+ {
+  "id": "areal_reduction_factor",
+  "module": "flood",
+  "label": "Areal reduction and routing attenuation",
+  "value": 0.6,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "low": 0.4,
+  "high": 0.8
+ },
+ {
+  "id": "rwh_capture_share",
+  "module": "flood",
+  "label": "Share of storm captured by rainwater harvesting and sponge measures",
+  "value": 0.0,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "low": 0,
+  "high": 0.3
+ },
+ {
+  "id": "imperv_reduction",
+  "module": "flood",
+  "label": "Reduction in impervious share from permeable surfaces",
+  "value": 0.0,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "low": 0,
+  "high": 0.15
+ },
+ {
+  "id": "drain_capacity_gain",
+  "module": "flood",
+  "label": "Increase in primary drain capacity",
+  "value": 0.0,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "low": 0,
+  "high": 0.5
+ },
+ {
+  "id": "real_loss_share",
+  "module": "leakage",
+  "label": "Share of NRW that is physical leakage",
+  "value": 0.6,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "BWSSB water audit (IWA balance)",
+  "low": 0.4,
+  "high": 0.8
+ },
+ {
+  "id": "avg_pressure_m",
+  "module": "leakage",
+  "label": "Average network pressure",
+  "value": 15,
+  "unit": "m",
+  "status": "placeholder",
+  "source": "BWSSB",
+  "low": 8,
+  "high": 25
+ },
+ {
+  "id": "favad_n1",
+  "module": "leakage",
+  "label": "FAVAD leakage exponent N1",
+  "value": 1.15,
+  "unit": "-",
+  "status": "assumption",
+  "source": "Typical mixed-material networks (May 1994; Thornton & Lambert)",
+  "low": 0.5,
+  "high": 1.5
+ },
+ {
+  "id": "domain_km",
+  "module": "groundwater",
+  "label": "Model domain width",
+  "value": 30,
+  "unit": "km",
+  "status": "assumption",
+  "source": ""
+ },
+ {
+  "id": "transmissivity_m2_d",
+  "module": "groundwater",
+  "label": "Aquifer transmissivity",
+  "value": 400,
+  "unit": "m2/day",
+  "status": "placeholder",
+  "source": "CGWB aquifer mapping (NAQUIM) Bengaluru Urban",
+  "low": 50,
+  "high": 1500
+ },
+ {
+  "id": "recharge_mld",
+  "module": "groundwater",
+  "label": "Total recharge over the domain",
+  "value": 400,
+  "unit": "MLD",
+  "status": "placeholder",
+  "source": "CGWB dynamic groundwater resources",
+  "low": 200,
+  "high": 800
+ },
+ {
+  "id": "pumping_mld",
+  "module": "groundwater",
+  "label": "Groundwater pumping in the urban core",
+  "value": 1150,
+  "unit": "MLD",
+  "status": "derived",
+  "source": "Water module 2026 groundwater draw (WELL Labs ~1,372 MLD total use)",
+  "low": 650,
+  "high": 1400
+ },
+ {
+  "id": "boundary_head_m",
+  "module": "groundwater",
+  "label": "Head at domain boundary",
+  "value": 880,
+  "unit": "m above sea level",
+  "status": "placeholder",
+  "source": "",
+  "low": 860,
+  "high": 900
+ },
+ {
+  "id": "pipe_leak_recharge_mld",
+  "module": "groundwater",
+  "label": "Recharge from leaking water pipes and sewers",
+  "value": 300,
+  "unit": "MLD",
+  "status": "derived",
+  "source": "About real losses of the piped supply (water and leakage modules)",
+  "low": 150,
+  "high": 450
+ },
+ {
+  "id": "aquifer_thickness_m",
+  "module": "groundwater",
+  "label": "Saturated thickness (weathered and fractured zone)",
+  "value": 150,
+  "unit": "m",
+  "status": "placeholder",
+  "source": "CGWB NAQUIM",
+  "low": 60,
+  "high": 250
+ },
+ {
+  "id": "specific_yield",
+  "module": "groundwater",
+  "label": "Specific yield",
+  "value": 0.02,
+  "unit": "fraction",
+  "status": "placeholder",
+  "source": "Hard-rock aquifers typically 0.01-0.03",
+  "low": 0.01,
+  "high": 0.04
+ },
+ {
+  "id": "idf_exponent",
+  "module": "flood",
+  "label": "IDF duration exponent",
+  "value": 0.67,
+  "unit": "-",
+  "status": "assumption",
+  "source": "Typical Indian IDF relations; fit from IMD data",
+  "low": 0.5,
+  "high": 0.8
+ },
+ {
+  "id": "pop_within_500m_any_stop",
+  "module": "access",
+  "label": "Population within 500 m of any bus stop",
+  "value": 0.914,
+  "unit": "fraction",
+  "status": "derived",
+  "source": "engine.adapters.access.ward_coverage on vonter_bmtc_gtfs stops and datameet_wards (Census 2011 population)"
+ },
+ {
+  "id": "pop_within_500m_frequent_stop",
+  "module": "access",
+  "label": "Population within 500 m of a stop with 100+ trips a day",
+  "value": 0.732,
+  "unit": "fraction",
+  "status": "derived",
+  "source": "as above, stops filtered by daily trip count"
+ },
+ {
+  "id": "mpce_urban",
+  "module": "household",
+  "label": "Average monthly per-capita consumption, urban Karnataka",
+  "value": 8076,
+  "unit": "Rs/person/month",
+  "status": "sourced",
+  "source": "hces_2023_24_report (Karnataka urban)",
+  "low": 2556,
+  "high": 21748
+ },
+ {
+  "id": "food_share_urban",
+  "module": "household",
+  "label": "Food share of urban spending",
+  "value": 0.377,
+  "unit": "fraction",
+  "status": "sourced",
+  "source": "hces_2023_24_report (Karnataka urban), Table 3.6"
+ },
+ {
+  "id": "gini_urban",
+  "module": "household",
+  "label": "Gini of urban consumption, Karnataka",
+  "value": 0.29,
+  "unit": "index",
+  "status": "sourced",
+  "source": "hces_2023_24_report (Karnataka urban), Table 3.16"
+ }
+]

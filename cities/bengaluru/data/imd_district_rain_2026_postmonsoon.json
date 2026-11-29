@@ -1,0 +1,13 @@
+{
+ "source": "imd_district_rain_2026_pm",
+ "period": "2026-10-01 to 2026-11-27",
+ "state": "Karnataka",
+ "districts": 31,
+ "large_excess": 0,
+ "excess": 0,
+ "normal": 6,
+ "deficient": 11,
+ "large_deficient": 14,
+ "no_rain": 0,
+ "no_data": 0
+}
