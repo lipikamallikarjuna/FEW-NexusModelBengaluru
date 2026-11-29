@@ -160,6 +160,16 @@ export function topicTrends(id) {
   if (id === "crime") { out.push(["Property crime and cybercrime", (h) => { lineChart(h, { series: [{ name: "Property offences", points: Tr.property_crime.points.map((p) => [p.year, p.value]), dots: true, color: ink }, { name: "Cybercrime", points: Tr.cybercrime.points.map((p) => [p.year, p.value]), dots: true, color: "var(--s2)" }], unit: "cases", yLabel: "cases a year" }); h.insertAdjacentHTML("beforeend", srcNote("dh_property_crime_2024; tnm_cyber_2024")); }]);
     out.push(["All crime cases recorded", line("total_crime", ink)]); }
   if (id === "road_safety") { out.push(["Road accidents per year", line("road_accidents", ink)]); out.push(["Road-rage cases", line("road_rage", ink)]); }
+  const O = D.open || {};
+  const ym = (m) => +m.slice(0, 4) + (+m.slice(5, 7) - 1) / 12;
+  if (O.air && ["traffic", "greening", "weather", "underserved"].includes(id)) out.push(["Fine dust in the air (PM2.5), monthly average", (h) => { const a = O.air, ms = a.monthly, x0 = ym(ms[0].month), x1 = ym(ms[ms.length - 1].month);
+    lineChart(h, { series: [{ name: "PM2.5 (model estimate)", points: ms.map((m) => [ym(m.month), m.pm2_5]), color: ink }, { name: "WHO daily guideline (15)", points: [[x0, 15], [x1, 15]], color: "var(--s2)" }], unit: "µg/m³", yLabel: "µg/m³", decimals: 0 });
+    const L = a.last_year; h.insertAdjacentHTML("beforeend", `<p class="small">Last ${fmt(L.days)} days: average <b>${fmt(L.pm25_mean, 0)} µg/m³</b>, ${fmt(L.pm25_mean / a.guides.who_annual_pm25, 0)}× the WHO yearly guideline (5). Days above the WHO daily guideline: <b>${fmt(L.days_over_who_24h)}</b>; above India's daily limit (60): <b>${fmt(L.days_over_india_24h)}</b>.</p><p class="small muted">${esc(a.source)} Refreshed ${esc(a.fetched)}. Ground monitors (CPCB) can read higher near busy roads.</p>`); }]);
+  if (O.power && id === "weather") { const rows = O.power.annual;
+    out.push(["Average temperature each year", (h) => { lineChart(h, { series: [{ name: "Yearly average (°C)", points: rows.filter((r) => r.temp_c != null).map((r) => [r.year, r.temp_c]), dots: true, color: ink }], unit: "°C", yLabel: "°C", yMin: Math.floor(Math.min(...rows.map((r) => r.temp_c ?? 99))) - 1, decimals: 1 }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(O.power.source)}. Refreshed ${esc(O.power.fetched)}.</p>`); }]);
+    out.push(["Rain each year", (h) => { lineChart(h, { series: [{ name: "Rain (mm)", points: rows.filter((r) => r.rain_mm != null).map((r) => [r.year, r.rain_mm]), dots: true, color: ink }], unit: "mm", yLabel: "mm a year" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(O.power.source)}.</p>`); }]); }
+  if (O.power?.solar?.sun_kwh_m2_day_10y && (id === "power" || id === "buildings")) out.push(["How much sun Bengaluru gets", (h) => { const k = O.power.solar.sun_kwh_m2_day_10y;
+    h.innerHTML = `<div class="bigstat"><b>${fmt(k, 1)} kWh</b><span>of sunshine falls on each square metre a day (10-year average). A 1 kW rooftop panel makes about <b>${fmt(k * 0.75, 1)} units a day</b>, about <b>${fmt(Math.round(k * 0.75 * 365 / 10) * 10, 0)} a year</b>.</span></div><p class="small muted">${esc(O.power.source)}. Refreshed ${esc(O.power.fetched)}.</p>`; }]);
   if (id === "greening") out.push(["Tree cover", (h) => { h.innerHTML = `<div class="bigstat"><b>14.7%</b><span>of the city has tree cover, mostly in a few parks and reserves. About <b>19,000</b> trees were felled in 2023-26.</span></div>` + srcNote("dh_biodiversity_tree_cover; dh_trees_axed_2026"); }]);
   return out;
 }
@@ -177,4 +187,21 @@ export function calibrationBlock(host, topic) {
     ${c.series ? `<div class="calib-c"></div>` : ""}${c.extra ? `<p class="small">${esc(c.extra)}</p>` : ""}<p class="small muted">${esc(c.note)}</p>${srcNote(c.source)}</div>`).join("");
   host.querySelectorAll(".calib-c").forEach((h, i) => { const c = cs.filter((x) => x.series)[i];
     lineChart(h, { series: [{ name: "Model", points: c.series.model, color: "var(--ink, var(--s1))" }, { name: "Recorded", points: c.series.observed, dots: true, dotsOnly: true, color: "var(--s2)" }], unit: c.unit, yLabel: c.unit, height: 180 }); });
+}
+
+// What volunteers have mapped in OpenStreetMap for one ward, next to the city's typical ward.
+export function osmWardBlock(host, w) {
+  const O = D.open?.osm; if (!O) { host.innerHTML = `<p class="small muted">OpenStreetMap counts arrive with the next weekly data refresh.</p>`; return; }
+  const x = O.wards[w.no] || {}, pop = w.pop * D.growth, med = (f) => { const v = D.wards.map((u) => f(O.wards[u.no] || {}, u)).filter((v) => v != null && isFinite(v)).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+  const rows = [
+    ["roads", "Footpath per km of road", (o) => (o.road_km ? o.footpath_km / o.road_km : null), (v) => `${fmt(v, 2)} km`],
+    ["womens_safety", "Streetlights per km of road", (o) => (o.road_km ? o.streetlights / o.road_km : null), (v) => fmt(v, 1)],
+    ["traffic", "Bus stops with a shelter", (o) => (o.bus_stops ? o.bus_shelters / o.bus_stops : null), (v) => pct(v)],
+    ["underserved", "Public toilets per 10,000 people", (o, u) => 1e4 * (o.toilets || 0) / (u.pop * D.growth), (v) => fmt(v, 1)],
+    ["greening", "Park area, share of ward", (o, u) => (o.park_ha || 0) / (u.area * 100), (v) => pct(v)],
+  ];
+  host.innerHTML = `<table class="osm"><thead><tr><th></th><th>This ward</th><th>Typical ward</th></tr></thead><tbody>${rows.map(([t, label, f, show]) => { const v = f(x, w), m = med(f);
+    return `<tr style="${tstyle(t)}"><td>${icon(t, 14)} ${esc(label)}</td><td><b>${v == null ? "–" : show(v)}</b></td><td>${m == null ? "–" : show(m)}</td></tr>`; }).join("")}</tbody></table>
+    <p class="small">Counted: ${fmt(x.road_km, 1)} km of road, ${fmt(x.footpath_km, 1)} km of footpath, ${fmt(x.streetlights)} streetlights, ${fmt(x.bus_stops)} bus stops, ${fmt(x.toilets)} public toilets, ${fmt(x.parks)} parks (${fmt(x.park_ha, 1)} ha).</p>
+    <p class="small muted">${esc(O.note)} You can add what is missing at <a href="https://www.openstreetmap.org/#map=16/${w.lat}/${w.lon}" target="_blank" rel="noopener">openstreetmap.org ↗</a>. Data as of ${esc((O.osm_data_as_of || O.fetched || "").slice(0, 10))}; © OpenStreetMap contributors.</p>`;
 }

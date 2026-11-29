@@ -33,6 +33,18 @@ const CHORO = {
   budget: { topic: "budget", label: "Ward spending", needs: true },
 };
 
+// More shading options (from OpenStreetMap, refreshed weekly). Key: "<topic>:<name>".
+const osmW = (w) => D.open?.osm?.wards?.[w.no];
+const per = (a, b) => (b > 0 ? a / b : null);
+const people = (w) => w.pop * D.growth;
+Object.assign(CHORO, {
+  "roads:footpath": { topic: "roads", osm: true, label: "Footpaths: km of footpath per km of road (mapped)", v: (w) => osmW(w) && per(osmW(w).footpath_km, osmW(w).road_km), f: (w) => `${fmt(osmW(w).footpath_km, 1)} km footpath on ${fmt(osmW(w).road_km, 1)} km road` },
+  "womens_safety:lights": { topic: "womens_safety", osm: true, label: "Streetlights mapped per km of road", v: (w) => osmW(w) && per(osmW(w).streetlights, osmW(w).road_km), f: (w) => `${fmt(osmW(w).streetlights)} streetlights mapped` },
+  "underserved:toilets": { topic: "underserved", osm: true, label: "Public toilets mapped per 10,000 people (darker = fewer)", v: (w) => osmW(w) && 1 / (1 + 1e4 * osmW(w).toilets / people(w)), f: (w) => `${fmt(osmW(w).toilets)} public toilets mapped (${fmt(1e4 * osmW(w).toilets / people(w), 1)} per 10,000 people)` },
+  "greening:parks": { topic: "greening", osm: true, label: "Park area as a share of the ward (darker = less)", v: (w) => osmW(w) && 1 - Math.min(1, osmW(w).park_ha / (w.area * 100)), f: (w) => `${fmt(osmW(w).park_ha, 1)} ha of parks, ${pct(osmW(w).park_ha / (w.area * 100))} of the ward` },
+  "traffic:shelters": { topic: "traffic", osm: true, label: "Bus stops without a shelter (share, darker = more)", v: (w) => osmW(w) && per(osmW(w).bus_stops - osmW(w).bus_shelters, osmW(w).bus_stops), f: (w) => `${fmt(osmW(w).bus_shelters)} of ${fmt(osmW(w).bus_stops)} mapped stops have a shelter` },
+});
+
 export const LAYERS = {
   flood: { label: "Flood-prone spots", color: T.flooding.ink, on: true, legend: "Large ring = severe; small = moderate (city list, 2020)",
     draw() { const g = L.layerGroup(); D.layers.flood_points.rows.forEach(([lon, lat, sev, name, r, zone]) => {
@@ -59,7 +71,7 @@ export const LAYERS = {
 export function cityMap(host, { height = 460, onWard } = {}) {
   host.innerHTML = `<div class="cm"><div class="cm-map" style="height:${height}px"></div><div class="cm-side">
     <h3>Show on the map</h3><div class="cm-layers"></div>
-    <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => { const c = CHORO[t.id]; return c ? `<option value="${t.id}" ${c.needs ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : ""}</option>` : ""; }).join("")}</select>
+    <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => Object.entries(CHORO).filter(([k, c]) => c.topic === t.id && !(c.needs && Object.values(CHORO).some((o) => o.osm && o.topic === t.id))).map(([k, c]) => { const off = c.needs || (c.osm && !D.open?.osm); return `<option value="${k}" ${off ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : c.osm ? (off ? " (OpenStreetMap, loading next refresh)" : " (OpenStreetMap)") : ""}</option>`; }).join("")).join("")}</select>
     <div class="cm-leg"></div><p class="small muted">Click a ward to open its page.</p></div></div>`;
   if (!L) { host.querySelector(".cm-map").innerHTML = `<p class="muted" style="padding:20px">The map library did not load.</p>`; return; }
   const map = L.map(host.querySelector(".cm-map"), { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([12.97, 77.59], 11);
@@ -74,7 +86,7 @@ export function cityMap(host, { height = 460, onWard } = {}) {
     const col = (v) => { if (v == null) return "#ccc"; let k = brk.findIndex((b) => v < b); return RAMP[k < 0 ? 6 : k]; };
     wl = L.geoJSON(wardsGeo(), { style: (f) => ({ color: dark ? "#9aa" : "#5f6f68", weight: 0.6, fillColor: c.v ? col(c.v(f.properties)) : "#000", fillOpacity: c.v ? 0.6 : 0.02 }),
       onEachFeature: (f, ly) => { const w = f.properties;
-        ly.bindTooltip(`<b>${esc(w.name)}</b> (ward ${w.no})<br>${esc(w.ac)}${c.f ? "<br>" + c.f(w) : ""}`, { sticky: true });
+        ly.bindTooltip(`<b>${esc(w.name)}</b> (ward ${w.no})<br>${esc(w.ac)}${c.f && c.v(w) != null ? "<br>" + c.f(w) : ""}`, { sticky: true });
         ly.on("mouseover", () => ly.setStyle({ weight: 2 })); ly.on("mouseout", () => ly.setStyle({ weight: 0.6 }));
         ly.on("click", () => (onWard ? onWard(w) : (location.hash = `#/ward/${w.no}`))); } }).addTo(map);
     wl.bringToBack();

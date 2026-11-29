@@ -8,3 +8,6 @@ data_raw/*
 *.zip
 .DS_Store
 .venv/
+
+# raw open-data API answers (large; summaries are kept)
+cities/bengaluru/data/open/raw/

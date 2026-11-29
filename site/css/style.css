@@ -237,3 +237,12 @@ button.tchip { cursor: pointer; } button.tchip.on { border-color: var(--ink); fo
 .calib-n { display: flex; gap: 16px; margin: 6px 0; } .calib-n span { display: block; font-size: 12px; color: var(--text-2); } .calib-n b { font-size: 18px; }
 .verd { font-size: 12px; padding: 2px 10px; border-radius: 999px; font-weight: 650; } .verd.good { background: color-mix(in oklab, var(--good) 16%, transparent); color: var(--good); }
 .verd.warn { background: color-mix(in oklab, var(--warn) 20%, transparent); color: #8a6508; } .verd.bad { background: color-mix(in oklab, var(--critical) 14%, transparent); color: var(--critical); }
+
+/* OpenStreetMap ward table */
+table.osm { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.osm th { text-align: left; font-weight: 600; opacity: .7; font-size: .8rem; padding: 4px 6px; }
+table.osm td { padding: 6px; border-top: 1px solid var(--border); }
+table.osm td:first-child { color: var(--ink0, var(--ink)); }
+table.osm td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.bigstat span b { font-size: inherit; line-height: inherit; color: inherit; font-weight: 700; display: inline; }
+.bigstat > b { white-space: nowrap; }

@@ -11,6 +11,7 @@ async function load() {
   const files = ["wards", "constituencies", "stops", "content", "params", "sensitivity", "trends", "city", "model_fixtures", "layers", "calibration"];
   const res = await Promise.all(files.map((f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
   files.forEach((f, i) => (D[f] = res[i]));
+  D.open = await fetch("data/open.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // filled weekly by the open-data job; may be empty
   D.byIssue = Object.fromEntries(D.content.issues.map((b) => [b.id, b]));
   D.pb = Object.fromEntries(D.content.playbooks.map((p) => [p.id, p]));
   D.tr = Object.fromEntries(D.content.traditions.map((t) => [t.id, t]));
