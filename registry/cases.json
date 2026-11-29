@@ -4634,7 +4634,11 @@
   "sources": [
    "Course Debate 6 materials"
   ],
-  "verification": "to_verify"
+  "verification": "to_verify",
+  "evidence_ids": [
+   "deb6_fortification"
+  ],
+  "batch": "2026-11-29b-course-lectures"
  },
  {
   "id": "fortified_rice",
@@ -9701,5 +9705,594 @@
   "verification": "to_verify",
   "evidence_ids": [],
   "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "aguaclara_plants",
+  "title": "AguaClara gravity-powered water treatment",
+  "place": {
+   "city": "Honduras, Nicaragua and India",
+   "country": "Multiple",
+   "level": "community"
+  },
+  "period": "2005-",
+  "topics": [
+   "water_quality",
+   "water_supply"
+  ],
+  "intervention_type": "technology",
+  "description": "Open-source treatment plants that run on gravity, with no electricity, built and run by local operators",
+  "outcome": {
+   "status": "worked",
+   "summary": "26 plants serving over 105,000 people (reported)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_wet",
+   "city_size": "small",
+   "density": 2,
+   "governance_capacity": 2,
+   "informality": 4,
+   "fiscal_capacity": 1,
+   "decentralisation": 2,
+   "water_stress": 2,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Simple, low-energy designs that local staff can run last longer",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "lec_tarannum_safe"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "toledo_2014_algae",
+  "title": "Toledo drinking-water ban from an algal bloom",
+  "place": {
+   "city": "Toledo",
+   "country": "USA",
+   "level": "city"
+  },
+  "period": "2014",
+  "topics": [
+   "water_quality",
+   "groundwater_lakes"
+  ],
+  "intervention_type": "policy",
+  "description": "Farm phosphorus fed a toxic bloom at the city's intake",
+  "outcome": {
+   "status": "failed",
+   "summary": "About 400,000 people told not to drink tap water for 3 days",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "continental",
+   "city_size": "medium",
+   "density": 2,
+   "governance_capacity": 4,
+   "informality": 1,
+   "fiscal_capacity": 4,
+   "decentralisation": 3,
+   "water_stress": 2,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Pollution from fields needs rules or prices, not only voluntary payments",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "lec_wzhang_water"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lake_erie_payments",
+  "title": "Paying farmers to cut runoff into Lake Erie",
+  "place": {
+   "city": "Maumee basin, Ohio",
+   "country": "USA",
+   "level": "regional"
+  },
+  "period": "2016-",
+  "topics": [
+   "water_quality"
+  ],
+  "intervention_type": "subsidy",
+  "description": "Payments for cover crops and fertiliser placement towards a 40% phosphorus cut",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Adoption rose, but the 40% target is still largely unmet after ten years",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "continental",
+   "city_size": "medium",
+   "density": 2,
+   "governance_capacity": 4,
+   "informality": 1,
+   "fiscal_capacity": 4,
+   "decentralisation": 3,
+   "water_stress": 2,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Payments alone are costly; a fertiliser tax gets bigger cuts",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "lec_wzhang_water"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "philadelphia_tap",
+  "title": "Income-based water bills (Tiered Assistance Program)",
+  "place": {
+   "city": "Philadelphia",
+   "country": "USA",
+   "level": "city"
+  },
+  "period": "2017-",
+  "topics": [
+   "water_supply",
+   "poverty_livelihoods"
+  ],
+  "intervention_type": "pricing",
+  "description": "Water bills capped at about 2-4% of household income for eligible households",
+  "outcome": {
+   "status": "worked",
+   "summary": "Keeps poorer households connected while others pay full tariffs (reported)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "humid_subtropical",
+   "city_size": "medium",
+   "density": 4,
+   "governance_capacity": 4,
+   "informality": 2,
+   "fiscal_capacity": 4,
+   "decentralisation": 4,
+   "water_stress": 1,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Fair tariffs protect the poor without cheap water for all",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "deb1_groundwater_tax"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "linze_tiered_irrigation",
+  "title": "Tiered irrigation water prices above a quota",
+  "place": {
+   "city": "Linze county, Gansu",
+   "country": "China",
+   "level": "community"
+  },
+  "period": "2010s-",
+  "topics": [
+   "groundwater_lakes",
+   "farmer_welfare"
+  ],
+  "intervention_type": "pricing",
+  "description": "Base price up to a quota, then 1.2x, 1.5x and 2x above it",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Compared with a flat price next door; effects depend on metering",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "upper_middle",
+   "climate": "humid_subtropical",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 5,
+   "informality": 2,
+   "fiscal_capacity": 4,
+   "decentralisation": 2,
+   "water_stress": 4,
+   "civic_participation": 1
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Tiers need meters and a fair quota",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "deb1_groundwater_tax"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "farm_green_ammonia",
+  "title": "Wind-powered green ammonia on a farm research station",
+  "place": {
+   "city": "Morris, Minnesota",
+   "country": "USA",
+   "level": "community"
+  },
+  "period": "2013-",
+  "topics": [
+   "energy_power",
+   "farmer_welfare",
+   "food_security"
+  ],
+  "intervention_type": "technology",
+  "description": "Wind electricity, water and air make ammonia fertiliser and tractor fuel on site",
+  "outcome": {
+   "status": "new",
+   "summary": "Small demonstration; farm-scale units (about 2.3 t a day per MW) now offered commercially",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "continental",
+   "city_size": "small",
+   "density": 1,
+   "governance_capacity": 5,
+   "informality": 1,
+   "fiscal_capacity": 4,
+   "decentralisation": 4,
+   "water_stress": 1,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Local fertiliser from local power cuts imports and price shocks; ammonia is toxic and needs trained handling",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "lec_papadopoulos_ammonia"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "cornell_lake_source_cooling",
+  "title": "Lake Source Cooling at Cornell",
+  "place": {
+   "city": "Ithaca",
+   "country": "USA",
+   "level": "community"
+  },
+  "period": "2000-",
+  "topics": [
+   "energy_power",
+   "built_environment"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "Cold water from deep in Cayuga Lake cools campus buildings through a heat exchanger instead of electric chillers",
+  "outcome": {
+   "status": "worked",
+   "summary": "Large cut in cooling electricity (reported about 80%+)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "continental",
+   "city_size": "small",
+   "density": 2,
+   "governance_capacity": 5,
+   "informality": 1,
+   "fiscal_capacity": 5,
+   "decentralisation": 4,
+   "water_stress": 1,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Use cold or treated water nearby for district cooling; needs a cold water source",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "cornell_lsc"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "china_rural_biogas",
+  "title": "Rural household biogas",
+  "place": {
+   "city": "Rural China",
+   "country": "China",
+   "level": "national"
+  },
+  "period": "2000s-",
+  "topics": [
+   "energy_power",
+   "solid_waste"
+  ],
+  "intervention_type": "programme",
+  "description": "Small digesters turn manure and kitchen waste into cooking gas",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Millions built; many fell out of use without maintenance support",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "upper_middle",
+   "climate": "humid_subtropical",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 5,
+   "informality": 2,
+   "fiscal_capacity": 4,
+   "decentralisation": 2,
+   "water_stress": 4,
+   "civic_participation": 1
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Biogas needs steady feedstock and repair services",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "lec_goldfarb_biofuels"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "us_corn_ethanol",
+  "title": "Corn ethanol mandates",
+  "place": {
+   "city": "United States",
+   "country": "USA",
+   "level": "national"
+  },
+  "period": "2005-",
+  "topics": [
+   "energy_power",
+   "food_security"
+  ],
+  "intervention_type": "policy",
+  "description": "Blend mandates and subsidies for ethanol from corn",
+  "outcome": {
+   "status": "mixed",
+   "summary": "About 40% of the corn crop goes to ethanol; carbon savings small once land-use change is counted",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "continental",
+   "city_size": "medium",
+   "density": 2,
+   "governance_capacity": 4,
+   "informality": 1,
+   "fiscal_capacity": 4,
+   "decentralisation": 3,
+   "water_stress": 2,
+   "civic_participation": 4
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Per acre, solar for electric vehicles moves far more than crops for fuel",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "lec_degorter_biofuels",
+   "lec_goldfarb_biofuels"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "texas_2021_blackout",
+  "title": "Texas winter blackout, 2021",
+  "place": {
+   "city": "Texas",
+   "country": "USA",
+   "level": "state"
+  },
+  "period": "2021",
+  "topics": [
+   "energy_power",
+   "climate_risk",
+   "poverty_livelihoods"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "A cold snap froze gas supply and power plants on an isolated grid",
+  "outcome": {
+   "status": "failed",
+   "summary": "Millions without power for days; deaths; water systems failed too",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "high",
+   "climate": "humid_subtropical",
+   "city_size": "mega",
+   "density": 2,
+   "governance_capacity": 4,
+   "informality": 1,
+   "fiscal_capacity": 4,
+   "decentralisation": 3,
+   "water_stress": 3,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Linked systems fail together; plan for the households with the least backup",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "lec_dhiman_vulnerability"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "digital_green_bihar",
+  "title": "Digital Green farmer videos",
+  "place": {
+   "city": "Bihar",
+   "country": "India",
+   "level": "state"
+  },
+  "period": "2008-",
+  "topics": [
+   "farmer_welfare",
+   "governance_data"
+  ],
+  "intervention_type": "data_platform",
+  "description": "Farmers make and watch short local videos on practices, shown in groups",
+  "outcome": {
+   "status": "worked",
+   "summary": "Cheaper per adopter than classic extension visits (reported)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "humid_subtropical",
+   "city_size": "large",
+   "density": 3,
+   "governance_capacity": 2,
+   "informality": 5,
+   "fiscal_capacity": 1,
+   "decentralisation": 2,
+   "water_stress": 3,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Peer videos in local language reach small farmers",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "deb10_digital_agri"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "zambia_drought_maize",
+  "title": "Drought-tolerant maize",
+  "place": {
+   "city": "Zambia",
+   "country": "Zambia",
+   "level": "national"
+  },
+  "period": "2010s-",
+  "topics": [
+   "food_security",
+   "farmer_welfare",
+   "climate_risk"
+  ],
+  "intervention_type": "technology",
+  "description": "Seed varieties bred to yield in dry spells",
+  "outcome": {
+   "status": "worked",
+   "summary": "About 15% more yield and 38% less variation for adopters (model-based)",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "large",
+   "density": 1,
+   "governance_capacity": 2,
+   "informality": 5,
+   "fiscal_capacity": 1,
+   "decentralisation": 2,
+   "water_stress": 3,
+   "civic_participation": 3
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Climate-ready seeds reduce food-price shocks",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "deb8_productivity"
+  ],
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "three_gorges",
+  "title": "Three Gorges Dam",
+  "place": {
+   "city": "Yangtze",
+   "country": "China",
+   "level": "regional"
+  },
+  "period": "1994-",
+  "topics": [
+   "energy_power",
+   "flooding_drainage"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "World's largest hydropower plant (22,500 MW) with flood storage",
+  "outcome": {
+   "status": "mixed",
+   "summary": "1.8 trillion kWh by 2025, but most sediment trapped, Poyang Lake fishery down 35%, over a million people moved",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "upper_middle",
+   "climate": "humid_subtropical",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 5,
+   "informality": 2,
+   "fiscal_capacity": 4,
+   "decentralisation": 2,
+   "water_stress": 4,
+   "civic_participation": 1
+  },
+  "preconditions": [],
+  "mechanism": "",
+  "lessons": "Big dams trade clean power for river health and displacement",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "descriptive",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "deb2_three_gorges",
+   "lec_tester_hydro"
+  ],
+  "batch": "2026-11-29b-course-lectures"
  }
 ]

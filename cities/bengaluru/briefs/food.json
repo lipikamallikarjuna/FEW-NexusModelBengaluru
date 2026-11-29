@@ -31,7 +31,14 @@
  "playbooks": [
   "community_kitchens",
   "terrace_kitchen_gardens",
-  "food_waste_redistribution"
+  "food_waste_redistribution",
+  "diverse_school_meals",
+  "healthy_food_environment",
+  "digital_farm_advisory",
+  "drip_mulch_periurban",
+  "one_change_a_week",
+  "green_ammonia_fertiliser",
+  "compost_to_farms"
  ],
  "traditions": [
   "akkadi_saalu",
@@ -192,6 +199,30 @@
     "verification": "to_verify"
    },
    {
+    "case": "zambia_drought_maize",
+    "title": "Drought-tolerant maize",
+    "place": "Zambia",
+    "status": "worked",
+    "promise": 43.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Climate-ready seeds reduce food-price shocks",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
+    "case": "digital_green_bihar",
+    "title": "Digital Green farmer videos",
+    "place": "Bihar, India",
+    "status": "worked",
+    "promise": 40.6,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Peer videos in local language reach small farmers",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
     "case": "tn_universal_pds",
     "title": "Tamil Nadu universal PDS",
     "place": "Tamil Nadu, India",
@@ -203,30 +234,6 @@
     ],
     "lesson": "",
     "intervention": "programme",
-    "verification": "to_verify"
-   },
-   {
-    "case": "akkadi_saalu_revival",
-    "title": "Akkadi saalu mixed cropping revival",
-    "place": "Karnataka villages, India",
-    "status": "revived",
-    "promise": 36.0,
-    "evidence": "descriptive",
-    "missing_here": [],
-    "lesson": "",
-    "intervention": "traditional_practice",
-    "verification": "to_verify"
-   },
-   {
-    "case": "dds_millets",
-    "title": "Deccan Development Society women's millet farming",
-    "place": "Zaheerabad, India",
-    "status": "worked",
-    "promise": 33.0,
-    "evidence": "descriptive",
-    "missing_here": [],
-    "lesson": "",
-    "intervention": "community",
     "verification": "to_verify"
    }
   ],
@@ -288,6 +295,30 @@
     "verification": "to_verify"
    },
    {
+    "case": "zambia_drought_maize",
+    "title": "Drought-tolerant maize",
+    "place": "Zambia",
+    "status": "worked",
+    "promise": 43.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Climate-ready seeds reduce food-price shocks",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
+    "case": "digital_green_bihar",
+    "title": "Digital Green farmer videos",
+    "place": "Bihar, India",
+    "status": "worked",
+    "promise": 40.6,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Peer videos in local language reach small farmers",
+    "intervention": "data_platform",
+    "verification": "to_verify"
+   },
+   {
     "case": "tn_universal_pds",
     "title": "Tamil Nadu universal PDS",
     "place": "Tamil Nadu, India",
@@ -300,30 +331,6 @@
     "lesson": "",
     "intervention": "programme",
     "verification": "to_verify"
-   },
-   {
-    "case": "e_nam",
-    "title": "e-NAM electronic agricultural markets",
-    "place": "India",
-    "status": "mixed",
-    "promise": 31.6,
-    "evidence": "descriptive",
-    "missing_here": [],
-    "lesson": "",
-    "intervention": "data_platform",
-    "verification": "to_verify"
-   },
-   {
-    "case": "fortified_rice",
-    "title": "Fortified rice in the public distribution system",
-    "place": "India",
-    "status": "mixed",
-    "promise": 31.5,
-    "evidence": "descriptive",
-    "missing_here": [],
-    "lesson": "",
-    "intervention": "programme",
-    "verification": "verified"
    }
   ],
   "community_and_ward": [
@@ -428,6 +435,18 @@
     "feasible_high": 0.8,
     "traditional": false,
     "caveat": "Carbon gain is small because transport is a small share; the bigger gains are farmer income and freshness"
+   },
+   {
+    "name": "One plant-forward day a week",
+    "saving_kg_month": 1.4,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 1.0,
+    "feasible_mid": 1.0,
+    "feasible_high": 1.0,
+    "traditional": true,
+    "caveat": "Many households already eat little meat; this matters most for high consumers"
    },
    {
     "name": "First-in-first-out kitchen and no duplicate buying",

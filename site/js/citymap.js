@@ -1,7 +1,8 @@
 // City map on a light street basemap (Leaflet), with layers you can switch on and off.
 // Layers are listed in LAYERS below: to add one, give it a label, a colour and a draw() that returns a Leaflet layer.
-import { D, esc, pct, fmt } from "./util.js";
-import { T } from "./config.js";
+import { D, esc, pct, fmt, floodCount } from "./util.js";
+import { T, TOPICS, TRAFFIC_KEY } from "./config.js";
+import * as Mo from "./models.js";
 
 const L = window.L;
 const RAMP = ["#e6f0ea", "#c7e1d3", "#a1ccb8", "#76b29c", "#4f9480", "#327563", "#1f5749"];
@@ -9,11 +10,27 @@ const RAMP = ["#e6f0ea", "#c7e1d3", "#a1ccb8", "#76b29c", "#4f9480", "#327563", 
 const wardsGeo = () => ({ type: "FeatureCollection", features: D.wards.map((w) => ({ type: "Feature", properties: w,
   geometry: { type: "MultiPolygon", coordinates: w.rings.map((r) => [r]) } })) });
 
+// Ward shading for every topic. Options without ward-level data are listed as "data needed" so the gap is visible.
+const roofShare = (w) => Math.min(0.6, Math.max(0.05, 0.6 * w.density / 25000));
+const bsCount = (w) => (w._bs ??= D.layers.black_spots.rows.filter((b) => w.rings.some((r) => inPoly(b.lon, b.lat, r))).length);
+const inPoly = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const CHORO = {
   none: { label: "No shading" },
-  covf100: { label: "Few people near a frequent bus (darker = fewer)", v: (w) => w.covf100 == null ? null : 1 - w.covf100, f: (w) => pct(w.covf100) + " near a frequent bus stop", topic: "traffic" },
-  density: { label: "Crowding: people per km²", v: (w) => w.density, f: (w) => fmt(w.density) + " people per km² (2011)", topic: "buildings" },
-  scst: { label: "SC/ST share of residents", v: (w) => w.scst, f: (w) => pct(w.scst) + " SC/ST", topic: "underserved" },
+  water: { topic: "water", label: "Water needed per km² (estimate)", v: (w) => Mo.wardWater(w, { growth: D.growth }).demandMld / w.area, f: (w) => fmt(Mo.wardWater(w, { growth: D.growth }).demandMld, 1) + " MLD needed (estimate)" },
+  flooding: { topic: "flooding", label: "Flood-prone spots in the ward", v: (w) => floodCount(w), f: (w) => floodCount(w) + " flood-prone spots" },
+  food: { topic: "food", label: "canteen and ration-shop locations", needs: true },
+  power: { topic: "power", label: "Rooftop solar potential (estimate, MW)", v: (w) => w.area * 1e6 * roofShare(w) * 0.2 / 10 / 1000, f: (w) => fmt(w.area * 1e6 * roofShare(w) * 0.2 / 10 / 1000, 1) + " MW if 20% of roofs had solar" },
+  traffic: { topic: "traffic", label: "Few people near a frequent bus (darker = fewer)", v: (w) => w.covf100 == null ? null : 1 - w.covf100, f: (w) => pct(w.covf100) + " near a frequent bus stop" },
+  road_safety: { topic: "road_safety", label: "Named accident black spots in the ward", v: (w) => bsCount(w), f: (w) => bsCount(w) + " named black spots" },
+  waste: { topic: "waste", label: "Waste made per km² (estimate)", v: (w) => Mo.wardWaste(w, { growth: D.growth, kgpc: D.params.waste.generation_kg_pc.value }).tpd / w.area, f: (w) => fmt(Mo.wardWaste(w, { growth: D.growth, kgpc: D.params.waste.generation_kg_pc.value }).tpd, 1) + " t/day (estimate)" },
+  animals: { topic: "animals", label: "Street dogs by ward", needs: true },
+  underserved: { topic: "underserved", label: "SC/ST share of residents", v: (w) => w.scst, f: (w) => pct(w.scst) + " SC/ST" },
+  crime: { topic: "crime", label: "Crime by area", needs: true },
+  womens_safety: { topic: "womens_safety", label: "dark spots and safety islands", needs: true },
+  greening: { topic: "greening", label: "Crowding: people per km² (heat proxy)", v: (w) => w.density, f: (w) => fmt(w.density) + " people per km² (2011)" },
+  buildings: { topic: "buildings", label: "Roof area that could harvest rain (estimate)", v: (w) => w.area * roofShare(w), f: (w) => fmt(w.area * roofShare(w), 2) + " km² of roof (estimate)" },
+  weather: { topic: "weather", label: "Rain gauges and local rainfall", needs: true },
+  budget: { topic: "budget", label: "Ward spending", needs: true },
 };
 
 export const LAYERS = {
@@ -34,12 +51,15 @@ export const LAYERS = {
     draw() { const g = L.layerGroup(); D.layers.black_spots.rows.forEach((x) => L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "", html: `<div class="bs">!</div>`, iconSize: [18, 18], iconAnchor: [9, 9] }) })
       .bindTooltip(`<b>${esc(x.name)}</b><br>Black spot (${esc(x.station)} traffic police)`).addTo(g)); return g; } },
   crime: { label: "Crime by area", color: T.crime.ink, on: false, disabled: true, legend: "Not yet: police do not publish crime counts by area as open data. Have a source? Suggest it." },
+  live_traffic: { label: "Live traffic (TomTom)", color: "#b8433e", on: false, disabled: !TRAFFIC_KEY,
+    legend: TRAFFIC_KEY ? "Green = free flow, red = jams; live from TomTom" : "Off until a free TomTom key is added in site/js/config.js",
+    draw() { return L.tileLayer(`https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=${TRAFFIC_KEY}`, { maxZoom: 18, opacity: 0.8, attribution: "Traffic © TomTom" }); } },
 };
 
 export function cityMap(host, { height = 460, onWard } = {}) {
   host.innerHTML = `<div class="cm"><div class="cm-map" style="height:${height}px"></div><div class="cm-side">
     <h3>Show on the map</h3><div class="cm-layers"></div>
-    <h3>Shade wards by</h3><select class="cm-ch">${Object.entries(CHORO).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("")}</select>
+    <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => { const c = CHORO[t.id]; return c ? `<option value="${t.id}" ${c.needs ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : ""}</option>` : ""; }).join("")}</select>
     <div class="cm-leg"></div><p class="small muted">Click a ward to open its page.</p></div></div>`;
   if (!L) { host.querySelector(".cm-map").innerHTML = `<p class="muted" style="padding:20px">The map library did not load.</p>`; return; }
   const map = L.map(host.querySelector(".cm-map"), { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([12.97, 77.59], 11);

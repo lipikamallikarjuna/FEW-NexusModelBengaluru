@@ -4,6 +4,8 @@
 
 export const REPO = "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru";
 export const SITE_TITLE = "Bengaluru Nexus Model";
+// Optional: a free TomTom Maps API key (developer.tomtom.com) turns on the live-traffic layer. Restrict the key to this site's address.
+export const TRAFFIC_KEY = "";
 
 // Simple 24x24 line icons (stroke = currentColor).
 export const ICONS = {
@@ -187,19 +189,19 @@ export const TECH = {
   budget: [["OpenCity budget data", "data", "Corporation budgets in open formats"], ["Open works dashboards", "tool", "See every work order and its status"]],
 };
 
-// Laws that matter for each topic (plain summaries; not legal advice).
+// Laws that matter for each topic (plain summaries; not legal advice). [name, summary, source ids, link to the text]
 export const LAWS = {
   animals: [
-    ["Prevention of Cruelty to Animals Act, 1960", "Makes cruelty to any animal an offence: beating, overloading, starving, abandoning, cruel tying or confinement. Report to the police (112) or the Animal Welfare Board."],
-    ["Animal Birth Control Rules, 2023", "Street dogs are to be sterilised, vaccinated and returned to the same area, not relocated; residents' associations should arrange feeding spots away from children's play areas."],
+    ["Prevention of Cruelty to Animals Act, 1960", "Makes cruelty to any animal an offence: beating, overloading, starving, abandoning, cruel tying or confinement. Report to the police (112) or the Animal Welfare Board.", "", "https://www.indiacode.nic.in/handle/123456789/1547"],
+    ["Animal Birth Control Rules, 2023", "Street dogs are to be sterilised, vaccinated and returned to the same area, not relocated; residents' associations should arrange feeding spots away from children's play areas.", "", "https://pib.gov.in/PressReleasePage.aspx?PRID=1917510"],
     ["Supreme Court orders, Nov 2025 and May 2026", "Dogs to be removed from schools, hospitals, bus stands and railway stations after sterilisation and vaccination, and premises fenced; stray cattle removed from highways to shelters.", "sc_stray_order_2025; sc_stray_judgment_2026"],
     ["Karnataka Cattle Trespass Act, 1966", "Stray cattle can be impounded for up to seven days; owners pay a fine to reclaim them.", "dh_stray_cattle_2025"],
     ["Karnataka Prevention of Slaughter and Preservation of Cattle Act, 2020", "Bans cattle slaughter in the state and regulates transport; old and unproductive cattle are meant to go to gaushalas."],
   ],
-  womens_safety: [["Sexual Harassment of Women at Workplace Act, 2013", "Every workplace with 10 or more staff needs an internal complaints committee."],
+  womens_safety: [["Sexual Harassment of Women at Workplace Act, 2013", "Every workplace with 10 or more staff needs an internal complaints committee.", "", "https://dfe.gov.in/sexual-harassment"],
     ["Bharatiya Nyaya Sanhita, 2023", "Replaced the IPC from 1 July 2024; sexual offences are now under new sections, which changes how cases are counted."]],
   road_safety: [["Motor Vehicles (Amendment) Act, 2019", "Higher fines, Good Samaritan protection for people who help crash victims, and road-design accountability."]],
-  waste: [["Solid Waste Management Rules, 2016", "Households must segregate waste into wet, dry and domestic hazardous; bulk generators must process wet waste on site."],
+  waste: [["Solid Waste Management Rules, 2016", "Households must segregate waste into wet, dry and domestic hazardous; bulk generators must process wet waste on site.", "", "https://leap.unep.org/en/countries/in/national-legislation/solid-waste-management-rules-2016"],
     ["Plastic Waste Management Rules (amended 2022)", "Ban on many single-use plastics; producers responsible for collecting packaging (EPR)."]],
   water: [["BWSSB (Amendment) Act and rainwater harvesting rules", "RWH is compulsory for larger plots and new houses; a penalty is added to water bills without it.", "rwh_compliance_news"]],
 };
@@ -212,3 +214,27 @@ export const DIAGRAMS = {
     bengaluru: [["Cauvery (piped)", "2,275 MLD after Stage V"], ["Groundwater", "Borewells, falling in many areas"], ["Treated wastewater", "Half of plant output unused"], ["Rain", "Mostly runs off; RWH on about 2 lakh properties"]],
     lesson: "Singapore did not rely on one source. Bengaluru has all four kinds except the sea: the gaps are reuse and rain." },
 };
+
+// The mathematical models behind each topic (same as docs/MODELS_AND_DATA.md).
+export const MODEL_LIST = [
+  ["water", "Stock-and-flow mass balance (yearly difference equations)", "Demand vs Cauvery supply after losses, reuse and rain; the rest is pumped from the ground"],
+  ["waste", "Mass balance + IPCC 2006 first-order decay", "Sorted, processed or landfilled waste; landfill methane"],
+  ["traffic", "BPR volume-delay function t = t₀(1 + α(v/c)⁴)", "Rush-hour speed from vehicles against road capacity"],
+  ["animals", "Birth-death population model with logistic carrying capacity", "Street dogs, neutered share and bites"],
+  ["flooding", "Rational method Q = C·i·A with an IDF curve", "Peak storm flow against drain capacity by valley"],
+  ["food", "Emission-factor (life-cycle) accounting", "Footprint of diets, travel, electricity and waste"],
+  ["road_safety", "Nilsson power model (deaths ∝ speed⁴)", "Lives saved by slower speeds and black-spot fixes"],
+  ["power", "Linear programming (least-cost dispatch; HiGHS, PyPSA-ready)", "Which plants run hour by hour; CO₂ and curtailment"],
+  ["buildings", "Engineering rules of thumb", "Rooftop solar output; rain from a roof"],
+  ["budget", "Unit-cost scaling", "Ward plan costs from homes, roads, roofs, waste and dogs"],
+  ["underserved", "Weighted similarity (multi-criteria) score", "How well a case from elsewhere fits Bengaluru"],
+  ["weather", "Threshold rules on live forecasts", "Heavy-rain and heat alerts"],
+];
+export const METHOD_LIST = [
+  ["Sobol global sensitivity (Saltelli sampling, Jansen estimators)", "Which inputs matter most (\"How sure we are\")"],
+  ["Latin hypercube scenarios with regret", "Choices that hold up across many futures"],
+  ["Finite-difference groundwater model (MODFLOW-ready)", "Drawdown from pumping and recharge (in the code, not yet on the site)"],
+  ["FAVAD leakage power law", "Leak cuts from pressure management (code)"],
+  ["Bass diffusion and an agent-based model", "How fast households take up a practice (code)"],
+  ["Linear-programming capacity planning (CLEWs/OSeMOSYS-style)", "Energy, water and land trade-offs (code)"],
+];

@@ -50,7 +50,11 @@
   "dry_waste_centres",
   "legacy_landfill_biomining",
   "landfill_neighbours",
-  "cnd_waste_recycling"
+  "cnd_waste_recycling",
+  "compost_to_farms",
+  "solar_battery_recycling",
+  "food_waste_redistribution",
+  "sewage_energy_nutrients"
  ],
  "traditions": [
   "pit_composting",

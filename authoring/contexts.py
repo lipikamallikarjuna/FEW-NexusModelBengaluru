@@ -58,6 +58,11 @@ P = {
  "komadugu": (LM, SA, "large", 2, 2, 5, 1, 2, 4, 2), "costa_rica": (UM, TW, "medium", 2, 4, 2, 3, 3, 2, 4),
  "brussels": (HI, TO, "medium", 4, 5, 1, 4, 4, 2, 4), "veracruz": (UM, TW, "small", 2, 3, 4, 2, 3, 2, 4),
  "khonoma": (LM, HS, "small", 1, 3, 2, 1, 4, 2, 5), "dolo_ado": (LO, SA, "small", 1, 2, 5, 1, 2, 4, 3),
+ # batch 2026-11-29b (course lectures)
+ "honduras": (LM, TW, "small", 2, 2, 4, 1, 2, 2, 3), "texas": (HI, HS, "mega", 2, 4, 1, 4, 3, 3, 3),
+ "ithaca": (HI, CO, "small", 2, 5, 1, 5, 4, 1, 4), "minnesota": (HI, CO, "small", 1, 5, 1, 4, 4, 1, 4),
+ "zambia": (LM, TS, "large", 1, 2, 5, 1, 2, 3, 3), "bihar": (LM, HS, "large", 3, 2, 5, 1, 2, 3, 3),
+ "ohio": (HI, CO, "medium", 2, 4, 1, 4, 3, 2, 4), "philadelphia": (HI, HS, "medium", 4, 4, 2, 4, 4, 1, 4),
 }
 def ctx(place):
     return dict(zip(KEYS, P[place]))

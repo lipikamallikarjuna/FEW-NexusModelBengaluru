@@ -86,7 +86,7 @@ export function optionCard(p, { topic, cost, inPlan, onToggle } = {}) {
     <div class="facts">${cost ? `<span class="money" title="${esc(cost.qtyLabel)}. ${esc(cost.basis)}">${inr(cost.lo, true)} – ${inr(cost.hi, true)}${cost.recurring ? " a year" : ""}</span>` : p.cost ? `<span class="money">${rs(p.cost.replace(/\s*\(indicative\)/, ""))}</span>` : ""}
       ${p.time ? `<span>⏱ ${esc(p.time)}</span>` : ""}<span>👥 ${esc(p.actors.slice(0, 2).join(", "))}</span></div>
     ${econ || down ? `<p class="watch"><b>Watch out:</b> ${rs(econ || down)}</p>` : ""}
-    <div class="opt-a"><a class="small" href="#/guide/${p.id}">Steps, costs and downsides →</a>${onToggle ? `<button class="add ${inPlan ? "on" : ""}">${inPlan ? "✓ In plan" : "+ Add to plan"}</button>` : ""}</div></div>`);
+    <div class="opt-a"><a class="small" href="#/guide/${p.id}">Try it, steps and costs →</a>${onToggle ? `<button class="add ${inPlan ? "on" : ""}">${inPlan ? "✓ In plan" : "+ Add to plan"}</button>` : ""}</div></div>`);
   if (onToggle) el.querySelector(".add").onclick = () => onToggle(p);
   return el;
 }

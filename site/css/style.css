@@ -215,3 +215,10 @@ button.tchip { cursor: pointer; } button.tchip.on { border-color: var(--ink); fo
 .pick { display: grid; gap: 2px; } .bigsearch { width: 100%; font-size: 17px; padding: 12px 14px; }
 .results { list-style: none; padding: 0; } .results li { padding: 8px 0; border-bottom: 1px solid var(--border); } .rk { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); margin-right: 8px; }
 .ward-h { display: flex; justify-content: space-between; align-items: end; }
+
+/* try it */
+.tryc { border-top: 4px solid var(--s3); } .try-l { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.try-l button.on { background: var(--head); color: var(--head-text); border-color: var(--head); } .try-w { margin-bottom: 8px; } .try-w select { max-width: 320px; }
+.try-s { max-width: 420px; }
+.mlist { display: grid; gap: 8px; } .mrow { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; background: var(--tint); color: var(--ink); border-radius: 12px; padding: 10px 14px; }
+.mrow b { display: block; color: var(--text); } .mrow span { color: var(--text-2); } .mrow .tchip { background: var(--surface); }

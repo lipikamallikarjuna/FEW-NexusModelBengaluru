@@ -857,5 +857,69 @@
   "evidence_ids": [],
   "verification": "to_verify",
   "batch": "2026-11-27-nexus-literature"
+ },
+ {
+  "id": "plant_forward_day",
+  "name": "One plant-forward day a week",
+  "domain": "food",
+  "description": "Swap meat for dal, eggs or millets one day a week",
+  "effects": [
+   {
+    "parameter": "chicken_kg",
+    "op": "scale",
+    "value": 0.86
+   },
+   {
+    "parameter": "mutton_kg",
+    "op": "scale",
+    "value": 0.86
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [],
+  "who_can": "Most households",
+  "caveat": "Many households already eat little meat; this matters most for high consumers",
+  "traditional": true,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "term_paper_one_change"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "wfh_one_day",
+  "name": "Work from home one day a week (where the job allows)",
+  "domain": "mobility",
+  "description": "Skip one commute a week",
+  "effects": [
+   {
+    "parameter": "car_km",
+    "op": "scale",
+    "value": 0.8
+   },
+   {
+    "parameter": "two_wheeler_km",
+    "op": "scale",
+    "value": 0.8
+   }
+  ],
+  "cost": "saves_money",
+  "needs": [
+   "information"
+  ],
+  "who_can": "Office workers",
+  "caveat": "Not possible for most jobs; benefits shift to those who can",
+  "traditional": false,
+  "topics": [
+   "household_action"
+  ],
+  "evidence_ids": [
+   "term_paper_one_change"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures"
  }
 ]

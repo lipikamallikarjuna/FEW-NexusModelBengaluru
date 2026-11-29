@@ -177,6 +177,54 @@
       },
       "description": "Laws, bylaws, standards that apply"
     },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "what",
+        "value",
+        "unit"
+      ],
+      "description": "Indicative effect per unit of the plan quantity (same unit as plan.unit), for the 'Try it' tool",
+      "properties": {
+        "what": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "sim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "module",
+            "param",
+            "scale"
+          ],
+          "properties": {
+            "module": {
+              "type": "string",
+              "minLength": 1
+            },
+            "param": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scale": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
     "economic": {
       "type": "array",
       "items": {

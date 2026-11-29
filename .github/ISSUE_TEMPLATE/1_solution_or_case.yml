@@ -44,3 +44,29 @@ body:
       label: "Could it work in Bengaluru? What would be needed?"
     validations:
       required: false
+  - type: dropdown
+    id: scale
+    attributes:
+      label: "Where could it be tried in Bengaluru?"
+      multiple: true
+      options:
+        - "A home"
+        - "A street or bus stop"
+        - "A ward"
+        - "The whole city"
+    validations:
+      required: false
+  - type: textarea
+    id: cost
+    attributes:
+      label: "Cost per unit (in ₹ or another currency), and what the unit is"
+      description: "For example: ₹15,000-60,000 per house; ₹1-5 crore per km of bus lane; $2.5 million per MW. A range is fine."
+    validations:
+      required: false
+  - type: textarea
+    id: effect
+    attributes:
+      label: "Effect per unit"
+      description: "For example: 78,000 litres of rain caught a year per house; 0.5 lives saved a year per black spot fixed. Say where the number comes from."
+    validations:
+      required: false

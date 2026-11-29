@@ -154,7 +154,14 @@
  "playbooks": [
   "bus_priority",
   "adaptive_signals_junctions",
-  "congestion_pricing_parking"
+  "congestion_pricing_parking",
+  "wte_incineration",
+  "complete_streets",
+  "stray_cattle_management",
+  "safe_transport_women",
+  "speed_management",
+  "safe_crossings_footpaths",
+  "electrification_readiness"
  ],
  "traditions": [],
  "issue": {
@@ -495,6 +502,18 @@
     "feasible_high": 0.4,
     "traditional": false,
     "caveat": "Last-mile gaps and safety for women limit this"
+   },
+   {
+    "name": "Work from home one day a week (where the job allows)",
+    "saving_kg_month": 1.9,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.6,
+    "feasible_mid": 0.8,
+    "feasible_high": 0.9,
+    "traditional": false,
+    "caveat": "Not possible for most jobs; benefits shift to those who can"
    },
    {
     "name": "Switch to an electric two-wheeler",

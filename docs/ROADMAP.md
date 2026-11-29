@@ -25,7 +25,11 @@
 - [ ] **Licences:** done: Apache-2.0 for code, CC BY 4.0 for written content. DataMeet ward maps are CC BY-SA, which may require share-alike for derived ward data. OWID and Open-Meteo are CC BY.
 - [ ] **Frontend:** one codebase reading `dist/bundle.json`, with briefs, maps, the household calculator and live weather.
 
-## Next round: course material and "big transitions"
+## Done (29 Nov 2026, later)
+- Course lectures and debates read and added (see `COURSE_SOURCES.md`): 17 new guides, 13 cases, readiness check for electrification, green ammonia, sewage energy and nutrients, fair tariffs and more.
+- "Try it" at home, street, ward and city level for every guide with figures; map shading for every topic ("data needed" where missing); optional live-traffic layer (TomTom key); Models and data page.
+
+## Next round: course material and "big transitions" (remaining)
 - **Lectures and debates:** go through every lecture, debate and reading from the course. Add each example, method, invention and number to the right topic, with its source. Examples: ammonia and fertiliser recovered from wastewater, alternative resources, biofuels, One Health, irrigation, water reuse and healthy diets.
 - **Readiness checks for big transitions:** for electrification (EVs, electric buses, electric cooking), water reuse, waste-to-energy and others, ask:
   - Can the grid or network handle it, for example extra evening-peak load on BESCOM substations?
@@ -33,6 +37,12 @@
   - What does it cost, and how far along is Bengaluru now?
 - **More per field:** carbon-cutting measures, sustainable and cruelty-free products, agriculture inventions, campus projects, and more cases that worked elsewhere.
 - **Animals:** humane catching and handling, cruelty reporting, and enforcement of each law.
+
+## Next: a stronger backbone
+- Uncertainty bands on every simulator chart (Monte Carlo over each input's tested range).
+- Calibration: run the models over 2015-2025 and compare with recorded data.
+- More links between modules: population drives water, waste, traffic and power together; electrification adds to the power peak; water pumping adds to power demand.
+- Ward-level versions of the models as ward data arrive.
 
 ## Later: larger simulation engines (optional)
 The site runs on the project's own small models. These open-source engines can add street- and pipe-level detail. They would run on GitHub's servers, with only their results published. Each result is labelled real data, partly real or illustrative.

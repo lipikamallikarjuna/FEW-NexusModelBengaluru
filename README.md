@@ -26,12 +26,13 @@ Started as a Cornell FEW Nexus course project.
 | Levels | City, 28 assembly constituencies, 198 wards (2012 map), 4,655 bus stops, households, individuals |
 | Map layers | Flood-prone spots (211 on the city's list), landfills and waste plants, busiest bus stops, accident black spots, ward shading |
 | Simulators | Water balance, waste and landfill methane, traffic speed, street-dog population, flood screening, household footprint, rooftop solar, rainwater harvesting, ward-level water, waste and dog estimates, and a combined scenario |
-| Cases | 216 from around the world (worked, failed, mixed, new, revived, abandoned), each with a transfer score for Bengaluru |
-| Step-by-step guides | 50, each with the steps, who acts, indicative cost in rupees (scaled to each ward), upkeep, rules, downsides and money downsides |
+| Cases | 229 from around the world (worked, failed, mixed, new, revived, abandoned), each with a transfer score for Bengaluru |
+| Step-by-step guides | 67, each with the steps, who acts, indicative cost in rupees (scaled to each ward), upkeep, rules, downsides and money downsides |
 | Traditional practices | 27 (kere cascades, kalyanis, kattas, madakas, suranga, monsoon paddy storage, courtyards and more) |
+| Try it | Every guide with cost figures can be tried for a home, a street, a ward or the whole city, showing cost and effect |
 | Current projects | 24 Bengaluru projects with status, cost, concerns and sources |
 | Budgets | 2026-27 by function for all five city corporations; BBMP budget against actual spending |
-| Methods | 275 models and methods catalogued by topic |
+| Methods | 280 models and methods catalogued by topic |
 
 ## Repository layout
 
@@ -43,7 +44,7 @@ Started as a Cornell FEW Nexus course project.
 | `registry/`, `cities/bengaluru/` | The built library: cases, methods, sources, guides, practices, projects, parameters and budgets. |
 | `tools/build_site.py` | Turns the library and models into `site/data/*.json`. |
 | `tests/` | Python tests and a check that the website's simulators match the Python models. |
-| `docs/` | Sources, architecture, roadmap and manuscript outline. |
+| `docs/` | Models and data (`MODELS_AND_DATA.md`), course sources (`COURSE_SOURCES.md`), website guide (`WEBSITE.md`), roadmap and manuscript outline. |
 | `data_raw/` | Raw source files are not stored here; `data_raw/MANIFEST.md` lists them. |
 
 ## Run it locally

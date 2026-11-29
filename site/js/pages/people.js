@@ -8,6 +8,7 @@ const HOME = ["household_size", "electricity_kwh", "water_lpcd", "car_km", "two_
 
 // Things one person can do, beyond the footprint: civic, safety, animals, products.
 const ACTIONS = [
+  ["food", "One change a week: pick one habit and keep it for a month", "A plant-forward day, planning meals, fixing a leak, a bus day. Small changes kept add up."],
   ["traffic", "Take the bus or metro for one regular trip a week", "Check routes in the Namma BMTC app."],
   ["waste", "Sort waste into wet, dry and hazardous", "It is the law (SWM Rules 2016) and the cheapest fix there is."],
   ["roads", "Report a pothole, dark streetlight or garbage spot", "Use the city's Sahaaya complaint app or helpline; note the complaint number."],

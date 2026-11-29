@@ -1,0 +1,57 @@
+# Models and data
+
+Every topic uses the type of mathematical model that suits it. The Python versions live in `engine/`. The website versions in `site/js/models.js` use the same equations, and `tests/test_site_models.mjs` checks that the two agree.
+
+## Models used on the website
+
+| Topic | Model type | What it computes | Code |
+|---|---|---|---|
+| Water | Stock-and-flow **mass balance**: a deterministic difference equation, one step per year | Demand = people × litres per person × (1 − savings). Supply = Cauvery water × (1 − losses) + treated wastewater reused + rainwater harvested. The rest is pumped from the ground; pumping above the safe yield counts as overdraft. Pumping energy = volume × kWh/m³. | `engine/modules/water.py` |
+| Waste and landfills | Mass balance plus the **IPCC 2006 first-order decay (FOD)** model | Waste generated is sorted, processed or landfilled. Landfill methane comes from the degradable carbon that decays each year at rate *k*. Old dumps shrink with biomining. | `engine/modules/waste.py` |
+| Traffic | **BPR volume–delay function**, t = t₀(1 + α(v/c)⁴), from the US Bureau of Public Roads | Rush-hour speed from vehicles against road capacity. Mode shift to bus and metro and road pricing remove trips. Demand above capacity is reported as suppressed. | `engine/modules/traffic.py` |
+| Street dogs | **Population dynamics**: a discrete-time birth–death model with density dependence (logistic carrying capacity) and a sterilised compartment | Births = b × fertile dogs × (1 − N/K). Deaths = d × N. Inflow comes from abandoned pets. Bites follow dog numbers and vaccination. | `engine/modules/dogs.py` |
+| Flooding | **Rational method**, Q = C·i·A, with an intensity–duration–frequency (IDF) curve | Peak storm flow in each valley against drain capacity. A screening check, not a drain-network model. | `engine/adapters/flood.py` |
+| Household and personal footprint | **Emission-factor (life-cycle) accounting** | kg CO₂e from food, electricity, travel and waste, using factors for India (CEA grid factor and published food factors). | `engine/modules/household.py` |
+| Rooftop solar, rainwater, ward estimates | Engineering **rules of thumb** | Solar: kW × kWh per kW per day. Rain: roof area × annual rainfall × runoff coefficient. Ward water, waste and dogs: people × per-person rates. | `site/js/models.js` |
+| Road safety calculator | **Nilsson power model** | Deaths change with roughly the fourth power of average speed. | `site/js/pages/topic.js` |
+| Cases from elsewhere | **Weighted similarity (multi-criteria) score** | "Fit for Bengaluru" = similarity of 10 context variables × readiness × outcome weight × evidence weight. | `engine/transfer.py` |
+| How sure we are | **Variance-based global sensitivity analysis (Sobol indices)**: Saltelli sampling with Jansen estimators (SALib method) | The share of the spread in each result that each input explains. | `engine/adapters/uncertainty.py` |
+| Ward plans | **Unit-cost scaling** | Cost = unit cost × quantity in the ward (homes, km of road, roof area, tonnes of waste, dogs). | `site/js/plan.js` |
+
+## Models in the code that are not yet on the website
+
+| Model | Type | Used for |
+|---|---|---|
+| Power dispatch | **Linear programming** (least-cost dispatch over 24 hours, HiGHS solver; PyPSA when installed) | Which plants run, curtailment, unserved energy, CO₂ |
+| Energy–water–land planning | **Linear programming** (CLEWs-style capacity expansion; OSeMOSYS export) | Rooftop vs ground solar, coal water use, land use |
+| Groundwater | **Finite-difference** solution of the 2-D steady-state aquifer equation (MODFLOW/FloPy when installed) | Drawdown from pumping and recharge |
+| Pipe leakage | **FAVAD** power law, L₁ = L₀(P₁/P₀)^N | Leak reduction from pressure management |
+| Adoption of practices | **Bass diffusion** model and **agent-based** model (Mesa when installed; networkx otherwise) | How fast households take up a practice, by income group |
+| Robustness | **Latin hypercube** scenarios with regret and satisficing (EMA Workbench when installed) | Choices that work across many futures |
+| Combined scenario | **Coupled modules**: waste → dogs (less street food lowers carrying capacity) | The "Combine" page |
+
+The tools that are not used: Markov chains, machine-learning forecasts and black-box AI models. Every equation is open and short enough to check by hand.
+
+## Data
+
+| Data | Source | Year | Used for |
+|---|---|---|---|
+| Ward boundaries (198), population, SC/ST, area | DataMeet (CC BY-SA), Census of India | 2012 map, 2011 Census | Ward pages, ward maps |
+| Bus stops (4,655) and trips per day | BMTC timetable via Vonter/bmtc-gtfs | 2026 | Bus access, busiest-stops layer |
+| Corporation budgets (5 corporations) | GBA budget books via OpenCity | 2026-27 | Money sections, ward budget share |
+| BBMP budget against actual spending | BBMP budget tables | 2023-24 | Spending credibility |
+| Street dogs by zone | BBMP / WVS / ICAR-NIVEDI survey | 2023 (and 2019) | Animals |
+| Household spending by group | NSS Household Consumption Expenditure Survey | 2023-24 | Food, underserved, footprint |
+| Power supply snapshot | Karnataka SLDC | 28 Nov 2026 | Energy |
+| Rainfall by district | IMD | 2026 post-monsoon | Weather |
+| Flood-prone spots (211, with coordinates) | BBMP storm-water drain department | 2020 | Flood layer, ward flood counts |
+| Landfills and waste plants | News reports (TNM, Deccan Herald); approximate locations | 2024–26 | Waste layer |
+| Accident black spots | Bengaluru Traffic Police via Deccan Herald (6 of 64 named) | 2023–25 | Road-safety layer |
+| Crime, crimes against women, cybercrime | City police and NCRB, via news reports | 2021–25 | Crime and women's safety trends |
+| Road accidents | Bengaluru Traffic Police via news reports | 2022–25 | Road-safety trends |
+| Grid emission factor | Central Electricity Authority (CO₂ database v22) | 2025 | Footprints, solar |
+| Water facts (losses, Cauvery supply, reuse, rainwater-harvesting compliance) | BWSSB via news reports; CGWB | 2024–26 | Water |
+| Weather forecast | Open-Meteo (CC BY 4.0) | live | Weather page |
+| Cases, guides, traditional practices, methods | Literature, course lectures and reports; each record lists its sources | – | Every topic |
+
+How solid the inputs are: of 137 simulator inputs, 45 come from data (27 sourced, 18 derived), 32 are reasoned assumptions and 60 are still placeholders. Each topic's "How sure we are" section shows which ones matter most.

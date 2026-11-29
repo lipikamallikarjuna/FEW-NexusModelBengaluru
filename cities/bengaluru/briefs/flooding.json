@@ -42,7 +42,11 @@
   }
  ],
  "playbooks": [
-  "sponge_neighbourhood"
+  "sponge_neighbourhood",
+  "rwh_apartment_campus",
+  "lake_restoration_wetland",
+  "weather_early_warning",
+  "vulnerability_first_planning"
  ],
  "traditions": [
   "tambo_dam",
@@ -340,14 +344,14 @@
     "verification": "to_verify"
    },
    {
-    "case": "komadugu_yobe_dams",
-    "title": "Komadugu Yobe basin dams",
-    "place": "Komadugu Yobe basin, Nigeria",
-    "status": "failed",
-    "promise": 5.6,
-    "evidence": "news",
+    "case": "three_gorges",
+    "title": "Three Gorges Dam",
+    "place": "Yangtze, China",
+    "status": "mixed",
+    "promise": 21.2,
+    "evidence": "descriptive",
     "missing_here": [],
-    "lesson": "Downstream livelihoods depend on natural floods",
+    "lesson": "Big dams trade clean power for river health and displacement",
     "intervention": "infrastructure",
     "verification": "to_verify"
    }

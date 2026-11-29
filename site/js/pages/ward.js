@@ -5,7 +5,7 @@ import { D, $, $$, esc, node, fmt, pct, inr, rs, icon, tstyle, chip, issueURL, s
 import { T, TOPICS, COMBOS, WARD_LAYERS } from "../config.js";
 import { optionCard } from "../widgets.js";
 import { costFor, wardQty, wardBudget, loadPlan, savePlan, ROAD_KM_PER_KM2 } from "../plan.js";
-import { floodCount } from "./topic.js";
+import { floodCount } from "../util.js";
 
 const fmts = { pct, int: (x) => fmt(x) };
 
@@ -48,6 +48,7 @@ export function pageWard(app, no) {
   setNav("wards");
   const w = D.wards.find((x) => x.no === +no); if (!w) return pageWards(app);
   const plan = loadPlan(w.no), q = wardQty(w);
+  try { sessionStorage.setItem("bnm-ward", w.no); } catch { /* ignore */ }
   app.innerHTML = `${crumbs(`<a href="#/wards">Wards</a>`, `<a href="#/constituency/${encodeURIComponent(w.ac)}">${esc(w.ac)}</a>`, esc(w.name))}
     <div class="ward-h"><div><h1>${esc(w.name)}</h1><p class="lead">Ward ${w.no} · ${esc(w.ac)} constituency · about ${fmt(q.pop)} people today</p></div></div><div class="tl"></div>
     <div class="ward-g"><div class="ward-main">

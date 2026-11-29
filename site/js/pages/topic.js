@@ -1,6 +1,7 @@
 import * as M from "../models.js";
 import { lineChart, barChart } from "../charts.js";
 import { wardMap } from "../map.js";
+import { floodCount } from "../util.js";
 import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, srcLinks, srcNote, issueURL, setNav, crumbs, more, g } from "../util.js";
 import { T, SIMS, CASE_TRY, TECH, LAWS, DIAGRAMS, REPO } from "../config.js";
 import { simulator, sliderBlock, sensitivityChart, optionCard, caseCard, projectsList, traditionsList, factsList, spendBlock, topicTrends, keyTiles, explainModel } from "../widgets.js";
@@ -26,8 +27,10 @@ export function pageTopic(app, id) {
     <div class="g2"><div class="card" id="s-now"><h2>What Bengaluru is doing now</h2>${projectsList(b)}</div><div class="card" id="s-money"><h2>Money</h2><div class="sp"></div></div></div>
     <div class="card" id="s-tech"><h2>Tech, apps and tools</h2><div class="tech">${(TECH[id] || []).map(([n, k, d]) => `<div class="techi"><span class="tk">${KIND_ICON[k] || "•"} ${esc(k)}</span><b>${esc(n)}</b><span class="small">${esc(d)}</span></div>`).join("") || `<p class="muted">None listed yet.</p>`}</div>
       <p class="small muted">Listed to help people find them, not as endorsements. <a href="${issueURL("1_solution_or_case.yml", "Tech or app for " + t.name + ": ")}" target="_blank">Suggest one</a>.</p></div>
-    ${LAWS[id] ? `<div class="card" id="s-law"><h2>Laws and rules</h2><div class="laws">${LAWS[id].map(([n, d, s]) => `<div class="law"><b>${esc(n)}</b><p class="small">${esc(d)}</p>${s ? srcNote(s) : ""}</div>`).join("")}</div><p class="small muted">Plain summaries, not legal advice.</p></div>` : ""}
+    ${LAWS[id] ? `<div class="card" id="s-law"><h2>Laws and rules</h2><div class="laws">${LAWS[id].map(([n, d, s, u]) => `<div class="law"><b>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>` : esc(n)}</b><p class="small">${esc(d)}</p>${s ? srcNote(s) : ""}</div>`).join("")}</div><p class="small muted">Plain summaries, not legal advice.</p></div>` : ""}
     <div class="card">${more("Traditional practices to learn from", traditionsList(b.traditions))}${more(`<span id="s-facts">Key facts and sources</span>`, factsList(b))}${more("How sure we are", `<div class="sens"></div>${b.trust.parameters ? `<p class="small muted">${b.trust.sourced_or_derived} of ${b.trust.parameters} simulator inputs come from data; the rest are assumptions to replace.</p>` : ""}`)}</div></div>`;
+  app.querySelectorAll(".jump a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); const el = app.querySelector(a.getAttribute("href")); if (!el) return;
+    const d = el.closest("details"); if (d) d.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
   keyTiles($(".tl", app), t);
   spendBlock($(".sp", app), b, "var(--ink)");
   const trs = topicTrends(id), th = $(".trends", app);
@@ -158,11 +161,6 @@ const MAPLAYER = {
   greening: { label: "Crowding (people per km²)", v: (w) => w.density, f: (x) => fmt(x) },
   animals: { label: "Street dogs (estimate)", v: (w) => M.wardDogs(w).dogs, f: (x) => fmt(x, 0) },
 };
-export function floodCount(w) {
-  if (w._fc != null) return w._fc;
-  const inside = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-  return (w._fc = D.layers.flood_points.rows.filter(([lon, lat]) => w.rings.some((r) => inside(lon, lat, r))).length);
-}
 function topicMap(host, id, card) {
   const L = MAPLAYER[id]; if (!L) return; card.hidden = false;
   wardMap(host, D.wards, { value: L.v, fmt: L.f, label: L.label, points: id === "flooding" ? D.layers.flood_points.rows.map(([lon, lat, sev, name]) => [lon, lat, sev === "severe" ? 3 : 1, 0, name]) : null,

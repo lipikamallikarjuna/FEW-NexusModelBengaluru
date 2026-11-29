@@ -9,7 +9,10 @@
  "playbooks": [
   "ward_participatory_budget",
   "open_budget_dashboard",
-  "property_tax_gis"
+  "property_tax_gis",
+  "congestion_pricing_parking",
+  "fair_water_tariff",
+  "digital_farm_advisory"
  ],
  "traditions": [],
  "issue": {

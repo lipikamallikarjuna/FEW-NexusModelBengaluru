@@ -122,6 +122,10 @@
   "decentralised_stp_reuse",
   "nrw_reduction",
   "water_quality_testing",
+  "sewage_energy_nutrients",
+  "fair_water_tariff",
+  "borewell_registration_fee",
+  "household_water_safety",
   "traditional_water_revival"
  ],
  "traditions": [
@@ -336,6 +340,18 @@
     "verification": "verified"
    },
    {
+    "case": "aguaclara_plants",
+    "title": "AguaClara gravity-powered water treatment",
+    "place": "Honduras, Nicaragua and India, Multiple",
+    "status": "worked",
+    "promise": 37.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Simple, low-energy designs that local staff can run last longer",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
     "case": "kudimaramathu",
     "title": "Kudimaramathu tank desilting",
     "place": "Tamil Nadu villages, India",
@@ -359,22 +375,6 @@
     ],
     "lesson": "Pair demand and supply measures",
     "intervention": "programme",
-    "verification": "verified"
-   },
-   {
-    "case": "cape_town_day_zero",
-    "title": "Cape Town 'Day Zero' demand management",
-    "place": "Cape Town, South Africa",
-    "status": "worked",
-    "promise": 34.8,
-    "evidence": "before_after",
-    "missing_here": [
-     "metering (partial)",
-     "volumetric_tariffs (partial)",
-     "public_trust (partial)"
-    ],
-    "lesson": "Communication and data transparency drove behaviour",
-    "intervention": "pricing",
     "verification": "verified"
    }
   ],
@@ -504,6 +504,18 @@
     "verification": "verified"
    },
    {
+    "case": "aguaclara_plants",
+    "title": "AguaClara gravity-powered water treatment",
+    "place": "Honduras, Nicaragua and India, Multiple",
+    "status": "worked",
+    "promise": 37.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Simple, low-energy designs that local staff can run last longer",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
     "case": "mp_demand_supply",
     "title": "Madhya Pradesh feeder separation plus recharge",
     "place": "Madhya Pradesh, India",
@@ -531,21 +543,6 @@
     ],
     "lesson": "Communication and data transparency drove behaviour",
     "intervention": "pricing",
-    "verification": "verified"
-   },
-   {
-    "case": "gujarat_package",
-    "title": "Gujarat demand-and-supply groundwater package",
-    "place": "Gujarat, India",
-    "status": "worked",
-    "promise": 34.4,
-    "evidence": "descriptive",
-    "missing_here": [
-     "metering (partial)",
-     "political_continuity (partial)"
-    ],
-    "lesson": "Synergy of demand and supply measures",
-    "intervention": "programme",
     "verification": "verified"
    }
   ],

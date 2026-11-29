@@ -45,3 +45,10 @@ export const srcNote = (s) => s ? `<p class="src">Source: ${srcLinks(s)}</p>` : 
 export function setNav(key) { $$("nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === key)); }
 export const crumbs = (...parts) => `<div class="crumbs"><a href="#/">Home</a>${parts.map((p) => ` › ${p}`).join("")}</div>`;
 export const more = (title, html, open = false) => `<details class="more"${open ? " open" : ""}><summary>${title}</summary><div class="more-b">${html}</div></details>`;
+
+// Flood-prone spots inside a ward (point-in-polygon on the ward's rings).
+export function floodCount(w) {
+  if (w._fc != null) return w._fc;
+  const inside = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  return (w._fc = D.layers.flood_points.rows.filter(([lon, lat]) => w.rings.some((r) => inside(lon, lat, r))).length);
+}

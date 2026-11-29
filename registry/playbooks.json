@@ -116,7 +116,18 @@
   "economic": [
    "Payback is slow where tanker prices are low",
    "Poorer homes on small plots cannot afford it without help"
-  ]
+  ],
+  "effect": {
+   "what": "rain caught or recharged",
+   "value": 78000,
+   "unit": "litres a year per house",
+   "note": "100 m² roof × 970 mm × 0.8",
+   "sim": {
+    "module": "water",
+    "param": "rwh_mld",
+    "scale": 2.7397260273972604e-09
+   }
+  }
  },
  {
   "id": "rwh_apartment_campus",
@@ -230,7 +241,18 @@
   },
   "economic": [
    "Needs agreement and a shared fund in the RWA"
-  ]
+  ],
+  "effect": {
+   "what": "rain caught or recharged",
+   "value": 20000,
+   "unit": "litres a year per home",
+   "note": "shared roof and paved area",
+   "sim": {
+    "module": "water",
+    "param": "rwh_mld",
+    "scale": 2.7397260273972604e-09
+   }
+  }
  },
  {
   "id": "recharge_wells_community",
@@ -321,7 +343,18 @@
   "economic": [
    "Well diggers' safety gear and fair pay add cost",
    "Silt traps need cleaning money every year"
-  ]
+  ],
+  "effect": {
+   "what": "water recharged",
+   "value": 40000000.0,
+   "unit": "litres a year per km²",
+   "note": "20 wells × about 2 million litres each",
+   "sim": {
+    "module": "water",
+    "param": "rwh_mld",
+    "scale": 2.7397260273972604e-09
+   }
+  }
  },
  {
   "id": "lake_restoration_wetland",
@@ -550,7 +583,12 @@
   "economic": [
    "Electricity and operator costs every month",
    "Reuse needs separate pipes or tanker transport"
-  ]
+  ],
+  "effect": {
+   "what": "treated water reused",
+   "value": 365,
+   "unit": "million litres a year per MLD"
+  }
  },
  {
   "id": "nrw_reduction",
@@ -651,7 +689,13 @@
   "economic": [
    "Upfront cost is high; savings come over years",
    "Tariff reform alongside it is unpopular"
-  ]
+  ],
+  "effect": {
+   "what": "water saved",
+   "value": 18000,
+   "unit": "litres a year per connection",
+   "note": "about 50 litres a day of losses avoided"
+  }
  },
  {
   "id": "water_quality_testing",
@@ -1088,7 +1132,13 @@
   "economic": [
    "User fees are unpopular",
    "Pays back through lower landfill and transport costs"
-  ]
+  ],
+  "effect": {
+   "what": "waste kept from landfill",
+   "value": 75,
+   "unit": "kg a year per home",
+   "note": "about half of a home's waste processed instead of dumped"
+  }
  },
  {
   "id": "home_composting",
@@ -1171,7 +1221,12 @@
   },
   "economic": [
    "Little saving for households themselves"
-  ]
+  ],
+  "effect": {
+   "what": "waste kept from landfill",
+   "value": 90,
+   "unit": "kg a year per home"
+  }
  },
  {
   "id": "biogas_wet_waste",
@@ -1279,7 +1334,13 @@
   "economic": [
    "Gas or power sales rarely cover running costs",
    "Fails with mixed waste"
-  ]
+  ],
+  "effect": {
+   "what": "LPG cylinders replaced",
+   "value": 950,
+   "unit": "a year per tonne a day",
+   "note": "about 80 m³ of biogas per tonne"
+  }
  },
  {
   "id": "wte_incineration",
@@ -1956,7 +2017,12 @@
   },
   "economic": [
    "Survival needs watering money for three years"
-  ]
+  ],
+  "effect": {
+   "what": "trees planted",
+   "value": 200,
+   "unit": "per km²"
+  }
  },
  {
   "id": "heat_action_cool_roofs",
@@ -2052,7 +2118,13 @@
   },
   "economic": [
    "Repainting every 3-5 years"
-  ]
+  ],
+  "effect": {
+   "what": "roof made reflective",
+   "value": 1,
+   "unit": "m²",
+   "note": "rooms below can be a few °C cooler"
+  }
  },
  {
   "id": "green_building_large_projects",
@@ -2372,7 +2444,13 @@
   "economic": [
    "Subsidy and net-metering rules can change",
    "Not possible for renters or shaded roofs"
-  ]
+  ],
+  "effect": {
+   "what": "electricity a year",
+   "value": 1533,
+   "unit": "kWh per kW",
+   "note": "4.2 kWh per kW a day"
+  }
  },
  {
   "id": "dog_population_rabies",
@@ -2491,7 +2569,12 @@
   "economic": [
    "Payments to NGOs are often delayed",
    "Needs repeat vaccination every year"
-  ]
+  ],
+  "effect": {
+   "what": "dogs neutered and vaccinated",
+   "value": 1,
+   "unit": "per dog"
+  }
  },
  {
   "id": "stray_cattle_management",
@@ -2716,7 +2799,12 @@
   },
   "economic": [
    "Subsidy must rise with food prices or quality drops"
-  ]
+  ],
+  "effect": {
+   "what": "meals served",
+   "value": 1,
+   "unit": "per meal"
+  }
  },
  {
   "id": "terrace_kitchen_gardens",
@@ -2814,7 +2902,12 @@
   },
   "economic": [
    "Small cash saving; mostly health and learning benefits"
-  ]
+  ],
+  "effect": {
+   "what": "vegetables grown",
+   "value": 50,
+   "unit": "kg a year per home"
+  }
  },
  {
   "id": "food_waste_redistribution",
@@ -3311,6 +3404,11 @@
    "basis": "One LED pole every 30 m at Rs 25,000-40,000 including cabling",
    "param": 0.15,
    "param_label": "share of ward roads that need new lights"
+  },
+  "effect": {
+   "what": "new street lights",
+   "value": 33,
+   "unit": "per km"
   }
  },
  {
@@ -3700,6 +3798,12 @@
    "basis": "Crossings, refuges, signs, rumble strips and lights at one 500 m stretch",
    "param": 1,
    "param_label": "black spots"
+  },
+  "effect": {
+   "what": "lives saved (estimate)",
+   "value": 0.5,
+   "unit": "a year per black spot",
+   "note": "if each spot had about one death a year and fixes halve it"
   }
  },
  {
@@ -4397,6 +4501,11 @@
    "basis": "LED lights and two efficient fans",
    "param": 0.2,
    "param_label": "share of homes"
+  },
+  "effect": {
+   "what": "electricity saved",
+   "value": 300,
+   "unit": "kWh a year per home"
   }
  },
  {
@@ -4877,6 +4986,1607 @@
    "recurring": "one-time",
    "scope": "city",
    "basis": "City-wide GIS property survey"
+  }
+ },
+ {
+  "id": "electrification_readiness",
+  "title": "Electric buses, two-wheelers and cooking, with a grid check first",
+  "topics": [
+   "energy_power",
+   "transport_traffic",
+   "air_quality"
+  ],
+  "problem": "Electrifying transport and cooking cuts fumes and fuel imports, but chargers, transformers and the evening peak must be ready, and batteries must be recycled.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "BESCOM",
+   "BMTC",
+   "GBA",
+   "Charging operators"
+  ],
+  "components": [
+   {
+    "item": "Load check",
+    "what": "Spare capacity at each substation and distribution transformer at the evening peak"
+   },
+   {
+    "item": "Chargers",
+    "what": "Depot chargers for buses; public slow and fast chargers for two-wheelers and autos"
+   },
+   {
+    "item": "Time-of-day tariff",
+    "what": "Cheaper charging at midday when solar is high"
+   },
+   {
+    "item": "Battery recycling",
+    "what": "Collection and recycling under the Battery Waste Management Rules 2022"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map headroom",
+    "detail": "List substations and transformers with spare capacity at 7-10 pm; mark where new load can go.",
+    "who": "BESCOM"
+   },
+   {
+    "step": "Site chargers",
+    "detail": "Put chargers at bus depots, metro stations and markets where the grid has room.",
+    "who": "BESCOM, GBA"
+   },
+   {
+    "step": "Shift charging",
+    "detail": "Offer midday and night tariffs so charging avoids the evening peak.",
+    "who": "KERC, BESCOM"
+   },
+   {
+    "step": "Electric buses first",
+    "detail": "Buses carry the most people per kWh; electrify depots route by route.",
+    "who": "BMTC"
+   },
+   {
+    "step": "Recycle",
+    "detail": "Set up battery take-back with registered recyclers.",
+    "who": "KSPCB, producers"
+   }
+  ],
+  "cost": "About ₹1-3 lakh per slow charger, ₹15-40 lakh per fast charger (indicative)",
+  "time": "1-5 years",
+  "upkeep": "Charger maintenance; transformer upgrades",
+  "benefits": [
+   "Cleaner air",
+   "Lower running costs",
+   "Less imported oil"
+  ],
+  "downsides": [
+   "Coal-heavy power cuts the climate benefit (break-even can take tens of thousands of km)",
+   "Transformer overloads cause outages if charging clusters",
+   "Battery minerals and recycling"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "namma_metro",
+   "bescom_rooftop"
+  ],
+  "traditions": [],
+  "methods": [
+   "lcoe"
+  ],
+  "rules": [
+   "Battery Waste Management Rules 2022",
+   "Karnataka EV Policy"
+  ],
+  "evidence_ids": [
+   "deb3_electrification",
+   "lec_papadopoulos_ammonia",
+   "lec_hanrath_transition"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Transformer upgrades can cost more than the chargers",
+   "Subsidies needed until buses are cheaper than diesel over their life"
+  ],
+  "plan": {
+   "unit": "per public charging point",
+   "low": 100000.0,
+   "high": 300000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Slow chargers for two-wheelers and autos at markets and stations",
+   "param": 20,
+   "param_label": "charging points"
+  },
+  "effect": {
+   "what": "two-wheelers charged a day",
+   "value": 6,
+   "unit": "per charging point",
+   "note": "about 6 charges a day per point"
+  }
+ },
+ {
+  "id": "green_ammonia_fertiliser",
+  "title": "Local green ammonia: fertiliser and fuel from sun or wind",
+  "topics": [
+   "energy_power",
+   "farmer_welfare",
+   "food_security"
+  ],
+  "problem": "Farmers depend on imported fertiliser whose price follows gas prices (urea nearly doubled in 2026).",
+  "scale": [
+   "region",
+   "state"
+  ],
+  "actors": [
+   "KREDL",
+   "Fertiliser companies",
+   "Farmer producer organisations"
+  ],
+  "components": [
+   {
+    "item": "Wind or solar plant",
+    "what": "About 2.5 MW of turbines for 1 MW average power"
+   },
+   {
+    "item": "Ammonia unit",
+    "what": "Container-sized electrolyser and synthesis unit"
+   },
+   {
+    "item": "Safe storage",
+    "what": "Pressurised tanks with trained handlers"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Pilot",
+    "detail": "One unit at an agricultural university or FPO with strong wind or sun.",
+    "who": "UAS Bengaluru, KREDL"
+   },
+   {
+    "step": "Use locally",
+    "detail": "Supply fertiliser to member farms; test ammonia in tractors or gensets.",
+    "who": "FPO"
+   },
+   {
+    "step": "Scale",
+    "detail": "If costs hold, add units at solar parks such as Pavagada.",
+    "who": "State"
+   }
+  ],
+  "cost": "About ₹30 crore per 1 MW unit (indicative)",
+  "time": "2-3 years",
+  "upkeep": "",
+  "benefits": [
+   "Fertiliser price security",
+   "Use for curtailed solar"
+  ],
+  "downsides": [
+   "Ammonia is toxic: spills harm people and ponds",
+   "Burning it can release NOx and N2O"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "farm_green_ammonia",
+   "pavagada_lease"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_papadopoulos_ammonia",
+   "lec_tester_hydro",
+   "lec_fan_foodsystems"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Seven-year payback in good wind; longer elsewhere",
+   "Competes with cheap subsidised urea"
+  ],
+  "plan": {
+   "unit": "per 1 MW unit",
+   "low": 250000000.0,
+   "high": 350000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "Wind or solar plus ammonia unit, from a US farm-scale product price",
+   "param": 1,
+   "param_label": "units"
+  },
+  "effect": {
+   "what": "tonnes of ammonia a year",
+   "value": 840,
+   "unit": "per unit",
+   "note": "enough nitrogen for about 4,000 ha"
+  }
+ },
+ {
+  "id": "sewage_energy_nutrients",
+  "title": "Energy and fertiliser from sewage",
+  "topics": [
+   "wastewater_reuse",
+   "energy_power",
+   "solid_waste"
+  ],
+  "problem": "Sewage plants use a lot of electricity while the energy and nutrients in sewage are thrown away.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "BWSSB",
+   "Apartment STP operators"
+  ],
+  "components": [
+   {
+    "item": "Anaerobic digesters",
+    "what": "Turn sludge into biogas for power"
+   },
+   {
+    "item": "Nutrient recovery",
+    "what": "Recover ammonia and phosphorus (struvite) as fertiliser"
+   },
+   {
+    "item": "Compost or biochar from sludge",
+    "what": "After testing for metals"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Audit",
+    "detail": "Measure plant power use and sludge.",
+    "who": "BWSSB"
+   },
+   {
+    "step": "Digest",
+    "detail": "Add digesters and gas engines at large plants.",
+    "who": "BWSSB"
+   },
+   {
+    "step": "Recover",
+    "detail": "Pilot struvite or ammonia recovery; sell to farmers.",
+    "who": "BWSSB, FPOs"
+   }
+  ],
+  "cost": "Several crore per large plant (indicative)",
+  "time": "2-4 years",
+  "upkeep": "",
+  "benefits": [
+   "Lower power bills",
+   "Local fertiliser"
+  ],
+  "downsides": [
+   "Sludge can carry metals and medicines; test before farm use"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "orange_county_gwrs"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_tarannum_safe",
+   "lec_tarannum_industrial"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Pays back only at larger plants"
+  ],
+  "plan": {
+   "unit": "per MLD of sewage treated",
+   "low": 5000000.0,
+   "high": 15000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "Digester share and nutrient recovery per MLD",
+   "param": 1,
+   "param_label": "MLD"
+  },
+  "effect": {
+   "what": "electricity from biogas",
+   "value": 70,
+   "unit": "kWh a day per MLD",
+   "note": "rough; depends on sewage strength"
+  }
+ },
+ {
+  "id": "fair_water_tariff",
+  "title": "Fair water tariffs: low price for the first litres, more for heavy users",
+  "topics": [
+   "water_supply",
+   "poverty_livelihoods",
+   "municipal_finance"
+  ],
+  "problem": "Flat or low tariffs waste water and starve the utility, while the poorest pay tanker prices.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "BWSSB",
+   "KERC-like regulator",
+   "Ward committees"
+  ],
+  "components": [
+   {
+    "item": "Meters for every connection",
+    "what": "Including slums and apartments"
+   },
+   {
+    "item": "Lifeline block",
+    "what": "Low price for the first 135 L per person a day"
+   },
+   {
+    "item": "Steeper blocks",
+    "what": "Higher prices for heavy use"
+   },
+   {
+    "item": "Income-based caps",
+    "what": "Bills capped as a share of income for eligible households"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Meter",
+    "detail": "Finish metering.",
+    "who": "BWSSB"
+   },
+   {
+    "step": "Set blocks",
+    "detail": "Publish tariff blocks after public hearings.",
+    "who": "BWSSB"
+   },
+   {
+    "step": "Protect the poor",
+    "detail": "Enrol eligible households in bill caps.",
+    "who": "BWSSB, GBA"
+   }
+  ],
+  "cost": "Mostly administrative",
+  "time": "1-2 years",
+  "upkeep": "",
+  "benefits": [
+   "Less waste",
+   "Utility revenue for repairs",
+   "Fairness"
+  ],
+  "downsides": [
+   "Unpopular with heavy users",
+   "Needs accurate meters and billing"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "philadelphia_tap",
+   "cape_town_day_zero",
+   "san_luis_valley_fee",
+   "linze_tiered_irrigation"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "deb1_groundwater_tax",
+   "lec_tarannum_safe"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Revenue may fall at first if many enrol in caps"
+  ],
+  "plan": {
+   "unit": "per connection",
+   "low": 500,
+   "high": 2000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Meter replacement and enrolment",
+   "param": 0.3,
+   "param_label": "share of connections needing new meters"
+  },
+  "effect": {
+   "what": "water saved",
+   "value": 10000,
+   "unit": "litres a year per connection",
+   "note": "assumes about 10% less use by heavy users"
+  }
+ },
+ {
+  "id": "borewell_registration_fee",
+  "title": "Borewell registration, metering and a pumping fee",
+  "topics": [
+   "groundwater_lakes",
+   "water_supply"
+  ],
+  "problem": "Private borewells pump without limit while shallow aquifers fall and go bad.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "KGWA",
+   "BWSSB",
+   "Apartments"
+  ],
+  "components": [
+   {
+    "item": "Registry and meters",
+    "what": "Every commercial and apartment borewell"
+   },
+   {
+    "item": "Fee per kilolitre",
+    "what": "Money goes to recharge"
+   },
+   {
+    "item": "Recharge credit",
+    "what": "Lower fee for proven recharge"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Register",
+    "detail": "Online registration with location and depth.",
+    "who": "KGWA"
+   },
+   {
+    "step": "Meter",
+    "detail": "Start with apartments and commercial users.",
+    "who": "KGWA"
+   },
+   {
+    "step": "Charge",
+    "detail": "A small fee per kilolitre, rising over time; spend it on recharge wells.",
+    "who": "KGWA"
+   }
+  ],
+  "cost": "About ₹10,000-25,000 per meter (indicative)",
+  "time": "1-3 years",
+  "upkeep": "",
+  "benefits": [
+   "Data on groundwater use",
+   "Money for recharge"
+  ],
+  "downsides": [
+   "Hard to enforce on thousands of private wells"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "san_luis_valley_fee",
+   "kgwa_regulation",
+   "mexico_vedas"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "deb1_groundwater_tax",
+   "lec_kishore_nexus"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Pumping costs rise for apartments that rely on borewells"
+  ],
+  "plan": {
+   "unit": "per borewell meter",
+   "low": 10000,
+   "high": 25000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Meters for apartment and commercial borewells",
+   "param": 0.02,
+   "param_label": "borewells as a share of homes"
+  },
+  "effect": {
+   "what": "groundwater not pumped",
+   "value": 300000,
+   "unit": "litres a year per metered borewell",
+   "note": "assumes about 10% less pumping"
+  }
+ },
+ {
+  "id": "household_water_safety",
+  "title": "Safe water at home: test, treat, store",
+  "topics": [
+   "water_quality",
+   "public_health"
+  ],
+  "problem": "Water can be contaminated in pipes, tankers and storage even when it left the plant clean.",
+  "scale": [
+   "household",
+   "ward"
+  ],
+  "actors": [
+   "Households",
+   "BWSSB",
+   "Ward health staff"
+  ],
+  "components": [
+   {
+    "item": "Test kit or lab test",
+    "what": "Bacteria, nitrate, fluoride"
+   },
+   {
+    "item": "Treatment",
+    "what": "Boiling, chlorine tablets, or filters suited to the problem"
+   },
+   {
+    "item": "Safe storage",
+    "what": "Covered tanks, cleaned every few months"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Test",
+    "detail": "Test borewell, tanker and tap water once a year.",
+    "who": "Household"
+   },
+   {
+    "step": "Treat",
+    "detail": "Boil or chlorinate for bacteria; use RO only for dissolved salts and reuse its reject water.",
+    "who": "Household"
+   },
+   {
+    "step": "Clean tanks",
+    "detail": "Clean sumps and overhead tanks every 3-6 months.",
+    "who": "Household"
+   }
+  ],
+  "cost": "₹500-5,000 per home (indicative)",
+  "time": "Days",
+  "upkeep": "",
+  "benefits": [
+   "Fewer diarrhoeal illnesses"
+  ],
+  "downsides": [
+   "RO wastes water and removes useful minerals"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "aguaclara_plants",
+   "jjm_women_testers"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_tarannum_safe",
+   "lec_tarannum_industrial"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Lab tests cost more than kits"
+  ],
+  "plan": {
+   "unit": "per home",
+   "low": 500,
+   "high": 5000,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Test plus simple treatment and storage",
+   "param": 0.1,
+   "param_label": "share of homes"
+  },
+  "effect": {
+   "what": "homes with tested water",
+   "value": 1,
+   "unit": "per home"
+  }
+ },
+ {
+  "id": "diverse_school_meals",
+  "title": "Eggs, millets and pulses in school and anganwadi meals",
+  "topics": [
+   "nutrition_health",
+   "food_security",
+   "poverty_livelihoods"
+  ],
+  "problem": "Anaemia and stunting stay high while meals rely on rice and wheat.",
+  "scale": [
+   "ward",
+   "state"
+  ],
+  "actors": [
+   "Education department",
+   "ICDS",
+   "Local suppliers and FPOs"
+  ],
+  "components": [
+   {
+    "item": "Egg or alternative",
+    "what": "Eggs, or bananas and milk for families who do not eat eggs"
+   },
+   {
+    "item": "Millets",
+    "what": "Ragi and jowar dishes several days a week"
+   },
+   {
+    "item": "Pulses and vegetables",
+    "what": "From local FPOs"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Menu",
+    "detail": "Revise menus with nutritionists.",
+    "who": "Education department"
+   },
+   {
+    "step": "Supply",
+    "detail": "Contract local FPOs for millets and pulses.",
+    "who": "District"
+   },
+   {
+    "step": "Measure",
+    "detail": "Track height, weight and haemoglobin.",
+    "who": "Health department"
+   }
+  ],
+  "cost": "About ₹6-8 per egg per child per day (indicative)",
+  "time": "Months",
+  "upkeep": "",
+  "benefits": [
+   "Growth and learning",
+   "Income for local farmers"
+  ],
+  "downsides": [
+   "Food choice is sensitive; offer alternatives"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "karnataka_eggs",
+   "tn_breakfast",
+   "odisha_millets",
+   "brazil_pnae"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "deb6_fortification",
+   "lec_miller_food"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Recurring cost rises with food prices"
+  ],
+  "plan": {
+   "unit": "per child a year",
+   "low": 1500,
+   "high": 2500,
+   "rule": "people_share",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Eggs or alternatives three days a week for children in government schools",
+   "param": 0.08,
+   "param_label": "share of residents who are children in government schools"
+  },
+  "effect": {
+   "what": "children fed better",
+   "value": 1,
+   "unit": "per child"
+  }
+ },
+ {
+  "id": "healthy_food_environment",
+  "title": "A healthier food environment: labels, prices and public buying",
+  "topics": [
+   "nutrition_health",
+   "food_security"
+  ],
+  "problem": "Cheap ultra-processed food is everywhere; fruit, vegetables and pulses cost more.",
+  "scale": [
+   "city",
+   "state"
+  ],
+  "actors": [
+   "FSSAI",
+   "State food department",
+   "GBA"
+  ],
+  "components": [
+   {
+    "item": "Front-of-pack labels",
+    "what": "Simple warnings for high sugar, salt and fat"
+   },
+   {
+    "item": "Public procurement",
+    "what": "Canteens, hospitals and schools buy healthy food"
+   },
+   {
+    "item": "Price support",
+    "what": "Lower prices for fruit, vegetables and pulses in ration shops"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Procure",
+    "detail": "Set healthy menus in public canteens.",
+    "who": "GBA, state"
+   },
+   {
+    "step": "Label",
+    "detail": "Push for front-of-pack labels.",
+    "who": "FSSAI"
+   },
+   {
+    "step": "Subsidise",
+    "detail": "Add pulses and millets to ration shops.",
+    "who": "State"
+   }
+  ],
+  "cost": "Varies",
+  "time": "Years",
+  "upkeep": "",
+  "benefits": [
+   "Less diabetes and heart disease"
+  ],
+  "downsides": [
+   "Industry opposition",
+   "Taxes on food can hurt poor households if not paired with subsidies"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "chile_labelling",
+   "mexico_soda_tax",
+   "tn_universal_pds"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_miller_food",
+   "lec_joglekar_regulation"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Healthy food costs more per calorie"
+  ],
+  "plan": {
+   "unit": "per year",
+   "low": 1000000.0,
+   "high": 5000000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Healthy menus and procurement rules for public canteens in a ward"
+  }
+ },
+ {
+  "id": "digital_farm_advisory",
+  "title": "Digital advice and markets for small farmers near the city",
+  "topics": [
+   "farmer_welfare",
+   "urban_agriculture",
+   "governance_data"
+  ],
+  "problem": "Small farmers around Bengaluru lack timely advice and fair prices.",
+  "scale": [
+   "region"
+  ],
+  "actors": [
+   "Agriculture department",
+   "FPOs",
+   "NGOs"
+  ],
+  "components": [
+   {
+    "item": "Local videos or voice messages",
+    "what": "In Kannada, by farmers for farmers"
+   },
+   {
+    "item": "Weather and pest alerts",
+    "what": "By SMS or WhatsApp"
+   },
+   {
+    "item": "Online market access",
+    "what": "e-NAM and FPO sales to city buyers"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Form groups",
+    "detail": "Work through FPOs.",
+    "who": "NGO"
+   },
+   {
+    "step": "Advise",
+    "detail": "Short videos shown in groups.",
+    "who": "Extension staff"
+   },
+   {
+    "step": "Sell",
+    "detail": "Link FPOs to city canteens and markets.",
+    "who": "FPO"
+   }
+  ],
+  "cost": "Low per farmer",
+  "time": "Months",
+  "upkeep": "",
+  "benefits": [
+   "Better yields and prices"
+  ],
+  "downsides": [
+   "Smartphones and data cost money; women farmers are often left out"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "digital_green_bihar",
+   "e_nam"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "deb10_digital_agri"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Benefits go first to better-off farmers unless targeted"
+  ],
+  "plan": {
+   "unit": "per farmer a year",
+   "low": 200,
+   "high": 800,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "city",
+   "basis": "Advice and alerts",
+   "param": 1000,
+   "param_label": "farmers"
+  }
+ },
+ {
+  "id": "drip_mulch_periurban",
+  "title": "Drip irrigation and mulch for farms around the city",
+  "topics": [
+   "urban_agriculture",
+   "water_supply",
+   "farmer_welfare"
+  ],
+  "problem": "Peri-urban farms pump groundwater for flood irrigation of vegetables.",
+  "scale": [
+   "region"
+  ],
+  "actors": [
+   "Horticulture department",
+   "Farmers",
+   "FPOs"
+  ],
+  "components": [
+   {
+    "item": "Drip lines and filters",
+    "what": "Water to each plant"
+   },
+   {
+    "item": "Plastic or organic mulch",
+    "what": "Cuts evaporation and weeds"
+   },
+   {
+    "item": "Solar pump",
+    "what": "With a limit on hours or a meter"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Subsidy",
+    "detail": "Use PM-KUSUM and micro-irrigation subsidies.",
+    "who": "Horticulture department"
+   },
+   {
+    "step": "Install",
+    "detail": "Fit drip and mulch on vegetable plots.",
+    "who": "Farmers"
+   },
+   {
+    "step": "Train",
+    "detail": "Fertigation through drip.",
+    "who": "Extension"
+   }
+  ],
+  "cost": "About ₹50,000-1,00,000 per acre (indicative)",
+  "time": "Weeks",
+  "upkeep": "",
+  "benefits": [
+   "About 30% less water and 27% less fertiliser with the same yield (lecture example)"
+  ],
+  "downsides": [
+   "Plastic mulch waste",
+   "Water saved can be used to irrigate more land (rebound)"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "pm_kusum",
+   "surya_raitha"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_huang_irrigation",
+   "lec_kishore_nexus"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Rebound: farmers may expand irrigated area"
+  ],
+  "plan": {
+   "unit": "per acre",
+   "low": 50000,
+   "high": 100000,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "city",
+   "basis": "Drip, filters and mulch",
+   "param": 100,
+   "param_label": "acres"
+  },
+  "effect": {
+   "what": "water saved",
+   "value": 1500000.0,
+   "unit": "litres a year per acre",
+   "note": "about 30% of a vegetable crop's water"
+  }
+ },
+ {
+  "id": "compost_to_farms",
+  "title": "City compost back to farms for healthy soil",
+  "topics": [
+   "solid_waste",
+   "urban_agriculture",
+   "farmer_welfare"
+  ],
+  "problem": "City wet waste goes to landfills while farm soils lose carbon from heavy chemical fertiliser.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA",
+   "Compost plants",
+   "FPOs"
+  ],
+  "components": [
+   {
+    "item": "Clean compost",
+    "what": "From segregated wet waste, tested for contaminants"
+   },
+   {
+    "item": "Delivery to FPOs",
+    "what": "Bagged or bulk"
+   },
+   {
+    "item": "Demonstration plots",
+    "what": "Show yields with compost plus fertiliser"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Clean the input",
+    "detail": "Only segregated wet waste goes to compost.",
+    "who": "GBA"
+   },
+   {
+    "step": "Test",
+    "detail": "Meet compost standards (FCO).",
+    "who": "Plant"
+   },
+   {
+    "step": "Sell",
+    "detail": "Contracts with FPOs; market development assistance.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "Transport about ₹500-1,000 per tonne (indicative)",
+  "time": "Months",
+  "upkeep": "",
+  "benefits": [
+   "Soil carbon up (straw and organic matter raised it about 19% in trials)",
+   "Less landfill"
+  ],
+  "downsides": [
+   "Mixed waste compost carries glass and plastic"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "indore_waste",
+   "apcnf"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_jzhang_soil"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Compost sells for little; needs support"
+  ],
+  "plan": {
+   "unit": "per tonne a day of compost moved",
+   "low": 180000.0,
+   "high": 360000.0,
+   "rule": "waste_tpd_share",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Transport and marketing a year",
+   "param": 0.1,
+   "param_label": "share of the ward's waste"
+  },
+  "effect": {
+   "what": "waste kept from landfill",
+   "value": 365,
+   "unit": "tonnes a year per tonne a day"
+  }
+ },
+ {
+  "id": "one_health_surveillance",
+  "title": "One Health watch: people, animals and environment together",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "problem": "Rabies, zoonoses and antibiotic resistance cross between animals, people and the environment, but agencies work apart.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "Health department",
+   "Animal husbandry",
+   "GBA",
+   "KSPCB"
+  ],
+  "components": [
+   {
+    "item": "Joint reporting",
+    "what": "Dog bites, rabies, animal deaths and outbreaks in one system"
+   },
+   {
+    "item": "Sewage and lake testing",
+    "what": "Early warning for pathogens and resistance"
+   },
+   {
+    "item": "Rapid response team",
+    "what": "Vets, doctors and environment staff"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Link data",
+    "detail": "Share bite, rabies and outbreak data weekly.",
+    "who": "Health and animal husbandry"
+   },
+   {
+    "step": "Test",
+    "detail": "Sample sewage and lakes monthly.",
+    "who": "KSPCB, labs"
+   },
+   {
+    "step": "Respond",
+    "detail": "Joint teams for clusters.",
+    "who": "All"
+   }
+  ],
+  "cost": "₹1-3 crore a year city-wide (indicative)",
+  "time": "1 year",
+  "upkeep": "",
+  "benefits": [
+   "Earlier warning of outbreaks"
+  ],
+  "downsides": [
+   "Data sharing between departments is slow"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "mission_rabies_goa",
+   "surat_post_plague"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_zhao_onehealth",
+   "sc_stray_order_2025"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Recurring staff cost"
+  ],
+  "plan": {
+   "unit": "per year",
+   "low": 10000000.0,
+   "high": 30000000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "city",
+   "basis": "Joint surveillance and response"
+  }
+ },
+ {
+  "id": "humane_animal_handling",
+  "title": "Humane catching, handling and reporting cruelty",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "problem": "Dogs and cattle are often caught with ropes, wire nooses or by dragging, which injures them and makes them fear people.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA veterinary",
+   "ABC contractors",
+   "Animal welfare groups",
+   "Police"
+  ],
+  "components": [
+   {
+    "item": "Nets and padded catch poles",
+    "what": "Never wire nooses or dragging"
+   },
+   {
+    "item": "Trained catchers",
+    "what": "With certification and ID"
+   },
+   {
+    "item": "Cattle handling",
+    "what": "Low-stress handling, proper vehicles with ramps"
+   },
+   {
+    "item": "Cruelty reporting",
+    "what": "112, police and the Animal Welfare Board; photos and location"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Train",
+    "detail": "Certify catchers in humane methods.",
+    "who": "GBA, NGOs"
+   },
+   {
+    "step": "Equip",
+    "detail": "Supply nets, poles and vehicles.",
+    "who": "GBA"
+   },
+   {
+    "step": "Monitor",
+    "detail": "Video or checks during drives; complaint line.",
+    "who": "GBA"
+   },
+   {
+    "step": "Enforce",
+    "detail": "Register cruelty cases under the PCA Act 1960.",
+    "who": "Police"
+   }
+  ],
+  "cost": "About ₹2-5 lakh per team for training and gear (indicative)",
+  "time": "Months",
+  "upkeep": "",
+  "benefits": [
+   "Fewer injured animals",
+   "Less fear and fewer bites"
+  ],
+  "downsides": [
+   "Training takes time; contractors may cut corners"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "jaipur_abc",
+   "netherlands_dogs"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [
+   "Prevention of Cruelty to Animals Act 1960",
+   "Animal Birth Control Rules 2023"
+  ],
+  "evidence_ids": [
+   "sc_stray_order_2025"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Humane catching is slower, so more teams are needed"
+  ],
+  "plan": {
+   "unit": "per catching team",
+   "low": 200000.0,
+   "high": 500000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Training, nets, poles and vehicle fit-out",
+   "param": 1,
+   "param_label": "teams"
+  }
+ },
+ {
+  "id": "one_change_a_week",
+  "title": "One change a week: habits that add up",
+  "topics": [
+   "food_security",
+   "energy_power",
+   "water_supply",
+   "solid_waste"
+  ],
+  "problem": "Households are where food, energy and water choices meet, but advice comes as long lists people ignore.",
+  "scale": [
+   "household",
+   "ward"
+  ],
+  "actors": [
+   "Households",
+   "Schools",
+   "RWAs"
+  ],
+  "components": [
+   {
+    "item": "One change each week",
+    "what": "Plant-forward day, plan meals, fix a leak, segregate, switch off, bus one day, buy from vendors who buy from farmers"
+   },
+   {
+    "item": "Simple tracker",
+    "what": "A card or app"
+   },
+   {
+    "item": "Group challenge",
+    "what": "Schools and RWAs compare progress"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Pick",
+    "detail": "Choose one change this week from the list.",
+    "who": "Household"
+   },
+   {
+    "step": "Keep",
+    "detail": "Keep it for a month before adding another.",
+    "who": "Household"
+   },
+   {
+    "step": "Share",
+    "detail": "Share results in the RWA or school group.",
+    "who": "RWA"
+   }
+  ],
+  "cost": "Free to low",
+  "time": "Ongoing",
+  "upkeep": "",
+  "benefits": [
+   "Savings on bills",
+   "Health"
+  ],
+  "downsides": [
+   "Changes are small for lean households; the biggest cuts come from high consumers"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "term_paper_one_change"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Little cost; benefits depend on staying with it"
+  ],
+  "plan": {
+   "unit": "per home",
+   "low": 0,
+   "high": 500,
+   "rule": "households_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Printed cards and a campaign",
+   "param": 0.3,
+   "param_label": "share of homes"
+  },
+  "effect": {
+   "what": "kg CO2e saved a year",
+   "value": 120,
+   "unit": "per home",
+   "note": "rough: a few small changes kept for a year"
+  }
+ },
+ {
+  "id": "rooftop_first_solar",
+  "title": "Rooftops, canals and car parks first: solar without losing farms",
+  "topics": [
+   "energy_power",
+   "urban_agriculture"
+  ],
+  "problem": "Large solar farms on farmland can push out farming; Bengaluru has huge unused roof area.",
+  "scale": [
+   "city",
+   "state"
+  ],
+  "actors": [
+   "BESCOM",
+   "GBA",
+   "KREDL"
+  ],
+  "components": [
+   {
+    "item": "Roof survey",
+    "what": "Map roof area by ward"
+   },
+   {
+    "item": "Public roofs",
+    "what": "Schools, offices, depots, metro stations"
+   },
+   {
+    "item": "Canal-top and car-park solar",
+    "what": "Where land is already used"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Survey",
+    "detail": "Use satellite data to map usable roofs.",
+    "who": "KREDL"
+   },
+   {
+    "step": "Public first",
+    "detail": "Fit government roofs through RESCO contracts.",
+    "who": "GBA"
+   },
+   {
+    "step": "Rules",
+    "detail": "Require solar on new large buildings, as France does for car parks.",
+    "who": "State"
+   }
+  ],
+  "cost": "About ₹50,000-70,000 per kW (indicative)",
+  "time": "1-3 years",
+  "upkeep": "",
+  "benefits": [
+   "No farmland lost",
+   "Power near demand"
+  ],
+  "downsides": [
+   "Roofs vary; shade and structure limit them"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "france_aper",
+   "puerto_rico_solar_farmland",
+   "gujarat_sky"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_sotomayor_pr",
+   "lec_degorter_biofuels"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Net-metering rules can change"
+  ],
+  "plan": {
+   "unit": "per kW",
+   "low": 50000,
+   "high": 70000,
+   "rule": "roof_m2_share",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "About 10 m² of roof per kW; cost per kW",
+   "param": 0.002,
+   "param_label": "kW per m² of ward roof (20% of roofs usable)"
+  },
+  "effect": {
+   "what": "electricity a year",
+   "value": 1533,
+   "unit": "kWh per kW"
+  }
+ },
+ {
+  "id": "solar_battery_recycling",
+  "title": "Recycle solar panels, batteries and e-waste",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "problem": "Panels, batteries and electronics are piling up, with valuable materials lost to informal burning.",
+  "scale": [
+   "city"
+  ],
+  "actors": [
+   "KSPCB",
+   "Producers (EPR)",
+   "Recyclers",
+   "Informal sector"
+  ],
+  "components": [
+   {
+    "item": "Collection points",
+    "what": "In every corporation"
+   },
+   {
+    "item": "Registered recyclers",
+    "what": "Proper recovery of lithium, silver, copper and glass"
+   },
+   {
+    "item": "Informal sector inclusion",
+    "what": "Safe work for existing collectors"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Collect",
+    "detail": "Drop-off points and take-back by sellers.",
+    "who": "Producers"
+   },
+   {
+    "step": "Recycle",
+    "detail": "Contract registered recyclers.",
+    "who": "KSPCB"
+   },
+   {
+    "step": "Include",
+    "detail": "Train and equip informal collectors.",
+    "who": "NGOs"
+   }
+  ],
+  "cost": "Collection centres ₹10-30 lakh each (indicative)",
+  "time": "1-2 years",
+  "upkeep": "",
+  "benefits": [
+   "Materials recovered",
+   "Less toxic burning"
+  ],
+  "downsides": [
+   "Low collection rates",
+   "Fire risk from damaged batteries"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "korea_vbwf",
+   "germany_deposit"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_hanrath_transition",
+   "deb3_electrification"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Recycling pays only at scale"
+  ],
+  "plan": {
+   "unit": "per collection centre",
+   "low": 1000000.0,
+   "high": 3000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Centre with storage and safety gear",
+   "param": 1,
+   "param_label": "centres"
+  }
+ },
+ {
+  "id": "vulnerability_first_planning",
+  "title": "Protect the most exposed first: outages, floods and heat",
+  "topics": [
+   "poverty_livelihoods",
+   "climate_risk",
+   "flooding_drainage"
+  ],
+  "problem": "When power, water or roads fail, households with no storage or backup suffer first and longest.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA",
+   "BESCOM",
+   "BWSSB",
+   "Ward committees"
+  ],
+  "components": [
+   {
+    "item": "Who is exposed",
+    "what": "Map slums, older people living alone, outdoor workers"
+   },
+   {
+    "item": "Backup",
+    "what": "Community water tanks, cooling centres, solar lights"
+   },
+   {
+    "item": "Priority restoration",
+    "what": "Restore those areas first"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map",
+    "detail": "List the most exposed areas and people with ward staff.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Prepare",
+    "detail": "Place tanks, cooling centres and backup lights.",
+    "who": "GBA"
+   },
+   {
+    "step": "Restore first",
+    "detail": "Utilities restore these areas first after failures.",
+    "who": "BESCOM, BWSSB"
+   }
+  ],
+  "cost": "₹5-20 lakh per ward (indicative)",
+  "time": "Months",
+  "upkeep": "",
+  "benefits": [
+   "Fewer deaths and lost workdays"
+  ],
+  "downsides": [
+   "Lists need regular updating"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "texas_2021_blackout",
+   "ahmedabad_hap",
+   "odisha_cyclone_warning"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "lec_dhiman_vulnerability"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures",
+  "economic": [
+   "Spending on backup can look idle in normal times"
+  ],
+  "plan": {
+   "unit": "per ward",
+   "low": 500000.0,
+   "high": 2000000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Tanks, cooling centre fit-out and backup lights"
   }
  }
 ]

@@ -45,7 +45,9 @@
  "playbooks": [
   "dog_population_rabies",
   "stray_cattle_management",
-  "pet_registration_adoption"
+  "pet_registration_adoption",
+  "one_health_surveillance",
+  "humane_animal_handling"
  ],
  "traditions": [
   "gomala_commons"

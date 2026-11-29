@@ -240,7 +240,7 @@ def brief(reg, key, sens=None, top=6, root=None):
     tset = set(t)
     first = lambda x: 0 if x["topics"][0] in tset else 1
     projects = sorted([p for p in reg.projects if set(p["topics"]) & tset], key=first)
-    playbooks = sorted([p for p in reg.playbooks if set(p["topics"]) & tset and (p["topics"][0] in tset or len(set(p["topics"]) & tset) >= 2)], key=first)
+    playbooks = sorted([p for p in reg.playbooks if set(p["topics"]) & tset and (p["topics"][0] in tset or len(set(p["topics"]) & tset) >= 2 or (len(tset) <= 2 and set(p["topics"][:3]) & tset))], key=first)
     traditions = sorted([x for x in reg.traditions if set(x["topics"]) & tset], key=lambda x: (first(x), x["country"] != "India"))
     return dict(id=key, title=cfg["title"], topics=t,
                 projects_now=[dict(id=p["id"], name=p["name"], agency=p["agency"], status=p["status"], progress=p.get("progress", ""), concerns=p.get("concerns", []),

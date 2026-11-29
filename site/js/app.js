@@ -5,7 +5,7 @@ import { pageHome, pageCity, pageConstituencies, pageConstituency, pageStreets }
 import { pageTopic } from "./pages/topic.js";
 import { pageWards, pageWard } from "./pages/ward.js";
 import { pageYou, pageHousehold } from "./pages/people.js";
-import { pageGuide, pageTrends, pageSearch, pageCombine, pageAbout } from "./pages/other.js";
+import { pageGuide, pageTrends, pageSearch, pageCombine, pageAbout, pageModels } from "./pages/other.js";
 
 async function load() {
   const files = ["wards", "constituencies", "stops", "content", "params", "sensitivity", "trends", "city", "model_fixtures", "layers"];
@@ -22,7 +22,7 @@ async function load() {
 }
 
 const PAGES = { "": pageHome, city: pageCity, constituencies: pageConstituencies, wards: pageWards, streets: pageStreets, household: pageHousehold, you: pageYou,
-  combine: pageCombine, trends: pageTrends, about: pageAbout,
+  combine: pageCombine, trends: pageTrends, about: pageAbout, models: pageModels,
   topic: (x, b) => pageTopic(x, b === "poverty" ? "underserved" : b), ward: (x, b) => pageWard(x, b), constituency: (x, b) => pageConstituency(x, b),
   guide: (x, b) => pageGuide(x, b), search: (x, b) => pageSearch(x, b || "") };
 

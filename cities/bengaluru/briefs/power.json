@@ -63,7 +63,16 @@
  ],
  "playbooks": [
   "rooftop_solar_home",
-  "home_energy_efficiency"
+  "home_energy_efficiency",
+  "electrification_readiness",
+  "green_ammonia_fertiliser",
+  "rooftop_first_solar",
+  "biogas_wet_waste",
+  "wte_incineration",
+  "green_building_large_projects",
+  "sewage_energy_nutrients",
+  "one_change_a_week",
+  "solar_battery_recycling"
  ],
  "traditions": [],
  "issue": {

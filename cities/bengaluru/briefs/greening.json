@@ -26,7 +26,11 @@
  "playbooks": [
   "urban_forest",
   "heat_action_cool_roofs",
-  "pocket_parks"
+  "pocket_parks",
+  "sponge_neighbourhood",
+  "complete_streets",
+  "green_building_large_projects",
+  "weather_early_warning"
  ],
  "traditions": [
   "devarakadu",

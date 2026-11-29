@@ -2886,5 +2886,530 @@
   ],
   "place": "Bengaluru",
   "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "lec_papadopoulos_ammonia",
+  "title": "Renewable energy costs, barriers, and need for a liquid-fuel carrier: green ammonia (Jim Papadopoulos, lecture, 2 Oct 2026)",
+  "authors": "Jim Papadopoulos",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Clean electricity rose from about 32% (2010) to 43% (2025) of world supply: at that pace 100% takes about 75 years, so clean energy must grow 4-8 times faster. Green ammonia (NH3) made from wind or solar, water and air can carry clean energy and fertiliser: a farm-scale 1 MW unit makes about 2.3 t NH3 a day; 80 kg N per acre a year fertilises about 10,000 acres; payback about 7 years. Risks: toxic spills and NOx/N2O from burning.",
+  "use_note": "Basis for the green-ammonia guide and for readiness checks on electrification. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "food_security",
+   "farmer_welfare",
+   "climate_risk"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_tester_hydro",
+  "title": "Water and energy nexus: value and caveats of hydropower (Jeff Tester, lecture, 16 Sep 2026)",
+  "authors": "Jeff Tester",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "The Haber-Bosch process (ammonia fertiliser) feeds about half of humanity. Hydropower gives about 14% of world electricity. Land per MW (US): solar about 43.5 acres, wind 70, hydro 20-240, gas 12, nuclear 10. Thermal power plants need cooling water; dams change floods, sediment, fish and can displace people.",
+  "use_note": "Land and water costs of energy choices. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "water_supply"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_tarannum_industrial",
+  "title": "Water for industrial and household uses: supply, recycling, regeneration, decontamination (Fawzia Tarannum, lecture, 9 Sep 2026)",
+  "authors": "Fawzia Tarannum",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Orange County GWRS purifies 130 MGD (about 492 MLD) by microfiltration, reverse osmosis and UV/AOP to recharge drinking-water aquifers. Tirupur textile cluster was forced to zero liquid discharge (ZLD) by courts; ZLD shifts burdens to energy and salt. Mezquital: treated wastewater can be recontaminated in canals. A tap connection is not a service: intermittent, low-pressure supply pulls contamination into leaky pipes.",
+  "use_note": "Reuse, quality and last-mile supply. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "wastewater_reuse",
+   "water_quality",
+   "water_supply"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_tarannum_safe",
+  "title": "Safe drinking water: energy, economics, equity and engineering (Fawzia Tarannum, lecture, 11 Sep 2026)",
+  "authors": "Fawzia Tarannum",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Jal Jeevan Mission: rural tap coverage 17% to 82% in six years (3.2 to 15.7 crore households). Cape Town cut use from about 180 to 50 L per person a day with tariffs, limits and public data. Phnom Penh cut non-revenue water from 72% to 6%. Singapore NEWater meets about 40% of demand (55% targeted by 2060). AguaClara: 26 gravity-powered, electricity-free treatment plants serving 105,000+ people. Latur: tanker markets fill the gap when utilities fail. Over half a wastewater utility's electricity could come from the energy in sewage.",
+  "use_note": "Cases and numbers for water supply and quality. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "water_supply",
+   "water_quality",
+   "wastewater_reuse"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_wzhang_water",
+  "title": "Who pays for clean water? Farms, factories, data centres and birds (Wendong Zhang, lecture, 28 Oct 2026)",
+  "authors": "Wendong Zhang",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Toledo, Ohio (2014): about 400,000 people could not drink tap water for 3 days after an algal bloom fed by farm phosphorus. Paying $80 an acre lifts cover crops from 21% to about 60% of acres, but payments alone cut phosphorus far less than the 40% target; a fertiliser tax gets larger cuts at little cost to taxpayers. Anglers would pay $40-60 a trip for a 40% cut. China grades local officials on water quality.",
+  "use_note": "Polluter-pays vs beneficiary-pays design for lakes and drains. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "water_quality",
+   "groundwater_lakes",
+   "municipal_finance"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_kishore_nexus",
+  "title": "The water-energy-food-environment nexus in India (Avinash Kishore (IFPRI), lecture, 18 Sep 2026)",
+  "authors": "Avinash Kishore (IFPRI)",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "About 22 million irrigation pumps use over 200 billion kWh a year; flat-rate or free farm power means zero marginal cost and over-pumping; guaranteed procurement of rice and wheat explains about two-thirds of the groundwater decline; ethanol blending targets push water-hungry crops. Solar pumps can turn the nexus virtuous or worse, depending on rules.",
+  "use_note": "Energy pricing as a groundwater lever; solar pumps. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "groundwater_lakes",
+   "energy_power",
+   "farmer_welfare"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_huang_irrigation",
+  "title": "Irrigation in China: status, challenges and options (with Israeli examples) (Guanhua Huang, lecture, 25 Sep 2026)",
+  "authors": "Guanhua Huang",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Mulched drip irrigation saved about 30% of water and 27% of fertiliser while keeping yields; Israel's smart irrigation and reuse are models for dry regions.",
+  "use_note": "Micro-irrigation for peri-urban farms. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "urban_agriculture",
+   "farmer_welfare",
+   "water_supply"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_lei_animal",
+  "title": "Animal agriculture: food security, health, economy and environment (Xingen Lei, lecture, 7 Oct 2026)",
+  "authors": "Xingen Lei",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Livestock use over 80% of farmland and about 30% of farm water and cause about 18% of human greenhouse gases, but supply 25-33% of protein and 17-18% of calories and support 1.3 billion livelihoods. Land per kg of protein: beef 144-258 m2, mutton 100-165, pork 47-64, poultry 42-52, milk 33-59.",
+  "use_note": "Diet and animal-production trade-offs. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "nutrition_health",
+   "food_security",
+   "climate_risk"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_jzhang_soil",
+  "title": "Build-up of healthy soil in intensive agro-ecosystems (Junling Zhang (CAU), lecture, 9 Oct 2026)",
+  "authors": "Junling Zhang (CAU)",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Soil degradation affects over 25% of land; Chinese cropland pH fell 0.5 from the 1980s to 2000s from over-fertilising. Straw return raised soil carbon about 19%; organic fertiliser changes soil microbes for the better; intercropping overyields, 28-51% of it from soil microbes.",
+  "use_note": "Compost from city waste to farms; soil health. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "urban_agriculture",
+   "farmer_welfare",
+   "solid_waste"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_zhao_onehealth",
+  "title": "One Health: human, animal and environment nexus (Ruqian Zhao, lecture, 16 Oct 2026)",
+  "authors": "Ruqian Zhao",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "People and animals share many microbes; about 1,400 cause disease. Nipah (Malaysia 1998-99): forest clearing pushed fruit bats to pig farms, then to people (105 deaths, one million pigs culled). Hantavirus followed a rodent boom after rains. Health of people, animals and environment is linked.",
+  "use_note": "Zoonoses and joint surveillance. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_miller_food",
+  "title": "Food systems, health and the quadruple burden of malnutrition; healthy diets (Dennis Miller, lecture, 31 Aug and 19-21 Oct 2026)",
+  "authors": "Dennis Miller",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "India has about 120 million farms averaging 1.2 ha; undernutrition, micronutrient deficiency and obesity co-exist. Policy levers: subsidise healthy food, nutrition labels, public procurement (schools), fortification, cutting food loss and waste; EAT-Lancet planetary health diet; ICMR-NIN 2024 dietary guidelines promote millets.",
+  "use_note": "Food policy options. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "nutrition_health",
+   "food_security"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_fan_foodsystems",
+  "title": "Food, water and energy nexus in food systems transformation (Shenggen Fan (CAU), lecture, 26 Oct 2026)",
+  "authors": "Shenggen Fan (CAU)",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Agrifood systems use about 30% of global energy, 70% of it after the farm gate; urea prices nearly doubled by April 2026 with energy shocks, threatening food security for poor households.",
+  "use_note": "Energy shocks reach food prices. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "food_security",
+   "energy_power"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_sekher_trueprice",
+  "title": "The real price of food: uncharged costs of land use and environmental impacts (Madhushree Sekher (TISS), lecture, 2 Nov 2026)",
+  "authors": "Madhushree Sekher (TISS)",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Market prices leave out land, water, labour and care costs (true cost accounting); rainfed farming depends on 'green water' that policy ignores; loss of access to forests and commons removes foods and knowledge without any market signal; land-record digitisation needs inclusive co-governance.",
+  "use_note": "Equity in food and land. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "food_security",
+   "poverty_livelihoods"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_joglekar_regulation",
+  "title": "Regulating sustainable food systems (Chandrashekhar Joglekar (TISS), lecture, Nov 2026)",
+  "authors": "Chandrashekhar Joglekar (TISS)",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Regulatory mix for food: taxes (market-based), labels (information), subsidies (economic) and private voluntary standards, applied to food loss and waste, packaging plastic and emissions.",
+  "use_note": "Food regulation options. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "food_security",
+   "solid_waste",
+   "nutrition_health"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_dhiman_vulnerability",
+  "title": "Cities and measuring vulnerability (Ravinder Dhiman (TISS), lecture, 4 Nov 2026)",
+  "authors": "Ravinder Dhiman (TISS)",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "A safe meal needs food, water and energy together; one outage hits households unequally (those with little storage or backup suffer first). Lessons from Mumbai slums, the 2021 Texas blackout and Cape Town: work and costs shift from utilities to households. Digital twins and GeoAI help only if they show who is protected from which harm.",
+  "use_note": "Equity-first assessment. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "poverty_livelihoods",
+   "climate_risk",
+   "governance_data"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_goldfarb_biofuels",
+  "title": "Biofuels and the food-energy-water nexus (Jillian Goldfarb, lecture, 23 Sep 2026)",
+  "authors": "Jillian Goldfarb",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "About 40% of the US corn crop goes to ethanol, with land-use change and food-price effects; China uses biogas widely in rural areas; anaerobic digestion makes methane from wet waste.",
+  "use_note": "Biogas vs crop biofuels. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "solid_waste",
+   "food_security"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_degorter_biofuels",
+  "title": "Economics of biofuels and the cost of energy (Harry de Gorter, lecture, 11 Nov 2026)",
+  "authors": "Harry de Gorter",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "One acre of corn for ethanol drives an F-150 about 10,700 miles; one acre of solar drives an electric F-150 about 720,000 miles. Biofuels are 4.3% of transport fuel; mandates plus subsidies raise costs and may not cut emissions once land-use change is counted.",
+  "use_note": "Land efficiency of energy choices. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "food_security"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_hanrath_transition",
+  "title": "Four shapes of change: reading the energy transition (Tobias Hanrath, lecture, 22 Sep 2026)",
+  "authors": "Tobias Hanrath",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Solar modules and batteries keep getting cheaper (about 20% per doubling, Wright's law); storage is the weak point of variable power; end-of-life solar panels may reach about 78 million tonnes by 2050 holding over $15 billion of recoverable material; energy security now drives the transition more than climate.",
+  "use_note": "Recycling solar and batteries; storage. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "solid_waste"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_maxzhang_energy",
+  "title": "Energy systems overview (Max Zhang, lecture, 28 Aug 2026)",
+  "authors": "Max Zhang",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "AI data centres could use about 649 TWh in the US by 2030 (about 12% of US electricity); local opposition slows new solar farms.",
+  "use_note": "Data-centre load on grids. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "built_environment"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "lec_sotomayor_pr",
+  "title": "Conflicts in the food-energy nexus: Puerto Rico's renewable transition (David Sotomayor, lecture, 13 Nov 2026)",
+  "authors": "David Sotomayor",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Utility-scale solar planned on farmland (one project: 98% agricultural land) risks 'solar extractivism' and food insecurity; rooftops, brownfields and agrivoltaics are alternatives.",
+  "use_note": "Siting solar without losing farms. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "urban_agriculture",
+   "farmer_welfare"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb1_groundwater_tax",
+  "title": "Class debate 1: Should governments tax groundwater withdrawal by cities and farmers?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "San Luis Valley, Colorado: a local pumping fee rising from $45 to $150 per acre-foot cut extraction 32%. Linze county, China: tiered irrigation prices above a quota. Philadelphia caps water bills at about 2-4% of income for eligible households. Several European countries charge for farm water abstraction.",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "groundwater_lakes",
+   "water_supply",
+   "municipal_finance"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb2_three_gorges",
+  "title": "Class debate 2: Is the Three Gorges Dam the most effective way to deliver clean power and flood control?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "1.8 trillion kWh generated by 2025 and over a billion tonnes of CO2 avoided, but about 87% of sediment trapped and Poyang Lake fish catch down 35.5%.",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "energy_power",
+   "flooding_drainage"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb3_electrification",
+  "title": "Class debate 3: Should the US subsidise full electrification of transport?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "An EV has about 4 t more CO2 at manufacture; break-even can take up to about 78,000 miles on coal-heavy grids; only about 5% of lithium-ion batteries are recycled; charging adds load on local distribution transformers.",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "transport_traffic",
+   "energy_power"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb6_fortification",
+  "title": "Class debate 6: Should India require fortification and biofortification of staple crops?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Karnataka added eggs to school meals in seven northern districts (Dec 2021); a state-commissioned study reported Class 8 girls gained up to 71% more weight. Kerala's diverse, fish-rich diet goes with the lowest child anaemia among states. Diversifying diets (eggs, pulses, millets, cold chains) vs fortifying a few staples.",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "nutrition_health",
+   "food_security"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb7_us_agriculture",
+  "title": "Class debate 7: Should the world reduce dependence on US crop and animal production and subsidies?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Intelligent sprayers cut spray volume by about 71% in orchards; 83% of field trials found environmental benefits from precision agriculture; subsidies need reform rather than removal.",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "farmer_welfare",
+   "food_security"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb8_productivity",
+  "title": "Class debate 8: Should the least developed countries invest in farm productivity for self-sufficiency?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Drought-tolerant maize in Zambia: about 15% more yield and 38% less year-to-year variation; Bangladesh rice yields grew 3.8% a year and farm wages 2.1% a year (2000-10).",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "food_security",
+   "farmer_welfare"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb9_negative_emissions",
+  "title": "Class debate 9: Can agriculture reach negative carbon emissions?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Agroforestry, biochar, enhanced rock weathering and soil carbon can store carbon and pay farmers through carbon markets, but methane and nitrous oxide limit how far farming can go.",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "climate_risk",
+   "farmer_welfare"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "deb10_digital_agri",
+  "title": "Class debate 10: Will digital tools and AI help India's smallholders?",
+  "authors": "Course debate teams",
+  "year": 2026,
+  "type": "lecture",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Digital Green (video advice, Bihar), Avaaj Otalo (phone advice, Gujarat) and e-NAM (online markets) reach small farmers cheaply; drones, credit and data gaps limit gains; cooperatives and shared services can spread benefits.",
+  "use_note": "Student debate evidence; each number traces to a cited study to verify. Course: Cornell ANSC/FDSC/GDEV/AEM/CHEME 4880/6880, The Global Food, Energy, and Water Nexus, Fall 2026.",
+  "topics": [
+   "farmer_welfare",
+   "governance_data"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "term_paper_one_change",
+  "title": "One change a week: scaling individual behaviour shifts across the food-energy-water nexus (term paper outline)",
+  "authors": "Lipika Mallikarjuna",
+  "year": 2026,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "The household is where food, energy and water decisions meet. One change a week (a plant-forward day, planning meals to cut waste, water-smart routines, lighter digital and AI use, working from home a day, buying from street vendors who buy from farmers) can become a norm; farmers' welfare must be part of any animal-welfare or label policy.",
+  "use_note": "Basis for the 'one change a week' guide and the You page.",
+  "topics": [
+   "food_security",
+   "energy_power",
+   "water_supply"
+  ],
+  "place": "Global",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "cornell_lsc",
+  "title": "Cornell Lake Source Cooling and Earth Source Heat (Cornell Facilities and Campus Services)",
+  "authors": "Cornell University",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Since 2000, cold water from deep Cayuga Lake cools the campus through a heat exchanger, using a fraction of the electricity of chillers; Earth Source Heat explores deep geothermal heat for a carbon-neutral campus.",
+  "use_note": "Campus-scale example; to verify current figures.",
+  "topics": [
+   "energy_power",
+   "built_environment"
+  ],
+  "place": "Ithaca, USA",
+  "batch": "2026-11-29b-course-lectures"
  }
 ]

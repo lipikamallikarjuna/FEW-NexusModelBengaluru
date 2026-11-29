@@ -27,7 +27,10 @@
  ],
  "playbooks": [
   "safe_streets_lighting",
-  "safe_transport_women"
+  "safe_transport_women",
+  "bus_priority",
+  "community_safety_policing",
+  "street_vendor_zones"
  ],
  "traditions": [],
  "issue": {

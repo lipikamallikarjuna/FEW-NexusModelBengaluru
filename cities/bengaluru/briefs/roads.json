@@ -84,7 +84,12 @@
  ],
  "playbooks": [
   "complete_streets",
-  "road_maintenance_performance"
+  "road_maintenance_performance",
+  "adaptive_signals_junctions",
+  "wildlife_crossings",
+  "black_spot_fixes",
+  "safe_crossings_footpaths",
+  "street_vendor_zones"
  ],
  "traditions": [],
  "issue": {

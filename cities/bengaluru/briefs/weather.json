@@ -25,7 +25,8 @@
   }
  ],
  "playbooks": [
-  "weather_early_warning"
+  "weather_early_warning",
+  "vulnerability_first_planning"
  ],
  "traditions": [],
  "issue": {
@@ -122,6 +123,18 @@
     "verification": "to_verify"
    },
    {
+    "case": "zambia_drought_maize",
+    "title": "Drought-tolerant maize",
+    "place": "Zambia",
+    "status": "worked",
+    "promise": 43.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Climate-ready seeds reduce food-price shocks",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
     "case": "costa_rica_psa",
     "title": "Costa Rica payments for environmental services",
     "place": "Costa Rica",
@@ -162,18 +175,6 @@
     ],
     "lesson": "",
     "intervention": "programme",
-    "verification": "to_verify"
-   },
-   {
-    "case": "latur_water_train",
-    "title": "Latur water by train",
-    "place": "Latur, India",
-    "status": "mixed",
-    "promise": 18.1,
-    "evidence": "news",
-    "missing_here": [],
-    "lesson": "Crisis supply is not a strategy",
-    "intervention": "infrastructure",
     "verification": "to_verify"
    }
   ],
@@ -221,6 +222,18 @@
     "verification": "to_verify"
    },
    {
+    "case": "zambia_drought_maize",
+    "title": "Drought-tolerant maize",
+    "place": "Zambia",
+    "status": "worked",
+    "promise": 43.2,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Climate-ready seeds reduce food-price shocks",
+    "intervention": "technology",
+    "verification": "to_verify"
+   },
+   {
     "case": "costa_rica_psa",
     "title": "Costa Rica payments for environmental services",
     "place": "Costa Rica",
@@ -261,18 +274,6 @@
     ],
     "lesson": "",
     "intervention": "programme",
-    "verification": "to_verify"
-   },
-   {
-    "case": "latur_water_train",
-    "title": "Latur water by train",
-    "place": "Latur, India",
-    "status": "mixed",
-    "promise": 18.1,
-    "evidence": "news",
-    "missing_here": [],
-    "lesson": "Crisis supply is not a strategy",
-    "intervention": "infrastructure",
     "verification": "to_verify"
    }
   ],

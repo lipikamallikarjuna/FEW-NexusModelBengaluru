@@ -1631,7 +1631,9 @@
    "groundwater_lakes",
    "wastewater_reuse",
    "flooding_drainage",
-   "farmer_welfare"
+   "farmer_welfare",
+   "water_quality",
+   "urban_agriculture"
   ],
   "maturity": "established",
   "twin_status": "catalogued",
@@ -6145,5 +6147,94 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-11-29-safety-costs"
+ },
+ {
+  "id": "true_cost_accounting",
+  "name": "True cost accounting for food",
+  "family": "economics",
+  "kind": "framework",
+  "origin": "Rockefeller Foundation (2021); Pingali; FAO SOFA 2023-25",
+  "description": "Adds health, environmental and social costs to food prices",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "pressure_release",
+  "name": "Pressure and Release vulnerability framework",
+  "family": "social_science",
+  "kind": "framework",
+  "origin": "Wisner et al. (2004)",
+  "description": "Traces disaster risk from root causes to unsafe conditions",
+  "topics": [
+   "climate_risk",
+   "poverty_livelihoods"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "choice_experiment",
+  "name": "Choice experiments for non-market values",
+  "family": "economics",
+  "kind": "method",
+  "origin": "Zhang & Sohngen (2018)",
+  "description": "Infers what people would pay for cleaner lakes or safer streets",
+  "topics": [
+   "groundwater_lakes",
+   "water_quality"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "gleam",
+  "name": "GLEAM livestock emissions model",
+  "family": "systems",
+  "kind": "model",
+  "origin": "FAO",
+  "description": "Greenhouse gases from livestock supply chains",
+  "topics": [
+   "climate_risk",
+   "nutrition_health"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "wrights_law",
+  "name": "Learning curves (Wright's law)",
+  "family": "economics",
+  "kind": "method",
+  "origin": "Wright (1936)",
+  "description": "Cost falls a fixed share with each doubling of production",
+  "topics": [
+   "energy_power"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-29b-course-lectures"
  }
 ]

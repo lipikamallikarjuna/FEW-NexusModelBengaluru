@@ -1,8 +1,9 @@
 import * as M from "../models.js";
 import { lineChart, statTiles } from "../charts.js";
 import { D, $, $$, esc, node, fmt, vals, inr, rs, icon, tstyle, chip, srcLinks, issueURL, setNav, crumbs, more } from "../util.js";
-import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS } from "../config.js";
+import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS, MODEL_LIST, METHOD_LIST } from "../config.js";
 import { sliderBlock, caseCard, traditionsList } from "../widgets.js";
+import { tryPanel } from "../try.js";
 
 const SCALES = { household: "Home", building: "Building", apartment: "Apartment", campus: "Campus", ward: "Ward", city: "City", region: "Region", regional: "Region", state: "State" };
 const topicOfPb = (p) => TOPICS.find((t) => D.byIssue[t.id]?.playbooks.includes(p.id))?.id || TOPICS.find((t) => p.topics.some((x) => D.byIssue[t.id]?.config.topics.includes(x)))?.id || "budget";
@@ -12,6 +13,7 @@ export function pageGuide(app, id) {
   const tp = topicOfPb(p);
   app.innerHTML = `${crumbs(`<a href="#/topic/${tp}">${esc(T[tp].name)}</a>`, "Guide")}
     <section class="hero" style="${tstyle(tp)}"><div class="hero-t">${icon(tp, 36)}<div><h1>${esc(p.title)}</h1><p>${rs(p.problem)}</p></div></div><div class="tl"></div></section>
+    <div class="card tryc"><h2>Try it: your home, a street, a ward or the whole city</h2><div class="tryh"></div></div>
     <div class="card"><h2>Steps</h2><ol class="steps2">${p.steps.map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${esc(s.step)}</b><p>${rs(s.detail)}</p>${s.who ? `<span class="who">👥 ${esc(s.who)}</span>` : ""}</div></li>`).join("")}</ol></div>
     <div class="g2"><div class="card"><h2>What you need</h2><ul class="need">${p.components.map((c) => `<li><b>${esc(c.item)}</b> ${rs(c.what)}${c.spec ? ` <span class="muted small">(${rs(c.spec)})</span>` : ""}</li>`).join("")}</ul></div>
       <div class="card"><h2>Good and bad</h2>${p.benefits.length ? `<h3 class="good-t">Benefits</h3><ul>${p.benefits.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}<h3 class="bad-t">Downsides and risks</h3><ul>${p.downsides.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>
@@ -23,6 +25,7 @@ export function pageGuide(app, id) {
     <p class="small muted">Draft guide (${esc(p.verification.replace("_", " "))}); costs are indicative. ${p.evidence_ids.length ? "Sources: " + srcLinks(p.evidence_ids.join(";")) : ""}</p>
     <p><a class="btn primary" href="${issueURL("2_improve_playbook.yml", "Improve guide: " + p.id)}" target="_blank">Improve this guide</a></p>`;
   statTiles($(".tl", app), [{ value: p.scale.map((s) => SCALES[s] || s).join(", "), label: "who it's for" }, { value: esc(p.actors.slice(0, 2).join(", ")), label: "who acts" }, { value: rs(p.cost || "–"), label: "cost (indicative)" }, { value: esc(p.time || "–"), label: "time" }]);
+  tryPanel($(".tryh", app), p);
   const ch = $(".cases", app); const ex = p.examples.map((c) => D.cs[c]).filter(Boolean);
   ex.forEach((c) => ch.appendChild(caseCard(c))); if (!ex.length) ch.innerHTML = `<p class="muted">No examples linked yet.</p>`;
 }
@@ -104,4 +107,24 @@ export function pageAbout(app) {
       <div class="card"><h2>Limits</h2><ul><li>Ward map: 2012 boundaries (198 wards) with Census 2011 people; the 2025 map is next.</li><li>Many simulator inputs are assumptions; each topic shows which ones matter most.</li><li>Distances to bus stops are straight-line.</li><li>The flood simulator is a quick screening method, not a drain-network model.</li><li>Costs are indicative and need local quotes.</li><li>Map locations marked approximate are village or junction centres.</li></ul></div></div>
     <div class="card"><h2>Contribute</h2><p>Anyone can suggest a case, improve a guide, add a traditional practice, update a project, share data or report an error: <a href="${REPO}/issues/new/choose" target="_blank">open a suggestion on GitHub</a>. Code: <a href="${REPO}" target="_blank">${REPO.replace("https://", "")}</a> (Apache-2.0 licence; written content CC BY 4.0). See the <a href="${REPO}/blob/main/DISCLAIMER.md" target="_blank">disclaimer</a>.</p></div>`;
   statTiles($(".tl", app), [{ value: D.content.cases.length, label: "cases from around the world" }, { value: D.content.playbooks.length, label: "step-by-step guides" }, { value: D.content.projects.length, label: "current Bengaluru projects" }, { value: D.content.traditions.length, label: "traditional practices" }, { value: Object.keys(D.content.evidence).length, label: "sources" }]);
+}
+
+export function pageModels(app) {
+  setNav("");
+  const ev = D.content.evidence, P = D.params;
+  const all = Object.values(P).flatMap((m) => Object.values(m)), cnt = (s) => all.filter((x) => x.status === s).length;
+  app.innerHTML = `${crumbs("Models and data")}<h1>Models and data</h1><p class="lead">Each topic uses the standard mathematical model that suits it. Every equation is open and short enough to check by hand; the website and the Python code use the same equations and are tested against each other.</p>
+    <div class="card"><h2>Models by topic</h2><div class="mlist">${MODEL_LIST.map(([t, m, d]) => `<div class="mrow" style="${tstyle(t)}">${icon(t, 20)}<div><b>${esc(m)}</b><span class="small">${esc(d)}</span></div>${chip(t)}</div>`).join("")}</div></div>
+    <div class="card"><h2>Methods used across topics</h2><ul>${METHOD_LIST.map(([m, d]) => `<li><b>${esc(m)}</b>: ${esc(d)}</li>`).join("")}</ul></div>
+    <div class="card"><h2>How solid the inputs are</h2><div class="tl"></div><p class="small muted">Each topic's "How sure we are" section shows which inputs matter most, so we know what data to collect first.</p></div>
+    <div class="card"><h2>Data</h2><table><thead><tr><th>Data</th><th>Source</th><th>Year</th></tr></thead><tbody>${[
+      ["Ward boundaries, population, SC/ST, area (198 wards)", "DataMeet; Census of India", "2012 map, 2011 Census"], ["Bus stops (4,655) and buses a day", "BMTC timetable via Vonter/bmtc-gtfs", "2026"],
+      ["Corporation budgets", "GBA budget books via OpenCity", "2026-27"], ["Street dogs by zone", "BBMP / WVS / ICAR-NIVEDI survey", "2023"],
+      ["Household spending by group", "NSS Household Consumption Expenditure Survey", "2023-24"], ["Power supply snapshot", "Karnataka SLDC", "Nov 2026"], ["Rainfall by district", "IMD", "2026"],
+      ["Flood-prone spots (211)", "BBMP storm-water drain department", "2020"], ["Landfills and waste plants", "News reports; approximate locations", "2024-26"],
+      ["Accident black spots", "Traffic police via Deccan Herald", "2023-25"], ["Crime and road accidents", "City police and NCRB via news reports", "2021-25"],
+      ["Grid emission factor", "Central Electricity Authority", "2025"], ["Weather forecast", "Open-Meteo", "live"],
+      ["Cases, guides, practices, methods", "Literature, course lectures and reports", "–"]].map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
+      <p class="small muted">${Object.keys(ev).length} sources in the library. Full list with code locations: <a href="${REPO}/blob/main/docs/MODELS_AND_DATA.md" target="_blank">docs/MODELS_AND_DATA.md</a>.</p></div>`;
+  statTiles($(".tl", app), [{ value: all.length, label: "simulator inputs" }, { value: cnt("sourced") + cnt("derived"), label: "from data (sourced or derived)" }, { value: cnt("assumption"), label: "reasoned assumptions" }, { value: cnt("placeholder"), label: "placeholders to replace" }]);
 }

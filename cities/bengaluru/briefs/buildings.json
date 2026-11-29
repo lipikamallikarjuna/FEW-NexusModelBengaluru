@@ -46,7 +46,14 @@
  ],
  "playbooks": [
   "green_building_large_projects",
-  "wildlife_crossings"
+  "wildlife_crossings",
+  "rwh_home",
+  "urban_forest",
+  "heat_action_cool_roofs",
+  "rooftop_solar_home",
+  "safe_streets_lighting",
+  "cnd_waste_recycling",
+  "home_energy_efficiency"
  ],
  "traditions": [
   "courtyard_jaali_architecture",
