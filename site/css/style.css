@@ -246,3 +246,15 @@ table.osm td:first-child { color: var(--ink0, var(--ink)); }
 table.osm td:nth-child(n+2) { text-align: right; white-space: nowrap; }
 .bigstat span b { font-size: inherit; line-height: inherit; color: inherit; font-weight: 700; display: inline; }
 .bigstat > b { white-space: nowrap; }
+
+/* Health and environment tiles */
+.harm { margin: 4px 0 18px; padding: 12px 14px 4px; border-radius: var(--radius, 12px); background: color-mix(in srgb, var(--serious, #b4532a) 7%, transparent); border-left: 3px solid var(--serious, #b4532a); }
+.harm h3 { margin: 0 0 6px; font-size: 14px; display: flex; gap: 6px; align-items: center; color: var(--serious, #b4532a); }
+.tcard em.hm { border-left: 2px solid var(--serious, #b4532a); padding-left: 6px; }
+
+/* Words on this page */
+.words summary { cursor: pointer; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; list-style: none; }
+.words summary::-webkit-details-marker { display: none; }
+.words summary h2 { margin: 0; } .words summary h2::before { content: "▸ "; font-size: .8em; } .words[open] summary h2::before { content: "▾ "; }
+.words dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 22px; margin: 14px 0 0; }
+.words dt { font-weight: 700; } .words dd { margin: 2px 0 0; font-size: 13.5px; color: var(--text-2); }

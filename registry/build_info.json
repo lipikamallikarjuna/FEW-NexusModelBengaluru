@@ -11,13 +11,14 @@
   "2026-11-28e-new-topics-food",
   "2026-11-29-safety-costs",
   "2026-11-29b-course-lectures",
-  "2026-11-29c-backbone"
+  "2026-11-29c-backbone",
+  "2026-11-29d-pollution-carbon"
  ],
  "counts": {
   "topics": 29,
   "methods": 280,
   "cases": 229,
-  "evidence": 194,
+  "evidence": 203,
   "factors": 44,
   "practices": 33,
   "projects": 24,

@@ -175,7 +175,16 @@ export function topicTrends(id) {
 }
 
 const srcShort = (s) => s.split(";").map((x) => D.content.evidence[x.trim()]).filter(Boolean).map((e) => e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.title)}">source ↗</a>` : `<span title="${esc(e.title)}">source</span>`).join(" ");
-export function keyTiles(host, t) { statTiles(host, (t.key || []).map((k) => ({ value: k.v, label: k.l, note: k.s ? `<span class="src">${srcShort(k.s)}</span>` : "" }))); }
+const tiles = (ks) => ks.map((k) => ({ value: k.v, label: k.l, note: k.s ? `<span class="src">${srcShort(k.s)}</span>` : "" }));
+export function keyTiles(host, t) {
+  statTiles(host, tiles(t.key || []));
+  const extra = [...(t.harm || [])], O = D.open || {};
+  if (O.air?.last_year?.pm25_mean && ["traffic", "roads", "waste", "greening"].includes(t.id)) extra.push({ v: `${fmt(O.air.last_year.pm25_mean, 0)} µg/m³`, l: `average fine dust (PM2.5) over the last year: ${fmt(O.air.last_year.pm25_mean / 5, 0)}× the WHO guideline`, s: "" , note: "model estimate, Open-Meteo" });
+  if (!extra.length) return;
+  const h = document.createElement("div"); h.className = "harm";
+  h.innerHTML = `<h3>${icon("greening", 16)} Health and the environment</h3><div></div>`; host.after(h);
+  statTiles(h.lastElementChild, extra.map((k) => ({ value: k.v, label: k.l, note: k.s ? `<span class="src">${srcShort(k.s)}</span>` : esc(k.note || "") })));
+}
 export { more };
 
 // "Checked against the past": the model run from an earlier year, compared with what was recorded.

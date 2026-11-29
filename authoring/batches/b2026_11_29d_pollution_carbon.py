@@ -1,0 +1,55 @@
+"""Pollution, carbon and health figures to sit beside the money figures on each topic (29 Nov 2026)."""
+BATCH = "2026-11-29d-pollution-carbon"
+
+EVIDENCE = [
+ dict(id="bcap_summary_2023", title="Bengaluru Climate Action and Resilience Plan (BCAP): summary report", authors="BBMP, WRI India, C40 Cities", year=2023,
+      type="report", peer_reviewed=False, evidence_grade="descriptive",
+      key_points="City greenhouse gas emissions in 2019: 18.73 million t CO2e (1.84 t per person). Stationary energy 68%, transport 21%, waste 11%. "
+                 "Electricity use is 59% of the total; homes 27%, commercial buildings 26%, on-road transport 20%. Trees outside forests absorb about 0.20 million t CO2 a year. "
+                 "Mean air temperature up 0.23 C per decade since 1975. Targets: cut emissions 34% by 2030 and 91% by 2050 in the most ambitious pathway.",
+      use_note="Headline carbon figures per sector on topic pages; baseline for carbon effects of options.",
+      url="https://bbmp.gov.in/notifications/BCAP_Summary%20Report.pdf",
+      topics=["air_quality", "energy_power", "transport_traffic", "solid_waste", "heat_greening"], place="Bengaluru", batch=BATCH),
+ dict(id="guttikunda_2019_blr_air", title="Air quality, emissions, and source contributions analysis for the Greater Bengaluru region of India (Atmospheric Pollution Research, 2019)",
+      authors="Guttikunda, Nishadh, Gota, Singh, Chanda, Jawahar, Asundi", year=2019, type="paper", peer_reviewed=True, evidence_grade="modelled",
+      key_points="Modelled sources of fine particles (PM2.5): vehicle exhaust 28%, dust including road dust and construction 23%, open waste burning 14%. "
+                 "Vehicle exhaust plus road dust make up 56% of PM2.5 emissions.",
+      use_note="Shares of air pollution by source for the traffic, roads and waste pages.",
+      url="https://www.sciencedirect.com/science/article/pii/S1309104218304835", topics=["air_quality", "transport_traffic", "solid_waste"], place="Bengaluru", batch=BATCH),
+ dict(id="kspcb_lakes_2025", title="Nearly 40% of Bengaluru lakes in worst water quality class (News Karnataka, Feb 2026, from KSPCB monitoring data)",
+      authors="News Karnataka", year=2026, type="news", peer_reviewed=False, evidence_grade="news",
+      key_points="KSPCB tested lakes monthly from April to November 2025: none met Class A, B or C (drinkable after treatment or bathing); nearly four in ten were in Class E, the worst, every month; "
+                 "46.6% in May 2025. Untreated sewage is the main cause.",
+      use_note="Lake pollution on the water page.", url="https://newskarnataka.com/bengaluru/nearly-40-bengaluru-lakes-in-worst-water-quality-class/22022026/",
+      topics=["groundwater_lakes", "wastewater_reuse"], place="Bengaluru", batch=BATCH),
+ dict(id="kspcb_142_lakes_2026", title="Water from 142 lakes in Bengaluru not fit for drinking, says KSPCB report (Asianet Newsable, Feb 2026)",
+      authors="Asianet Newsable", year=2026, type="news", peer_reviewed=False, evidence_grade="news",
+      key_points="All 142 lakes surveyed fall in categories D and E: not fit for drinking even after treatment. Sewage, solid waste and industrial discharge blamed.",
+      use_note="Lake pollution headline.", url="https://newsable.asianetnews.com/karnataka-news/water-from-142-lakes-in-bengaluru-not-fit-for-drinking-says-kspcb-report-articleshow-tkqofwg",
+      topics=["groundwater_lakes", "wastewater_reuse"], place="Bengaluru", batch=BATCH),
+ dict(id="dte_mavallipura_2012", title="Karnataka pollution board halts dumping of Bengaluru's garbage at Ramky landfill (Down To Earth, 2012)",
+      authors="Down To Earth", year=2012, type="news", peer_reviewed=False, evidence_grade="news",
+      key_points="Residents of 12 villages around the Mavallipura landfill: toxic leachate in wells, streams and lakes; three people reportedly died in two months of kidney failure, asthma and jaundice; "
+                 "illness in cattle and sheep rose. The pollution board ordered dumping to stop.",
+      use_note="Health and environmental harm from landfills near villages.", url="https://www.downtoearth.org.in/amp/story/environment/karnataka-pollution-board-halts-dumping-of-bengalurus-garbage-at-ramky-landfill--38688",
+      topics=["solid_waste", "public_health"], place="Mavallipura, Bengaluru North", batch=BATCH),
+ dict(id="cm_mavallipura_milk", title="KSPCB orders Mavallipura landfill to shut down (Citizen Matters)", authors="Citizen Matters", year=2012, type="news", peer_reviewed=False, evidence_grade="news",
+      key_points="Bangalore Dairy refused milk from Mavallipura villagers, citing poor quality; villagers produced about 10,000 litres a day and blamed polluted water, air and fodder.",
+      use_note="Livelihood loss from landfill pollution.", url="https://citizenmatters.in/articles/4341-kspcb-asks-mavallipura-landfill-to-shut-down-blame-game-begins",
+      topics=["solid_waste", "poverty_livelihoods"], place="Mavallipura, Bengaluru North", batch=BATCH),
+ dict(id="esg_mavallipura", title="Environment Support Group: Mavallipura campaign record (NCBS Archives)", authors="Environment Support Group", year=2015, type="report", peer_reviewed=False,
+      evidence_grade="descriptive",
+      key_points="Villagers of Mavallipura, predominantly Dalit, sought help in 2003 to stop the landfills; water in wells, borewells and lakes was found contaminated beyond permissible limits.",
+      use_note="Who bears the burden of the city's waste.", url="https://collections.archives.ncbs.res.in/bitstreams/d7653714-a851-42d3-94d4-33cce5ef0142/download",
+      topics=["solid_waste", "poverty_livelihoods"], place="Mavallipura, Bengaluru North", batch=BATCH),
+ dict(id="ie_mandur_groundwater", title="Unscientific landfills not a solid fix for waste management (Indian Express via inkl)", authors="Indian Express", year=2022, type="news", peer_reviewed=False,
+      evidence_grade="news",
+      key_points="Years of dumping of 4,000+ tonnes a day led to extreme groundwater contamination at Mandur and Mavallipura; Mandur villagers had to bring water from Hoskote.",
+      use_note="Groundwater harm near landfills.", url="https://www.inkl.com/news/unscientific-landfills-not-a-solid-fix-for-waste-management",
+      topics=["solid_waste", "groundwater_lakes"], place="Mandur, Bengaluru East", batch=BATCH),
+ dict(id="cea_v20_weighted_2024", title="CEA's CO2 Baseline Database: impact of renewables on grid emissions (Saur Energy, Dec 2024)", authors="Saur Energy", year=2024, type="news",
+      peer_reviewed=False, evidence_grade="news",
+      key_points="CEA CO2 Baseline Database v20.0: weighted average emission factor adjusted for renewables 0.727 t CO2 per MWh for 2023-24.",
+      use_note="Carbon per unit of electricity on the power page.", url="https://www.saurenergy.com/solar-energy-news/ceas-co2-baseline-database-impact-of-re-on-indian-grid-emissions-intensity",
+      topics=["energy_power"], place="India", batch=BATCH),
+]

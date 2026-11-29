@@ -70,3 +70,19 @@ The tools that are not used: Markov chains, machine-learning forecasts and black
 | Cases, guides, traditional practices, methods | Literature, course lectures and reports; each record lists its sources | – | Every topic |
 
 How solid the inputs are: of 137 simulator inputs, 45 come from data (27 sourced, 18 derived), 32 are reasoned assumptions and 60 are still placeholders. Each topic's "How sure we are" section shows which ones matter most.
+
+## Open data refreshed every week
+
+`tools/fetch_open_data.py` runs on GitHub Actions every Monday (`.github/workflows/open-data.yml`) and can be run by hand. It uses only the Python standard library. It saves summaries in `cities/bengaluru/data/open/` and `site/data/open.json`; the website republishes automatically afterwards.
+
+| Source | What we take | Where it shows | Caveat |
+|---|---|---|---|
+| OpenStreetMap (Overpass API) | Per ward: km of road, km of footpath, streetlights, bus stops and shelters, public toilets, parks and park area | Ward page card; map shading for roads, women's safety, underserved, trees and traffic | Counts only what volunteers have mapped; streetlights and toilets are under-mapped |
+| Open-Meteo air quality (Copernicus CAMS) | Monthly PM2.5, PM10, NO2 since Aug 2022; days over WHO and Indian limits | Trends on traffic, trees, weather and underserved pages; city page | Model estimate on a ~40 km grid, not ground monitors |
+| NASA POWER | Yearly temperature, rain and sunshine since 1991 | Weather and power/buildings pages | Satellite and model estimate on a ~50 km grid |
+
+Planned next: WorldPop population per ward, satellite tree cover and land-surface heat (Sentinel-2/Landsat).
+
+## Health and environment figures
+
+Each topic now has a "Health and the environment" row beside its money figures (greenhouse gas share, air pollution share, lake quality, harm near landfills). Sources: BCAP 2023 summary, Guttikunda et al. 2019 (Atmospheric Pollution Research), KSPCB lake monitoring 2025, CEA CO2 Baseline Database v20, and reporting on Mavallipura and Mandur. See `authoring/batches/b2026_11_29d_pollution_carbon.py`.

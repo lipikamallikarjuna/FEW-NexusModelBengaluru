@@ -1,6 +1,6 @@
 // Loads the data, draws the header and sends each address (#/…) to its page.
 import { D, $, esc, icon, tstyle } from "./util.js";
-import { TOPICS, REPO, DEFAULT_PALETTE } from "./config.js";
+import { TOPICS, REPO, DEFAULT_PALETTE, GLOSSARY } from "./config.js";
 import { pageHome, pageCity, pageConstituencies, pageConstituency, pageStreets } from "./pages/levels.js";
 import { pageTopic } from "./pages/topic.js";
 import { pageWards, pageWard } from "./pages/ward.js";
@@ -27,12 +27,26 @@ const PAGES = { "": pageHome, city: pageCity, constituencies: pageConstituencies
   topic: (x, b) => pageTopic(x, b === "poverty" ? "underserved" : b), ward: (x, b) => pageWard(x, b), constituency: (x, b) => pageConstituency(x, b),
   guide: (x, b) => pageGuide(x, b), search: (x, b) => pageSearch(x, b || "") };
 
+// "Words on this page": short forms and technical terms found in the page, explained at the bottom.
+const esc2 = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const TERMS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length)
+  .map((k) => [k, new RegExp((/^\w/.test(k) ? "(^|[^\\w])" : "()") + esc2(k) + (/[a-z]$/.test(k) ? "s?" : "") + (/\w$/.test(k) ? "(?![\\w])" : ""), /^[A-Z0-9]/.test(k) && k === k.toUpperCase() ? "" : "i")]);
+function wordsBox(app) {
+  app.querySelector(".words")?.remove();
+  const text = app.innerText || "", found = TERMS.filter(([k, re]) => re.test(text)).map(([k]) => k);
+  if (!found.length) return;
+  const box = document.createElement("details"); box.className = "card words"; box.open = true;
+  box.innerHTML = `<summary><h2>Words on this page</h2><span class="small muted">${found.length} short forms and technical terms explained</span></summary><dl>${found.sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).map((k) => `<div><dt>${esc(k)}</dt><dd>${esc(GLOSSARY[k])}</dd></div>`).join("")}</dl>`;
+  app.appendChild(box);
+}
+
 let last = "";
 function route() {
   const app = $("#app"), path = location.hash.replace(/^#\/?/, "").split("?")[0], parts = path.split("/").map(decodeURIComponent);
   if (path !== last) window.scrollTo(0, 0); last = path;
   const [a, b] = parts;
   (PAGES[a] || pageHome)(app, b);
+  setTimeout(() => wordsBox(app), 400);   // after charts and tables have drawn
   document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : "") + "Bengaluru Nexus Model";
 }
 
