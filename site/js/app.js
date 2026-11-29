@@ -21,7 +21,7 @@ const TOPICS = [
   { id: "roads", name: "Roads", blurb: "Footpaths, potholes, white-topping, tunnels" },
   { id: "waste", name: "Waste", blurb: "Segregation, processing, landfills, biogas" },
   { id: "animals", name: "Animals", blurb: "Street dogs, cattle, rabies, welfare" },
-  { id: "poverty", name: "Poverty", blurb: "Spending, livelihoods, welfare, access" },
+  { id: "underserved", name: "Underserved communities", blurb: "Livelihoods, access to services, welfare" },
   { id: "greening", name: "Trees & heat", blurb: "Tree cover, heat, cool roofs" },
   { id: "buildings", name: "Buildings", blurb: "Design standards, passive cooling, solar, RWH" },
   { id: "weather", name: "Weather", blurb: "Forecast, alerts, rainfall, climate" },
@@ -198,7 +198,7 @@ function topicTrends(host, id, card) {
     add("Mode share of motorised peak trips", (h) => { lineChart(h, { series: Object.entries(T.mode_share.series).map(([k, v]) => ({ name: k, points: v, dots: true })), unit: "%", yLabel: "% of trips", markerX: 2026, markerLabel: "today" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(T.mode_share.note)}</p>` + src(T.mode_share.source)); }); }
   else if (id === "water") { add("Cauvery supply (MLD)", (h) => { lineChart(h, { series: [{ name: "Supply", points: T.water_supply.points.map((p) => [p.year, p.value]), dots: true }], unit: "MLD", yLabel: "MLD" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(T.water_supply.note)}</p>` + src(T.water_supply.source)); }); }
   else if (id === "budget") { add("BBMP payments by year and budget type", (h) => { barChart(h, { bars: T.bbmp_budget.points.map((p) => ({ label: p.label, value: p.value })), unit: "Rs crore" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">BE = budget estimate; years without a label are actual accounts.</p>` + src(T.bbmp_budget.source)); }); }
-  else if (id === "poverty" || id === "food") { const hc = C.hces;
+  else if (id === "underserved" || id === "food") { const hc = C.hces;
     add("Monthly spending per person, urban Karnataka, by spending group (2023-24)", (h) => { barChart(h, { bars: hc.fractiles.map((f) => ({ label: `${f.range}% of people`, value: f.mpce })), unit: "Rs per person per month", refValue: hc.mpce.without_imputation, refLabel: "average" }); h.insertAdjacentHTML("beforeend", src("hces_2023_24_report")); });
     if (id === "food") add("Food spending per person per month, urban Karnataka", (h) => { const cats = Object.entries(hc.categories_rs_per_person_month).slice(0, 13); barChart(h, { bars: cats.sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v })), unit: "Rs" }); h.insertAdjacentHTML("beforeend", src("hces_2023_24_report")); }); }
   else if (id === "power") { const s = C.sldc; add(`Karnataka supply at ${s.time.slice(11, 16)} on ${s.time.slice(0, 10)} (MW)`, (h) => { barChart(h, { bars: Object.entries(s.supply_mw).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k.replace(/_/g, " "), value: v })), unit: "MW" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">One snapshot; daily load curves are on the data list.</p>` + src(s.source)); }); }
@@ -215,7 +215,7 @@ function topicSim(host, id, card) {
   if (id === "power" || id === "buildings") return buildingSim(host, id);
   if (id === "weather") return weatherLive(host);
   if (id === "budget") return budgetCompare(host);
-  if (id === "poverty") return segmentView(host);
+  if (id === "underserved") return segmentView(host);
   card.querySelector("h2").textContent = "Simulate the future"; host.innerHTML = `<p class="muted">No simulator for this topic yet. The guides below give the steps; ward-level data for this topic is on the data list.</p>`;
 }
 
@@ -280,7 +280,7 @@ function segmentView(host) {
 const MAPLAYER = {
   traffic: { label: "Residents within 500 m of a frequent stop (100+ trips a day)", v: (w) => w.covf100, f: pct, note: "2026 stops; 2011 population" },
   roads: { label: "Residents within 500 m of any bus stop", v: (w) => w.cov500, f: pct, note: "2026 stops; 2011 population" },
-  poverty: { label: "SC/ST share of residents", v: (w) => w.scst, f: pct, note: "Census 2011" },
+  underserved: { label: "SC/ST share of residents", v: (w) => w.scst, f: pct, note: "Census 2011" },
   water: { label: "Estimated water demand (MLD)", v: (w) => M.wardWater(w, { growth: D.growth }).demandMld, f: (x) => fmt(x, 1), note: "population × 150 L/day; estimate" },
   waste: { label: "Estimated waste (tonnes a day)", v: (w) => M.wardWaste(w, { growth: D.growth, kgpc: D.params.waste.generation_kg_pc.value }).tpd, f: (x) => fmt(x, 1), note: "population × 0.41 kg/day; estimate" },
   flooding: { label: "Population density (rough proxy for paved area)", v: (w) => w.density, f: (x) => fmt(x) + "/km²", note: "Census 2011; ward flood data needed" },
@@ -465,7 +465,7 @@ function route() {
   window.scrollTo(0, 0);
   const [a, b] = parts;
   ({ "": pageHome, city: pageCity, constituencies: pageConstituencies, wards: pageWards, streets: pageStreets, household: pageHousehold, combine: pageCombine, about: pageAbout,
-    topic: (x) => pageTopic(x, b), ward: (x) => pageWard(x, b), constituency: (x) => pageConstituency(x, b), guide: (x) => pageGuide(x, b) }[a] || pageHome)(app);
+    topic: (x) => pageTopic(x, b === "poverty" ? "underserved" : b), ward: (x) => pageWard(x, b), constituency: (x) => pageConstituency(x, b), guide: (x) => pageGuide(x, b) }[a] || pageHome)(app);
 }
 $("#theme").onclick = () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark ? "light" : "dark"; route(); };
 $("#suggest").href = `${REPO}/issues/new/choose`;

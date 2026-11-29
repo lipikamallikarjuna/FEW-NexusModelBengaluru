@@ -1,6 +1,6 @@
 # FEW-NexusSimulatorModelBengaluru
 
-**A simulator for Bengaluru's food, energy and water nexus and the problems around it.** It covers waste, traffic, roads, street animals, poverty, trees and heat, buildings, weather and the city budget. For each problem it shows:
+**A simulator for Bengaluru's food, energy and water nexus and the problems around it.** It covers waste, traffic, roads, street animals, underserved communities, trees and heat, buildings, weather and the city budget. For each problem it shows:
 - what is happening;
 - what the city is doing now;
 - what has worked or failed elsewhere;
@@ -20,7 +20,7 @@ Started as a Cornell FEW Nexus course project; hosted for Namma Kuteera, Bengalu
 
 | | |
 |---|---|
-| Topics | 13: water (supply, wastewater, rainwater harvesting, quality), flooding, food and farms, energy, traffic, roads, waste, street animals, poverty, trees and heat, buildings, weather, budget |
+| Topics | 13: water (supply, wastewater, rainwater harvesting, quality), flooding, food and farms, energy, traffic, roads, waste, street animals, underserved communities, trees and heat, buildings, weather, budget |
 | Levels | City, 28 assembly constituencies, 198 wards (2012 map), 4,655 bus stops, households |
 | Simulators | Water balance, waste and landfill methane, traffic speed, street-dog population, flood screening, household footprint, rooftop solar, rainwater harvesting, ward-level water, waste and dog estimates, and a combined scenario |
 | Cases | 208 from around the world (worked, failed, mixed, new, revived, abandoned), each with a transfer score for Bengaluru |

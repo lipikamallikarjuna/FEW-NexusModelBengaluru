@@ -27,7 +27,7 @@ ISSUES = {
  "roads": dict(title="Roads and footpaths", topics=["roads_infrastructure"], module=None, practice_domains=[], budget_topics=["roads_infrastructure"],
                budget_note="Public Works also carries drains and transport works."),
  "waste": dict(title="Waste and landfills", topics=["solid_waste"], module="waste", practice_domains=["waste", "goods"], budget_topics=["solid_waste"], budget_note=""),
- "poverty": dict(title="Poverty and livelihoods", topics=["poverty_livelihoods", "housing_informal", "public_health"], module=None, practice_domains=["civic"],
+ "underserved": dict(title="Underserved communities: livelihoods, access and welfare", topics=["poverty_livelihoods", "housing_informal", "public_health"], module=None, practice_domains=["civic"],
                  budget_topics=["poverty_livelihoods", "public_health"], budget_note="Most welfare spending is state and central schemes."),
  "animals": dict(title="Stray and free-roaming animals (dogs, cattle and others)", topics=["stray_animals_onehealth"], module="dogs", practice_domains=[], budget_topics=["stray_animals_onehealth"],
               budget_note="Animal birth control and cattle pounds sit inside Public Health-General, so their exact amounts are not separable yet. Animal law and enforcement get their own section in a later phase."),
@@ -133,12 +133,12 @@ def _data_facts(reg, key, root):
     if key == "animals" and J("dog_census_2023_zones.json"):
         z = [r for r in J("dog_census_2023_zones.json") if r["zone"] != "TOTAL"]; lo = min(z, key=lambda r: r["neutered_pct"])
         out.append(dict(text=f"Neutering ranges from {lo['neutered_pct']}% in {lo['zone']} ({lo['dogs']:,} dogs, the largest zone count) to {max(r['neutered_pct'] for r in z)}%; rabies control needs coverage above about 70% everywhere.", source="bbmp_dog_survey_report_2023"))
-    if key in ("traffic", "poverty") and J("ward_transit_access.json"):
+    if key in ("traffic", "underserved") and J("ward_transit_access.json"):
         a = J("ward_transit_access.json"); f = a.get("frequent100_500m", {}); al = a.get("all_500m", {})
         w = f.get("wards", []); r = round(float(np.corrcoef([x["sc_st_share"] for x in w], [x["covered_share"] for x in w])[0, 1]), 2) if len(w) > 2 else "n/a"
         worst = ", ".join(x["ward"].title() for x in sorted(w, key=lambda x: x["covered_share"])[:3])
         out.append(dict(text=f"{int(100 * al.get('population_weighted_share', 0))}% of residents live within 500 m of a bus stop, but only {int(100 * f.get('population_weighted_share', 0))}% within 500 m of a stop with 100+ trips a day; coverage is weakly lower in wards with more SC/ST residents (r = {r}). Least served: {worst}.", source="vonter_bmtc_gtfs; datameet_wards"))
-    if key in ("poverty", "food") and J("hces_2023_24_karnataka_urban.json"):
+    if key in ("underserved", "food") and J("hces_2023_24_karnataka_urban.json"):
         h = J("hces_2023_24_karnataka_urban.json"); fr = {x["range"]: x["mpce"] for x in h["fractiles"]}
         out.append(dict(text=f"Urban Karnataka: the poorest 5% spend Rs {fr['0-5']:,} per person a month, the richest 5% Rs {fr['95-100']:,} (8.5 times); half of people spend under Rs {h['deciles']['P50']:,}. Casual-labour households average Rs {h['by_household_type']['casual_labour']:,}.", source="hces_2023_24_report"))
     if key == "power" and J("sldc_snapshot_20261128.json"):
