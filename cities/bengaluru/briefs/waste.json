@@ -535,12 +535,12 @@
   }
  ],
  "trust": {
-  "parameters": 11,
+  "parameters": 12,
   "sourced_or_derived": 2,
   "strongest_levers": [
    {
     "label": "Segregated at source",
-    "share_of_variance": 0.47,
+    "share_of_variance": 0.39,
     "status": "placeholder",
     "value": 40,
     "range": [
@@ -552,7 +552,7 @@
    },
    {
     "label": "Segregated wet waste processed",
-    "share_of_variance": 0.23,
+    "share_of_variance": 0.22,
     "status": "placeholder",
     "value": 50,
     "range": [
@@ -564,7 +564,7 @@
    },
    {
     "label": "Segregated dry waste recovered",
-    "share_of_variance": 0.06,
+    "share_of_variance": 0.04,
     "status": "placeholder",
     "value": 40,
     "range": [
@@ -578,7 +578,7 @@
   "most_influential_unknowns": [
    {
     "label": "Segregated at source",
-    "share_of_variance": 0.47,
+    "share_of_variance": 0.39,
     "status": "placeholder",
     "value": 40,
     "range": [
@@ -590,7 +590,7 @@
    },
    {
     "label": "Segregated wet waste processed",
-    "share_of_variance": 0.23,
+    "share_of_variance": 0.22,
     "status": "placeholder",
     "value": 50,
     "range": [
@@ -602,7 +602,7 @@
    },
    {
     "label": "Population",
-    "share_of_variance": 0.2,
+    "share_of_variance": 0.16,
     "status": "placeholder",
     "value": 14.0,
     "range": [
@@ -613,8 +613,20 @@
     "kind": "unknown"
    },
    {
+    "label": "Population growth",
+    "share_of_variance": 0.15,
+    "status": "assumption",
+    "value": 2.0,
+    "range": [
+     1.0,
+     3.5
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
     "label": "Segregated dry waste recovered",
-    "share_of_variance": 0.06,
+    "share_of_variance": 0.04,
     "status": "placeholder",
     "value": 40,
     "range": [
@@ -623,25 +635,13 @@
     ],
     "get_from": "",
     "kind": "both"
-   },
-   {
-    "label": "Waste per person",
-    "share_of_variance": 0.04,
-    "status": "derived",
-    "value": 0.41,
-    "range": [
-     0.39,
-     0.43
-    ],
-    "get_from": "cw_bswml_generation: 5,500-6,000 t/day / ~14 million people",
-    "kind": "unknown"
    }
   ],
   "needs_data": [
    "Segregated at source",
    "Segregated wet waste processed",
    "Population",
-   "Segregated dry waste recovered"
+   "Population growth"
   ]
  }
 }

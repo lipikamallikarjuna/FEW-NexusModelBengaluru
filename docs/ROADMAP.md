@@ -38,11 +38,14 @@
 - **More per field:** carbon-cutting measures, sustainable and cruelty-free products, agriculture inventions, campus projects, and more cases that worked elsewhere.
 - **Animals:** humane catching and handling, cruelty reporting, and enforcement of each law.
 
-## Next: a stronger backbone
+## Done: a stronger backbone (29 Nov 2026)
 - Uncertainty bands on every simulator chart (Monte Carlo over each input's tested range).
-- Calibration: run the models over 2015-2025 and compare with recorded data.
-- More links between modules: population drives water, waste, traffic and power together; electrification adds to the power peak; water pumping adds to power demand.
-- Ward-level versions of the models as ward data arrive.
+- Checks against the past for dogs, Cauvery supply, waste and traffic speed; Stage V uptake calibrated.
+- Linked city model: population drives water, waste and traffic; EV charging and water pumping add to the power peak.
+
+## Next: backbone
+- Ward-level versions of the models as ward data arrive; checks for groundwater, pipe losses, bus ridership and power demand.
+- Keep adding models and methods: every new guide gets cost and effect figures so it works in "Try it"; every new model gets a Python version, a website version and a test that they match.
 
 ## Later: larger simulation engines (optional)
 The site runs on the project's own small models. These open-source engines can add street- and pipe-level detail. They would run on GitHub's servers, with only their results published. Each result is labelled real data, partly real or illustrative.

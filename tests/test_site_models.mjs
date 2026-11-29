@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as M from "../site/js/models.js";
+import { linked } from "../site/js/links.js";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const fx = JSON.parse(fs.readFileSync(path.join(root, "site/data/model_fixtures.json")));
@@ -26,5 +27,7 @@ for (const [v, o] of Object.entries(fx.flood.valleys)) near(fl[v].overflow_ratio
 const hh = M.footprint(vals("household"), fx.factors);
 near(hh.kgco2e_month, fx.household.kgco2e_month, 0.051, "household total");          // python rounds to 1 dp
 for (const [k, v] of Object.entries(fx.household.by_domain)) near(hh.by_domain[k], v, 0.051, `household ${k}`);
+const lk = linked(vals("links"), vals("water"), vals("waste"), vals("traffic"), years);
+fx.links.forEach((row, i) => ["population_m", "water_demand_mld", "waste_tpd", "peak_speed_kmh", "ev_evening_mw", "pumping_mw", "co2_saved_kt"].forEach((k) => close(lk[i][k], row[k], `links ${row.year} ${k}`)));
 console.log(`${checks - fails}/${checks} checks match the Python models`);
 process.exit(fails ? 1 : 0);

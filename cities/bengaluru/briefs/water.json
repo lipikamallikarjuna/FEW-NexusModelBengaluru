@@ -661,12 +661,12 @@
  },
  "model": {
   "metric": "Water supply gap in 2035 (MLD)",
-  "baseline": 643.02,
+  "baseline": 406.05,
   "model": "water"
  },
  "suggested_package": {
   "metric": "Water supply gap in 2035 (MLD)",
-  "baseline": 643.02,
+  "baseline": 406.05,
   "with_package": 0.0,
   "change_pct": -100.0,
   "moves": [
@@ -730,7 +730,7 @@
  ],
  "trust": {
   "parameters": 13,
-  "sourced_or_derived": 6,
+  "sourced_or_derived": 7,
   "strongest_levers": [
    {
     "label": "Demand cut from conservation",
@@ -771,13 +771,13 @@
    {
     "label": "Stage V uptake",
     "share_of_variance": 0.09,
-    "status": "assumption",
-    "value": 60,
+    "status": "derived",
+    "value": 100,
     "range": [
      30,
      100
     ],
-    "get_from": "",
+    "get_from": "cw_bwssb_ufw: the city draws about 2,275 MLD after Stage V, which implies full use of Stage V (calibration)",
     "kind": "lever"
    }
   ],

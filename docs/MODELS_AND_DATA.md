@@ -18,6 +18,21 @@ Every topic uses the type of mathematical model that suits it. The Python versio
 | How sure we are | **Variance-based global sensitivity analysis (Sobol indices)**: Saltelli sampling with Jansen estimators (SALib method) | The share of the spread in each result that each input explains. | `engine/adapters/uncertainty.py` |
 | Ward plans | **Unit-cost scaling** | Cost = unit cost × quantity in the ward (homes, km of road, roof area, tonnes of waste, dogs). | `site/js/plan.js` |
 
+| Uncertainty ranges on every simulator chart | **Monte Carlo simulation** (120 seeded draws; every uncertain input varied uniformly across its tested range; choices held fixed) | The shaded likely range (10th–90th percentile) around each line | `site/js/links.js` → `bands()` |
+| Linked city | **Coupled modules**: one population path drives water, waste and traffic; EV charging and water pumping add to the power peak | Water, waste, speed, evening MW added, CO₂ saved by EVs | `engine/links.py`, `site/js/links.js` |
+| Checked against the past | **Hindcasting** (run from an earlier year with what was known then, compare with records) | Dogs 2019→2023, Cauvery draw after Stage V, waste generation, rush-hour speed | `engine/calibration.py` → `site/data/calibration.json` |
+
+## Checks against the past (calibration)
+
+| Check | Model | Recorded | Result |
+|---|---|---|---|
+| Street dogs in 2023, starting from the 2019 count | 278,627 (72.1% neutered) | 279,335 (71.85% neutered) | matches |
+| Cauvery water drawn after Stage V | 2,225 MLD | about 2,275 MLD | matches; Stage V uptake was set to full use from this check |
+| Waste made per day | 5,740 t/day (2026) | 4,300–6,000 t/day in reports | matches the range |
+| Rush-hour speed | 18.0 km/h, slowing about 1.5 km/h a year | 13.9 (TomTom) to 18.2 (traffic police) km/h, about 1 km/h slower each year | matches the level; slows a little faster than recorded |
+
+Still to check, once data are available: groundwater levels and pumping, pipe losses over time, bus ridership, power demand.
+
 ## Models in the code that are not yet on the website
 
 | Model | Type | Used for |

@@ -6,6 +6,8 @@ export const REPO = "https://github.com/lipikamallikarjuna/FEW-NexusModelBengalu
 export const SITE_TITLE = "Bengaluru Nexus Model";
 // Optional: a free TomTom Maps API key (developer.tomtom.com) turns on the live-traffic layer. Restrict the key to this site's address.
 export const TRAFFIC_KEY = "";
+// Colour palette: "garden" (sand and deep green), "monsoon" (cool grey-blue), "silk" (warm ivory and plum), "ink" (quiet off-white and charcoal).
+export const DEFAULT_PALETTE = "garden";
 
 // Simple 24x24 line icons (stroke = currentColor).
 export const ICONS = {
@@ -196,13 +198,13 @@ export const LAWS = {
     ["Animal Birth Control Rules, 2023", "Street dogs are to be sterilised, vaccinated and returned to the same area, not relocated; residents' associations should arrange feeding spots away from children's play areas.", "", "https://pib.gov.in/PressReleasePage.aspx?PRID=1917510"],
     ["Supreme Court orders, Nov 2025 and May 2026", "Dogs to be removed from schools, hospitals, bus stands and railway stations after sterilisation and vaccination, and premises fenced; stray cattle removed from highways to shelters.", "sc_stray_order_2025; sc_stray_judgment_2026"],
     ["Karnataka Cattle Trespass Act, 1966", "Stray cattle can be impounded for up to seven days; owners pay a fine to reclaim them.", "dh_stray_cattle_2025"],
-    ["Karnataka Prevention of Slaughter and Preservation of Cattle Act, 2020", "Bans cattle slaughter in the state and regulates transport; old and unproductive cattle are meant to go to gaushalas."],
+    ["Karnataka Prevention of Slaughter and Preservation of Cattle Act, 2020", "Bans cattle slaughter in the state and regulates transport; old and unproductive cattle are meant to go to gaushalas.", "", "https://www.indiacode.nic.in/handle/123456789/17222"],
   ],
   womens_safety: [["Sexual Harassment of Women at Workplace Act, 2013", "Every workplace with 10 or more staff needs an internal complaints committee.", "", "https://dfe.gov.in/sexual-harassment"],
-    ["Bharatiya Nyaya Sanhita, 2023", "Replaced the IPC from 1 July 2024; sexual offences are now under new sections, which changes how cases are counted."]],
-  road_safety: [["Motor Vehicles (Amendment) Act, 2019", "Higher fines, Good Samaritan protection for people who help crash victims, and road-design accountability."]],
+    ["Bharatiya Nyaya Sanhita, 2023", "Replaced the IPC from 1 July 2024; sexual offences are now under new sections, which changes how cases are counted.", "", "https://www.indiacode.nic.in/handle/123456789/20062"]],
+  road_safety: [["Motor Vehicles (Amendment) Act, 2019", "Higher fines, Good Samaritan protection for people who help crash victims, and road-design accountability.", "", "https://morth.gov.in/sites/default/files/notifications_document/Motor%20Vehicles%20(Amendment)%20Act%202019.pdf"]],
   waste: [["Solid Waste Management Rules, 2016", "Households must segregate waste into wet, dry and domestic hazardous; bulk generators must process wet waste on site.", "", "https://leap.unep.org/en/countries/in/national-legislation/solid-waste-management-rules-2016"],
-    ["Plastic Waste Management Rules (amended 2022)", "Ban on many single-use plastics; producers responsible for collecting packaging (EPR)."]],
+    ["Plastic Waste Management Rules (amended 2022)", "Ban on many single-use plastics; producers responsible for collecting packaging (EPR).", "", "https://leap.unep.org/en/countries/in/national-legislation/plastic-waste-management-amendment-rules-2022-0"]],
   water: [["BWSSB (Amendment) Act and rainwater harvesting rules", "RWH is compulsory for larger plots and new houses; a penalty is added to water bills without it.", "rwh_compliance_news"]],
 };
 

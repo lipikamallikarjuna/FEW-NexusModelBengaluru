@@ -4,7 +4,7 @@ import { wardMap } from "../map.js";
 import { floodCount } from "../util.js";
 import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, srcLinks, srcNote, issueURL, setNav, crumbs, more, g } from "../util.js";
 import { T, SIMS, CASE_TRY, TECH, LAWS, DIAGRAMS, REPO } from "../config.js";
-import { simulator, sliderBlock, sensitivityChart, optionCard, caseCard, projectsList, traditionsList, factsList, spendBlock, topicTrends, keyTiles, explainModel } from "../widgets.js";
+import { calibrationBlock, simulator, sliderBlock, sensitivityChart, optionCard, caseCard, projectsList, traditionsList, factsList, spendBlock, topicTrends, keyTiles, explainModel } from "../widgets.js";
 
 const MOD = { water: "water", waste: "waste", traffic: "traffic", animals: "dogs", flooding: "flood", food: "household_food", power: "power" };
 const KIND_ICON = { app: "📱", service: "☎", tech: "⚙", data: "📊", product: "🛒", practice: "🤝", tool: "🧰" };
@@ -18,6 +18,7 @@ export function pageTopic(app, id) {
     <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Try it</a><a href="#s-opt">Options</a><a href="#s-else">Worked elsewhere</a><a href="#s-now">Bengaluru now</a><a href="#s-money">Money</a><a href="#s-tech">Tech &amp; tools</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Facts &amp; sources</a></nav>
     <div class="card" id="s-trend"><h2>What has been happening</h2><div class="trends g2"></div></div>
     <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}</div>
+    <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
     <div class="card" id="s-opt"><h2>Options to fix it</h2><p class="small muted">Step-by-step guides. Costs are indicative. Open a ward page to put options into a costed plan for that ward.</p><div class="opts"></div>
       <p class="small"><a href="${issueURL("2_improve_playbook.yml", "New method for " + t.name + ": ")}" target="_blank">+ Suggest another method or model</a></p></div>
@@ -48,6 +49,7 @@ export function pageTopic(app, id) {
   if (!b.elsewhere.failures.length) fh.innerHTML = `<p class="muted">No failed cases recorded yet — worth adding.</p>`;
   app.querySelectorAll(".diag-try").forEach((bt) => (bt.onclick = () => { const c = D.cs[bt.dataset.case]; tryCase(sim, { ...c, promise: 50 }, CASE_TRY[bt.dataset.case]); }));
   sensitivityChart($(".sens", app), MOD[id]);
+  calibrationBlock($(".calh", app), id);
   topicMap($(".mc", app), id, $(".mapc", app));
 }
 const tr0 = (f, id) => f && ((c, tr) => (SIMS[id] && SIMS[id].module === tr.module ? f(c, tr) : null));

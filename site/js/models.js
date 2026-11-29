@@ -23,7 +23,7 @@ export function waste(p, years = YEARS()) {
   let legacyD = p.legacy_mt * 1e6 * p.doc_frac * DOCF * MCF * p.legacy_undecayed_frac;
   let ddocm = 0;
   return years.map((y, i) => {
-    const pop = p.population_m * (1 + POP_GROWTH) ** i;
+    const pop = p.population_m * (1 + (p.pop_growth_pct ?? POP_GROWTH * 100) / 100) ** i;
     const gen = pop * 1e6 * p.generation_kg_pc / 1000;
     const seg = gen * p.segregation_pct / 100;
     const wet = seg * p.wet_share_pct / 100, dry = seg * (1 - p.wet_share_pct / 100);

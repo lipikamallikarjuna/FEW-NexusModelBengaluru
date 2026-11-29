@@ -10,13 +10,14 @@
   "2026-11-28d-traditions",
   "2026-11-28e-new-topics-food",
   "2026-11-29-safety-costs",
-  "2026-11-29b-course-lectures"
+  "2026-11-29b-course-lectures",
+  "2026-11-29c-backbone"
  ],
  "counts": {
   "topics": 29,
   "methods": 280,
   "cases": 229,
-  "evidence": 192,
+  "evidence": 194,
   "factors": 44,
   "practices": 33,
   "projects": 24,
@@ -24,7 +25,7 @@
   "traditions": 27,
   "capabilities": 29,
   "city": 1,
-  "parameters": 137,
+  "parameters": 154,
   "budget_lines": 163,
   "budget_variance": 5,
   "cities/bengaluru/budget_function_variance.json": 13,

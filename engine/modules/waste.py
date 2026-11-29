@@ -19,7 +19,7 @@ def run(p, years=range(2026, 2051)):
     legacy_ddocm = p["legacy_mt"] * 1e6 * p["doc_frac"] * DOCF * MCF * p["legacy_undecayed_frac"]
     ddocm = 0.0
     for i, y in enumerate(years):
-        pop = p["population_m"] * (1 + POP_GROWTH) ** i
+        pop = p["population_m"] * (1 + p.get("pop_growth_pct", POP_GROWTH * 100) / 100) ** i
         gen_tpd = pop * 1e6 * p["generation_kg_pc"] / 1000
         seg = gen_tpd * p["segregation_pct"] / 100
         wet_seg, dry_seg = seg * p["wet_share_pct"] / 100, seg * (1 - p["wet_share_pct"] / 100)

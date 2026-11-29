@@ -53,7 +53,7 @@ export const LAYERS = {
   crime: { label: "Crime by area", color: T.crime.ink, on: false, disabled: true, legend: "Not yet: police do not publish crime counts by area as open data. Have a source? Suggest it." },
   live_traffic: { label: "Live traffic (TomTom)", color: "#b8433e", on: false, disabled: !TRAFFIC_KEY,
     legend: TRAFFIC_KEY ? "Green = free flow, red = jams; live from TomTom" : "Off until a free TomTom key is added in site/js/config.js",
-    draw() { return L.tileLayer(`https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=${TRAFFIC_KEY}`, { maxZoom: 18, opacity: 0.8, attribution: "Traffic © TomTom" }); } },
+    draw() { return L.tileLayer(`https://api.tomtom.com/maps/orbis/traffic/flow/raster/tile/{z}/{x}/{y}?apiVersion=2&style=light&key=${TRAFFIC_KEY}`, { maxZoom: 18, opacity: 0.8, attribution: "Traffic © TomTom" }); } },
 };
 
 export function cityMap(host, { height = 460, onWard } = {}) {

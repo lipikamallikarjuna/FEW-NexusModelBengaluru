@@ -1,6 +1,6 @@
 // Loads the data, draws the header and sends each address (#/…) to its page.
 import { D, $, esc, icon, tstyle } from "./util.js";
-import { TOPICS, REPO } from "./config.js";
+import { TOPICS, REPO, DEFAULT_PALETTE } from "./config.js";
 import { pageHome, pageCity, pageConstituencies, pageConstituency, pageStreets } from "./pages/levels.js";
 import { pageTopic } from "./pages/topic.js";
 import { pageWards, pageWard } from "./pages/ward.js";
@@ -8,7 +8,7 @@ import { pageYou, pageHousehold } from "./pages/people.js";
 import { pageGuide, pageTrends, pageSearch, pageCombine, pageAbout, pageModels } from "./pages/other.js";
 
 async function load() {
-  const files = ["wards", "constituencies", "stops", "content", "params", "sensitivity", "trends", "city", "model_fixtures", "layers"];
+  const files = ["wards", "constituencies", "stops", "content", "params", "sensitivity", "trends", "city", "model_fixtures", "layers", "calibration"];
   const res = await Promise.all(files.map((f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
   files.forEach((f, i) => (D[f] = res[i]));
   D.byIssue = Object.fromEntries(D.content.issues.map((b) => [b.id, b]));
@@ -43,5 +43,6 @@ function header() {
   $("#q").onkeydown = (e) => { if (e.key === "Enter") location.hash = "#/search/" + encodeURIComponent(e.target.value); };
 }
 try { const th = localStorage.getItem("bnm-theme"); if (th) document.documentElement.dataset.theme = th; } catch { /* ignore */ }
+{ const q = new URLSearchParams(location.search).get("palette"); document.documentElement.dataset.palette = q || DEFAULT_PALETTE; }
 header();
 load().then(() => { window.addEventListener("hashchange", route); route(); }).catch((e) => { $("#app").innerHTML = `<p>Could not load the simulator's data (${esc(e.message)}).</p>`; });

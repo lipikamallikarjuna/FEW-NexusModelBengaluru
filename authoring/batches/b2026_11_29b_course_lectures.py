@@ -127,8 +127,9 @@ EVIDENCE = [
       use_note="Basis for the 'one change a week' guide and the You page.", topics=["food_security", "energy_power", "water_supply"], place="Global", batch=BATCH),
  dict(id="cornell_lsc", title="Cornell Lake Source Cooling and Earth Source Heat (Cornell Facilities and Campus Services)", authors="Cornell University", year=2026, type="website",
       peer_reviewed=False, evidence_grade="descriptive",
-      key_points="Since 2000, cold water from deep Cayuga Lake cools the campus through a heat exchanger, using a fraction of the electricity of chillers; Earth Source Heat explores deep geothermal heat "
-                 "for a carbon-neutral campus.", use_note="Campus-scale example; to verify current figures.",
+      key_points="Since July 2000, cold water from deep Cayuga Lake cools the campus through heat exchangers; it saves over 29 million kWh a year, about an 85% cut in energy for campus cooling. "
+                 "Earth Source Heat explores deep geothermal heat for a carbon-neutral campus.", use_note="Campus-scale example of district cooling from a natural cold source.",
+      url="https://fcs.cornell.edu/departments/energy-sustainability/district-energy-water/district-cooling/cooling-production/lake-source-cooling",
       topics=["energy_power", "built_environment"], place="Ithaca, USA", batch=BATCH),
 ]
 for e in EVIDENCE: e.setdefault("place", "Global")

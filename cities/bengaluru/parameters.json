@@ -33,13 +33,22 @@
   "id": "stage5_uptake_pct",
   "module": "water",
   "label": "Stage V uptake",
-  "value": 60,
+  "value": 100,
   "unit": "%",
-  "status": "assumption",
-  "source": "",
+  "status": "derived",
+  "source": "cw_bwssb_ufw: the city draws about 2,275 MLD after Stage V, which implies full use of Stage V (calibration)",
   "notes": "",
   "low": 30,
-  "high": 100
+  "high": 100,
+  "history": [
+   {
+    "value": 60,
+    "date": "initial",
+    "status": "assumption",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-11-29c-backbone"
  },
  {
   "id": "stage6_mld",
@@ -1760,5 +1769,203 @@
   "unit": "index",
   "status": "sourced",
   "source": "hces_2023_24_report (Karnataka urban), Table 3.16"
+ },
+ {
+  "id": "pop_growth_pct",
+  "module": "links",
+  "label": "Population growth",
+  "value": 2.0,
+  "unit": "%/yr",
+  "status": "assumption",
+  "source": "",
+  "notes": "Shared by water, waste and traffic in the linked model",
+  "low": 1.0,
+  "high": 3.5
+ },
+ {
+  "id": "water_percap_growth_pct",
+  "module": "links",
+  "label": "Growth in water use per person",
+  "value": 0.5,
+  "unit": "%/yr",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0.0,
+  "high": 1.5
+ },
+ {
+  "id": "vehicles_percap_growth_pct",
+  "module": "links",
+  "label": "Growth in vehicles per person",
+  "value": 3.0,
+  "unit": "%/yr",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0.0,
+  "high": 6.0
+ },
+ {
+  "id": "two_wheelers_per_person",
+  "module": "links",
+  "label": "Two-wheelers per person",
+  "value": 0.5,
+  "unit": "per person",
+  "status": "assumption",
+  "source": "",
+  "notes": "Bengaluru has roughly 75 lakh two-wheelers for about 1.4 crore people (to verify)",
+  "low": 0.4,
+  "high": 0.6
+ },
+ {
+  "id": "ev_2w_share_now",
+  "module": "links",
+  "label": "Electric share of two-wheelers today",
+  "value": 6,
+  "unit": "%",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 3,
+  "high": 10
+ },
+ {
+  "id": "ev_2w_share_2035",
+  "module": "links",
+  "label": "Electric share of two-wheelers by 2035",
+  "value": 30,
+  "unit": "%",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 100
+ },
+ {
+  "id": "buses",
+  "module": "links",
+  "label": "City buses",
+  "value": 6800,
+  "unit": "buses",
+  "status": "sourced",
+  "source": "cag_bmtc_pa (6,799 buses, 2022)",
+  "notes": ""
+ },
+ {
+  "id": "ebus_share_now",
+  "module": "links",
+  "label": "Electric share of city buses today",
+  "value": 20,
+  "unit": "%",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 10,
+  "high": 30
+ },
+ {
+  "id": "ebus_share_2035",
+  "module": "links",
+  "label": "Electric share of city buses by 2035",
+  "value": 60,
+  "unit": "%",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0,
+  "high": 100
+ },
+ {
+  "id": "kwh_per_2w_day",
+  "module": "links",
+  "label": "Electricity per electric two-wheeler a day",
+  "value": 0.75,
+  "unit": "kWh",
+  "status": "derived",
+  "source": "",
+  "notes": "25 km a day x 0.03 kWh/km",
+  "low": 0.5,
+  "high": 1.0
+ },
+ {
+  "id": "kwh_per_bus_day",
+  "module": "links",
+  "label": "Electricity per electric bus a day",
+  "value": 260,
+  "unit": "kWh",
+  "status": "derived",
+  "source": "",
+  "notes": "200 km a day x 1.3 kWh/km",
+  "low": 200,
+  "high": 300
+ },
+ {
+  "id": "evening_charging_share",
+  "module": "links",
+  "label": "Share of charging in the 6-10 pm peak",
+  "value": 0.4,
+  "unit": "share",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 0.2,
+  "high": 0.7
+ },
+ {
+  "id": "bescom_peak_mw",
+  "module": "links",
+  "label": "BESCOM demand (reference)",
+  "value": 6200,
+  "unit": "MW",
+  "status": "sourced",
+  "source": "sldc_snapshot_20261128 (one November morning; the true annual peak is higher)",
+  "notes": ""
+ },
+ {
+  "id": "grid_kg_per_kwh",
+  "module": "links",
+  "label": "Grid emission factor",
+  "value": 0.678,
+  "unit": "kg CO2/kWh",
+  "status": "sourced",
+  "source": "CEA CO2 baseline database v22",
+  "notes": ""
+ },
+ {
+  "id": "petrol_kg_per_2w_day",
+  "module": "links",
+  "label": "Petrol two-wheeler CO2 a day",
+  "value": 1.44,
+  "unit": "kg",
+  "status": "derived",
+  "source": "",
+  "notes": "25 km at 40 km/L x 2.3 kg CO2/L",
+  "low": 1.1,
+  "high": 1.8
+ },
+ {
+  "id": "diesel_kg_per_bus_day",
+  "module": "links",
+  "label": "Diesel bus CO2 a day",
+  "value": 134,
+  "unit": "kg",
+  "status": "derived",
+  "source": "",
+  "notes": "200 km at 4 km/L x 2.68 kg CO2/L",
+  "low": 110,
+  "high": 160
+ },
+ {
+  "id": "pop_growth_pct",
+  "module": "waste",
+  "label": "Population growth",
+  "value": 2.0,
+  "unit": "%/yr",
+  "status": "assumption",
+  "source": "",
+  "notes": "",
+  "low": 1.0,
+  "high": 3.5
  }
 ]

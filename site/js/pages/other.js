@@ -2,7 +2,8 @@ import * as M from "../models.js";
 import { lineChart, statTiles } from "../charts.js";
 import { D, $, $$, esc, node, fmt, vals, inr, rs, icon, tstyle, chip, srcLinks, issueURL, setNav, crumbs, more } from "../util.js";
 import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS, MODEL_LIST, METHOD_LIST } from "../config.js";
-import { sliderBlock, caseCard, traditionsList } from "../widgets.js";
+import { sliderBlock, caseCard, traditionsList, calibrationBlock } from "../widgets.js";
+import { linked } from "../links.js";
 import { tryPanel } from "../try.js";
 
 const SCALES = { household: "Home", building: "Building", apartment: "Apartment", campus: "Campus", ward: "Ward", city: "City", region: "Region", regional: "Region", state: "State" };
@@ -74,9 +75,12 @@ export function pageCombine(app) {
   setNav("combine");
   const W = vals("water"), Wa = vals("waste"), Tt = vals("traffic"), Dg = vals("dogs");
   const st = { demand_cut_pct: W.demand_cut_pct, reuse_pct: W.reuse_pct, nrw_pct: W.nrw_pct, segregation_pct: Wa.segregation_pct, wet_processed_pct: Wa.wet_processed_pct, pt_share_pct: Tt.pt_share_pct, pricing_reduction_pct: Tt.pricing_reduction_pct, sterilisations_per_yr: Dg.sterilisations_per_yr, food_link: 0.5 };
-  app.innerHTML = `${crumbs("Combine")}<h1>Combine choices across the city</h1><p class="lead">Some choices help several problems at once. Here, processing more waste also cuts the street food that feeds dogs.</p>
+  app.innerHTML = `${crumbs("Combine")}<h1>Combine choices across the city</h1>
+    <div class="card"><h2>Everything linked: people, water, waste, traffic and power</h2><p class="small">One population path drives water, waste and traffic together. Electric two-wheelers and buses add to the evening power peak, and pumping water uses power all day.</p>
+      <div class="grid-sim"><div class="lsl"></div><div><div class="out lout"></div><div class="g2"><div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="l4"></div></div></div></div></div>
+    <h2 style="margin-top:20px">Choices that help several problems</h2><p class="lead">Here, processing more waste also cuts the street food that feeds dogs.</p>
     <div class="grid-sim"><div class="card"><div class="sl"></div><div class="slider"><label><span>Share of dogs' food that comes from waste (assumption)</span><b><span class="fl">50</span>%</b></label><input class="link" type="range" min="0" max="100" step="5" value="50"></div></div>
-      <div><div class="out"></div><div class="g2"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div></div></div></div>`;
+      <div><div class="out cout2"></div><div class="g2"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div></div></div></div>`;
   const pick = (m, ids, tp) => { const h = node(`<div><h3>${chip(tp)}</h3></div>`); $(".sl", app).appendChild(h); sliderBlock(h, m, ids, st, draw); };
   function draw() {
     const w0 = M.water(W), w1 = M.water({ ...W, demand_cut_pct: st.demand_cut_pct, reuse_pct: st.reuse_pct, nrw_pct: st.nrw_pct });
@@ -87,13 +91,14 @@ export function pageCombine(app) {
     const y = (r) => r.find((x) => x.year === 2035);
     const outs = [["Groundwater overuse", y(w0).supply_gap_mld, y(w1).supply_gap_mld, "MLD", "low"], ["Landfilled", y(a0).landfilled_tpd, y(a1).landfilled_tpd, "t/day", "low"],
       ["Rush-hour speed", y(t0).peak_speed_kmh, y(t1).peak_speed_kmh, "km/h", "high"], ["Street dogs", y(d0).dog_population, y(d1).dog_population, "dogs", "low"]];
-    $(".out", app).innerHTML = outs.map(([l, a, b, u, bt]) => { const good = bt === "low" ? b < a - 1e-9 : b > a + 1e-9, bad = bt === "low" ? b > a + 1e-9 : b < a - 1e-9;
+    $(".cout2", app).innerHTML = outs.map(([l, a, b, u, bt]) => { const good = bt === "low" ? b < a - 1e-9 : b > a + 1e-9, bad = bt === "low" ? b > a + 1e-9 : b < a - 1e-9;
       return `<div class="o ${good ? "good" : bad ? "bad" : ""}"><span>${l}, 2035</span><b>${fmt(b)} <small>${u}</small></b><em>${good ? "better by " : bad ? "worse by " : ""}${fmt(Math.abs(b - a))}</em></div>`; }).join("");
     const pair = (host, A, B, k, l, u, ink) => lineChart(host, { series: [{ name: "No change", points: A.map((r) => [r.year, r[k]]), dashed: true, color: "var(--text-2)" }, { name: "Combined choices", points: B.map((r) => [r.year, r[k]]), color: ink }], unit: u, yLabel: `${l} (${u})`, height: 200 });
     pair($(".c1", app), w0, w1, "supply_gap_mld", "Groundwater overuse", "MLD", T.water.ink); pair($(".c2", app), a0, a1, "landfilled_tpd", "Landfilled", "t/day", T.waste.ink);
     pair($(".c3", app), t0, t1, "peak_speed_kmh", "Rush-hour speed", "km/h", T.traffic.ink); pair($(".c4", app), d0, d1, "dog_population", "Street dogs", "dogs", T.animals.ink);
   }
   pick("water", ["demand_cut_pct", "reuse_pct", "nrw_pct"], "water"); pick("waste", ["segregation_pct", "wet_processed_pct"], "waste"); pick("traffic", ["pt_share_pct", "pricing_reduction_pct"], "traffic"); pick("dogs", ["sterilisations_per_yr"], "animals");
+  linkedCity(app);
   $(".link", app).oninput = (e) => { st.food_link = +e.target.value / 100; $(".fl", app).textContent = e.target.value; draw(); };
   draw();
 }
@@ -116,6 +121,7 @@ export function pageModels(app) {
   app.innerHTML = `${crumbs("Models and data")}<h1>Models and data</h1><p class="lead">Each topic uses the standard mathematical model that suits it. Every equation is open and short enough to check by hand; the website and the Python code use the same equations and are tested against each other.</p>
     <div class="card"><h2>Models by topic</h2><div class="mlist">${MODEL_LIST.map(([t, m, d]) => `<div class="mrow" style="${tstyle(t)}">${icon(t, 20)}<div><b>${esc(m)}</b><span class="small">${esc(d)}</span></div>${chip(t)}</div>`).join("")}</div></div>
     <div class="card"><h2>Methods used across topics</h2><ul>${METHOD_LIST.map(([m, d]) => `<li><b>${esc(m)}</b>: ${esc(d)}</li>`).join("")}</ul></div>
+    <div class="card"><h2>Checked against the past</h2><p class="small muted">Each model run from an earlier year and compared with records. Water use by ward, pipe losses over time and bus ridership still need data before they can be checked.</p><div class="calh g2"></div></div>
     <div class="card"><h2>How solid the inputs are</h2><div class="tl"></div><p class="small muted">Each topic's "How sure we are" section shows which inputs matter most, so we know what data to collect first.</p></div>
     <div class="card"><h2>Data</h2><table><thead><tr><th>Data</th><th>Source</th><th>Year</th></tr></thead><tbody>${[
       ["Ward boundaries, population, SC/ST, area (198 wards)", "DataMeet; Census of India", "2012 map, 2011 Census"], ["Bus stops (4,655) and buses a day", "BMTC timetable via Vonter/bmtc-gtfs", "2026"],
@@ -126,5 +132,24 @@ export function pageModels(app) {
       ["Grid emission factor", "Central Electricity Authority", "2025"], ["Weather forecast", "Open-Meteo", "live"],
       ["Cases, guides, practices, methods", "Literature, course lectures and reports", "–"]].map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
       <p class="small muted">${Object.keys(ev).length} sources in the library. Full list with code locations: <a href="${REPO}/blob/main/docs/MODELS_AND_DATA.md" target="_blank">docs/MODELS_AND_DATA.md</a>.</p></div>`;
+  calibrationBlock($(".calh", app));
   statTiles($(".tl", app), [{ value: all.length, label: "simulator inputs" }, { value: cnt("sourced") + cnt("derived"), label: "from data (sourced or derived)" }, { value: cnt("assumption"), label: "reasoned assumptions" }, { value: cnt("placeholder"), label: "placeholders to replace" }]);
+}
+
+function linkedCity(app) {
+  const L0 = vals("links"), Ls = { ...L0 }, W = vals("water"), Wa = vals("waste"), Tt = vals("traffic");
+  const draw = () => {
+    const A = linked(L0, W, Wa, Tt), B = linked(Ls, W, Wa, Tt), y = (r) => r.find((x) => x.year === 2035);
+    const a = y(A), b = y(B);
+    $(".lout", app).innerHTML = [["People in 2035", b.population_m, "million", null], ["Water needed", b.water_demand_mld, "MLD", a.water_demand_mld], ["Waste a day", b.waste_tpd, "t/day", a.waste_tpd],
+      ["Evening power added by EVs", b.ev_evening_mw, "MW", a.ev_evening_mw], ["Power for pumping water", b.pumping_mw, "MW", a.pumping_mw], ["CO₂ saved by EVs", b.co2_saved_kt, "kt a year", a.co2_saved_kt]]
+      .map(([l, v, u, v0]) => `<div class="o"><span>${l}</span><b>${fmt(v)} <small>${u}</small></b>${v0 != null && Math.abs(v - v0) > 1e-6 ? `<em>${v > v0 ? "+" : ""}${fmt(v - v0)} vs default</em>` : ""}</div>`).join("");
+    const pair = (host, k, l, u, ink) => lineChart(host, { series: [{ name: "Default", points: A.map((r) => [r.year, r[k]]), dashed: true, color: "var(--text-2)" }, { name: "Your settings", points: B.map((r) => [r.year, r[k]]), color: ink }], unit: u, yLabel: `${l} (${u})`, height: 190 });
+    pair($(".l1", app), "water_demand_mld", "Water needed", "MLD", T.water.ink); pair($(".l2", app), "waste_tpd", "Waste made", "t/day", T.waste.ink);
+    lineChart($(".l3", app), { series: [{ name: "EV charging (evening)", points: B.map((r) => [r.year, r.ev_evening_mw]), color: T.power.ink }, { name: "Water pumping", points: B.map((r) => [r.year, r.pumping_mw]), color: T.water.ink }], unit: "MW", yLabel: "Power demand added (MW)", height: 190 });
+    pair($(".l4", app), "peak_speed_kmh", "Rush-hour speed", "km/h", T.traffic.ink);
+  };
+  sliderBlock($(".lsl", app), "links", ["pop_growth_pct", "ev_2w_share_2035", "ebus_share_2035", "evening_charging_share", "vehicles_percap_growth_pct", "water_percap_growth_pct"], Ls, draw);
+  $(".lsl", app).insertAdjacentHTML("beforeend", `<p class="small muted">Diesel buses replaced by electric ones on today's coal-heavy grid save little CO₂ (about 134 kg of diesel CO₂ against 176 kg from 260 kWh of grid power a day); two-wheelers save more. The grid gets cleaner as solar grows.</p>`);
+  draw();
 }

@@ -32,7 +32,7 @@ function legend(host, items) {
 export function lineChart(host, { series, unit = "", yLabel = "", xLabel = "", height = 240, yMin, markerX, markerLabel, decimals }) {
   host.innerHTML = ""; host.classList.add("chart");
   const W = Math.max(320, Math.round(host.clientWidth || 640)), H = height, m = { l: 56, r: 16, t: 26, b: 32 };
-  const xs = series.flatMap((s) => s.points.map((p) => p[0])), ys = series.flatMap((s) => s.points.map((p) => p[1]));
+  const xs = series.flatMap((s) => s.points.map((p) => p[0])), ys = series.flatMap((s) => [...s.points.map((p) => p[1]), ...(s.band || []).flatMap((b) => [b[1], b[2]])]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
   let y0 = yMin ?? Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1;
   const yt = niceTicks(y0, y1); y0 = Math.min(y0, yt[0]); y1 = yt[yt.length - 1];
@@ -44,6 +44,10 @@ export function lineChart(host, { series, unit = "", yLabel = "", xLabel = "", h
   if (yLabel) { const t = el("text", { x: 4, y: 12, class: "axis-label" }, svg); t.textContent = yLabel; }
   if (markerX != null && markerX >= x0 && markerX <= x1) { el("line", { x1: X(markerX), x2: X(markerX), y1: m.t, y2: H - m.b, class: "marker" }, svg);
     if (markerLabel) { const t = el("text", { x: X(markerX) + 4, y: m.t + 10, class: "tick" }, svg); t.textContent = markerLabel; } }
+  // uncertainty bands (drawn first, under the lines)
+  series.forEach((s, i) => { if (!s.band?.length) return; const c = s.color || SERIES[i % SERIES.length];
+    const d = s.band.map((b, j) => `${j ? "L" : "M"}${X(b[0])},${Y(b[2])}`).join("") + [...s.band].reverse().map((b) => `L${X(b[0])},${Y(b[1])}`).join("") + "Z";
+    el("path", { d, fill: c, "fill-opacity": 0.13, stroke: "none" }, svg); });
   series.forEach((s, i) => {
     const c = s.color || SERIES[i % SERIES.length];
     if (s.points.length === 1 || s.dots) s.points.forEach((p) => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 4.5, fill: c, stroke: "var(--surface)", "stroke-width": 2 }, svg));
@@ -59,7 +63,8 @@ export function lineChart(host, { series, unit = "", yLabel = "", xLabel = "", h
     const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
     const xv = allX.reduce((b, v) => Math.abs(X(v) - loc.x) < Math.abs(X(b) - loc.x) ? v : b, allX[0]);
     cross.setAttribute("x1", X(xv)); cross.setAttribute("x2", X(xv)); cross.setAttribute("visibility", "visible");
-    const rows = series.map((s, i) => { const p = s.points.find((q) => q[0] === xv); return p ? `<div><i style="background:${s.color || SERIES[i % SERIES.length]}"></i>${s.name}: <b>${fmt(p[1], decimals)}</b> ${unit}</div>` : ""; }).join("");
+    const rows = series.map((s, i) => { const p = s.points.find((q) => q[0] === xv), b = s.band?.find((q) => q[0] === xv);
+      return p ? `<div><i style="background:${s.color || SERIES[i % SERIES.length]}"></i>${s.name}: <b>${fmt(p[1], decimals)}</b> ${unit}${b ? ` <span class="muted">(likely ${fmt(b[1], decimals)}–${fmt(b[2], decimals)})</span>` : ""}</div>` : ""; }).join("");
     tip.show(`<div class="tip-h">${xv}</div>${rows}`, ev.clientX, ev.clientY);
   });
   hit.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });

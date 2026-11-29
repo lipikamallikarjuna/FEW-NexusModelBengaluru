@@ -32,8 +32,9 @@ def test_modules_declare_their_parameters(reg):
 def test_water_calibration_matches_reported_2026_gap(reg):
     row = MODULES["water"].run(reg.params("water"), [2026])[0]
     # reported ~500 MLD shortfall (Deccan Herald 2025) predates BWSSB's reported cut in unaccounted-for water to 26.5% (~200 MLD saved),
-    # which the model now uses, so the 2026 gap is expected between ~300 and ~550 MLD
-    assert 300 <= row["supply_gap_mld"] <= 550
+    # which the model now uses; Stage V uptake is also calibrated to the recorded 2,275 MLD draw (full use, batch 2026-11-29c),
+    # so the 2026 groundwater overdraft is expected between ~100 and ~550 MLD
+    assert 100 <= row["supply_gap_mld"] <= 550
 
 
 def test_traffic_reproduces_observed_peak_speed(reg):
@@ -304,3 +305,17 @@ def test_weather_alerts_from_sample_forecast():
     kinds = {(a["date"], a["kind"]) for a in s["alerts"]}
     assert ("2026-11-28", "heavy rain") in kinds and ("2026-11-29", "heat") in kinds and ("2026-11-29", "warm night") in kinds
     assert "open-meteo.com" in W.forecast_url()
+
+
+def test_calibration_checks_match_records(reg):
+    from engine import calibration
+    res = {c["id"]: c["verdict"] for c in calibration.run(reg)}
+    assert res["dogs_2019_2023"] == "matches" and res["water_cauvery_2025"] == "matches"
+    assert all(v in ("matches", "close") for v in res.values())
+
+
+def test_linked_model_runs_and_adds_ev_load(reg):
+    from engine import links
+    rows = links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), range(2026, 2036))
+    assert rows[-1]["ev_evening_mw"] > rows[0]["ev_evening_mw"] > 0
+    assert rows[-1]["waste_tpd"] > rows[0]["waste_tpd"]

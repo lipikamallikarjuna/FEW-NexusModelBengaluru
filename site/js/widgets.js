@@ -3,6 +3,7 @@ import * as M from "./models.js";
 import { lineChart, barChart, statTiles } from "./charts.js";
 import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, evLink, srcNote, srcLinks, issueURL, more, g } from "./util.js";
 import { T, CASE_TRY, MODEL_EXPLAIN } from "./config.js";
+import { bands } from "./links.js";
 
 export const MODELS = { water: M.water, waste: M.waste, traffic: M.traffic, dogs: M.dogs };
 const KIND = { lever: ["choice", "Something people or agencies can decide"], both: ["choice + uncertain", "A choice, and today's value is not known well"],
@@ -37,7 +38,7 @@ export function sliderBlock(host, module, ids, state, onChange, warn = {}) {
 export function simulator(host, cfg, { past, ink } = {}) {
   const base = vals(cfg.module), state = { ...base };
   host.innerHTML = `<div class="grid-sim"><div class="sim-in"><p class="small muted">Move the sliders. <span class="kind lever">choice</span> = something we can decide; <span class="kind unknown">uncertain</span> = a fact we are not sure of.</p><div class="note-case" hidden></div><div class="sl"></div><button class="reset">Back to today</button></div>
-    <div><div class="out"></div><div class="tabs"></div><div class="ch"></div><p class="small muted">Dashed line: if nothing changes. Solid line: your choices.</p></div></div>`;
+    <div><div class="out"></div><div class="tabs"></div><div class="ch"></div><p class="small muted">Dashed line: if nothing changes. Solid line: your choices. Shaded areas: the likely range (10th to 90th percentile) when every uncertain input varies across its tested range.</p></div></div>`;
   let current = cfg.outputs[0].k;
   const tabs = $(".tabs", host);
   cfg.outputs.forEach((o) => { const b = node(`<button>${esc(o.l)}</button>`); b.onclick = () => { current = o.k; draw(); }; tabs.appendChild(b); });
@@ -46,7 +47,10 @@ export function simulator(host, cfg, { past, ink } = {}) {
     const A = MODELS[cfg.module](base), B = MODELS[cfg.module](state);
     [...tabs.children].forEach((b, i) => b.classList.toggle("on", cfg.outputs[i].k === current));
     const o = cfg.outputs.find((x) => x.k === current);
-    const series = [{ name: "If nothing changes", points: A.map((r) => [r.year, r[o.k]]), dashed: true, color: "var(--text-2)" }, { name: "Your choices", points: B.map((r) => [r.year, r[o.k]]), color }];
+    const P = D.params[cfg.module], run = (q) => MODELS[cfg.module](q);
+    const bA = bands(run, P, base, o.k), bB = bands(run, P, state, o.k);
+    const series = [{ name: "If nothing changes", points: A.map((r) => [r.year, r[o.k]]), band: A.map((r, j) => [r.year, bA.lo[j], bA.hi[j]]), dashed: true, color: "var(--text-2)" },
+      { name: "Your choices", points: B.map((r) => [r.year, r[o.k]]), band: B.map((r, j) => [r.year, bB.lo[j], bB.hi[j]]), color }];
     const ps = past && past(o.k); if (ps) series.push({ name: ps.name, points: ps.points, dots: true, dotsOnly: true, color: "var(--s2)" });
     lineChart($(".ch", host), { series, unit: o.u, yLabel: `${o.l} (${o.u})`, markerX: 2026, markerLabel: "today" });
     $(".out", host).innerHTML = cfg.outputs.map((x) => { const a = A.find((r) => r.year === 2035)[x.k], b = B.find((r) => r.year === 2035)[x.k];
@@ -163,3 +167,14 @@ export function topicTrends(id) {
 const srcShort = (s) => s.split(";").map((x) => D.content.evidence[x.trim()]).filter(Boolean).map((e) => e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.title)}">source ↗</a>` : `<span title="${esc(e.title)}">source</span>`).join(" ");
 export function keyTiles(host, t) { statTiles(host, (t.key || []).map((k) => ({ value: k.v, label: k.l, note: k.s ? `<span class="src">${srcShort(k.s)}</span>` : "" }))); }
 export { more };
+
+// "Checked against the past": the model run from an earlier year, compared with what was recorded.
+const VERD = { matches: ["✓ matches", "good"], close: ["≈ close", "warn"], off: ["✗ off", "bad"] };
+export function calibrationBlock(host, topic) {
+  const cs = (D.calibration || []).filter((c) => !topic || c.topic === topic); if (!cs.length) { host.closest(".card")?.remove(); return; }
+  host.innerHTML = cs.map((c) => `<div class="calib"><div class="calib-h"><b>${esc(c.what)}</b><span class="verd ${VERD[c.verdict][1]}">${VERD[c.verdict][0]}</span></div>
+    <div class="calib-n"><div><span>Model</span><b>${typeof c.model === "number" ? fmt(c.model) : esc(c.model)} <small>${esc(c.unit)}</small></b></div><div><span>Recorded</span><b>${typeof c.observed === "number" ? fmt(c.observed) : esc(c.observed)} <small>${esc(c.unit)}</small></b></div></div>
+    ${c.series ? `<div class="calib-c"></div>` : ""}${c.extra ? `<p class="small">${esc(c.extra)}</p>` : ""}<p class="small muted">${esc(c.note)}</p>${srcNote(c.source)}</div>`).join("");
+  host.querySelectorAll(".calib-c").forEach((h, i) => { const c = cs.filter((x) => x.series)[i];
+    lineChart(h, { series: [{ name: "Model", points: c.series.model, color: "var(--ink, var(--s1))" }, { name: "Recorded", points: c.series.observed, dots: true, dotsOnly: true, color: "var(--s2)" }], unit: c.unit, yLabel: c.unit, height: 180 }); });
+}

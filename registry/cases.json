@@ -9993,7 +9993,7 @@
   "description": "Cold water from deep in Cayuga Lake cools campus buildings through a heat exchanger instead of electric chillers",
   "outcome": {
    "status": "worked",
-   "summary": "Large cut in cooling electricity (reported about 80%+)",
+   "summary": "About 85-86% less energy for campus cooling; saves over 29 million kWh a year (Cornell)",
    "metrics": []
   },
   "context": {
@@ -10015,11 +10015,11 @@
   "levers": [],
   "evidence_grade": "descriptive",
   "sources": [],
-  "verification": "to_verify",
+  "verification": "verified",
   "evidence_ids": [
    "cornell_lsc"
   ],
-  "batch": "2026-11-29b-course-lectures"
+  "batch": "2026-11-29c-backbone"
  },
  {
   "id": "china_rural_biogas",
