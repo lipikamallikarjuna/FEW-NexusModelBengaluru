@@ -5,7 +5,7 @@
 export const REPO = "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru";
 export const SITE_TITLE = "Bengaluru Nexus Model";
 // Optional: a free TomTom Maps API key (developer.tomtom.com) turns on the live-traffic layer. Restrict the key to this site's address.
-export const TRAFFIC_KEY = "";
+export const TRAFFIC_KEY = "HJPL8PWRhM6a3CvtgV8ffG8M5E2vZwZ1";
 // Colour palette: "garden" (sand and deep green), "monsoon" (cool grey-blue), "silk" (warm ivory and plum), "ink" (quiet off-white and charcoal).
 export const DEFAULT_PALETTE = "garden";
 
