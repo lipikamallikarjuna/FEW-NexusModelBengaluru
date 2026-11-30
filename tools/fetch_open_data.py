@@ -34,8 +34,9 @@ RAW = OUT / "raw"            # raw API answers, kept out of git (see .gitignore)
 SITE = ROOT / "site/data/open.json"
 CENTRE = (12.9716, 77.5946)  # lat, lon of the city centre
 UA = {"User-Agent": "BengaluruNexusModel/1.0 (+https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru)"}
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+OVERPASS = ["https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+            "https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+TILES = {"roads": 5, "footways": 3}   # split big queries into n x n tiles so public servers don't time out (others: 2 x 2)
 
 
 # ---------------------------------------------------------------- helpers
@@ -49,7 +50,7 @@ def http(url: str, data: bytes | None = None, tries: int = 3, timeout: int = 900
         except Exception as e:  # noqa: BLE001 - report and retry
             last = e
             print(f"  ! {url[:70]}… try {i + 1}: {e}", file=sys.stderr)
-            time.sleep(20 * (i + 1))
+            time.sleep(10 * (i + 1))
     raise RuntimeError(f"failed: {url[:80]} ({last})")
 
 
@@ -133,14 +134,30 @@ QUERIES = {
 }
 
 
+def overpass_tiled(q: str, box, n: int) -> dict:
+    """Run one query over an n x n grid of tiles and merge the answers (each element kept once)."""
+    s, w, nn, e = box
+    seen, out, stamp = set(), [], {}
+    for i in range(n):
+        for j in range(n):
+            bb = f"{s + (nn - s) * i / n:.5f},{w + (e - w) * j / n:.5f},{s + (nn - s) * (i + 1) / n:.5f},{w + (e - w) * (j + 1) / n:.5f}"
+            r = overpass(q, bb)
+            stamp = stamp or r.get("osm3s", {})
+            for el in r["elements"]:
+                if (el["type"], el["id"]) not in seen:
+                    seen.add((el["type"], el["id"]))
+                    out.append(el)
+    return {"osm3s": stamp, "elements": out}
+
+
 def overpass(q: str, bb) -> dict:
-    full = f'[out:json][timeout:600][maxsize:2000000000];{q.format(bb=bb)}'
+    full = f'[out:json][timeout:300][maxsize:1000000000];{q.format(bb=bb)}'
     body = urllib.parse.urlencode({"data": full}).encode()
     last = None
     for ep in OVERPASS:
         try:
             print(f"  overpass {ep.split('/')[2]} …", flush=True)
-            return json.loads(http(ep, body, tries=1, timeout=660))
+            return json.loads(http(ep, body, tries=1, timeout=360))
         except Exception as e:  # noqa: BLE001
             last = e
     raise RuntimeError(f"all Overpass servers failed: {last}")
@@ -158,11 +175,11 @@ def sidewalk_sides(tags: dict) -> int:
 
 def osm(W: Wards, from_cache: bool) -> dict:
     s, w, n, e = W.bbox
-    bb = f"{s - .01:.4f},{w - .01:.4f},{n + .01:.4f},{e + .01:.4f}"
+    box = (s - .01, w - .01, n + .01, e + .01)
     raw = {}
     for k, q in QUERIES.items():
         print(f"  osm {k}", flush=True)
-        raw[k] = cached(f"osm_{k}", lambda q=q: overpass(q, bb), from_cache)
+        raw[k] = cached(f"osm_{k}", lambda q=q, k=k: overpass_tiled(q, box, TILES.get(k, 2)), from_cache)
     per = defaultdict(lambda: defaultdict(float))
 
     def pt(el):
