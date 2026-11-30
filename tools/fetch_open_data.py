@@ -564,7 +564,14 @@ def population(wards) -> dict:
     last = None
     for year, url in urls:
         try:
-            with rasterio.open(url) as src:
+            local = Path("/tmp") / url.rsplit("/", 1)[1]
+            if not local.exists():   # the WorldPop server does not allow partial (range) reads, so fetch the whole file once
+                print(f"  downloading WorldPop {year} …", flush=True)
+                req = urllib.request.Request(url, headers=UA)
+                with urllib.request.urlopen(req, timeout=1800) as r, open(local, "wb") as f:
+                    while chunk := r.read(1 << 22):
+                        f.write(chunk)
+            with rasterio.open(local) as src:
                 win = from_bounds(*_bbox(wards), src.transform).round_offsets().round_lengths()
                 arr = src.read(1, window=win, boundless=True, fill_value=0).astype("float64")
                 arr[(arr < 0) | (arr > 1e6) | ~np.isfinite(arr)] = 0
