@@ -141,9 +141,11 @@ Data commits reuse the last human author's name, so contributors stay as they ar
 - the weekly open data and the source-age and link checks.
 
 **Waiting on the owner:**
-- add the `OPENAQ_KEY` secret;
-- switch the repository on in Zenodo, so a v1.0.0 release can get a DOI;
-- optionally send an ORCID iD for the citation.
+- publish release v1.0.0 on GitHub (Releases → Draft a new release → tag `v1.0.0`); Zenodo is switched on and archives it with a DOI;
+- send the DOI so it can go into the README badge, `CITATION.cff` and the manuscript;
+- optionally send an ORCID iD.
+
+The `OPENAQ_KEY` secret is set: 4 government monitors have at least 120 days of readings in the last year (average 41.5 µg/m³). Many Bengaluru stations have no recent readings in OpenAQ.
 
 **Next:**
 1. Ward population: WorldPop's own total for the 198 wards is only 6.0 million, so the site uses its pattern scaled to the city estimate; compare with a better source if one appears.
