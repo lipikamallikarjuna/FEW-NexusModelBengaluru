@@ -8,10 +8,16 @@ abstract: >-
   rational-method flooding, emission-factor footprints) to a sourced library of cases, step-by-step options
   costed in rupees, and weekly open data, from the whole city down to wards, streets, homes and individuals.
 type: software
+doi: 10.5281/zenodo.24698520
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24698520
+    description: "Zenodo archive of release v1.0.0"
 authors:
   - family-names: Mallikarjuna
     given-names: Lipika
     affiliation: "Cornell University"
+    orcid: "https://orcid.org/0009-0002-4468-6895"
 repository-code: "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru"
 url: "https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/"
 license: Apache-2.0

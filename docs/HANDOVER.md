@@ -1,6 +1,8 @@
 # Handover: Bengaluru Nexus Model
 
-*Last updated 30 November 2026. Owner: Lipika Mallikarjuna (Cornell University).*
+*Last updated 30 November 2026. Owner: Lipika Mallikarjuna (Cornell University), ORCID [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).*
+
+**Citation DOI (v1.0.0):** [10.5281/zenodo.24698520](https://doi.org/10.5281/zenodo.24698520). Each new GitHub release gets its own DOI from Zenodo automatically.
 
 The project is an open simulator and public website for Bengaluru's food, energy and water nexus and the problems around it, from the whole city down to one person.
 
@@ -140,10 +142,7 @@ Data commits reuse the last human author's name, so contributors stay as they ar
 - calibration checks and sensitivity;
 - the weekly open data and the source-age and link checks.
 
-**Waiting on the owner:**
-- publish release v1.0.0 on GitHub (Releases → Draft a new release → tag `v1.0.0`); Zenodo is switched on and archives it with a DOI;
-- send the DOI so it can go into the README badge, `CITATION.cff` and the manuscript;
-- optionally send an ORCID iD.
+**Done:** release v1.0.0 archived on Zenodo with a DOI; ORCID added to the citation.
 
 The `OPENAQ_KEY` secret is set: 4 government monitors have at least 120 days of readings in the last year (average 41.5 µg/m³). Many Bengaluru stations have no recent readings in OpenAQ.
 

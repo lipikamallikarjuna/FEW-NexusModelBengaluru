@@ -2,8 +2,27 @@
   "title": "Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus",
   "upload_type": "software",
   "description": "<p>An open simulator and public website for Bengaluru's food-energy-water nexus and related urban issues (flooding, waste, traffic, road safety, air and carbon, animals, safety, heat, budgets). Small, transparent models are linked to a sourced library of cases and step-by-step options costed in rupees, and to weekly open data, from the whole city down to wards, streets, homes and individuals.</p><p>Website: https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/</p><p>Code: Apache-2.0. Written content: CC BY 4.0. Third-party data keep their own licences (see DATA_LICENSES.md).</p>",
-  "creators": [{"name": "Mallikarjuna, Lipika", "affiliation": "Cornell University"}],
+  "creators": [
+    {
+      "name": "Mallikarjuna, Lipika",
+      "affiliation": "Cornell University",
+      "orcid": "0009-0002-4468-6895"
+    }
+  ],
   "license": "Apache-2.0",
-  "keywords": ["food-energy-water nexus", "Bengaluru", "urban systems", "simulation", "open data", "decision support"],
-  "related_identifiers": [{"identifier": "https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/", "relation": "isDocumentedBy", "resource_type": "other"}]
+  "keywords": [
+    "food-energy-water nexus",
+    "Bengaluru",
+    "urban systems",
+    "simulation",
+    "open data",
+    "decision support"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
 }

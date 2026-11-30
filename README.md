@@ -1,5 +1,8 @@
 # Bengaluru Nexus Model
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698520.svg)](https://doi.org/10.5281/zenodo.24698520)
+
+
 *Repository: FEW-NexusSimulatorModelBengaluru*
 
 **A simulator for Bengaluru's food, energy and water nexus and the problems around it.** It covers flooding, waste and landfills, traffic, road safety, roads, crime, women's safety, street animals, underserved communities, trees and heat, buildings, weather and the city budget. For each problem it shows:
@@ -65,7 +68,9 @@ Code: Apache License 2.0 (`LICENSE`), which includes a disclaimer of warranty an
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Each release is archived on Zenodo with a DOI.
+Mallikarjuna, L. (2026). *Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24698520
+
+See also [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Author ORCID: [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).
 
 ## For maintainers
 
