@@ -74,7 +74,7 @@ export const LAYERS = {
       .bindTooltip(`<b>${esc(x.name)}</b><br>Black spot (${esc(x.station)} traffic police)`).addTo(g)); return g; } },
   air_monitors: { label: "Air monitors (fine dust)", color: T.air.ink, on: false, get disabled() { return !D.open?.openaq?.stations?.length; },
     get legend() { return D.open?.openaq?.stations?.length ? "Last 12 months' PM2.5 at each government monitor; red = above India's yearly limit (40), all are above WHO's (5)" : "Arrives once the OpenAQ key is added and the weekly data job runs"; },
-    draw() { const g = L.layerGroup(); (D.open.openaq.stations || []).filter((x) => x.monitor && x.pm25 != null).forEach((x) => L.circleMarker([x.lat, x.lon], { radius: 4 + x.pm25 / 8, color: "#fff", weight: 1.5, fillColor: x.pm25 > 40 ? "#a8432f" : "#c79a3a", fillOpacity: 0.9 })
+    draw() { const g = L.layerGroup(); (D.open.openaq.stations || []).filter((x) => x.monitor && x.pm25 != null && x.days >= 120).forEach((x) => L.circleMarker([x.lat, x.lon], { radius: 4 + x.pm25 / 8, color: "#fff", weight: 1.5, fillColor: x.pm25 > 40 ? "#a8432f" : "#c79a3a", fillOpacity: 0.9 })
       .bindTooltip(`<b>${esc(x.name)}</b><br>PM2.5 ${fmt(x.pm25, 0)} µg/m³ (last 12 months, ${x.days} days measured)<br>${x.over_india} days over India's daily limit · ${x.over_who} over WHO's<br><span class="small">${esc(x.provider || "")}, last reading ${esc(x.last || "")}</span>`).addTo(g)); return g; } },
   crime: { label: "Crime by area", color: T.crime.ink, on: false, disabled: true, legend: "Not yet: police do not publish crime counts by area as open data. Have a source? Suggest it." },
   live_traffic: { label: "Live traffic (TomTom)", color: "#b8433e", on: false, disabled: !TRAFFIC_KEY,

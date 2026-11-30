@@ -433,7 +433,7 @@ def openaq(from_cache: bool, W: "Wards") -> dict:
                      "provider": st["provider"], "days": len(yr), "pm25": round(sum(yr) / len(yr), 1) if yr else None,
                      "over_who": sum(v > 15 for v in yr), "over_india": sum(v > 60 for v in yr), "last": max((d for d, _ in good), default=None)})
     rows.sort(key=lambda r: -(r["pm25"] or 0))
-    active = [r for r in rows if r["monitor"] and r["days"] >= 180 and r["pm25"] is not None]
+    active = [r for r in rows if r["monitor"] and r["days"] >= 120 and r["pm25"] is not None]   # at least 120 days of readings in the last year
     monthly = [{"month": m, "pm2_5": round(sum(v) / len(v), 1), "n": len(v)} for m, v in sorted(months.items()) if len(v) >= 40]
     return {"source": "OpenAQ: government reference monitors (CPCB / KSPCB) in and around Bengaluru",
             "note": "Daily averages measured at the monitors. Monitors sit at fixed spots, often by busy roads, so they show what people breathe there, not everywhere.",
