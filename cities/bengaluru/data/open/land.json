@@ -1,0 +1,1203 @@
+{
+ "source": "ESA WorldCover 10 m 2021 v200 (Sentinel-1 and -2), © ESA WorldCover project, CC BY 4.0",
+ "year": 2021,
+ "note": "Satellite land-cover map at 10 m. About 77% accurate overall; small trees over roads and roofs can be missed.",
+ "city": {
+  "tree": 0.198,
+  "built": 0.612,
+  "green_other": 0.169,
+  "water": 0.01
+ },
+ "wards": {
+  "2": {
+   "tree": 0.321,
+   "built": 0.369,
+   "green_other": 0.293,
+   "water": 0.005
+  },
+  "3": {
+   "tree": 0.181,
+   "built": 0.522,
+   "green_other": 0.278,
+   "water": 0.004
+  },
+  "4": {
+   "tree": 0.273,
+   "built": 0.544,
+   "green_other": 0.152,
+   "water": 0.024
+  },
+  "51": {
+   "tree": 0.145,
+   "built": 0.824,
+   "green_other": 0.024,
+   "water": 0.0
+  },
+  "53": {
+   "tree": 0.083,
+   "built": 0.689,
+   "green_other": 0.173,
+   "water": 0.031
+  },
+  "54": {
+   "tree": 0.15,
+   "built": 0.52,
+   "green_other": 0.301,
+   "water": 0.009
+  },
+  "55": {
+   "tree": 0.351,
+   "built": 0.589,
+   "green_other": 0.044,
+   "water": 0.004
+  },
+  "56": {
+   "tree": 0.061,
+   "built": 0.876,
+   "green_other": 0.035,
+   "water": 0.025
+  },
+  "81": {
+   "tree": 0.189,
+   "built": 0.679,
+   "green_other": 0.113,
+   "water": 0.011
+  },
+  "87": {
+   "tree": 0.237,
+   "built": 0.519,
+   "green_other": 0.231,
+   "water": 0.0
+  },
+  "10": {
+   "tree": 0.433,
+   "built": 0.502,
+   "green_other": 0.06,
+   "water": 0.0
+  },
+  "11": {
+   "tree": 0.472,
+   "built": 0.385,
+   "green_other": 0.128,
+   "water": 0.003
+  },
+  "5": {
+   "tree": 0.174,
+   "built": 0.416,
+   "green_other": 0.359,
+   "water": 0.02
+  },
+  "6": {
+   "tree": 0.094,
+   "built": 0.711,
+   "green_other": 0.149,
+   "water": 0.031
+  },
+  "7": {
+   "tree": 0.202,
+   "built": 0.605,
+   "green_other": 0.162,
+   "water": 0.018
+  },
+  "8": {
+   "tree": 0.182,
+   "built": 0.674,
+   "green_other": 0.05,
+   "water": 0.089
+  },
+  "9": {
+   "tree": 0.293,
+   "built": 0.461,
+   "green_other": 0.233,
+   "water": 0.0
+  },
+  "130": {
+   "tree": 0.129,
+   "built": 0.65,
+   "green_other": 0.216,
+   "water": 0.0
+  },
+  "159": {
+   "tree": 0.128,
+   "built": 0.622,
+   "green_other": 0.245,
+   "water": 0.0
+  },
+  "40": {
+   "tree": 0.109,
+   "built": 0.617,
+   "green_other": 0.263,
+   "water": 0.002
+  },
+  "72": {
+   "tree": 0.122,
+   "built": 0.693,
+   "green_other": 0.169,
+   "water": 0.01
+  },
+  "16": {
+   "tree": 0.545,
+   "built": 0.367,
+   "green_other": 0.08,
+   "water": 0.0
+  },
+  "160": {
+   "tree": 0.217,
+   "built": 0.633,
+   "green_other": 0.14,
+   "water": 0.002
+  },
+  "17": {
+   "tree": 0.186,
+   "built": 0.769,
+   "green_other": 0.031,
+   "water": 0.005
+  },
+  "37": {
+   "tree": 0.071,
+   "built": 0.866,
+   "green_other": 0.06,
+   "water": 0.0
+  },
+  "38": {
+   "tree": 0.212,
+   "built": 0.744,
+   "green_other": 0.042,
+   "water": 0.0
+  },
+  "42": {
+   "tree": 0.156,
+   "built": 0.82,
+   "green_other": 0.022,
+   "water": 0.0
+  },
+  "69": {
+   "tree": 0.012,
+   "built": 0.977,
+   "green_other": 0.006,
+   "water": 0.0
+  },
+  "73": {
+   "tree": 0.171,
+   "built": 0.749,
+   "green_other": 0.074,
+   "water": 0.0
+  },
+  "12": {
+   "tree": 0.251,
+   "built": 0.567,
+   "green_other": 0.171,
+   "water": 0.0
+  },
+  "13": {
+   "tree": 0.079,
+   "built": 0.792,
+   "green_other": 0.109,
+   "water": 0.0
+  },
+  "14": {
+   "tree": 0.116,
+   "built": 0.796,
+   "green_other": 0.074,
+   "water": 0.001
+  },
+  "15": {
+   "tree": 0.015,
+   "built": 0.967,
+   "green_other": 0.015,
+   "water": 0.0
+  },
+  "39": {
+   "tree": 0.169,
+   "built": 0.743,
+   "green_other": 0.064,
+   "water": 0.009
+  },
+  "41": {
+   "tree": 0.109,
+   "built": 0.8,
+   "green_other": 0.083,
+   "water": 0.006
+  },
+  "70": {
+   "tree": 0.041,
+   "built": 0.885,
+   "green_other": 0.073,
+   "water": 0.0
+  },
+  "71": {
+   "tree": 0.016,
+   "built": 0.975,
+   "green_other": 0.006,
+   "water": 0.0
+  },
+  "102": {
+   "tree": 0.027,
+   "built": 0.964,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "43": {
+   "tree": 0.147,
+   "built": 0.837,
+   "green_other": 0.01,
+   "water": 0.0
+  },
+  "44": {
+   "tree": 0.122,
+   "built": 0.862,
+   "green_other": 0.006,
+   "water": 0.0
+  },
+  "67": {
+   "tree": 0.113,
+   "built": 0.884,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "68": {
+   "tree": 0.048,
+   "built": 0.951,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "74": {
+   "tree": 0.035,
+   "built": 0.961,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "75": {
+   "tree": 0.04,
+   "built": 0.959,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "35": {
+   "tree": 0.524,
+   "built": 0.368,
+   "green_other": 0.069,
+   "water": 0.02
+  },
+  "36": {
+   "tree": 0.068,
+   "built": 0.915,
+   "green_other": 0.015,
+   "water": 0.0
+  },
+  "45": {
+   "tree": 0.304,
+   "built": 0.67,
+   "green_other": 0.024,
+   "water": 0.0
+  },
+  "64": {
+   "tree": 0.153,
+   "built": 0.83,
+   "green_other": 0.009,
+   "water": 0.0
+  },
+  "65": {
+   "tree": 0.131,
+   "built": 0.863,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "66": {
+   "tree": 0.074,
+   "built": 0.914,
+   "green_other": 0.004,
+   "water": 0.003
+  },
+  "76": {
+   "tree": 0.035,
+   "built": 0.964,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "18": {
+   "tree": 0.198,
+   "built": 0.797,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "19": {
+   "tree": 0.138,
+   "built": 0.844,
+   "green_other": 0.017,
+   "water": 0.0
+  },
+  "20": {
+   "tree": 0.338,
+   "built": 0.528,
+   "green_other": 0.13,
+   "water": 0.0
+  },
+  "21": {
+   "tree": 0.117,
+   "built": 0.853,
+   "green_other": 0.029,
+   "water": 0.0
+  },
+  "22": {
+   "tree": 0.016,
+   "built": 0.983,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "33": {
+   "tree": 0.032,
+   "built": 0.968,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "34": {
+   "tree": 0.428,
+   "built": 0.554,
+   "green_other": 0.011,
+   "water": 0.0
+  },
+  "46": {
+   "tree": 0.147,
+   "built": 0.844,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "31": {
+   "tree": 0.011,
+   "built": 0.983,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "32": {
+   "tree": 0.112,
+   "built": 0.875,
+   "green_other": 0.011,
+   "water": 0.0
+  },
+  "47": {
+   "tree": 0.439,
+   "built": 0.514,
+   "green_other": 0.039,
+   "water": 0.0
+  },
+  "48": {
+   "tree": 0.013,
+   "built": 0.983,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "60": {
+   "tree": 0.161,
+   "built": 0.802,
+   "green_other": 0.025,
+   "water": 0.0
+  },
+  "61": {
+   "tree": 0.42,
+   "built": 0.444,
+   "green_other": 0.131,
+   "water": 0.0
+  },
+  "78": {
+   "tree": 0.23,
+   "built": 0.749,
+   "green_other": 0.014,
+   "water": 0.0
+  },
+  "23": {
+   "tree": 0.064,
+   "built": 0.881,
+   "green_other": 0.049,
+   "water": 0.0
+  },
+  "24": {
+   "tree": 0.105,
+   "built": 0.801,
+   "green_other": 0.079,
+   "water": 0.001
+  },
+  "27": {
+   "tree": 0.103,
+   "built": 0.893,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "28": {
+   "tree": 0.009,
+   "built": 0.989,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "29": {
+   "tree": 0.067,
+   "built": 0.931,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "30": {
+   "tree": 0.022,
+   "built": 0.977,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "49": {
+   "tree": 0.058,
+   "built": 0.937,
+   "green_other": 0.005,
+   "water": 0.0
+  },
+  "59": {
+   "tree": 0.223,
+   "built": 0.697,
+   "green_other": 0.063,
+   "water": 0.002
+  },
+  "113": {
+   "tree": 0.151,
+   "built": 0.668,
+   "green_other": 0.175,
+   "water": 0.001
+  },
+  "50": {
+   "tree": 0.327,
+   "built": 0.552,
+   "green_other": 0.118,
+   "water": 0.0
+  },
+  "57": {
+   "tree": 0.322,
+   "built": 0.641,
+   "green_other": 0.034,
+   "water": 0.0
+  },
+  "58": {
+   "tree": 0.294,
+   "built": 0.675,
+   "green_other": 0.026,
+   "water": 0.002
+  },
+  "79": {
+   "tree": 0.446,
+   "built": 0.376,
+   "green_other": 0.161,
+   "water": 0.003
+  },
+  "80": {
+   "tree": 0.244,
+   "built": 0.738,
+   "green_other": 0.013,
+   "water": 0.0
+  },
+  "88": {
+   "tree": 0.254,
+   "built": 0.729,
+   "green_other": 0.016,
+   "water": 0.0
+  },
+  "110": {
+   "tree": 0.433,
+   "built": 0.547,
+   "green_other": 0.016,
+   "water": 0.0
+  },
+  "62": {
+   "tree": 0.188,
+   "built": 0.793,
+   "green_other": 0.018,
+   "water": 0.0
+  },
+  "63": {
+   "tree": 0.321,
+   "built": 0.674,
+   "green_other": 0.005,
+   "water": 0.0
+  },
+  "90": {
+   "tree": 0.185,
+   "built": 0.583,
+   "green_other": 0.027,
+   "water": 0.201
+  },
+  "91": {
+   "tree": 0.161,
+   "built": 0.825,
+   "green_other": 0.014,
+   "water": 0.0
+  },
+  "92": {
+   "tree": 0.011,
+   "built": 0.989,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "93": {
+   "tree": 0.295,
+   "built": 0.644,
+   "green_other": 0.057,
+   "water": 0.0
+  },
+  "111": {
+   "tree": 0.245,
+   "built": 0.714,
+   "green_other": 0.022,
+   "water": 0.0
+  },
+  "112": {
+   "tree": 0.164,
+   "built": 0.823,
+   "green_other": 0.012,
+   "water": 0.0
+  },
+  "114": {
+   "tree": 0.464,
+   "built": 0.232,
+   "green_other": 0.291,
+   "water": 0.002
+  },
+  "115": {
+   "tree": 0.119,
+   "built": 0.865,
+   "green_other": 0.01,
+   "water": 0.0
+  },
+  "116": {
+   "tree": 0.031,
+   "built": 0.958,
+   "green_other": 0.007,
+   "water": 0.0
+  },
+  "117": {
+   "tree": 0.342,
+   "built": 0.592,
+   "green_other": 0.054,
+   "water": 0.0
+  },
+  "89": {
+   "tree": 0.068,
+   "built": 0.917,
+   "green_other": 0.006,
+   "water": 0.002
+  },
+  "109": {
+   "tree": 0.008,
+   "built": 0.991,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "120": {
+   "tree": 0.148,
+   "built": 0.743,
+   "green_other": 0.108,
+   "water": 0.0
+  },
+  "121": {
+   "tree": 0.019,
+   "built": 0.973,
+   "green_other": 0.004,
+   "water": 0.002
+  },
+  "77": {
+   "tree": 0.082,
+   "built": 0.916,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "94": {
+   "tree": 0.146,
+   "built": 0.836,
+   "green_other": 0.015,
+   "water": 0.0
+  },
+  "95": {
+   "tree": 0.188,
+   "built": 0.792,
+   "green_other": 0.016,
+   "water": 0.001
+  },
+  "96": {
+   "tree": 0.182,
+   "built": 0.799,
+   "green_other": 0.007,
+   "water": 0.0
+  },
+  "100": {
+   "tree": 0.088,
+   "built": 0.895,
+   "green_other": 0.003,
+   "water": 0.0
+  },
+  "101": {
+   "tree": 0.111,
+   "built": 0.885,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "107": {
+   "tree": 0.088,
+   "built": 0.911,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "108": {
+   "tree": 0.084,
+   "built": 0.913,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "97": {
+   "tree": 0.039,
+   "built": 0.948,
+   "green_other": 0.005,
+   "water": 0.0
+  },
+  "98": {
+   "tree": 0.148,
+   "built": 0.852,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "99": {
+   "tree": 0.15,
+   "built": 0.846,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "103": {
+   "tree": 0.059,
+   "built": 0.823,
+   "green_other": 0.112,
+   "water": 0.0
+  },
+  "104": {
+   "tree": 0.106,
+   "built": 0.883,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "105": {
+   "tree": 0.071,
+   "built": 0.912,
+   "green_other": 0.015,
+   "water": 0.0
+  },
+  "106": {
+   "tree": 0.079,
+   "built": 0.903,
+   "green_other": 0.012,
+   "water": 0.0
+  },
+  "125": {
+   "tree": 0.045,
+   "built": 0.955,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "126": {
+   "tree": 0.047,
+   "built": 0.948,
+   "green_other": 0.004,
+   "water": 0.0
+  },
+  "127": {
+   "tree": 0.037,
+   "built": 0.956,
+   "green_other": 0.004,
+   "water": 0.0
+  },
+  "128": {
+   "tree": 0.203,
+   "built": 0.772,
+   "green_other": 0.023,
+   "water": 0.0
+  },
+  "131": {
+   "tree": 0.218,
+   "built": 0.705,
+   "green_other": 0.074,
+   "water": 0.0
+  },
+  "122": {
+   "tree": 0.018,
+   "built": 0.977,
+   "green_other": 0.0,
+   "water": 0.003
+  },
+  "123": {
+   "tree": 0.058,
+   "built": 0.937,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "124": {
+   "tree": 0.06,
+   "built": 0.939,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "132": {
+   "tree": 0.106,
+   "built": 0.891,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "133": {
+   "tree": 0.144,
+   "built": 0.852,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "134": {
+   "tree": 0.012,
+   "built": 0.982,
+   "green_other": 0.003,
+   "water": 0.0
+  },
+  "157": {
+   "tree": 0.046,
+   "built": 0.943,
+   "green_other": 0.009,
+   "water": 0.0
+  },
+  "158": {
+   "tree": 0.104,
+   "built": 0.796,
+   "green_other": 0.09,
+   "water": 0.003
+  },
+  "135": {
+   "tree": 0.005,
+   "built": 0.994,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "136": {
+   "tree": 0.136,
+   "built": 0.855,
+   "green_other": 0.005,
+   "water": 0.0
+  },
+  "137": {
+   "tree": 0.102,
+   "built": 0.873,
+   "green_other": 0.009,
+   "water": 0.0
+  },
+  "138": {
+   "tree": 0.242,
+   "built": 0.704,
+   "green_other": 0.03,
+   "water": 0.0
+  },
+  "139": {
+   "tree": 0.08,
+   "built": 0.915,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "140": {
+   "tree": 0.128,
+   "built": 0.862,
+   "green_other": 0.004,
+   "water": 0.0
+  },
+  "141": {
+   "tree": 0.107,
+   "built": 0.881,
+   "green_other": 0.01,
+   "water": 0.0
+  },
+  "118": {
+   "tree": 0.078,
+   "built": 0.917,
+   "green_other": 0.002,
+   "water": 0.001
+  },
+  "119": {
+   "tree": 0.064,
+   "built": 0.933,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "142": {
+   "tree": 0.13,
+   "built": 0.852,
+   "green_other": 0.005,
+   "water": 0.0
+  },
+  "143": {
+   "tree": 0.342,
+   "built": 0.574,
+   "green_other": 0.033,
+   "water": 0.046
+  },
+  "144": {
+   "tree": 0.159,
+   "built": 0.837,
+   "green_other": 0.004,
+   "water": 0.001
+  },
+  "145": {
+   "tree": 0.128,
+   "built": 0.861,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "153": {
+   "tree": 0.322,
+   "built": 0.644,
+   "green_other": 0.026,
+   "water": 0.005
+  },
+  "155": {
+   "tree": 0.245,
+   "built": 0.689,
+   "green_other": 0.012,
+   "water": 0.053
+  },
+  "156": {
+   "tree": 0.033,
+   "built": 0.959,
+   "green_other": 0.004,
+   "water": 0.0
+  },
+  "154": {
+   "tree": 0.117,
+   "built": 0.874,
+   "green_other": 0.006,
+   "water": 0.0
+  },
+  "162": {
+   "tree": 0.082,
+   "built": 0.918,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "163": {
+   "tree": 0.029,
+   "built": 0.971,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "164": {
+   "tree": 0.084,
+   "built": 0.902,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "161": {
+   "tree": 0.05,
+   "built": 0.942,
+   "green_other": 0.006,
+   "water": 0.001
+  },
+  "165": {
+   "tree": 0.122,
+   "built": 0.875,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "166": {
+   "tree": 0.111,
+   "built": 0.876,
+   "green_other": 0.008,
+   "water": 0.0
+  },
+  "167": {
+   "tree": 0.138,
+   "built": 0.833,
+   "green_other": 0.001,
+   "water": 0.027
+  },
+  "180": {
+   "tree": 0.133,
+   "built": 0.851,
+   "green_other": 0.013,
+   "water": 0.0
+  },
+  "181": {
+   "tree": 0.168,
+   "built": 0.823,
+   "green_other": 0.006,
+   "water": 0.0
+  },
+  "182": {
+   "tree": 0.092,
+   "built": 0.883,
+   "green_other": 0.021,
+   "water": 0.0
+  },
+  "146": {
+   "tree": 0.161,
+   "built": 0.833,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "147": {
+   "tree": 0.418,
+   "built": 0.505,
+   "green_other": 0.07,
+   "water": 0.0
+  },
+  "148": {
+   "tree": 0.06,
+   "built": 0.933,
+   "green_other": 0.004,
+   "water": 0.0
+  },
+  "151": {
+   "tree": 0.27,
+   "built": 0.699,
+   "green_other": 0.026,
+   "water": 0.001
+  },
+  "152": {
+   "tree": 0.201,
+   "built": 0.782,
+   "green_other": 0.015,
+   "water": 0.0
+  },
+  "178": {
+   "tree": 0.109,
+   "built": 0.882,
+   "green_other": 0.008,
+   "water": 0.0
+  },
+  "173": {
+   "tree": 0.244,
+   "built": 0.67,
+   "green_other": 0.044,
+   "water": 0.0
+  },
+  "176": {
+   "tree": 0.115,
+   "built": 0.877,
+   "green_other": 0.003,
+   "water": 0.0
+  },
+  "168": {
+   "tree": 0.229,
+   "built": 0.767,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "169": {
+   "tree": 0.095,
+   "built": 0.9,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "179": {
+   "tree": 0.224,
+   "built": 0.766,
+   "green_other": 0.007,
+   "water": 0.0
+  },
+  "149": {
+   "tree": 0.173,
+   "built": 0.294,
+   "green_other": 0.509,
+   "water": 0.003
+  },
+  "150": {
+   "tree": 0.209,
+   "built": 0.523,
+   "green_other": 0.237,
+   "water": 0.018
+  },
+  "82": {
+   "tree": 0.171,
+   "built": 0.705,
+   "green_other": 0.084,
+   "water": 0.012
+  },
+  "83": {
+   "tree": 0.247,
+   "built": 0.441,
+   "green_other": 0.29,
+   "water": 0.0
+  },
+  "84": {
+   "tree": 0.229,
+   "built": 0.473,
+   "green_other": 0.279,
+   "water": 0.004
+  },
+  "85": {
+   "tree": 0.159,
+   "built": 0.702,
+   "green_other": 0.107,
+   "water": 0.011
+  },
+  "174": {
+   "tree": 0.192,
+   "built": 0.694,
+   "green_other": 0.079,
+   "water": 0.031
+  },
+  "175": {
+   "tree": 0.063,
+   "built": 0.911,
+   "green_other": 0.025,
+   "water": 0.0
+  },
+  "186": {
+   "tree": 0.035,
+   "built": 0.78,
+   "green_other": 0.023,
+   "water": 0.156
+  },
+  "187": {
+   "tree": 0.226,
+   "built": 0.757,
+   "green_other": 0.016,
+   "water": 0.0
+  },
+  "188": {
+   "tree": 0.2,
+   "built": 0.608,
+   "green_other": 0.04,
+   "water": 0.148
+  },
+  "189": {
+   "tree": 0.021,
+   "built": 0.97,
+   "green_other": 0.005,
+   "water": 0.0
+  },
+  "190": {
+   "tree": 0.072,
+   "built": 0.854,
+   "green_other": 0.056,
+   "water": 0.01
+  },
+  "191": {
+   "tree": 0.151,
+   "built": 0.652,
+   "green_other": 0.175,
+   "water": 0.008
+  },
+  "193": {
+   "tree": 0.182,
+   "built": 0.69,
+   "green_other": 0.111,
+   "water": 0.008
+  },
+  "184": {
+   "tree": 0.215,
+   "built": 0.562,
+   "green_other": 0.207,
+   "water": 0.011
+  },
+  "185": {
+   "tree": 0.07,
+   "built": 0.91,
+   "green_other": 0.009,
+   "water": 0.009
+  },
+  "192": {
+   "tree": 0.208,
+   "built": 0.495,
+   "green_other": 0.274,
+   "water": 0.009
+  },
+  "194": {
+   "tree": 0.194,
+   "built": 0.646,
+   "green_other": 0.136,
+   "water": 0.007
+  },
+  "195": {
+   "tree": 0.095,
+   "built": 0.861,
+   "green_other": 0.029,
+   "water": 0.008
+  },
+  "196": {
+   "tree": 0.171,
+   "built": 0.374,
+   "green_other": 0.429,
+   "water": 0.011
+  },
+  "1": {
+   "tree": 0.206,
+   "built": 0.347,
+   "green_other": 0.309,
+   "water": 0.09
+  },
+  "52": {
+   "tree": 0.273,
+   "built": 0.585,
+   "green_other": 0.109,
+   "water": 0.013
+  },
+  "129": {
+   "tree": 0.27,
+   "built": 0.568,
+   "green_other": 0.16,
+   "water": 0.0
+  },
+  "170": {
+   "tree": 0.106,
+   "built": 0.88,
+   "green_other": 0.01,
+   "water": 0.0
+  },
+  "171": {
+   "tree": 0.013,
+   "built": 0.987,
+   "green_other": 0.0,
+   "water": 0.0
+  },
+  "183": {
+   "tree": 0.05,
+   "built": 0.949,
+   "green_other": 0.001,
+   "water": 0.0
+  },
+  "197": {
+   "tree": 0.135,
+   "built": 0.758,
+   "green_other": 0.096,
+   "water": 0.004
+  },
+  "177": {
+   "tree": 0.108,
+   "built": 0.888,
+   "green_other": 0.002,
+   "water": 0.0
+  },
+  "172": {
+   "tree": 0.055,
+   "built": 0.94,
+   "green_other": 0.004,
+   "water": 0.0
+  },
+  "26": {
+   "tree": 0.064,
+   "built": 0.705,
+   "green_other": 0.216,
+   "water": 0.0
+  },
+  "25": {
+   "tree": 0.141,
+   "built": 0.625,
+   "green_other": 0.196,
+   "water": 0.028
+  },
+  "86": {
+   "tree": 0.156,
+   "built": 0.694,
+   "green_other": 0.138,
+   "water": 0.001
+  },
+  "198": {
+   "tree": 0.266,
+   "built": 0.348,
+   "green_other": 0.374,
+   "water": 0.008
+  }
+ },
+ "pixels": 8512689,
+ "fetched": "2026-11-30"
+}
