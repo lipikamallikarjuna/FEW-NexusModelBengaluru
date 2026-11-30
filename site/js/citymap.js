@@ -48,10 +48,11 @@ Object.assign(CHORO, {
 
 // Satellite and population shading (filled by the weekly open-data job).
 const land = (w) => D.open?.land?.wards?.[w.no], hot = (w) => D.open?.heat?.wards?.[w.no], wp = (w) => D.open?.pop?.wards?.[w.no];
+const wps = (w) => wp(w) / D.open.pop.city * D.wards.reduce((t, u) => t + u.pop, 0) * D.growth;   // WorldPop share x city estimate
 Object.assign(CHORO, {
   "greening:trees": { topic: "greening", open: "land", tag: "satellite", label: "Tree cover, share of the ward (darker = fewer trees)", v: (w) => land(w) && 1 - land(w).tree, f: (w) => `${pct(land(w).tree)} tree cover, ${pct(land(w).built)} built up (2021)` },
   "greening:heat": { topic: "greening", open: "heat", tag: "satellite", label: "Hot-season ground temperature vs the city (darker = hotter)", v: (w) => hot(w) && hot(w).vs_city, f: (w) => `${fmt(hot(w).lst_c, 1)} °C ground surface, ${hot(w).vs_city >= 0 ? "+" : ""}${fmt(hot(w).vs_city, 1)} °C vs the city` },
-  "underserved:density": { topic: "underserved", open: "pop", tag: "WorldPop", label: "People per km² (darker = more crowded)", v: (w) => wp(w) != null && wp(w) / w.area, f: (w) => `${fmt(wp(w))} people (${D.open.pop.year} estimate), ${fmt(wp(w) / w.area)} per km²` },
+  "underserved:density": { topic: "underserved", open: "pop", tag: "WorldPop", label: "People per km² (darker = more crowded)", v: (w) => wp(w) != null && wps(w) / w.area, f: (w) => `about ${fmt(Math.round(wps(w) / 100) * 100)} people (WorldPop ${D.open.pop.year} pattern scaled to the city), ${fmt(wps(w) / w.area)} per km²` },
 });
 
 export const LAYERS = {

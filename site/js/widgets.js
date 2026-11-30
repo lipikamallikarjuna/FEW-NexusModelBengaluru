@@ -214,11 +214,12 @@ export function satWardBlock(host, w) {
   const O = D.open || {}, L = O.land?.wards?.[w.no], H = O.heat?.wards?.[w.no], P = O.pop?.wards?.[w.no];
   if (!L && !H && P == null) { host.innerHTML = `<p class="small muted">Satellite tree cover, ground heat and population arrive with the next weekly data refresh.</p>`; return; }
   const census = w.pop * D.growth, rows = [];
+  const cityNow = D.wards.reduce((t, u) => t + u.pop, 0) * D.growth, Ps = P != null ? P / O.pop.city * cityNow : null;   // WorldPop pattern scaled to the city total
   if (L) rows.push(["greening", "Tree cover", pct(L.tree), `city ${pct(O.land.city.tree)}`], ["buildings", "Built up", pct(L.built), `city ${pct(O.land.city.built)}`]);
   if (H) rows.push(["weather", "Ground temperature, hot season", `${fmt(H.lst_c, 1)} °C`, `${H.vs_city >= 0 ? "+" : ""}${fmt(H.vs_city, 1)} °C vs city`]);
-  if (P != null) rows.push(["underserved", "People living here", fmt(P), `${fmt(P / w.area)} per km²; census-based estimate ${fmt(census)}`]);
+  if (P != null) rows.push(["underserved", "People living here (WorldPop pattern)", fmt(Math.round(Ps / 100) * 100), `${fmt(Ps / w.area)} per km²; from the 2011 census grown evenly: ${fmt(Math.round(census / 100) * 100)}`]);
   host.innerHTML = `<table class="osm"><tbody>${rows.map(([t, l, v, c]) => `<tr style="${tstyle(t)}"><td>${icon(t, 14)} ${esc(l)}</td><td><b>${v}</b></td><td>${c}</td></tr>`).join("")}</tbody></table>
-    <p class="small muted">${[L && `Land cover: ${esc(O.land.source)} (${O.land.year}).`, H && `Heat: ${esc(O.heat.source)}, ${esc(O.heat.season)}; ${esc(O.heat.note)}`, P != null && `Population: ${esc(O.pop.source)}. ${esc(O.pop.note)}`].filter(Boolean).join(" ")}</p>`;
+    <p class="small muted">${[L && `Land cover: ${esc(O.land.source)} (${O.land.year}).`, H && `Heat: ${esc(O.heat.source)}, ${esc(O.heat.season)}; ${esc(O.heat.note)}`, P != null && `Population: ${esc(O.pop.source)}. WorldPop's own total for these wards (${fmt(O.pop.city / 1e6, 1)} million) is far below other estimates, so only its pattern is used: each ward's share of WorldPop people times the city's estimated ${fmt(cityNow / 1e6, 1)} million. A big gap from the census line means the ward has grown (or shrunk) much faster than the city.`].filter(Boolean).join(" ")}</p>`;
 }
 
 // How much of the real total OpenStreetMap holds, where we know the real total.
