@@ -198,10 +198,18 @@ export function calibrationBlock(host, topic) {
     lineChart(h, { series: [{ name: "Model", points: c.series.model, color: "var(--ink, var(--s1))" }, { name: "Recorded", points: c.series.observed, dots: true, dotsOnly: true, color: "var(--s2)" }], unit: c.unit, yLabel: c.unit, height: 180 }); });
 }
 
+// How much of the real total OpenStreetMap holds, where we know the real total.
+export function osmCoverage() {
+  const c = D.open?.osm?.city; if (!c) return {};
+  return { streetlights: c.streetlights / 530000,          // the city manages over 5.3 lakh streetlights (nk_streetlights_2025)
+    bus_stops: Math.min(1, c.bus_stops / (D.stops?.length || 1)) };   // stops in the BMTC timetable
+}
+
 // What volunteers have mapped in OpenStreetMap for one ward, next to the city's typical ward.
 export function osmWardBlock(host, w) {
   const O = D.open?.osm; if (!O) { host.innerHTML = `<p class="small muted">OpenStreetMap counts arrive with the next weekly data refresh.</p>`; return; }
   const x = O.wards[w.no] || {}, pop = w.pop * D.growth, med = (f) => { const v = D.wards.map((u) => f(O.wards[u.no] || {}, u)).filter((v) => v != null && isFinite(v)).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+  const C = osmCoverage(), cov = (k) => (C[k] != null ? ` <span class="cov" title="Share of the real total that is mapped in OpenStreetMap">${C[k] < 0.1 ? "only " : "about "}${pct(C[k])} mapped</span>` : "");
   const rows = [
     ["roads", "Footpath per km of road", (o) => (o.road_km ? o.footpath_km / o.road_km : null), (v) => `${fmt(v, 2)} km`],
     ["womens_safety", "Streetlights per km of road", (o) => (o.road_km ? o.streetlights / o.road_km : null), (v) => fmt(v, 1)],
@@ -210,7 +218,8 @@ export function osmWardBlock(host, w) {
     ["greening", "Park area, share of ward", (o, u) => (o.park_ha || 0) / (u.area * 100), (v) => pct(v)],
   ];
   host.innerHTML = `<table class="osm"><thead><tr><th></th><th>This ward</th><th>Typical ward</th></tr></thead><tbody>${rows.map(([t, label, f, show]) => { const v = f(x, w), m = med(f);
-    return `<tr style="${tstyle(t)}"><td>${icon(t, 14)} ${esc(label)}</td><td><b>${v == null ? "–" : show(v)}</b></td><td>${m == null ? "–" : show(m)}</td></tr>`; }).join("")}</tbody></table>
+    const key = { "Streetlights per km of road": "streetlights", "Bus stops with a shelter": "bus_stops" }[label];
+    return `<tr style="${tstyle(t)}"${key && C[key] < 0.1 ? ' class="weak"' : ""}><td>${icon(t, 14)} ${esc(label)}${key ? cov(key) : ""}</td><td><b>${v == null ? "–" : show(v)}</b></td><td>${m == null ? "–" : show(m)}</td></tr>`; }).join("")}</tbody></table>
     <p class="small">Counted: ${fmt(x.road_km, 1)} km of road, ${fmt(x.footpath_km, 1)} km of footpath, ${fmt(x.streetlights)} streetlights, ${fmt(x.bus_stops)} bus stops, ${fmt(x.toilets)} public toilets, ${fmt(x.parks)} parks (${fmt(x.park_ha, 1)} ha).</p>
     <p class="small muted">${esc(O.note)} You can add what is missing at <a href="https://www.openstreetmap.org/#map=16/${w.lat}/${w.lon}" target="_blank" rel="noopener">openstreetmap.org ↗</a>. Data as of ${esc((O.osm_data_as_of || O.fetched || "").slice(0, 10))}; © OpenStreetMap contributors.</p>`;
 }

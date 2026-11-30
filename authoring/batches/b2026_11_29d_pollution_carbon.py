@@ -52,4 +52,9 @@ EVIDENCE = [
       key_points="CEA CO2 Baseline Database v20.0: weighted average emission factor adjusted for renewables 0.727 t CO2 per MWh for 2023-24.",
       use_note="Carbon per unit of electricity on the power page.", url="https://www.saurenergy.com/solar-energy-news/ceas-co2-baseline-database-impact-of-re-on-indian-grid-emissions-intensity",
       topics=["energy_power"], place="India", batch=BATCH),
+ dict(id="nk_streetlights_2025", title="Bengaluru gears up for major LED streetlight overhaul (News Karnataka, July 2025)", authors="News Karnataka", year=2025, type="news",
+      peer_reviewed=False, evidence_grade="news", key_points="BBMP manages more than 5.3 lakh streetlights; South zone has the most; over 2 lakh vapour lamps to be replaced with LEDs.",
+      use_note="Benchmark for how complete OpenStreetMap's streetlight mapping is.",
+      url="https://newskarnataka.com/bengaluru/bengaluru-gears-up-for-major-led-streetlight-overhaul-to-boost-safety-and-efficiency/07072025/",
+      topics=["roads_infrastructure", "womens_safety", "energy_power"], place="Bengaluru", batch=BATCH),
 ]

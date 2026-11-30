@@ -3,6 +3,7 @@
 import { D, esc, pct, fmt, floodCount } from "./util.js";
 import { T, TOPICS, TRAFFIC_KEY } from "./config.js";
 import * as Mo from "./models.js";
+import { osmCoverage } from "./widgets.js";
 
 const L = window.L;
 const RAMP = ["#e6f0ea", "#c7e1d3", "#a1ccb8", "#76b29c", "#4f9480", "#327563", "#1f5749"];
@@ -39,7 +40,7 @@ const per = (a, b) => (b > 0 ? a / b : null);
 const people = (w) => w.pop * D.growth;
 Object.assign(CHORO, {
   "roads:footpath": { topic: "roads", osm: true, label: "Footpaths: km of footpath per km of road (mapped)", v: (w) => osmW(w) && per(osmW(w).footpath_km, osmW(w).road_km), f: (w) => `${fmt(osmW(w).footpath_km, 1)} km footpath on ${fmt(osmW(w).road_km, 1)} km road` },
-  "womens_safety:lights": { topic: "womens_safety", osm: true, label: "Streetlights mapped per km of road", v: (w) => osmW(w) && per(osmW(w).streetlights, osmW(w).road_km), f: (w) => `${fmt(osmW(w).streetlights)} streetlights mapped` },
+  "womens_safety:lights": { topic: "womens_safety", osm: true, tooThin: () => (osmCoverage().streetlights ?? 0) < 0.3, label: "Streetlights mapped per km of road", v: (w) => osmW(w) && per(osmW(w).streetlights, osmW(w).road_km), f: (w) => `${fmt(osmW(w).streetlights)} streetlights mapped` },
   "underserved:toilets": { topic: "underserved", osm: true, label: "Public toilets mapped per 10,000 people (darker = fewer)", v: (w) => osmW(w) && 1 / (1 + 1e4 * osmW(w).toilets / people(w)), f: (w) => `${fmt(osmW(w).toilets)} public toilets mapped (${fmt(1e4 * osmW(w).toilets / people(w), 1)} per 10,000 people)` },
   "greening:parks": { topic: "greening", osm: true, label: "Park area as a share of the ward (darker = less)", v: (w) => osmW(w) && 1 - Math.min(1, osmW(w).park_ha / (w.area * 100)), f: (w) => `${fmt(osmW(w).park_ha, 1)} ha of parks, ${pct(osmW(w).park_ha / (w.area * 100))} of the ward` },
   "traffic:shelters": { topic: "traffic", osm: true, label: "Bus stops without a shelter (share, darker = more)", v: (w) => osmW(w) && per(osmW(w).bus_stops - osmW(w).bus_shelters, osmW(w).bus_stops), f: (w) => `${fmt(osmW(w).bus_shelters)} of ${fmt(osmW(w).bus_stops)} mapped stops have a shelter` },
@@ -71,7 +72,7 @@ export const LAYERS = {
 export function cityMap(host, { height = 460, onWard } = {}) {
   host.innerHTML = `<div class="cm"><div class="cm-map" style="height:${height}px"></div><div class="cm-side">
     <h3>Show on the map</h3><div class="cm-layers"></div>
-    <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => Object.entries(CHORO).filter(([k, c]) => c.topic === t.id && !(c.needs && Object.values(CHORO).some((o) => o.osm && o.topic === t.id))).map(([k, c]) => { const off = c.needs || (c.osm && !D.open?.osm); return `<option value="${k}" ${off ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : c.osm ? (off ? " (OpenStreetMap, loading next refresh)" : " (OpenStreetMap)") : ""}</option>`; }).join("")).join("")}</select>
+    <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => Object.entries(CHORO).filter(([k, c]) => c.topic === t.id && !(c.needs && Object.values(CHORO).some((o) => o.osm && o.topic === t.id))).map(([k, c]) => { const thin = c.tooThin?.(), off = c.needs || (c.osm && !D.open?.osm) || thin; return `<option value="${k}" ${off ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : thin ? ` (only ${pct(osmCoverage().streetlights)} mapped so far)` : c.osm ? (off ? " (OpenStreetMap, loading next refresh)" : " (OpenStreetMap)") : ""}</option>`; }).join("")).join("")}</select>
     <div class="cm-leg"></div><p class="small muted">Click a ward to open its page.</p></div></div>`;
   if (!L) { host.querySelector(".cm-map").innerHTML = `<p class="muted" style="padding:20px">The map library did not load.</p>`; return; }
   const map = L.map(host.querySelector(".cm-map"), { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([12.97, 77.59], 11);

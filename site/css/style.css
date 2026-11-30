@@ -258,3 +258,5 @@ table.osm td:nth-child(n+2) { text-align: right; white-space: nowrap; }
 .words summary h2 { margin: 0; } .words summary h2::before { content: "▸ "; font-size: .8em; } .words[open] summary h2::before { content: "▾ "; }
 .words dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 22px; margin: 14px 0 0; }
 .words dt { font-weight: 700; } .words dd { margin: 2px 0 0; font-size: 13.5px; color: var(--text-2); }
+table.osm .cov { font-size: 11.5px; color: var(--text-2); margin-left: 4px; white-space: nowrap; }
+table.osm tr.weak td:nth-child(n+2) { color: var(--text-2); font-style: italic; }

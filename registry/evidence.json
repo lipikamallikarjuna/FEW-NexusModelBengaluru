@@ -3611,5 +3611,24 @@
   ],
   "place": "India",
   "batch": "2026-11-29d-pollution-carbon"
+ },
+ {
+  "id": "nk_streetlights_2025",
+  "title": "Bengaluru gears up for major LED streetlight overhaul (News Karnataka, July 2025)",
+  "authors": "News Karnataka",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "BBMP manages more than 5.3 lakh streetlights; South zone has the most; over 2 lakh vapour lamps to be replaced with LEDs.",
+  "use_note": "Benchmark for how complete OpenStreetMap's streetlight mapping is.",
+  "url": "https://newskarnataka.com/bengaluru/bengaluru-gears-up-for-major-led-streetlight-overhaul-to-boost-safety-and-efficiency/07072025/",
+  "topics": [
+   "roads_infrastructure",
+   "womens_safety",
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-11-29d-pollution-carbon"
  }
 ]
