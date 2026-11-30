@@ -15,7 +15,7 @@
 
 It works from the whole city down to a constituency, a ward, a bus stop, a home and one person. Each ward can build a costed plan (in rupees) from the options, combine issues that are best solved together, and share it by link.
 
-**Website:** https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/ (live once GitHub Pages is switched on)
+**Website:** https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/
 
 This is a simulator, not an official forecast. Numbers link to their sources; anything marked *to verify* is still being checked. **Anyone can suggest changes** through the [issue forms](../../issues/new/choose): a case, a better step in a guide, a traditional practice, a project update, a data source or a correction. Suggestions are reviewed and added in regular updates.
 
