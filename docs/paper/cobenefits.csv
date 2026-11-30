@@ -1,0 +1,71 @@
+id,title,water,energy_carbon,waste,air,heat_green,food,mobility_safety,equity_health,n_systems,tradeoff
+one_change_a_week,One change a week: habits that add up,+,+q,+,,,+,,,4,False
+rwh_home,Rooftop rainwater harvesting for an independent house,+q,+q,,,+,,,,3,False
+rwh_apartment_campus,"Rainwater harvesting and recharge for apartments, campuses and layouts",+q,+q,,,+,,,,3,False
+source_segregation_ward,"Ward-level segregation, collection and processing",,+q,+q,+q,,,,,3,False
+home_composting,Home and community composting,,+q,+q,,,+,,,3,False
+wte_incineration,Waste-to-energy incineration and refuse-derived fuel: when and how,,+,+,+,,,,,3,False
+complete_streets,"Complete streets: footpaths, cycle tracks, ducts and trees",,,,+q,+,,+,,3,False
+green_building_large_projects,"Design standards for large projects: cool, green, water-wise and wildlife-friendly",+,+,,,+,,,,3,False
+stray_cattle_management,Managing stray cattle and other free-roaming animals,,,,,,+,+,+,3,False
+weather_early_warning,Using forecasts and early warnings in every ward,+,,,,+,,,+,3,False
+cnd_waste_recycling,Recycling construction and demolition waste,,,+,+q,+,,,,3,False
+electrification_readiness,"Electric buses, two-wheelers and cooking, with a grid check first",,+q,,+q,,,+,,3,False
+sewage_energy_nutrients,Energy and fertiliser from sewage,+,+q,+,,,,,,3,False
+fair_water_tariff,"Fair water tariffs: low price for the first litres, more for heavy users",+q,+q,,,,,,+,3,False
+drip_mulch_periurban,Drip irrigation and mulch for farms around the city,+q,+q,,,,+,,,3,False
+compost_to_farms,City compost back to farms for healthy soil,,+q,+q,,,+,,,3,False
+vulnerability_first_planning,"Protect the most exposed first: outages, floods and heat",+,+,,,,,,+,3,False
+dust_control,Cut road and construction dust,,,,+q,+,,+,,3,False
+lake_restoration_wetland,Lake restoration with a constructed wetland and a citizen trust,+,,,,+,,,,2,False
+decentralised_stp_reuse,Making apartment STPs work and reusing treated water,+q,+q,,,,,,,2,False
+nrw_reduction,Cutting leakage and non-revenue water,+q,+q,,,,,,,2,False
+water_quality_testing,"Testing household and ward water, and what to do with the results",+,,,,,,,+,2,False
+sponge_neighbourhood,Sponge measures for a flood-prone neighbourhood,+,,,,+,,,,2,False
+biogas_wet_waste,Biogas and compressed biogas (bio-CNG) from wet waste,,+q,+,,,,,,2,False
+bus_priority,"Rebuilding the bus system: priority lanes, frequency and fares",,,,+q,,,+,,2,False
+congestion_pricing_parking,Parking management and congestion pricing,,,,+q,,,+,,2,False
+urban_forest,Growing the urban forest with native trees,,+q,,,+,,,,2,False
+heat_action_cool_roofs,Heat action plan and cool roofs,,,,,+,,,+,2,False
+wildlife_crossings,"Making way for animals in roads, rail and metro projects",,,,,+,,+,,2,False
+rooftop_solar_home,Rooftop solar for homes and apartments,,+q,,,+,,,,2,False
+community_kitchens,Running subsidised community kitchens that people keep using,,,,,,+,,+,2,False
+terrace_kitchen_gardens,"Terrace, balcony and community kitchen gardens",,,+,,,+,,,2,False
+food_waste_redistribution,Redistributing surplus food and cutting food waste,,,+,,,+,,,2,False
+urban_poor_graduation,A graduation programme for the urban poor,,,,,,+,,+,2,False
+safe_streets_lighting,"Safe streets: lighting, sightlines and busy edges",,-q,,,+,,+,,2,True
+youth_livelihood_prevention,"Preventing crime through youth, skills and public space",,,,,,,+,+,2,False
+trauma_care_response,Faster help after a crash,,,,,,,+,+,2,False
+dry_waste_centres,Dry waste collection centres and fair work for waste pickers,,,+,,,,,+,2,False
+legacy_landfill_biomining,Clearing old dumps by biomining,,,+,,,,,+,2,False
+landfill_neighbours,Fair deal for villages next to landfills,,,+,,,,,+,2,False
+home_energy_efficiency,Cutting electricity bills at home,,+q,,,+,,,,2,False
+street_vendor_zones,Vending zones that work for vendors and walkers,,,,,,,+,+,2,False
+green_ammonia_fertiliser,Local green ammonia: fertiliser and fuel from sun or wind,,+,,,,+,,,2,False
+borewell_registration_fee,"Borewell registration, metering and a pumping fee",+q,+q,,,,,,,2,False
+household_water_safety,"Safe water at home: test, treat, store",+q,,,,,,,+,2,False
+diverse_school_meals,"Eggs, millets and pulses in school and anganwadi meals",,,,,,+,,+,2,False
+rooftop_first_solar,"Rooftops, canals and car parks first: solar without losing farms",,+q,,,,+,,,2,False
+solar_battery_recycling,"Recycle solar panels, batteries and e-waste",,+,+,,,,,,2,False
+stop_open_burning,Stop open burning of waste and leaves,,,+,+q,,,,,2,False
+recharge_wells_community,Community recharge wells (the Million Wells approach),+q,,,,,,,,1,False
+traditional_water_revival,"Reviving traditional water structures (kere, kalyani, katta, madaka)",+,,,,,,,,1,False
+adaptive_signals_junctions,Adaptive signals with safer junction design,,,,,,,+,,1,False
+road_maintenance_performance,"Road maintenance paid for results, and when white-topping makes sense",,,,,,,+,,1,False
+dog_population_rabies,Humane dog population management and rabies elimination,,,,,,,,+,1,False
+safe_transport_women,"Safe buses, stops and last mile for women",,,,,,,+,,1,False
+community_safety_policing,"Community safety: beat policing, response and support",,,,,,,+,,1,False
+black_spot_fixes,Fixing accident black spots,,,,,,,+,,1,False
+speed_management,"Safer speeds near homes, schools and markets",,,,,,,+,,1,False
+safe_crossings_footpaths,Safe crossings and continuous footpaths,,,,,,,+,,1,False
+pet_registration_adoption,"Pet registration, adoption and responsible ownership",,,,,,,,+,1,False
+in_situ_upgrading,Upgrading informal settlements where they are,,,,,,,,+,1,False
+pocket_parks,Pocket parks and shade on every street,,,,,+,,,,1,False
+healthy_food_environment,"A healthier food environment: labels, prices and public buying",,,,,,+,,,1,False
+digital_farm_advisory,Digital advice and markets for small farmers near the city,,,,,,+,,,1,False
+one_health_surveillance,"One Health watch: people, animals and environment together",,,,,,,,+,1,False
+humane_animal_handling,"Humane catching, handling and reporting cruelty",,,,,,,,+,1,False
+ward_air_sensors,A clean-air sensor in every ward,,,,+,,,,,1,False
+ward_participatory_budget,Ward committees and participatory budgeting,,,,,,,,,0,False
+open_budget_dashboard,Open ward budget and works dashboard,,,,,,,,,0,False
+property_tax_gis,Fair property tax with GIS mapping,,,,,,,,,0,False

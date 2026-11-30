@@ -1,0 +1,805 @@
+{
+ "backtest": {
+  "n_cases": 106,
+  "n_worked": 82,
+  "n_failed": 24,
+  "auc_plain": 0.757,
+  "auc_weighted": 0.787,
+  "auc_margin": 0.8,
+  "auc_gain_ci90": [
+   -0.004,
+   0.066
+  ],
+  "auc_gain_median": 0.029
+ },
+ "robustness": {
+  "runs": 500,
+  "perturbation": "each weight x U(0.5, 1.5)",
+  "topics": 24,
+  "rho_median": 0.886,
+  "top5_kept_mean": 0.788,
+  "per_topic": {
+   "air_quality": {
+    "n": 12,
+    "rho_median": 0.86,
+    "rho_p10": 0.65,
+    "top5_kept": 0.79,
+    "top1": "delhi_cng"
+   },
+   "built_environment": {
+    "n": 7,
+    "rho_median": 1.0,
+    "rho_p10": 0.964,
+    "top5_kept": 1.0,
+    "top1": "eastgate_centre_harare"
+   },
+   "climate_risk": {
+    "n": 12,
+    "rho_median": 0.86,
+    "rho_p10": 0.727,
+    "top5_kept": 0.796,
+    "top1": "ahmedabad_hap"
+   },
+   "energy_power": {
+    "n": 31,
+    "rho_median": 0.873,
+    "rho_p10": 0.717,
+    "top5_kept": 0.657,
+    "top1": "bangladesh_shs"
+   },
+   "farmer_welfare": {
+    "n": 38,
+    "rho_median": 0.802,
+    "rho_p10": 0.439,
+    "top5_kept": 0.645,
+    "top1": "barind_bmda"
+   },
+   "flooding_drainage": {
+    "n": 8,
+    "rho_median": 0.798,
+    "rho_p10": 0.524,
+    "top5_kept": 0.844,
+    "top1": "niigata_tambo_dam"
+   },
+   "food_security": {
+    "n": 18,
+    "rho_median": 0.866,
+    "rho_p10": 0.649,
+    "top5_kept": 0.672,
+    "top1": "zambia_drought_maize"
+   },
+   "governance_data": {
+    "n": 15,
+    "rho_median": 0.861,
+    "rho_p10": 0.541,
+    "top5_kept": 0.746,
+    "top1": "phnom_penh_nrw"
+   },
+   "groundwater_lakes": {
+    "n": 27,
+    "rho_median": 0.787,
+    "rho_p10": 0.529,
+    "top5_kept": 0.614,
+    "top1": "barind_bmda"
+   },
+   "heat_greening": {
+    "n": 15,
+    "rho_median": 0.879,
+    "rho_p10": 0.693,
+    "top5_kept": 0.85,
+    "top1": "ahmedabad_hap"
+   },
+   "housing_informal": {
+    "n": 9,
+    "rho_median": 0.925,
+    "rho_p10": 0.633,
+    "top5_kept": 0.818,
+    "top1": "jaga_mission"
+   },
+   "municipal_finance": {
+    "n": 15,
+    "rho_median": 0.896,
+    "rho_p10": 0.461,
+    "top5_kept": 0.716,
+    "top1": "mexico_soda_tax"
+   },
+   "nutrition_health": {
+    "n": 10,
+    "rho_median": 0.842,
+    "rho_p10": 0.345,
+    "top5_kept": 0.798,
+    "top1": "mexico_soda_tax"
+   },
+   "poverty_livelihoods": {
+    "n": 36,
+    "rho_median": 0.902,
+    "rho_p10": 0.664,
+    "top5_kept": 0.716,
+    "top1": "brac_graduation"
+   },
+   "public_health": {
+    "n": 13,
+    "rho_median": 0.907,
+    "rho_p10": 0.67,
+    "top5_kept": 0.792,
+    "top1": "jaipur_abc"
+   },
+   "roads_infrastructure": {
+    "n": 8,
+    "rho_median": 0.929,
+    "rho_p10": 0.762,
+    "top5_kept": 0.934,
+    "top1": "pench_nh44_underpasses"
+   },
+   "solid_waste": {
+    "n": 17,
+    "rho_median": 0.926,
+    "rho_p10": 0.691,
+    "top5_kept": 0.845,
+    "top1": "ambikapur_slrm"
+   },
+   "stray_animals_onehealth": {
+    "n": 6,
+    "rho_median": 1.0,
+    "rho_p10": 0.943,
+    "top5_kept": 0.984,
+    "top1": "jaipur_abc"
+   },
+   "traditional_knowledge": {
+    "n": 13,
+    "rho_median": 0.824,
+    "rho_p10": 0.456,
+    "top5_kept": 0.716,
+    "top1": "odisha_millets"
+   },
+   "transport_traffic": {
+    "n": 18,
+    "rho_median": 0.845,
+    "rho_p10": 0.628,
+    "top5_kept": 0.742,
+    "top1": "bogota_ciclovia"
+   },
+   "urban_agriculture": {
+    "n": 12,
+    "rho_median": 0.892,
+    "rho_p10": 0.685,
+    "top5_kept": 0.783,
+    "top1": "sewa"
+   },
+   "wastewater_reuse": {
+    "n": 7,
+    "rho_median": 0.679,
+    "rho_p10": 0.107,
+    "top5_kept": 0.821,
+    "top1": "three_red_lines"
+   },
+   "water_quality": {
+    "n": 5,
+    "rho_median": 1.0,
+    "rho_p10": 0.9,
+    "top5_kept": 1.0,
+    "top1": "aguaclara_plants"
+   },
+   "water_supply": {
+    "n": 21,
+    "rho_median": 0.77,
+    "rho_p10": 0.399,
+    "top5_kept": 0.64,
+    "top1": "phnom_penh_nrw"
+   }
+  }
+ },
+ "cost_effectiveness": [
+  {
+   "id": "rwh_home",
+   "title": "Rooftop rainwater harvesting for an independent house",
+   "unit": "per house",
+   "life_yr": 20,
+   "t_co2e": {
+    "median": 34478,
+    "p10": 17759,
+    "p90": 51811
+   },
+   "kl_water": {
+    "median": 49,
+    "p10": 26,
+    "p90": 76
+   }
+  },
+  {
+   "id": "rwh_apartment_campus",
+   "title": "Rainwater harvesting and recharge for apartments, campuses and layouts",
+   "unit": "per home (shared in the building)",
+   "life_yr": 20,
+   "t_co2e": {
+    "median": 38137,
+    "p10": 13589,
+    "p90": 65337
+   },
+   "kl_water": {
+    "median": 57,
+    "p10": 19,
+    "p90": 98
+   }
+  },
+  {
+   "id": "recharge_wells_community",
+   "title": "Community recharge wells (the Million Wells approach)",
+   "unit": "per km\u00b2 of ward",
+   "life_yr": 15,
+   "kl_water": {
+    "median": 2,
+    "p10": 1,
+    "p90": 2
+   }
+  },
+  {
+   "id": "decentralised_stp_reuse",
+   "title": "Making apartment STPs work and reusing treated water",
+   "unit": "per MLD of treatment",
+   "life_yr": 20,
+   "t_co2e": {
+    "median": 7293,
+    "p10": 5242,
+    "p90": 9534
+   },
+   "kl_water": {
+    "median": 8,
+    "p10": 6,
+    "p90": 11
+   }
+  },
+  {
+   "id": "nrw_reduction",
+   "title": "Cutting leakage and non-revenue water",
+   "unit": "per connection",
+   "life_yr": 15,
+   "t_co2e": {
+    "median": 8984,
+    "p10": 5459,
+    "p90": 12943
+   },
+   "kl_water": {
+    "median": 13,
+    "p10": 8,
+    "p90": 19
+   }
+  },
+  {
+   "id": "source_segregation_ward",
+   "title": "Ward-level segregation, collection and processing",
+   "unit": "per household a year",
+   "life_yr": null,
+   "t_co2e": {
+    "median": 9207,
+    "p10": 5873,
+    "p90": 12592
+   },
+   "t_waste": {
+    "median": 7299,
+    "p10": 4688,
+    "p90": 10456
+   }
+  },
+  {
+   "id": "home_composting",
+   "title": "Home and community composting",
+   "unit": "per home",
+   "life_yr": 8,
+   "t_co2e": {
+    "median": 6691,
+    "p10": 4200,
+    "p90": 9565
+   },
+   "t_waste": {
+    "median": 5340,
+    "p10": 3358,
+    "p90": 7936
+   }
+  },
+  {
+   "id": "biogas_wet_waste",
+   "title": "Biogas and compressed biogas (bio-CNG) from wet waste",
+   "unit": "per tonne a day of capacity",
+   "life_yr": 15,
+   "t_co2e": {
+    "median": 1066,
+    "p10": 769,
+    "p90": 1407
+   }
+  },
+  {
+   "id": "urban_forest",
+   "title": "Growing the urban forest with native trees",
+   "unit": "per km\u00b2 of ward",
+   "life_yr": 30,
+   "t_co2e": {
+    "median": 14528,
+    "p10": 8241,
+    "p90": 20923
+   }
+  },
+  {
+   "id": "rooftop_solar_home",
+   "title": "Rooftop solar for homes and apartments",
+   "unit": "per kW",
+   "life_yr": 25,
+   "t_co2e": {
+    "median": 5102,
+    "p10": 4301,
+    "p90": 6021
+   }
+  },
+  {
+   "id": "home_energy_efficiency",
+   "title": "Cutting electricity bills at home",
+   "unit": "per home",
+   "life_yr": 10,
+   "t_co2e": {
+    "median": 6089,
+    "p10": 2903,
+    "p90": 9836
+   }
+  },
+  {
+   "id": "electrification_readiness",
+   "title": "Electric buses, two-wheelers and cooking, with a grid check first",
+   "unit": "per public charging point",
+   "life_yr": 10,
+   "t_co2e": {
+    "median": 15271,
+    "p10": 9094,
+    "p90": 22501
+   }
+  },
+  {
+   "id": "sewage_energy_nutrients",
+   "title": "Energy and fertiliser from sewage",
+   "unit": "per MLD of sewage treated",
+   "life_yr": 20,
+   "t_co2e": {
+    "median": 55584,
+    "p10": 33473,
+    "p90": 79335
+   }
+  },
+  {
+   "id": "fair_water_tariff",
+   "title": "Fair water tariffs: low price for the first litres, more for heavy users",
+   "unit": "per connection",
+   "life_yr": 10,
+   "t_co2e": {
+    "median": 12548,
+    "p10": 6628,
+    "p90": 19252
+   },
+   "kl_water": {
+    "median": 18,
+    "p10": 10,
+    "p90": 29
+   }
+  },
+  {
+   "id": "borewell_registration_fee",
+   "title": "Borewell registration, metering and a pumping fee",
+   "unit": "per borewell meter",
+   "life_yr": 10,
+   "t_co2e": {
+    "median": 8108,
+    "p10": 5296,
+    "p90": 11424
+   },
+   "kl_water": {
+    "median": 9,
+    "p10": 6,
+    "p90": 13
+   }
+  },
+  {
+   "id": "drip_mulch_periurban",
+   "title": "Drip irrigation and mulch for farms around the city",
+   "unit": "per acre",
+   "life_yr": 8,
+   "t_co2e": {
+    "median": 8079,
+    "p10": 5709,
+    "p90": 10896
+   },
+   "kl_water": {
+    "median": 9,
+    "p10": 6,
+    "p90": 12
+   }
+  },
+  {
+   "id": "compost_to_farms",
+   "title": "City compost back to farms for healthy soil",
+   "unit": "per tonne a day of compost moved",
+   "life_yr": null,
+   "t_co2e": {
+    "median": 921,
+    "p10": 678,
+    "p90": 1177
+   },
+   "t_waste": {
+    "median": 749,
+    "p10": 531,
+    "p90": 986
+   }
+  },
+  {
+   "id": "one_change_a_week",
+   "title": "One change a week: habits that add up",
+   "unit": "per home",
+   "life_yr": 1,
+   "t_co2e": {
+    "median": 2075,
+    "p10": 437,
+    "p90": 3786
+   }
+  },
+  {
+   "id": "rooftop_first_solar",
+   "title": "Rooftops, canals and car parks first: solar without losing farms",
+   "unit": "per kW",
+   "life_yr": 25,
+   "t_co2e": {
+    "median": 5089,
+    "p10": 4298,
+    "p90": 6035
+   }
+  }
+ ],
+ "cobenefits_summary": {
+  "options": 70,
+  "multi_system": 18,
+  "tradeoffs": [
+   "safe_streets_lighting"
+  ],
+  "top": [
+   [
+    "one_change_a_week",
+    4
+   ],
+   [
+    "rwh_home",
+    3
+   ],
+   [
+    "rwh_apartment_campus",
+    3
+   ],
+   [
+    "source_segregation_ward",
+    3
+   ],
+   [
+    "home_composting",
+    3
+   ],
+   [
+    "wte_incineration",
+    3
+   ],
+   [
+    "complete_streets",
+    3
+   ],
+   [
+    "green_building_large_projects",
+    3
+   ],
+   [
+    "stray_cattle_management",
+    3
+   ],
+   [
+    "weather_early_warning",
+    3
+   ]
+  ]
+ },
+ "heat": {
+  "n": 198,
+  "tree_only_per10pp": -0.44,
+  "r2_tree_only": 0.16,
+  "full_tree_per10pp": -0.94,
+  "full_tree_ci90": [
+   -1.18,
+   -0.75
+  ],
+  "full_built_per10pp": -0.4,
+  "full_water_per10pp": -1.46,
+  "r2_full": 0.28
+ },
+ "targeting": {
+  "tree_priority": {
+   "top10": [
+    {
+     "no": 40,
+     "name": "Dodda Bidarakallu",
+     "heat": 3.0,
+     "tree": 0.109,
+     "built": 0.617,
+     "people": 225400.0,
+     "score": 6.03
+    },
+    {
+     "no": 54,
+     "name": "Hudi",
+     "heat": 1.8,
+     "tree": 0.15,
+     "built": 0.52,
+     "people": 257200.0,
+     "score": 3.93
+    },
+    {
+     "no": 26,
+     "name": "Ramamurthy Nagar",
+     "heat": 2.1,
+     "tree": 0.064,
+     "built": 0.705,
+     "people": 159300.0,
+     "score": 3.13
+    },
+    {
+     "no": 25,
+     "name": "Horamavu",
+     "heat": 1.0,
+     "tree": 0.141,
+     "built": 0.625,
+     "people": 354000.0,
+     "score": 3.04
+    },
+    {
+     "no": 6,
+     "name": "Thanisandra",
+     "heat": 1.5,
+     "tree": 0.094,
+     "built": 0.711,
+     "people": 220900.0,
+     "score": 3.0
+    },
+    {
+     "no": 41,
+     "name": "Peenya Industrial Area",
+     "heat": 2.9,
+     "tree": 0.109,
+     "built": 0.8,
+     "people": 105100.0,
+     "score": 2.72
+    },
+    {
+     "no": 72,
+     "name": "Herohalli",
+     "heat": 1.5,
+     "tree": 0.122,
+     "built": 0.693,
+     "people": 163300.0,
+     "score": 2.15
+    },
+    {
+     "no": 191,
+     "name": "Singasandra",
+     "heat": 1.2,
+     "tree": 0.151,
+     "built": 0.652,
+     "people": 193300.0,
+     "score": 1.97
+    },
+    {
+     "no": 23,
+     "name": "Nagavara",
+     "heat": 3.0,
+     "tree": 0.064,
+     "built": 0.881,
+     "people": 58000.0,
+     "score": 1.63
+    },
+    {
+     "no": 87,
+     "name": "HAL Airport",
+     "heat": 2.1,
+     "tree": 0.237,
+     "built": 0.519,
+     "people": 99100.0,
+     "score": 1.59
+    }
+   ],
+   "top20_share_of_people": 0.227,
+   "top20_heat_mean": 1.76
+  },
+  "roof_priority": {
+   "top10": [
+    {
+     "no": 40,
+     "name": "Dodda Bidarakallu",
+     "heat": 3.0,
+     "tree": 0.109,
+     "built": 0.617,
+     "people": 225400.0,
+     "score": 4.17
+    },
+    {
+     "no": 41,
+     "name": "Peenya Industrial Area",
+     "heat": 2.9,
+     "tree": 0.109,
+     "built": 0.8,
+     "people": 105100.0,
+     "score": 2.44
+    },
+    {
+     "no": 54,
+     "name": "Hudi",
+     "heat": 1.8,
+     "tree": 0.15,
+     "built": 0.52,
+     "people": 257200.0,
+     "score": 2.41
+    },
+    {
+     "no": 26,
+     "name": "Ramamurthy Nagar",
+     "heat": 2.1,
+     "tree": 0.064,
+     "built": 0.705,
+     "people": 159300.0,
+     "score": 2.36
+    },
+    {
+     "no": 6,
+     "name": "Thanisandra",
+     "heat": 1.5,
+     "tree": 0.094,
+     "built": 0.711,
+     "people": 220900.0,
+     "score": 2.36
+    },
+    {
+     "no": 25,
+     "name": "Horamavu",
+     "heat": 1.0,
+     "tree": 0.141,
+     "built": 0.625,
+     "people": 354000.0,
+     "score": 2.21
+    },
+    {
+     "no": 72,
+     "name": "Herohalli",
+     "heat": 1.5,
+     "tree": 0.122,
+     "built": 0.693,
+     "people": 163300.0,
+     "score": 1.7
+    },
+    {
+     "no": 23,
+     "name": "Nagavara",
+     "heat": 3.0,
+     "tree": 0.064,
+     "built": 0.881,
+     "people": 58000.0,
+     "score": 1.53
+    },
+    {
+     "no": 191,
+     "name": "Singasandra",
+     "heat": 1.2,
+     "tree": 0.151,
+     "built": 0.652,
+     "people": 193300.0,
+     "score": 1.51
+    },
+    {
+     "no": 70,
+     "name": "Rajagopal Nagar",
+     "heat": 3.2,
+     "tree": 0.041,
+     "built": 0.885,
+     "people": 49000.0,
+     "score": 1.39
+    }
+   ],
+   "top20_share_of_people": 0.193,
+   "top20_heat_mean": 1.89
+  },
+  "foot_priority": {
+   "top10": [
+    {
+     "no": 135,
+     "name": "Padarayanapura",
+     "heat": 0.8,
+     "tree": 0.005,
+     "built": 0.994,
+     "people": 10300.0,
+     "score": 3.33
+    },
+    {
+     "no": 171,
+     "name": "Gurappanapalya",
+     "heat": 0.6,
+     "tree": 0.013,
+     "built": 0.987,
+     "people": 21700.0,
+     "score": 3.18
+    },
+    {
+     "no": 123,
+     "name": "Vijayanagar",
+     "heat": -0.7,
+     "tree": 0.058,
+     "built": 0.937,
+     "people": 23300.0,
+     "score": 3.14
+    },
+    {
+     "no": 180,
+     "name": "Banashankari Temple ward",
+     "heat": 0.1,
+     "tree": 0.133,
+     "built": 0.851,
+     "people": 21000.0,
+     "score": 3.05
+    },
+    {
+     "no": 122,
+     "name": "Kempapura Agrahara",
+     "heat": 0.4,
+     "tree": 0.018,
+     "built": 0.977,
+     "people": 11000.0,
+     "score": 3.04
+    },
+    {
+     "no": 156,
+     "name": "Srinagar",
+     "heat": -0.3,
+     "tree": 0.033,
+     "built": 0.959,
+     "people": 24000.0,
+     "score": 3.0
+    },
+    {
+     "no": 124,
+     "name": "Hosahalli",
+     "heat": 0.2,
+     "tree": 0.06,
+     "built": 0.939,
+     "people": 28200.0,
+     "score": 2.98
+    },
+    {
+     "no": 134,
+     "name": "Bapuji Nagar",
+     "heat": -0.2,
+     "tree": 0.012,
+     "built": 0.982,
+     "people": 20200.0,
+     "score": 2.97
+    },
+    {
+     "no": 36,
+     "name": "Mattikere",
+     "heat": 0.4,
+     "tree": 0.068,
+     "built": 0.915,
+     "people": 27400.0,
+     "score": 2.97
+    },
+    {
+     "no": 182,
+     "name": "Padmanabha Nagar",
+     "heat": -0.1,
+     "tree": 0.092,
+     "built": 0.883,
+     "people": 50000.0,
+     "score": 2.94
+    }
+   ],
+   "top20_share_of_people": 0.046,
+   "top20_heat_mean": -0.15
+  }
+ }
+}
