@@ -22,7 +22,7 @@ Started as a Cornell FEW Nexus course project.
 
 | | |
 |---|---|
-| Topics | 16: water, flooding, food, energy, traffic, road safety, roads, waste and landfills, animals, underserved communities, crime, women's safety, trees and heat, buildings, weather, budget |
+| Topics | 17: water, flooding, food, energy, traffic, road safety, roads, waste and landfills, air and carbon, animals, underserved communities, crime, women's safety, trees and heat, buildings, weather, budget |
 | Levels | City, 28 assembly constituencies, 198 wards (2012 map), 4,655 bus stops, households, individuals |
 | Map layers | Flood-prone spots (211 on the city's list), landfills and waste plants, busiest bus stops, accident black spots, ward shading |
 | Simulators | Water balance, waste and landfill methane, traffic speed, street-dog population, flood screening, household footprint, rooftop solar, rainwater harvesting, ward-level water, waste and dog estimates, and a combined scenario |
@@ -61,3 +61,12 @@ The website runs on the project's own small models. Larger open-source engines (
 
 ## Licences and disclaimer
 Code: Apache License 2.0 (`LICENSE`), which includes a disclaimer of warranty and a limitation of liability. Written content: CC BY 4.0. Third-party data keeps its own licence (`DATA_LICENSES.md`). This is a research simulator, not advice; see `DISCLAIMER.md`. Ward maps © DataMeet (CC BY-SA); bus data from Vonter/bmtc-gtfs.
+
+
+## How to cite
+
+See [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Each release is archived on Zenodo with a DOI.
+
+## For maintainers
+
+Start with [`docs/HANDOVER.md`](docs/HANDOVER.md): what exists, how to run and test it, the weekly data jobs, keys, rules and open tasks.
