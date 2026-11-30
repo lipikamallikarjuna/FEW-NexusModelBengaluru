@@ -134,12 +134,13 @@ QUERIES = {
 
 
 def overpass(q: str, bb) -> dict:
-    full = f'[out:json][timeout:900][maxsize:2000000000];{q.format(bb=bb)}'
+    full = f'[out:json][timeout:600][maxsize:2000000000];{q.format(bb=bb)}'
     body = urllib.parse.urlencode({"data": full}).encode()
     last = None
     for ep in OVERPASS:
         try:
-            return json.loads(http(ep, body, tries=2))
+            print(f"  overpass {ep.split('/')[2]} …", flush=True)
+            return json.loads(http(ep, body, tries=1, timeout=660))
         except Exception as e:  # noqa: BLE001
             last = e
     raise RuntimeError(f"all Overpass servers failed: {last}")
@@ -158,7 +159,10 @@ def sidewalk_sides(tags: dict) -> int:
 def osm(W: Wards, from_cache: bool) -> dict:
     s, w, n, e = W.bbox
     bb = f"{s - .01:.4f},{w - .01:.4f},{n + .01:.4f},{e + .01:.4f}"
-    raw = {k: cached(f"osm_{k}", lambda q=q: overpass(q, bb), from_cache) for k, q in QUERIES.items()}
+    raw = {}
+    for k, q in QUERIES.items():
+        print(f"  osm {k}", flush=True)
+        raw[k] = cached(f"osm_{k}", lambda q=q: overpass(q, bb), from_cache)
     per = defaultdict(lambda: defaultdict(float))
 
     def pt(el):
@@ -301,14 +305,14 @@ def power(from_cache: bool) -> dict:
 # ---------------------------------------------------------------- main
 def main(argv):
     from_cache = "--from-cache" in argv
-    want = [a for a in argv if not a.startswith("--")] or ["osm", "air", "power"]
+    want = [a for a in argv if not a.startswith("--")] or ["air", "power", "osm"]   # quick ones first
     OUT.mkdir(parents=True, exist_ok=True)
     wards = json.loads((ROOT / "site/data/wards.json").read_text())
     jobs = {"osm": lambda: osm(Wards(wards), from_cache), "air": lambda: air(from_cache), "power": lambda: power(from_cache)}
     site = json.loads(SITE.read_text()) if SITE.exists() else {}
     failed = []
     for k in want:
-        print(f"* {k}")
+        print(f"* {k}", flush=True)
         try:
             res = jobs[k]()
         except Exception as e:  # noqa: BLE001 - keep the last good data and carry on
@@ -318,6 +322,8 @@ def main(argv):
         res["fetched"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
         (OUT / f"{k}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
         site[k] = res
+        SITE.write_text(json.dumps(site, separators=(",", ":"), ensure_ascii=False))   # save as we go
+        print(f"  saved {k}", flush=True)
     SITE.write_text(json.dumps(site, separators=(",", ":"), ensure_ascii=False))
     if failed and len(failed) == len(want):
         sys.exit(1)

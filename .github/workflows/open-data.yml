@@ -28,8 +28,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch and summarise
+        continue-on-error: true      # keep whatever finished if one source is slow or down
+        timeout-minutes: 50
         run: python3 tools/fetch_open_data.py ${{ github.event.inputs.sources }}
       - name: Save the results
+        if: always()
         run: |
           # Commits carry the name of the repository's last human author, so contributors stay as they are.
           git config user.name "$(git log -1 --format=%an)"
