@@ -87,7 +87,7 @@ EVIDENCE = [
     "Teaching framing only.", url="https://sustainabilityadvantage.com", topics=["governance_data"]),
  EV("fao_wefe", "Water-energy-food nexus (FAO programme pages and publications)", "FAO", 2026, "website", False, "descriptive",
     "FAO approach separates natural resources from the goals pursued with them; publications include the 2014 nexus approach paper and the 2023 SOLAW21 groundwater governance review.",
-    "Get SOLAW21 groundwater report (2023) and the 2014 paper.", url="https://www.fao.org/land-water/water/water-governance/water-energy-food-nexus/en/", topics=["groundwater_lakes"]),
+    "Get SOLAW21 groundwater report (2023) and the 2014 paper.", url="https://www.unccd.int/resources/unccd-library/water-energy-food-nexus-fao", topics=["groundwater_lakes"]),
  EV("iwmi_wfe", "Water-food-energy nexus research group (IWMI)", "IWMI", 2026, "website", False, "descriptive",
     "Solar irrigation, small hydro, dashboards and scorecards, gender-equitable access; recent brief on a flood digital twin for anticipatory action in Dolo Ado, Ethiopia.",
     "Get the Dolo Ado flood digital twin brief (Nov 2026) as a twin precedent and the solar.iwmi.org SKY studies.", url="https://www.iwmi.org", topics=["energy_power", "flooding_drainage"]),

@@ -26,6 +26,17 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; BengaluruNexusModel-linkcheck/1.0;
       "Accept": "text/html,application/pdf,*/*;q=0.8"}
 
 
+# Pages that refuse automatic checkers (they answer 404 or drop the connection to scripts) but were opened and
+# confirmed live by hand. Each entry keeps the date it was confirmed; re-confirm them now and then.
+CHECKED_BY_HAND = {
+    "https://api.sci.gov.in/supremecourt/2025/41706/41706_2025_2_1501_71480_Judgement_19-May-2026.pdf": "2026-11-30",
+    "https://api.sci.gov.in/supremecourt/2025/41706/41706_2025_3_301_65687_FinalOrder_07-Nov-2025.pdf": "2026-11-30",
+    "https://cag.gov.in/en/audit-report/details/125921": "2026-11-30",
+    "https://ourworldindata.org/grapher/ghg-per-kg-poore": "2026-11-30",
+    "https://pub.gov.sg/Public/WaterLoop/Sustainability/3Rs": "2026-11-30",
+}
+
+
 def urls():
     ev = json.loads((ROOT / "registry/evidence.json").read_text())
     ev = ev if isinstance(ev, list) else list(ev.values())
@@ -64,6 +75,9 @@ def summarise(old, results, today):
     for url, code, err in results:
         s = classify(code, err)
         prev = old.get(url, {})
+        if s != "ok" and url in CHECKED_BY_HAND:
+            links[url] = {"s": "ok", "code": code, "ok": CHECKED_BY_HAND[url], "hand": True}
+            continue
         links[url] = {"s": s, "code": code, "ok": today if s == "ok" else prev.get("ok")}
     n = {k: sum(v["s"] == k for v in links.values()) for k in ("ok", "broken", "unknown")}
     return {"checked": today, "summary": {"total": len(links), **n}, "links": links}
