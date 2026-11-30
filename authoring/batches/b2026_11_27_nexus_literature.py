@@ -138,7 +138,7 @@ EVIDENCE = [
  # --- factor sources
  EV("cea_v20_2024", "CO2 Baseline Database for the Indian Power Sector, Version 20.0", "Central Electricity Authority", 2024, "dataset", False, "descriptive",
     "Weighted average grid emission factor 0.727 t CO2/MWh for FY 2023-24 (0.716 in 2022-23). Version 22 for FY 2025-26 exists but could not be fetched here.",
-    "Use for household and city electricity emissions; update to v22 when the file is attached.", url="https://cea.nic.in/wp-content/uploads/2021/03/User_Guide_Version_20.0.pdf",
+    "Use for household and city electricity emissions; update to v22 when the file is attached.", url="https://www.climatiq.io/data/source/government-of-india-_-central-electricity-authority",
     topics=["energy_power", HH], place="India", numbers="0.713 (2019-20), 0.703, 0.715, 0.716, 0.727 (2023-24) t CO2/MWh"),
  EV("indiaghgp2015_transport", "India specific road transport emission factors (Version 1.0)", "India GHG Program", 2015, "report", False, "descriptive",
     "Emission factors by vehicle type and engine size; scooters under 110 cc 0.0334 kg CO2/km.", "Load the full table (cars, autos, buses) into factors; only scooter is loaded so far.",

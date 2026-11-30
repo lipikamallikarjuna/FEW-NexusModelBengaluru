@@ -146,12 +146,13 @@ Data commits reuse the last human author's name, so contributors stay as they ar
 - optionally send an ORCID iD for the citation.
 
 **Next:**
-1. Ward population from WorldPop (the job downloads the file; check the first run).
+1. Ward population: WorldPop's own total for the 198 wards is only 6.0 million, so the site uses its pattern scaled to the city estimate; compare with a better source if one appears.
 2. Calibration checks for groundwater, pipe losses, bus ridership and power demand, once data exist.
 3. Coding reliability for cases: a second coder and Cohen's kappa. A transfer-score backtest.
-4. A Hugging Face chat assistant or semantic search (`HF_TOKEN`).
-5. Animal-law enforcement and a representatives layer (MLAs, ward officers).
-6. Kannada translation (IndicTrans2), last.
+4. Update the grid carbon factor from CEA v20 (0.727 kg/kWh, 2023-24) to CEA v22 (September 2026) once its figures are checked; it feeds every carbon number.
+5. A Hugging Face chat assistant or semantic search (`HF_TOKEN`).
+6. Animal-law enforcement and a representatives layer (MLAs, ward officers).
+7. Kannada translation (IndicTrans2), last.
 
 **Known limits:**
 - OpenStreetMap streetlights are only about 1% mapped; toilets and footpaths are under-mapped.
