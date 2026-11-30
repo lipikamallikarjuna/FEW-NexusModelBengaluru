@@ -93,3 +93,27 @@ def test_geojsonseq_reader(tmp_path, monkeypatch):
     assert x["streetlights"] == 1 and x["bus_shelters"] == 1 and x["toilets"] == 1 and x["parks"] == 1
     assert abs(x["road_km"] - 0.217) < 0.01 and abs(x["footpath_km"] - 0.217) < 0.01   # service road not counted
     assert 0.9 < x["park_ha"] < 1.3 and "Geofabrik" in r["source"]
+
+
+def test_zonal_helpers():
+    import numpy as np
+    zones = np.array([[0, 1, 1], [2, 2, 2]])
+    vals = np.array([[10, 10, 50], [10, 80, 80]])
+    sh, tot = fod.zonal_share(zones, vals, 2, {"tree": [10], "water": [80]})
+    assert list(tot) == [1, 2, 3] and sh["tree"][1] == 0.5 and abs(sh["water"][2] - 2 / 3) < 1e-9
+    m, c = fod.zonal_mean(zones, np.array([[0., 30, 40], [20, 22, 24]]), 2, np.array([[True, True, True], [True, True, False]]))
+    assert m[1] == 35 and m[2] == 21 and list(c) == [1, 2, 2]
+
+
+def test_openaq_summary(tmp_path, monkeypatch):
+    import datetime as dt
+    setup(tmp_path, monkeypatch)
+    w = WARDS[0]
+    d0 = dt.date.today() - dt.timedelta(days=200)
+    days = [{"d": (d0 + dt.timedelta(days=i)).isoformat(), "v": 20.0 if i % 2 else 70.0} for i in range(190)]
+    (tmp_path / "raw/openaq.json").write_text(json.dumps([{"id": 1, "name": "Silk Board", "lat": w["lat"], "lon": w["lon"], "monitor": True, "provider": "CPCB", "days": days},
+                                                         {"id": 2, "name": "Low-cost", "lat": w["lat"], "lon": w["lon"], "monitor": False, "provider": "x", "days": days[:5]}]))
+    r = fod.openaq(True, fod.Wards(WARDS))
+    st = next(x for x in r["stations"] if x["name"] == "Silk Board")
+    assert st["name"] == "Silk Board" and st["ward"] == w["no"] and st["pm25"] == 45.0 and st["over_india"] == 95 and st["over_who"] == 190
+    assert r["last_year"]["stations"] == 1 and r["last_year"]["pm25_mean"] == 45.0

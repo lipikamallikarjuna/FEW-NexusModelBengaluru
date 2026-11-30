@@ -1,5 +1,6 @@
 name: Refresh open data
-# Fetches free open data (OpenStreetMap, Open-Meteo air quality, NASA POWER) every Monday,
+# Fetches free open data (OpenStreetMap, Open-Meteo air quality, NASA POWER, OpenAQ monitors,
+# ESA WorldCover, Landsat surface heat, WorldPop) every Monday,
 # saves the summaries in the repository, and the "Publish website" workflow then republishes the site.
 on:
   schedule:
@@ -7,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       sources:
-        description: "Which sources (space-separated: osm air power). Empty = all."
+        description: "Which sources (space-separated: air power openaq osm land pop heat). Empty = all."
         required: false
         default: ""
   push:
@@ -38,9 +39,14 @@ jobs:
           echo "OSM_GEOJSONSEQ=/tmp/blr.geojsonseq" >> "$GITHUB_ENV"
           echo "OSM_DATA_DATE=$(osmium fileinfo -g header.option.osmosis_replication_timestamp /tmp/south.pbf || date -u +%F)" >> "$GITHUB_ENV"
           wc -l /tmp/blr.geojsonseq
+      - name: Install satellite and population tools
+        continue-on-error: true
+        run: pip install -q -r tools/requirements-data.txt
       - name: Fetch and summarise
         continue-on-error: true      # keep whatever finished if one source is slow or down
         timeout-minutes: 50
+        env:
+          OPENAQ_KEY: ${{ secrets.OPENAQ_KEY }}   # Settings > Secrets and variables > Actions; never in code
         run: python3 tools/fetch_open_data.py ${{ github.event.inputs.sources }}
       - name: Save the results
         if: always()

@@ -11,9 +11,14 @@ Sources (all free, no key):
          public toilets, parks. Counts only what volunteers have mapped, not everything that exists.
   air    Open-Meteo air-quality API (CAMS model estimates, not ground monitors): PM2.5, PM10, NO2.
   power  NASA POWER (satellite and weather-model estimates): sunshine on the ground, temperature, rain.
+  openaq Government air monitors (CPCB, KSPCB) via OpenAQ: daily PM2.5 per station. Needs OPENAQ_KEY.
+  land   ESA WorldCover 2021 (10 m satellite land cover): tree cover, built-up, water share per ward.
+  heat   Landsat 8/9 land-surface temperature in March-May (Planetary Computer), per ward.
+  pop    WorldPop 100 m population, per ward.
+  (land, heat and pop need: pip install -r tools/requirements-data.txt)
 
 Writes cities/bengaluru/data/open/<source>.json (the record) and site/data/open.json (what the website reads).
-Only the Python standard library is used, so nothing has to be installed.
+osm, air, power and openaq use only the Python standard library.
 """
 from __future__ import annotations
 
@@ -377,13 +382,216 @@ def power(from_cache: bool) -> dict:
                       "note": "Sunshine reaching the ground. A 1 kW rooftop panel makes roughly this many kWh a day times 0.75 (losses)."}}
 
 
+# ---------------------------------------------------------------- OpenAQ ground monitors
+def openaq(from_cache: bool, W: "Wards") -> dict:
+    """PM2.5 from government reference monitors (CPCB, KSPCB) via OpenAQ. Needs the OPENAQ_KEY secret."""
+    import os
+    key = os.environ.get("OPENAQ_KEY", "")
+    if not key and not from_cache:
+        raise RuntimeError("no OPENAQ_KEY set (add it as a GitHub Actions secret)")
+    base = "https://api.openaq.org/v3"
+    s, w, n, e = W.bbox
+
+    def get(path, **q):
+        time.sleep(1.2)   # free key: 60 requests a minute
+        req = urllib.request.Request(f"{base}{path}?" + urllib.parse.urlencode(q), headers={**UA, "X-API-Key": key})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read())
+
+    today = dt.date.today()
+    since = (today - dt.timedelta(days=3 * 365)).isoformat()
+
+    def fetch():
+        locs = get("/locations", bbox=f"{w - .02:.4f},{s - .02:.4f},{e + .02:.4f},{n + .02:.4f}", parameters_id=2, limit=1000)["results"]
+        out = []
+        for L in locs:
+            sens = [x for x in L.get("sensors", []) if (x.get("parameter") or {}).get("name") == "pm25"]
+            if not sens:
+                continue
+            days, page = [], 1
+            while page < 6:
+                r = get(f"/sensors/{sens[0]['id']}/days", date_from=since, date_to=today.isoformat(), limit=1000, page=page)
+                days += [{"d": (x.get("period") or {}).get("datetimeFrom", {}).get("local", "")[:10], "v": x.get("value")} for x in r.get("results", [])]
+                if len(r.get("results", [])) < 1000:
+                    break
+                page += 1
+            out.append({"id": L["id"], "name": L.get("name"), "lat": L["coordinates"]["latitude"], "lon": L["coordinates"]["longitude"],
+                        "monitor": bool(L.get("isMonitor")), "provider": (L.get("provider") or {}).get("name"), "days": days})
+        return out
+
+    stations = cached("openaq", fetch, from_cache)
+    cut = (today - dt.timedelta(days=365)).isoformat()
+    months = defaultdict(list)
+    rows = []
+    for st in stations:
+        good = [(x["d"], x["v"]) for x in st["days"] if x["v"] is not None and 0 <= x["v"] < 1000 and x["d"]]
+        if st["monitor"]:
+            for d, v in good:
+                months[d[:7]].append(v)
+        yr = [v for d, v in good if d >= cut]
+        rows.append({"name": st["name"], "lat": st["lat"], "lon": st["lon"], "ward": W.find(st["lat"], st["lon"]), "monitor": st["monitor"],
+                     "provider": st["provider"], "days": len(yr), "pm25": round(sum(yr) / len(yr), 1) if yr else None,
+                     "over_who": sum(v > 15 for v in yr), "over_india": sum(v > 60 for v in yr), "last": max((d for d, _ in good), default=None)})
+    rows.sort(key=lambda r: -(r["pm25"] or 0))
+    active = [r for r in rows if r["monitor"] and r["days"] >= 180 and r["pm25"] is not None]
+    monthly = [{"month": m, "pm2_5": round(sum(v) / len(v), 1), "n": len(v)} for m, v in sorted(months.items()) if len(v) >= 40]
+    return {"source": "OpenAQ: government reference monitors (CPCB / KSPCB) in and around Bengaluru",
+            "note": "Daily averages measured at the monitors. Monitors sit at fixed spots, often by busy roads, so they show what people breathe there, not everywhere.",
+            "stations": rows, "monthly": monthly,
+            "last_year": {"stations": len(active), "pm25_mean": round(sum(r["pm25"] for r in active) / len(active), 1) if active else None,
+                          "worst": active[0]["name"] if active else None, "worst_pm25": active[0]["pm25"] if active else None,
+                          "cleanest": active[-1]["name"] if active else None, "cleanest_pm25": active[-1]["pm25"] if active else None}}
+
+
+# ---------------------------------------------------------------- rasters: land cover, surface heat, population
+def ward_zones(wards, shape, transform, crs=None):
+    """Burn each ward's number into a grid that matches a raster (needs rasterio). 0 = outside every ward."""
+    from rasterio.features import rasterize
+    from rasterio.warp import transform_geom
+    shapes = []
+    for i, w in enumerate(wards):
+        g = {"type": "MultiPolygon", "coordinates": [[[list(p) for p in r]] for r in w["rings"]]}
+        if crs is not None and str(crs) != "EPSG:4326":
+            g = transform_geom("EPSG:4326", crs, g)
+        shapes.append((g, i + 1))
+    return rasterize(shapes, out_shape=shape, transform=transform, fill=0, dtype="int32")
+
+
+def zonal_share(zones, values, n_zones, classes):
+    """Share of each zone's pixels in each class (pure numpy, tested without rasterio)."""
+    import numpy as np
+    z = zones.ravel()
+    v = values.ravel()
+    tot = np.bincount(z, minlength=n_zones + 1).astype(float)
+    out = {}
+    for name, codes in classes.items():
+        hit = np.isin(v, codes)
+        out[name] = np.bincount(z[hit], minlength=n_zones + 1) / np.maximum(tot, 1)
+    return out, tot
+
+
+def zonal_mean(zones, values, n_zones, valid):
+    import numpy as np
+    z = zones.ravel()[valid.ravel()]
+    v = values.ravel()[valid.ravel()]
+    s = np.bincount(z, weights=v, minlength=n_zones + 1)
+    c = np.bincount(z, minlength=n_zones + 1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return s / c, c
+
+
+def _bbox(wards, pad=0.01):
+    xs = [p[0] for w in wards for r in w["rings"] for p in r]
+    ys = [p[1] for w in wards for r in w["rings"] for p in r]
+    return min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
+
+
+def land(wards) -> dict:
+    """ESA WorldCover 2021 (10 m): share of each ward that is tree cover, built-up, grass or water."""
+    import rasterio
+    from rasterio.windows import from_bounds
+    url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E075_Map.tif"
+    with rasterio.open(url) as src:
+        win = from_bounds(*_bbox(wards), src.transform)
+        arr = src.read(1, window=win)
+        tr = src.window_transform(win)
+    zones = ward_zones(wards, arr.shape, tr)
+    sh, tot = zonal_share(zones, arr, len(wards), {"tree": [10], "built": [50], "green_other": [20, 30, 40, 90, 95], "water": [80]})
+    out = {str(w["no"]): {k: round(float(sh[k][i + 1]), 3) for k in sh} for i, w in enumerate(wards)}
+    allz = zones > 0
+    city = {k: round(float(sh[k][1:].dot(tot[1:]) / tot[1:].sum()), 3) for k in sh}
+    return {"source": "ESA WorldCover 10 m 2021 v200 (Sentinel-1 and -2), © ESA WorldCover project, CC BY 4.0", "year": 2021,
+            "note": "Satellite land-cover map at 10 m. About 77% accurate overall; small trees over roads and roofs can be missed.",
+            "city": city, "wards": out, "pixels": int(allz.sum())}
+
+
+def heat(wards) -> dict:
+    """Landsat 8/9 land-surface temperature in the hot season (March-May), via Microsoft Planetary Computer."""
+    import numpy as np
+    import planetary_computer
+    import pystac_client
+    import rasterio
+    from rasterio.warp import transform_bounds
+    from rasterio.windows import from_bounds
+    cat = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1", modifier=planetary_computer.sign_inplace)
+    bb = _bbox(wards)
+    items, year = [], dt.date.today().year
+    for y in range(year if dt.date.today().month > 6 else year - 1, year - 4, -1):
+        res = cat.search(collections=["landsat-c2-l2"], bbox=bb, datetime=f"{y}-03-01/{y}-05-31",
+                         query={"eo:cloud_cover": {"lt": 15}, "platform": {"in": ["landsat-8", "landsat-9"]}})
+        items = list(res.items())
+        if len(items) >= 2:
+            year = y
+            break
+    if not items:
+        raise RuntimeError("no clear Landsat scenes found")
+    per_scene, used = [], []
+    for it in sorted(items, key=lambda i: i.properties.get("eo:cloud_cover", 100))[:6]:
+        with rasterio.open(it.assets["lwir11"].href) as src:
+            b = transform_bounds("EPSG:4326", src.crs, *bb)
+            win = from_bounds(*b, src.transform).round_offsets().round_lengths()
+            st = src.read(1, window=win, boundless=True, fill_value=0).astype("float32")
+            tr, crs = src.window_transform(win), src.crs
+        with rasterio.open(it.assets["qa_pixel"].href) as q:
+            qa = q.read(1, window=win, boundless=True, fill_value=1)
+        cloud = ((qa >> 1) & 1) | ((qa >> 3) & 1) | ((qa >> 4) & 1)        # dilated cloud, cloud, cloud shadow
+        valid = (st > 0) & (cloud == 0) & ((qa & 1) == 0)                    # not fill, not cloud
+        lst_c = st * 0.00341802 + 149.0 - 273.15
+        zones = ward_zones(wards, st.shape, tr, crs)
+        m, c = zonal_mean(zones, lst_c, len(wards), valid & (zones > 0))
+        cov = c[1:] / np.maximum(np.bincount(zones.ravel(), minlength=len(wards) + 1)[1:], 1)
+        m = np.where(cov[None, :].ravel() >= 0.5, m[1:], np.nan)
+        per_scene.append(m)
+        used.append(it.properties["datetime"][:10])
+    stack = np.vstack(per_scene)
+    with np.errstate(all="ignore"):
+        med = np.nanmedian(stack, axis=0)
+    city = float(np.nanmedian(med))
+    out = {str(w["no"]): (None if np.isnan(med[i]) else {"lst_c": round(float(med[i]), 1), "vs_city": round(float(med[i] - city), 1)}) for i, w in enumerate(wards)}
+    return {"source": "USGS Landsat 8/9 Collection 2 Level-2 surface temperature, via Microsoft Planetary Computer", "season": f"March-May {year}",
+            "scenes": used, "city_median_c": round(city, 1),
+            "note": "Ground and roof surface temperature on clear mornings around 10:30 (satellite pass), not air temperature. Roofs and roads run much hotter than the air; tree-covered areas cooler.",
+            "wards": out}
+
+
+def population(wards) -> dict:
+    """WorldPop 100 m constrained population, summed per ward (newest release that opens)."""
+    import numpy as np
+    import rasterio
+    from rasterio.windows import from_bounds
+    urls = [("2025", "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/IND/v1/100m/constrained/ind_pop_2025_CN_100m_R2025A_v1.tif"),
+            ("2020", "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/IND/ind_ppp_2020_constrained.tif")]
+    last = None
+    for year, url in urls:
+        try:
+            with rasterio.open(url) as src:
+                win = from_bounds(*_bbox(wards), src.transform).round_offsets().round_lengths()
+                arr = src.read(1, window=win, boundless=True, fill_value=0).astype("float64")
+                arr[(arr < 0) | (arr > 1e6) | ~np.isfinite(arr)] = 0
+                tr = src.window_transform(win)
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+            print(f"  ! WorldPop {year}: {e}", file=sys.stderr)
+    else:
+        raise RuntimeError(f"WorldPop not reachable: {last}")
+    zones = ward_zones(wards, arr.shape, tr)
+    tot = np.bincount(zones.ravel(), weights=arr.ravel(), minlength=len(wards) + 1)
+    out = {str(w["no"]): int(round(tot[i + 1])) for i, w in enumerate(wards)}
+    return {"source": f"WorldPop {year} constrained 100 m population (University of Southampton), CC BY 4.0", "year": int(year),
+            "note": "Modelled from the census, satellite building footprints and other maps. Good for comparing wards; less exact for any single ward.",
+            "city": int(sum(out.values())), "wards": out}
+
+
 # ---------------------------------------------------------------- main
 def main(argv):
     from_cache = "--from-cache" in argv
-    want = [a for a in argv if not a.startswith("--")] or ["air", "power", "osm"]   # quick ones first
+    want = [a for a in argv if not a.startswith("--")] or ["air", "power", "openaq", "osm", "land", "pop", "heat"]   # quick ones first
     OUT.mkdir(parents=True, exist_ok=True)
     wards = json.loads((ROOT / "site/data/wards.json").read_text())
-    jobs = {"osm": lambda: osm(Wards(wards), from_cache), "air": lambda: air(from_cache), "power": lambda: power(from_cache)}
+    jobs = {"osm": lambda: osm(Wards(wards), from_cache), "air": lambda: air(from_cache), "power": lambda: power(from_cache),
+            "openaq": lambda: openaq(from_cache, Wards(wards)),
+            "land": lambda: land(wards), "heat": lambda: heat(wards), "pop": lambda: population(wards)}   # last three need: pip install -r tools/requirements-data.txt
     site = json.loads(SITE.read_text()) if SITE.exists() else {}
     failed = []
     for k in want:
