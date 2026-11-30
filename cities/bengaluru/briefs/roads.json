@@ -89,11 +89,17 @@
   "wildlife_crossings",
   "black_spot_fixes",
   "safe_crossings_footpaths",
-  "street_vendor_zones"
+  "street_vendor_zones",
+  "dust_control"
  ],
  "traditions": [],
  "issue": {
   "facts": [
+   {
+    "text": "BBMP manages more than 5.3 lakh streetlights; South zone has the most; over 2 lakh vapour lamps to be replaced with LEDs.",
+    "source": "nk_streetlights_2025",
+    "year": 2025
+   },
    {
     "text": "Only 24,014 works (28%) completed; works split to stay under Rs 2 crore; unspent funds accumulated to Rs 17,320 crore by end of 2020-21.",
     "source": "cag_kridl",

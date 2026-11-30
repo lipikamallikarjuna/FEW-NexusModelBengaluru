@@ -304,15 +304,15 @@
    "status": "in_twin"
   },
   {
+   "name": "Greenhouse-gas pathway from a city inventory",
+   "status": "in_twin"
+  },
+  {
    "name": "PyPSA",
    "status": "to_couple"
   },
   {
    "name": "Generalized Global Sustainability Model (GGSM)",
-   "status": "to_couple"
-  },
-  {
-   "name": "Optimal control for policy design",
    "status": "to_couple"
   }
  ],

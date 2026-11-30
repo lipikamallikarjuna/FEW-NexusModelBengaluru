@@ -46,6 +46,14 @@ Object.assign(CHORO, {
   "traffic:shelters": { topic: "traffic", osm: true, label: "Bus stops without a shelter (share, darker = more)", v: (w) => osmW(w) && per(osmW(w).bus_stops - osmW(w).bus_shelters, osmW(w).bus_stops), f: (w) => `${fmt(osmW(w).bus_shelters)} of ${fmt(osmW(w).bus_stops)} mapped stops have a shelter` },
 });
 
+// Satellite and population shading (filled by the weekly open-data job).
+const land = (w) => D.open?.land?.wards?.[w.no], hot = (w) => D.open?.heat?.wards?.[w.no], wp = (w) => D.open?.pop?.wards?.[w.no];
+Object.assign(CHORO, {
+  "greening:trees": { topic: "greening", open: "land", tag: "satellite", label: "Tree cover, share of the ward (darker = fewer trees)", v: (w) => land(w) && 1 - land(w).tree, f: (w) => `${pct(land(w).tree)} tree cover, ${pct(land(w).built)} built up (2021)` },
+  "greening:heat": { topic: "greening", open: "heat", tag: "satellite", label: "Hot-season ground temperature vs the city (darker = hotter)", v: (w) => hot(w) && hot(w).vs_city, f: (w) => `${fmt(hot(w).lst_c, 1)} °C ground surface, ${hot(w).vs_city >= 0 ? "+" : ""}${fmt(hot(w).vs_city, 1)} °C vs the city` },
+  "underserved:density": { topic: "underserved", open: "pop", tag: "WorldPop", label: "People per km² (darker = more crowded)", v: (w) => wp(w) != null && wp(w) / w.area, f: (w) => `${fmt(wp(w))} people (${D.open.pop.year} estimate), ${fmt(wp(w) / w.area)} per km²` },
+});
+
 export const LAYERS = {
   flood: { label: "Flood-prone spots", color: T.flooding.ink, on: true, legend: "Large ring = severe; small = moderate (city list, 2020)",
     draw() { const g = L.layerGroup(); D.layers.flood_points.rows.forEach(([lon, lat, sev, name, r, zone]) => {
@@ -63,6 +71,10 @@ export const LAYERS = {
   road_safety: { label: "Accident black spots", color: T.road_safety.ink, on: false, legend: "6 of the 64 black spots are named publicly; approximate locations",
     draw() { const g = L.layerGroup(); D.layers.black_spots.rows.forEach((x) => L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "", html: `<div class="bs">!</div>`, iconSize: [18, 18], iconAnchor: [9, 9] }) })
       .bindTooltip(`<b>${esc(x.name)}</b><br>Black spot (${esc(x.station)} traffic police)`).addTo(g)); return g; } },
+  air_monitors: { label: "Air monitors (fine dust)", color: T.air.ink, on: false, get disabled() { return !D.open?.openaq?.stations?.length; },
+    get legend() { return D.open?.openaq?.stations?.length ? "Last 12 months' PM2.5 at each government monitor; red = above India's yearly limit (40), all are above WHO's (5)" : "Arrives once the OpenAQ key is added and the weekly data job runs"; },
+    draw() { const g = L.layerGroup(); (D.open.openaq.stations || []).filter((x) => x.monitor && x.pm25 != null).forEach((x) => L.circleMarker([x.lat, x.lon], { radius: 4 + x.pm25 / 8, color: "#fff", weight: 1.5, fillColor: x.pm25 > 40 ? "#a8432f" : "#c79a3a", fillOpacity: 0.9 })
+      .bindTooltip(`<b>${esc(x.name)}</b><br>PM2.5 ${fmt(x.pm25, 0)} µg/m³ (last 12 months, ${x.days} days measured)<br>${x.over_india} days over India's daily limit · ${x.over_who} over WHO's<br><span class="small">${esc(x.provider || "")}, last reading ${esc(x.last || "")}</span>`).addTo(g)); return g; } },
   crime: { label: "Crime by area", color: T.crime.ink, on: false, disabled: true, legend: "Not yet: police do not publish crime counts by area as open data. Have a source? Suggest it." },
   live_traffic: { label: "Live traffic (TomTom)", color: "#b8433e", on: false, disabled: !TRAFFIC_KEY,
     legend: TRAFFIC_KEY ? "Green = free flow, red = jams; live from TomTom" : "Off until a free TomTom key is added in site/js/config.js",
@@ -72,7 +84,7 @@ export const LAYERS = {
 export function cityMap(host, { height = 460, onWard } = {}) {
   host.innerHTML = `<div class="cm"><div class="cm-map" style="height:${height}px"></div><div class="cm-side">
     <h3>Show on the map</h3><div class="cm-layers"></div>
-    <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => Object.entries(CHORO).filter(([k, c]) => c.topic === t.id && !(c.needs && Object.values(CHORO).some((o) => o.osm && o.topic === t.id))).map(([k, c]) => { const thin = c.tooThin?.(), off = c.needs || (c.osm && !D.open?.osm) || thin; return `<option value="${k}" ${off ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : thin ? ` (only ${pct(osmCoverage().streetlights)} mapped so far)` : c.osm ? (off ? " (OpenStreetMap, loading next refresh)" : " (OpenStreetMap)") : ""}</option>`; }).join("")).join("")}</select>
+    <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => Object.entries(CHORO).filter(([k, c]) => c.topic === t.id && !(c.needs && Object.values(CHORO).some((o) => (o.osm || o.open) && o.topic === t.id))).map(([k, c]) => { const thin = c.tooThin?.(), off = c.needs || (c.osm && !D.open?.osm) || (c.open && !D.open?.[c.open]) || thin; return `<option value="${k}" ${off ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : thin ? ` (only ${pct(osmCoverage().streetlights)} mapped so far)` : c.osm ? (off ? " (OpenStreetMap, loading next refresh)" : " (OpenStreetMap)") : c.open ? (off ? ` (${c.tag}, loading next refresh)` : ` (${c.tag})`) : ""}</option>`; }).join("")).join("")}</select>
     <div class="cm-leg"></div><p class="small muted">Click a ward to open its page.</p></div></div>`;
   if (!L) { host.querySelector(".cm-map").innerHTML = `<p class="muted" style="padding:20px">The map library did not load.</p>`; return; }
   const map = L.map(host.querySelector(".cm-map"), { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([12.97, 77.59], 11);

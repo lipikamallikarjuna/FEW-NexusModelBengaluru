@@ -54,7 +54,8 @@
   "compost_to_farms",
   "solar_battery_recycling",
   "food_waste_redistribution",
-  "sewage_energy_nutrients"
+  "sewage_energy_nutrients",
+  "stop_open_burning"
  ],
  "traditions": [
   "pit_composting",

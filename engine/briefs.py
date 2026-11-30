@@ -37,6 +37,8 @@ ISSUES = {
                   budget_note="Horticulture and Urban Forestry together get about 2% of corporation budgets."),
  "buildings": dict(title="Buildings and large projects", topics=["built_environment"], module=None, practice_domains=["energy"], budget_topics=[],
                    budget_note="Private and parastatal projects; the city's role is plan approval and enforcement of bylaws."),
+ "air": dict(title="Air and carbon: fine dust, smoke and the city's greenhouse gas", topics=["air_quality", "climate_risk"], module=None, practice_domains=["energy", "mobility"], budget_topics=[],
+             budget_note="Air monitoring and pollution rules are run by KSPCB (state); the climate plan (BCAP) is led by the city."),
  "weather": dict(title="Weather and climate", topics=["weather_climate", "climate_risk"], module=None, practice_domains=[], budget_topics=[],
                  budget_note="Forecasting and early warning are run by IMD and KSNDMC (state)."),
  "crime": dict(title="Crime and public safety", topics=["public_safety"], module=None, practice_domains=["civic"], budget_topics=[],

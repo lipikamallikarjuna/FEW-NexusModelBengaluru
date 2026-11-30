@@ -38,7 +38,15 @@ const STATUS_WORDS = { worked: "worked", failed: "failed", mixed: "mixed results
   stalled: "stalled", cancelled: "cancelled", completed: "completed", to_verify: "to verify", verified: "checked" };
 export const statusChip = (s) => `<span class="status ${esc(s)}">${esc(STATUS_WORDS[s] || String(s).replace(/_/g, " "))}</span>`;
 
-export const evLink = (id) => { const e = D.content.evidence[id]; return e ? (e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)) : esc(id); };
+// Age and link status of a source: its year, a flag when it is more than five years old, and whether the link still opens.
+export function srcAge(e) {
+  if (!e) return "";
+  const y = parseInt(e.year, 10), now = new Date().getFullYear(), lc = e.url && D.linkcheck?.links?.[e.url];
+  const yr = y ? (now - y > 5 ? `<span class="sa old" title="Published ${y}: may be out of date; newer figures may exist">${y} · may be out of date</span>` : `<span class="sa">${y}</span>`) : "";
+  const lk = lc ? (lc.s === "broken" ? `<span class="sa broken" title="This link did not open when checked on ${esc(D.linkcheck.checked)}">link broken</span>` : lc.ok ? `<span class="sa ok" title="Link opened fine on ${esc(lc.ok)}">✓ checked ${esc(lc.ok)}</span>` : "") : "";
+  return yr || lk ? ` ${yr}${lk}` : "";
+}
+export const evLink = (id) => { const e = D.content.evidence[id]; return e ? (e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)) + srcAge(e) : esc(id); };
 export const srcLinks = (s) => String(s || "").split(";").map((x) => x.trim()).filter(Boolean).map(evLink).join("; ");
 export const srcNote = (s) => s ? `<p class="src">Source: ${srcLinks(s)}</p>` : "";
 

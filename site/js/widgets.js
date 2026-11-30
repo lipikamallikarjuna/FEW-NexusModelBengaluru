@@ -1,7 +1,7 @@
 // Building blocks shared by the pages: simulators, option cards, case cards, trends, money.
 import * as M from "./models.js";
 import { lineChart, barChart, statTiles } from "./charts.js";
-import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, evLink, srcNote, srcLinks, issueURL, more, g } from "./util.js";
+import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, evLink, srcNote, srcLinks, srcAge, issueURL, more, g } from "./util.js";
 import { T, CASE_TRY, MODEL_EXPLAIN } from "./config.js";
 import { bands } from "./links.js";
 
@@ -162,7 +162,18 @@ export function topicTrends(id) {
   if (id === "road_safety") { out.push(["Road accidents per year", line("road_accidents", ink)]); out.push(["Road-rage cases", line("road_rage", ink)]); }
   const O = D.open || {};
   const ym = (m) => +m.slice(0, 4) + (+m.slice(5, 7) - 1) / 12;
-  if (O.air && ["traffic", "greening", "weather", "underserved"].includes(id)) out.push(["Fine dust in the air (PM2.5), monthly average", (h) => { const a = O.air, ms = a.monthly, x0 = ym(ms[0].month), x1 = ym(ms[ms.length - 1].month);
+  if (id === "air") {
+    out.push(["Where the city's greenhouse gas comes from (2019)", (h) => { const P = vals("air"); barChart(h, { bars: [["Electricity", P.share_electricity_pct], ["Transport", P.share_transport_pct], ["Waste", P.share_waste_pct], ["Other fuel in buildings and industry", P.share_other_energy_pct]].map(([l, v]) => ({ label: l, value: P.ghg_2019_mt * v / 100, color: ink, note: v + "%" })), unit: "million t CO₂e", decimals: 1 });
+      h.insertAdjacentHTML("beforeend", `<p class="small muted">BCAP 2023 city inventory. ${srcShort("bcap_summary_2023")}</p>`); }]);
+    out.push(["Where the fine dust comes from", (h) => { const P = vals("air"); barChart(h, { bars: [["Vehicle exhaust", P.src_vehicle_pct], ["Road and building dust", P.src_dust_pct], ["Burning waste in the open", P.src_burning_pct], ["Everything else", 100 - P.src_vehicle_pct - P.src_dust_pct - P.src_burning_pct]].map(([l, v]) => ({ label: l, value: v, color: l === "Everything else" ? "var(--s2)" : ink })), unit: "% of PM2.5", decimals: 0 });
+      h.insertAdjacentHTML("beforeend", `<p class="small muted">Modelled shares for Greater Bengaluru. ${srcShort("guttikunda_2019_blr_air")}</p>`); }]);
+    if (O.openaq?.stations?.length) out.push(["Measured at the city's monitors, last 12 months", (h) => { const A = O.openaq, st = A.stations.filter((x) => x.monitor && x.pm25 != null && x.days >= 180);
+      barChart(h, { bars: st.map((x) => ({ label: x.name, value: x.pm25, color: x.pm25 > 40 ? "var(--s2)" : ink, note: `${fmt(x.over_india)} days over India's daily limit` })), unit: "µg/m³", decimals: 0, refValue: 40, refLabel: "India yearly limit 40" });
+      h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(A.source)}. ${esc(A.note)} Refreshed ${esc(A.fetched)}.</p>`); }]);
+    if (O.openaq?.monthly?.length > 3) out.push(["Monitors: monthly average", (h) => { const ms = O.openaq.monthly, x0 = ym(ms[0].month), x1 = ym(ms.at(-1).month);
+      lineChart(h, { series: [{ name: "PM2.5, average of monitors", points: ms.map((m) => [ym(m.month), m.pm2_5]), color: ink }, { name: "India yearly limit (40)", points: [[x0, 40], [x1, 40]], color: "var(--s2)" }], unit: "µg/m³", yMin: 0, decimals: 0 }); }]);
+  }
+  if (O.air && ["air", "traffic", "greening", "weather", "underserved"].includes(id)) out.push(["Fine dust in the air (PM2.5), monthly average", (h) => { const a = O.air, ms = a.monthly, x0 = ym(ms[0].month), x1 = ym(ms[ms.length - 1].month);
     lineChart(h, { series: [{ name: "PM2.5 (model estimate)", points: ms.map((m) => [ym(m.month), m.pm2_5]), color: ink }, { name: "WHO daily guideline (15)", points: [[x0, 15], [x1, 15]], color: "var(--s2)" }], unit: "µg/m³", yLabel: "µg/m³", decimals: 0 });
     const L = a.last_year; h.insertAdjacentHTML("beforeend", `<p class="small">Last ${fmt(L.days)} days: average <b>${fmt(L.pm25_mean, 0)} µg/m³</b>, ${fmt(L.pm25_mean / a.guides.who_annual_pm25, 0)}× the WHO yearly guideline (5). Days above the WHO daily guideline: <b>${fmt(L.days_over_who_24h)}</b>; above India's daily limit (60): <b>${fmt(L.days_over_india_24h)}</b>.</p><p class="small muted">${esc(a.source)} Refreshed ${esc(a.fetched)}. Ground monitors (CPCB) can read higher near busy roads.</p>`); }]);
   if (O.power && id === "weather") { const rows = O.power.annual;
@@ -174,12 +185,12 @@ export function topicTrends(id) {
   return out;
 }
 
-const srcShort = (s) => s.split(";").map((x) => D.content.evidence[x.trim()]).filter(Boolean).map((e) => e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.title)}">source ↗</a>` : `<span title="${esc(e.title)}">source</span>`).join(" ");
+const srcShort = (s) => s.split(";").map((x) => D.content.evidence[x.trim()]).filter(Boolean).map((e) => (e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.title)}">source ↗</a>` : `<span title="${esc(e.title)}">source</span>`) + srcAge(e)).join(" ");
 const tiles = (ks) => ks.map((k) => ({ value: k.v, label: k.l, note: k.s ? `<span class="src">${srcShort(k.s)}</span>` : "" }));
 export function keyTiles(host, t) {
   statTiles(host, tiles(t.key || []));
   const extra = [...(t.harm || [])], O = D.open || {};
-  if (O.air?.last_year?.pm25_mean && ["traffic", "roads", "waste", "greening"].includes(t.id)) extra.push({ v: `${fmt(O.air.last_year.pm25_mean, 0)} µg/m³`, l: `average fine dust (PM2.5) over the last year: ${fmt(O.air.last_year.pm25_mean / 5, 0)}× the WHO guideline`, s: "" , note: "model estimate, Open-Meteo" });
+  if (O.air?.last_year?.pm25_mean && ["air", "traffic", "roads", "waste", "greening"].includes(t.id)) extra.push({ v: `${fmt(O.air.last_year.pm25_mean, 0)} µg/m³`, l: `average fine dust (PM2.5) over the last year: ${fmt(O.air.last_year.pm25_mean / 5, 0)}× the WHO guideline`, s: "" , note: "model estimate, Open-Meteo" });
   if (!extra.length) return;
   const h = document.createElement("div"); h.className = "harm";
   h.innerHTML = `<h3>${icon("greening", 16)} Health and the environment</h3><div></div>`; host.after(h);
@@ -196,6 +207,18 @@ export function calibrationBlock(host, topic) {
     ${c.series ? `<div class="calib-c"></div>` : ""}${c.extra ? `<p class="small">${esc(c.extra)}</p>` : ""}<p class="small muted">${esc(c.note)}</p>${srcNote(c.source)}</div>`).join("");
   host.querySelectorAll(".calib-c").forEach((h, i) => { const c = cs.filter((x) => x.series)[i];
     lineChart(h, { series: [{ name: "Model", points: c.series.model, color: "var(--ink, var(--s1))" }, { name: "Recorded", points: c.series.observed, dots: true, dotsOnly: true, color: "var(--s2)" }], unit: c.unit, yLabel: c.unit, height: 180 }); });
+}
+
+// Satellite land cover, hot-season ground temperature and WorldPop population for one ward.
+export function satWardBlock(host, w) {
+  const O = D.open || {}, L = O.land?.wards?.[w.no], H = O.heat?.wards?.[w.no], P = O.pop?.wards?.[w.no];
+  if (!L && !H && P == null) { host.innerHTML = `<p class="small muted">Satellite tree cover, ground heat and population arrive with the next weekly data refresh.</p>`; return; }
+  const census = w.pop * D.growth, rows = [];
+  if (L) rows.push(["greening", "Tree cover", pct(L.tree), `city ${pct(O.land.city.tree)}`], ["buildings", "Built up", pct(L.built), `city ${pct(O.land.city.built)}`]);
+  if (H) rows.push(["weather", "Ground temperature, hot season", `${fmt(H.lst_c, 1)} °C`, `${H.vs_city >= 0 ? "+" : ""}${fmt(H.vs_city, 1)} °C vs city`]);
+  if (P != null) rows.push(["underserved", "People living here", fmt(P), `${fmt(P / w.area)} per km²; census-based estimate ${fmt(census)}`]);
+  host.innerHTML = `<table class="osm"><tbody>${rows.map(([t, l, v, c]) => `<tr style="${tstyle(t)}"><td>${icon(t, 14)} ${esc(l)}</td><td><b>${v}</b></td><td>${c}</td></tr>`).join("")}</tbody></table>
+    <p class="small muted">${[L && `Land cover: ${esc(O.land.source)} (${O.land.year}).`, H && `Heat: ${esc(O.heat.source)}, ${esc(O.heat.season)}; ${esc(O.heat.note)}`, P != null && `Population: ${esc(O.pop.source)}. ${esc(O.pop.note)}`].filter(Boolean).join(" ")}</p>`;
 }
 
 // How much of the real total OpenStreetMap holds, where we know the real total.

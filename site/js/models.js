@@ -146,3 +146,29 @@ export function rooftopSolar(kw, { yieldKwhPerKwDay = 4.2, grid = 0.678, subsidy
   const sub = !subsidy ? 0 : kw >= 3 ? 78000 : kw >= 2 ? 60000 : kw >= 1 ? 30000 * kw : 30000 * kw;
   return { kwhMonth, co2Month: kwhMonth * grid, subsidy: sub };
 }
+
+// ---------------------------------------------------------------- air and carbon (twin of engine/modules/air.py)
+// Carbon pathway: each sector grows at the business-as-usual rate; cuts phase in linearly 2026-2035 and then hold.
+const AIR_PARTS = ["electricity", "other_energy", "transport", "waste"];
+const airPhase = (y) => Math.min(1, Math.max(0, (y - 2025) / 10));
+export function airPathway(p, years = YEARS(2019, 2035)) {
+  return years.map((y) => {
+    const G = (1 + p.bau_growth_pct / 100) ** (y - 2019), f = airPhase(y);
+    const base = Object.fromEntries(AIR_PARTS.map((k) => [k, p.ghg_2019_mt * p[`share_${k}_pct`] / 100 * G]));
+    const cut = { electricity: (1 - p.grid_cut_pct / 100 * f) * (1 - p.efficiency_pct / 100 * f), other_energy: 1 - p.efficiency_pct / 100 * f,
+      transport: 1 - p.transport_cut_pct / 100 * f, waste: 1 - p.waste_cut_pct / 100 * f };
+    const parts = Object.fromEntries(AIR_PARTS.map((k) => [k, base[k] * cut[k]]));
+    const row = { year: y, bau_mt: AIR_PARTS.reduce((s, k) => s + base[k], 0), total_mt: AIR_PARTS.reduce((s, k) => s + parts[k], 0) };
+    AIR_PARTS.forEach((k) => (row[`${k}_mt`] = parts[k]));
+    return row;
+  });
+}
+// Proportional rollback: PM2.5 falls in proportion to the cut in each source's share (screening estimate).
+export function airRollback(p) {
+  const other = 100 - p.src_vehicle_pct - p.src_dust_pct - p.src_burning_pct;
+  const cut = (p.src_vehicle_pct * p.cut_vehicle_pct + p.src_dust_pct * p.cut_dust_pct + p.src_burning_pct * p.cut_burning_pct) / 1e4;
+  const after = p.pm25_now * (1 - cut);
+  return { pm25_now: p.pm25_now, pm25_after: after, cut_pct: cut * 100, other_pct: other, times_who: after / 5,
+    by_source: { vehicles: p.pm25_now * p.src_vehicle_pct / 100 * (1 - p.cut_vehicle_pct / 100), dust: p.pm25_now * p.src_dust_pct / 100 * (1 - p.cut_dust_pct / 100),
+      burning: p.pm25_now * p.src_burning_pct / 100 * (1 - p.cut_burning_pct / 100), other: p.pm25_now * other / 100 } };
+}

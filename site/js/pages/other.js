@@ -1,6 +1,6 @@
 import * as M from "../models.js";
 import { lineChart, statTiles } from "../charts.js";
-import { D, $, $$, esc, node, fmt, vals, inr, rs, icon, tstyle, chip, srcLinks, issueURL, setNav, crumbs, more } from "../util.js";
+import { D, $, $$, esc, node, fmt, vals, inr, rs, icon, tstyle, chip, srcLinks, evLink, issueURL, setNav, crumbs, more } from "../util.js";
 import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS, MODEL_LIST, METHOD_LIST } from "../config.js";
 import { sliderBlock, caseCard, traditionsList, calibrationBlock } from "../widgets.js";
 import { linked } from "../links.js";
@@ -122,6 +122,13 @@ export function pageModels(app) {
     <div class="card"><h2>Models by topic</h2><div class="mlist">${MODEL_LIST.map(([t, m, d]) => `<div class="mrow" style="${tstyle(t)}">${icon(t, 20)}<div><b>${esc(m)}</b><span class="small">${esc(d)}</span></div>${chip(t)}</div>`).join("")}</div></div>
     <div class="card"><h2>Methods used across topics</h2><ul>${METHOD_LIST.map(([m, d]) => `<li><b>${esc(m)}</b>: ${esc(d)}</li>`).join("")}</ul></div>
     <div class="card"><h2>Checked against the past</h2><p class="small muted">Each model run from an earlier year and compared with records. Water use by ward, pipe losses over time and bus ridership still need data before they can be checked.</p><div class="calh g2"></div></div>
+    <div class="card"><h2>How fresh the sources are</h2>${(() => { const E = Object.values(ev), now = new Date().getFullYear(), yrs = E.map((e) => parseInt(e.year, 10)).filter(Boolean);
+      const recent = yrs.filter((y) => now - y <= 2).length, mid = yrs.filter((y) => now - y > 2 && now - y <= 5).length, old = yrs.filter((y) => now - y > 5).length, L = D.linkcheck?.summary;
+      const oldList = Object.entries(ev).filter(([, e]) => now - parseInt(e.year, 10) > 5).sort((a, b) => parseInt(a[1].year, 10) - parseInt(b[1].year, 10));
+      return `<p>${E.length} sources: <b>${recent}</b> from the last two years, <b>${mid}</b> three to five years old, <b>${old}</b> older (flagged "may be out of date" wherever they are used).</p>
+        ${L ? `<p>Links checked automatically every week, last on <b>${esc(D.linkcheck.checked)}</b>: ${L.ok} open fine, ${L.broken} broken, ${L.unknown} could not be checked (the site blocks automatic checks, which is common for news sites).</p>` : `<p class="small muted">Weekly link checks start with the next run.</p>`}
+        ${more(`Older sources (${oldList.length})`, `<ul class="small">${oldList.map(([id]) => `<li>${evLink(id)}</li>`).join("")}</ul>`)}`; })()}
+      <p class="small muted">Weekly data (air, maps, satellites, monitors) shows its own refresh date. ${D.open?.air?.fetched ? "Last data refresh: " + esc(D.open.air.fetched) + "." : ""}</p></div>
     <div class="card"><h2>How solid the inputs are</h2><div class="tl"></div><p class="small muted">Each topic's "How sure we are" section shows which inputs matter most, so we know what data to collect first.</p></div>
     <div class="card"><h2>Data</h2><table><thead><tr><th>Data</th><th>Source</th><th>Year</th></tr></thead><tbody>${[
       ["Ward boundaries, population, SC/ST, area (198 wards)", "DataMeet; Census of India", "2012 map, 2011 Census"], ["Bus stops (4,655) and buses a day", "BMTC timetable via Vonter/bmtc-gtfs", "2026"],

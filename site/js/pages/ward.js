@@ -3,7 +3,8 @@ import { barChart, statTiles } from "../charts.js";
 import { wardMap } from "../map.js";
 import { D, $, $$, esc, node, fmt, pct, inr, rs, icon, tstyle, chip, issueURL, setNav, crumbs, more } from "../util.js";
 import { T, TOPICS, COMBOS, WARD_LAYERS } from "../config.js";
-import { optionCard, osmWardBlock } from "../widgets.js";
+import { optionCard, osmWardBlock, satWardBlock } from "../widgets.js";
+import { co2 } from "../try.js";
 import { costFor, wardQty, wardBudget, loadPlan, savePlan, ROAD_KM_PER_KM2 } from "../plan.js";
 import { floodCount } from "../util.js";
 
@@ -58,6 +59,7 @@ export function pageWard(app, no) {
         <div class="cout"></div></div>
       <div class="card"><h2>Options for this ward, by topic</h2><p class="small muted">Costs are scaled to this ward (hover a price to see how). Add options to the plan on the right.</p><div class="tchips"></div><div class="topts"></div></div>
       <div class="card"><h2>Streets, lights, toilets and parks (mapped)</h2><div class="osmw"></div></div>
+      <div class="card"><h2>From satellites: trees, heat and people</h2><div class="satw"></div></div>
       <div class="card">${more("Try numbers for this ward: water, waste and dogs", `<div class="g3"><div><h3>Water</h3><div class="w1"></div></div><div><h3>Waste</h3><div class="w2"></div></div><div><h3>Street dogs</h3><div class="w3"></div></div></div><p class="small muted">Today's people = 2011 Census × ${fmt(D.growth, 2)} (city-wide growth). Roads assumed at ${ROAD_KM_PER_KM2} km per km².</p>`)}
         ${more("Compared with the city", `<div class="cmp"></div>`)}${more("Map", `<div class="mc"></div>`)}</div>
     </div><aside class="plan card"><h2>This ward's plan</h2><div class="pl"></div></aside></div>`;
@@ -65,6 +67,7 @@ export function pageWard(app, no) {
     { value: fmt(w.density), label: "people per km² (2011)" }, { value: pct(w.covf100), label: "live near a frequent bus stop", note: `city ${pct(D.city.covf100)}` },
     { value: fmt(floodCount(w)), label: "flood-prone spots" }, { value: inr(wardBudget(w), true), label: "ward's share of the city budget", note: "by population, 2026-27" }]);
   osmWardBlock($(".osmw", app), w);
+  satWardBlock($(".satw", app), w);
   // signals
   $(".sig", app).innerHTML = signals(w).map((s) => `<div class="sigi ${s.lvl}" style="${tstyle(s.t)}">${icon(s.t, 22)}<div><span class="lvl">${LVL[s.lvl]}</span> <b>${esc(T[s.t].name)}</b><p>${esc(s.x)}</p></div><button class="link" data-t="${s.t}">Options ▸</button></div>`).join("");
   $$(".sig .link", app).forEach((b) => (b.onclick = () => { showTopic(b.dataset.t); $(".topts", app).scrollIntoView({ behavior: "smooth", block: "start" }); }));
@@ -107,7 +110,8 @@ export function pageWard(app, no) {
     const shareRaw = 100 * ((oHi + yHi) / B), share = Math.min(100, shareRaw);
     $(".pl", app).innerHTML = items.length ? `<ul class="pli">${items.map(({ p, c, tp }) => `<li style="${tstyle(tp)}">${icon(tp, 16)}<div><a href="#/guide/${p.id}">${esc(p.title)}</a><span>${inr(c.lo, true)} – ${inr(c.hi, true)}${c.recurring ? " a year" : ""}</span></div><button class="x" data-id="${p.id}" aria-label="Remove">×</button></li>`).join("")}</ul>
       <div class="tot"><div><span>One-time</span><b>${inr(oLo, true)} – ${inr(oHi, true)}</b></div>${yearly.length ? `<div><span>Every year</span><b>${inr(yLo, true)} – ${inr(yHi, true)}</b></div>` : ""}
-      <div><span>Per resident (first year)</span><b>${inr((oLo + yLo) / q.pop)} – ${inr((oHi + yHi) / q.pop)}</b></div></div>
+      <div><span>Per resident (first year)</span><b>${inr((oLo + yLo) / q.pop)} – ${inr((oHi + yHi) / q.pop)}</b></div>
+      ${items.some((x) => x.c.kg) ? (() => { const kg = items.reduce((s, x) => s + x.c.kg, 0); return `<div><span>Greenhouse gas ${kg >= 0 ? "saved" : "added"} a year</span><b>${co2(Math.abs(kg))} CO₂e</b></div>`; })() : ""}</div>
       <div class="bud"><span>First-year cost (high estimate) as a share of the ward's share of one year's city budget (${inr(B, true)})</span><div class="bbar"><i style="width:${share}%"></i></div><b>${shareRaw.toFixed(shareRaw < 10 ? 1 : 0)}%</b>${shareRaw > 100 ? `<span> (more than one year of the ward share: spread over several years or seek state and central schemes)</span>` : ""}</div>
       <div class="by">${[...new Set(items.map((x) => x.tp))].map((tp) => chip(tp)).join(" ")}</div>
       <p class="small muted">Indicative costs scaled from published projects and norms; check local quotes. City-level items show this ward's share by population.</p>

@@ -127,6 +127,13 @@
     "param": "rwh_mld",
     "scale": 2.7397260273972604e-09
    }
+  },
+  "carbon": {
+   "kg_per_unit_yr": 113,
+   "basis": "78,000 L of piped Cauvery water not pumped (2.0 kWh/m³ × 0.727 kg/kWh)",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -252,6 +259,13 @@
     "param": "rwh_mld",
     "scale": 2.7397260273972604e-09
    }
+  },
+  "carbon": {
+   "kg_per_unit_yr": 29,
+   "basis": "20,000 L of piped water not pumped",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -588,6 +602,13 @@
    "what": "treated water reused",
    "value": 365,
    "unit": "million litres a year per MLD"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 424568,
+   "basis": "Reused water replaces Cauvery water (2.0 kWh/m³ less about 0.4 to treat)",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -695,6 +716,13 @@
    "value": 18000,
    "unit": "litres a year per connection",
    "note": "about 50 litres a day of losses avoided"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 26,
+   "basis": "18,000 L of leaks not pumped",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -1138,6 +1166,18 @@
    "value": 75,
    "unit": "kg a year per home",
    "note": "about half of a home's waste processed instead of dumped"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 60,
+   "basis": "75 kg of wet waste kept out of the dump (about 0.8 kg CO₂e per kg, IPCC defaults)",
+   "evidence_ids": [
+    "bcap_summary_2023"
+   ]
+  },
+  "pm": {
+   "source": "burning",
+   "cut_pct": 20,
+   "note": "less mixed waste lying around to be burnt (screening estimate, if citywide)"
   }
  },
  {
@@ -1226,6 +1266,13 @@
    "what": "waste kept from landfill",
    "value": 90,
    "unit": "kg a year per home"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 72,
+   "basis": "90 kg of wet waste kept out of the dump (about 0.8 kg CO₂e per kg)",
+   "evidence_ids": [
+    "bcap_summary_2023"
+   ]
   }
  },
  {
@@ -1340,6 +1387,13 @@
    "value": 950,
    "unit": "a year per tonne a day",
    "note": "about 80 m³ of biogas per tonne"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 332200,
+   "basis": "365 t of wet waste kept out of the dump plus 950 LPG cylinders not burnt",
+   "evidence_ids": [
+    "bcap_summary_2023"
+   ]
   }
  },
  {
@@ -1548,7 +1602,12 @@
   "economic": [
    "Needs more buses to fill the lane",
    "Car users may oppose losing a lane"
-  ]
+  ],
+  "pm": {
+   "source": "vehicles",
+   "cut_pct": 10,
+   "note": "if bus lanes shift car and two-wheeler trips across the city (screening estimate)"
+  }
  },
  {
   "id": "adaptive_signals_junctions",
@@ -1742,7 +1801,12 @@
   "economic": [
    "Very expensive per km",
    "Construction disrupts shops for months"
-  ]
+  ],
+  "pm": {
+   "source": "dust",
+   "cut_pct": 10,
+   "note": "paved footpaths and kerbs keep soil off the road (screening estimate)"
+  }
  },
  {
   "id": "road_maintenance_performance",
@@ -1919,7 +1983,12 @@
   "economic": [
    "Unpopular at first",
    "Revenue must visibly go to buses and footpaths"
-  ]
+  ],
+  "pm": {
+   "source": "vehicles",
+   "cut_pct": 10,
+   "note": "fewer car trips into the centre (screening estimate)"
+  }
  },
  {
   "id": "urban_forest",
@@ -2022,6 +2091,13 @@
    "what": "trees planted",
    "value": 200,
    "unit": "per km²"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 4000,
+   "basis": "200 trees a km² each taking up about 20 kg CO₂ a year once growing (assumption)",
+   "evidence_ids": [
+    "bcap_summary_2023"
+   ]
   }
  },
  {
@@ -2450,6 +2526,13 @@
    "value": 1533,
    "unit": "kWh per kW",
    "note": "4.2 kWh per kW a day"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 1114,
+   "basis": "1,533 kWh a year from the sun instead of the grid (0.727 kg/kWh)",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -3409,6 +3492,13 @@
    "what": "new street lights",
    "value": 33,
    "unit": "per km"
+  },
+  "carbon": {
+   "kg_per_unit_yr": -6305,
+   "basis": "33 new 60 W LED lights a km for 12 hours a night ADD electricity use",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -4424,6 +4514,11 @@
    "basis": "500 t/day recycling plant",
    "param": 1,
    "param_label": "plants"
+  },
+  "pm": {
+   "source": "dust",
+   "cut_pct": 10,
+   "note": "debris recycled instead of dumped on road sides (screening estimate)"
   }
  },
  {
@@ -4506,6 +4601,13 @@
    "what": "electricity saved",
    "value": 300,
    "unit": "kWh a year per home"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 218,
+   "basis": "300 kWh a year saved (0.727 kg/kWh)",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -5106,6 +5208,18 @@
    "value": 6,
    "unit": "per charging point",
    "note": "about 6 charges a day per point"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 1960,
+   "basis": "6 two-wheeler days a day switched from petrol (1.44 kg) to grid power (0.75 kWh)",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
+  },
+  "pm": {
+   "source": "vehicles",
+   "cut_pct": 30,
+   "note": "if two-wheelers, autos and buses go largely electric across the city (screening estimate)"
   }
  },
  {
@@ -5297,6 +5411,13 @@
    "value": 70,
    "unit": "kWh a day per MLD",
    "note": "rough; depends on sewage strength"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 18575,
+   "basis": "70 kWh a day of biogas power instead of grid power",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -5399,6 +5520,13 @@
    "value": 10000,
    "unit": "litres a year per connection",
    "note": "assumes about 10% less use by heavy users"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 15,
+   "basis": "10,000 L of piped water not pumped",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -5493,6 +5621,13 @@
    "value": 300000,
    "unit": "litres a year per metered borewell",
    "note": "assumes about 10% less pumping"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 327,
+   "basis": "300,000 L not lifted from deep borewells (about 1.5 kWh/m³, assumption)",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -5948,6 +6083,13 @@
    "value": 1500000.0,
    "unit": "litres a year per acre",
    "note": "about 30% of a vegetable crop's water"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 1636,
+   "basis": "1.5 million L not pumped from farm borewells (about 1.5 kWh/m³, assumption)",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -6041,6 +6183,13 @@
    "what": "waste kept from landfill",
    "value": 365,
    "unit": "tonnes a year per tonne a day"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 292000,
+   "basis": "365 t a year kept out of the dump",
+   "evidence_ids": [
+    "bcap_summary_2023"
+   ]
   }
  },
  {
@@ -6317,6 +6466,11 @@
    "value": 120,
    "unit": "per home",
    "note": "rough: a few small changes kept for a year"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 120,
+   "basis": "From the household footprint model",
+   "evidence_ids": []
   }
  },
  {
@@ -6411,6 +6565,13 @@
    "what": "electricity a year",
    "value": 1533,
    "unit": "kWh per kW"
+  },
+  "carbon": {
+   "kg_per_unit_yr": 1114,
+   "basis": "1,533 kWh a year from the sun instead of the grid",
+   "evidence_ids": [
+    "cea_v20_weighted_2024"
+   ]
   }
  },
  {
@@ -6587,6 +6748,304 @@
    "recurring": "one-time",
    "scope": "ward",
    "basis": "Tanks, cooling centre fit-out and backup lights"
+  }
+ },
+ {
+  "id": "dust_control",
+  "title": "Cut road and construction dust",
+  "topics": [
+   "air_quality",
+   "roads_infrastructure",
+   "built_environment"
+  ],
+  "problem": "Dust from broken road edges, unpaved shoulders and building sites is about a quarter of the fine dust people breathe.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA roads and engineering",
+   "Builders",
+   "KSPCB",
+   "Ward committee"
+  ],
+  "components": [
+   {
+    "item": "Mechanical sweepers",
+    "what": "Vacuum sweepers on main roads at night"
+   },
+   {
+    "item": "Paved or green shoulders",
+    "what": "Kerbs and plants so tyres do not throw up soil"
+   },
+   {
+    "item": "Covered sites",
+    "what": "Screens, covered trucks and wheel washing at building sites"
+   },
+   {
+    "item": "Water sprinkling",
+    "what": "Treated water on hot spots in the dry season"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map hot spots",
+    "detail": "Use monitors, sensors and complaints to find the dustiest roads and sites.",
+    "who": "KSPCB, GBA"
+   },
+   {
+    "step": "Fix the edges",
+    "detail": "Pave or plant road shoulders; repair broken edges after digging.",
+    "who": "GBA engineering"
+   },
+   {
+    "step": "Site rules",
+    "detail": "Enforce screens, covers and wheel washing; fine repeat offenders.",
+    "who": "GBA, KSPCB"
+   },
+   {
+    "step": "Sweep and check",
+    "detail": "Night mechanical sweeping on main roads; check PM10 before and after.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "Indicative ₹2-4 lakh per km a year for sweeping and edge repair (to verify)",
+  "time": "Months",
+  "upkeep": "Yearly sweeping and repair",
+  "benefits": [
+   "Cleaner air near roads",
+   "Less dust on homes and shops"
+  ],
+  "downsides": [
+   "Sweepers stir dust if not vacuum type",
+   "Sprinkling uses water in a water-short city"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "beijing_clean_air",
+   "delhi_smog_towers"
+  ],
+  "traditions": [],
+  "methods": [
+   "proportional_rollback"
+  ],
+  "rules": [
+   "CPCB construction and demolition dust guidelines",
+   "Construction and Demolition Waste Management Rules 2016"
+  ],
+  "evidence_ids": [
+   "guttikunda_2019_blr_air"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-30-air-carbon",
+  "economic": [
+   "Running cost every year",
+   "Sweepers need depots and staff"
+  ],
+  "plan": {
+   "unit": "per km a year",
+   "low": 200000.0,
+   "high": 400000.0,
+   "rule": "road_km_share",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Night vacuum sweeping plus edge repair on main roads (indicative)",
+   "param": 0.3,
+   "param_label": "share of the ward's roads"
+  },
+  "pm": {
+   "source": "dust",
+   "cut_pct": 40,
+   "note": "if done on main roads across the city (screening estimate)"
+  }
+ },
+ {
+  "id": "stop_open_burning",
+  "title": "Stop open burning of waste and leaves",
+  "topics": [
+   "air_quality",
+   "solid_waste"
+  ],
+  "problem": "Burning garbage and dry leaves in the open gives about one-seventh of the fine dust, plus toxic smoke from plastics, close to homes.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "Ward marshals",
+   "Pourakarmikas",
+   "Residents' associations",
+   "KSPCB"
+  ],
+  "components": [
+   {
+    "item": "Collect what gets burnt",
+    "what": "Garden and dry-leaf collection; more dry-waste centres"
+   },
+   {
+    "item": "Report and respond",
+    "what": "A number or app to report fires, with photo and place"
+   },
+   {
+    "item": "Fines and checks",
+    "what": "Marshals check known burning spots at dawn and dusk"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Find the spots",
+    "detail": "Map where burning happens from complaints and patrols.",
+    "who": "Ward marshals"
+   },
+   {
+    "step": "Fill the gap",
+    "detail": "Add collection for leaves and dry waste where people burn.",
+    "who": "GBA"
+   },
+   {
+    "step": "Enforce",
+    "detail": "Fine repeat burning under the Solid Waste Management Rules.",
+    "who": "Marshals"
+   },
+   {
+    "step": "Tell people why",
+    "detail": "Show the smoke's health effects to residents and workers.",
+    "who": "RWAs, schools"
+   }
+  ],
+  "cost": "Indicative ₹10-25 lakh per ward a year for marshals and extra collection (to verify)",
+  "time": "Months",
+  "upkeep": "Patrols and collection every year",
+  "benefits": [
+   "Less toxic smoke",
+   "Less fine dust in winter mornings"
+  ],
+  "downsides": [
+   "Fines hit poor workers who burn to keep warm or clear waste with no other option"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "deonar_fires"
+  ],
+  "traditions": [],
+  "methods": [
+   "proportional_rollback"
+  ],
+  "rules": [
+   "Solid Waste Management Rules 2016 (no open burning)"
+  ],
+  "evidence_ids": [
+   "guttikunda_2019_blr_air"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-30-air-carbon",
+  "economic": [
+   "Collection costs money every year"
+  ],
+  "plan": {
+   "unit": "per ward a year",
+   "low": 1000000.0,
+   "high": 2500000.0,
+   "rule": "fixed",
+   "recurring": "per year",
+   "scope": "ward",
+   "basis": "Marshal patrols plus leaf and dry-waste collection (indicative)",
+   "param": 1,
+   "param_label": "wards"
+  },
+  "pm": {
+   "source": "burning",
+   "cut_pct": 70,
+   "note": "if burning is cut by about 70% across the city (screening estimate)"
+  }
+ },
+ {
+  "id": "ward_air_sensors",
+  "title": "A clean-air sensor in every ward",
+  "topics": [
+   "air_quality",
+   "governance_data"
+  ],
+  "problem": "Bengaluru has only a few official monitors, so most wards have no measured air data.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "KSPCB",
+   "Ward committee",
+   "Schools and colleges"
+  ],
+  "components": [
+   {
+    "item": "Low-cost PM sensors",
+    "what": "Laser sensors on schools and ward offices"
+   },
+   {
+    "item": "Calibration",
+    "what": "One sensor placed next to an official monitor to correct the rest"
+   },
+   {
+    "item": "Open dashboard",
+    "what": "Live readings online, with daily alerts"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Place",
+    "detail": "Put sensors at a school, a busy junction and a park in each ward.",
+    "who": "Ward committee"
+   },
+   {
+    "step": "Calibrate",
+    "detail": "Check against the nearest CPCB/KSPCB monitor every few months.",
+    "who": "KSPCB, a college"
+   },
+   {
+    "step": "Publish",
+    "detail": "Show readings openly and alert schools on bad days.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "About ₹50,000-1.5 lakh per sensor with power and data (indicative)",
+  "time": "Weeks",
+  "upkeep": "Cleaning, calibration and data plans",
+  "benefits": [
+   "Ward-level air data",
+   "Early warning for schools"
+  ],
+  "downsides": [
+   "Cheap sensors read high in humid weather unless corrected",
+   "Data with no action loses trust"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "beijing_clean_air"
+  ],
+  "traditions": [],
+  "methods": [],
+  "rules": [],
+  "evidence_ids": [
+   "guttikunda_2019_blr_air"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-11-30-air-carbon",
+  "economic": [
+   "Small yearly running cost for data and calibration"
+  ],
+  "plan": {
+   "unit": "per sensor",
+   "low": 50000.0,
+   "high": 150000.0,
+   "rule": "fixed",
+   "recurring": "one-time",
+   "scope": "ward",
+   "basis": "Low-cost PM2.5 sensor with power, mounting and data plan",
+   "param": 3,
+   "param_label": "sensors per ward"
   }
  }
 ]

@@ -11,6 +11,7 @@ export const DEFAULT_PALETTE = "garden";
 
 // Simple 24x24 line icons (stroke = currentColor).
 export const ICONS = {
+  air: "M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5M3 16h8a2.5 2.5 0 1 1-2.5 2.5",
   water: "M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z",
   flooding: "M3 15c2 0 2-1.5 4.5-1.5S9.5 15 12 15s2.5-1.5 4.5-1.5S19 15 21 15M3 19c2 0 2-1.5 4.5-1.5S9.5 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19M8 11V6l4-3 4 3v5",
   food: "M12 21V9M12 9c0-3 2-5 5-5 0 3-2 5-5 5zM12 13c0-3-2-5-5-5 0 3 2 5 5 5zM12 17c0-2.5 2-4 4.5-4 0 2.5-2 4-4.5 4z",
@@ -52,6 +53,10 @@ export const TOPICS = [
   { id: "waste", name: "Waste", tint: "#e3e6d3", ink: "#5c6838", blurb: "Sorting, processing and the landfills outside the city",
     key: [{ v: "6,000 t", l: "of waste a day go to six landfills", s: "tnm_landfills_six" }, { v: "3,500 t", l: "a day to Kannur alone", s: "dh_kannur_3500" }, { v: "₹2,151–2,565", l: "per tonne in new waste contracts", s: "tnm_bswml_tipping" }],
     harm: [{ v: "11%", l: "of the city's greenhouse gas, about 2 million t CO₂e a year", s: "bcap_summary_2023" }, { v: "14%", l: "of the fine dust we breathe comes from burning waste in the open", s: "guttikunda_2019_blr_air" }, { v: "12 villages", l: "around the old Mavallipura landfill reported poisoned wells, sick cattle and deaths; the dairy stopped buying their milk", s: "dte_mavallipura_2012; cm_mavallipura_milk" }, { v: "Mandur", l: "groundwater was so contaminated that villagers had to fetch water from Hoskote", s: "ie_mandur_groundwater" }] },
+  { id: "air", name: "Air & carbon", tint: "#e6e1dc", ink: "#6b5a4e", blurb: "Fine dust and smoke we breathe, and the city's greenhouse gas",
+    key: [{ v: "18.7 million t", l: "greenhouse gas a year (CO₂e, 2019): 1.84 t for every resident", s: "bcap_summary_2023" },
+          { v: "28% · 23% · 14%", l: "of fine dust (PM2.5) from vehicle exhaust · road and building dust · burning waste", s: "guttikunda_2019_blr_air" }],
+    harm: [{ v: "59%", l: "of the city's greenhouse gas comes from electricity, most of it from coal", s: "bcap_summary_2023" }] },
   { id: "animals", name: "Animals", tint: "#eedfd3", ink: "#875a3d", blurb: "Street dogs, cattle and other animals; bites and rabies",
     key: [{ v: "2.79 lakh", l: "street dogs counted in 2023", s: "bbmp_dog_census_2023" }, { v: "72%", l: "of them neutered", s: "bbmp_dog_census_2023" }, { v: "17,610", l: "dog bites reported in a year", s: "dh_dog_bites" }] },
   { id: "underserved", name: "Underserved communities", tint: "#ecdcdc", ink: "#7a4b55", blurb: "People and areas that services reach last",
@@ -201,6 +206,12 @@ export const GLOSSARY = {
   SDG: "Sustainable Development Goals, the UN's 17 goals for 2030.",
   "Monte Carlo": "Running a model many times with uncertain inputs varied at random, to see the likely range of results.",
   calibration: "Checking a model against what was actually recorded and adjusting it until it matches.",
+  "proportional rollback": "A quick way to estimate cleaner air: if a source makes 28% of the dust and you halve it, the dust falls by about 14%.",
+  "WorldPop": "A free map of where people live, at 100 m, built from the census, satellite images of buildings and other maps.",
+  "WorldCover": "A free 10 m satellite map of land cover (trees, buildings, grass, water) by the European Space Agency.",
+  Landsat: "US satellites that have photographed the Earth since 1972; their heat band shows how hot the ground is.",
+  OpenAQ: "A free, open archive of air-quality readings from monitors around the world.",
+  DOI: "Digital Object Identifier: a permanent link and citation for a paper, dataset or piece of software.",
   "Class E": "The worst of five water-quality classes: fit only for irrigation or industrial cooling with control.",
   GTFS: "General Transit Feed Specification: the standard file format for bus and train timetables.",
 };
@@ -222,6 +233,9 @@ export const MODEL_EXPLAIN = {
 // Tech, apps and tools people can use or suggest. Listing is not an endorsement; names and numbers to be checked before relying on them.
 // kind: app | service | tech | data | product | practice
 export const TECH = {
+  air: [["Sameer (CPCB)", "app", "Official air quality index from government monitors"], ["OpenAQ", "data", "Open archive of monitor readings, used on this site"],
+    ["Low-cost PM sensors", "tech", "Ward-level readings once corrected against an official monitor"], ["Vacuum road sweepers", "tech", "Pick up fine road dust instead of stirring it"],
+    ["Electric buses and two-wheelers", "tech", "No exhaust at street level; carbon depends on the grid"], ["Rooftop solar", "tech", "Cuts the biggest source of the city's carbon: grid electricity"]],
   water: [["Smart water meters and district metering", "tech", "Find leaks by comparing what enters an area with what is billed"], ["Water-testing kits and IS 10500 lab tests", "tech", "Check borewell and tanker water for nitrate, bacteria and fluoride"],
     ["Low-flow taps, aerators and dual-flush toilets", "product", "Cut home use by a fifth or more"], ["Rainwater harvesting calculators", "tool", "Size a sump or recharge well from roof area"]],
   flooding: [["KSNDMC flood alerts and Varuna Mitra helpline", "service", "Rain and flood information for Karnataka"], ["Water-level sensors in drains", "tech", "134 already installed by KSNDMC"],
@@ -247,6 +261,12 @@ export const TECH = {
 
 // Laws that matter for each topic (plain summaries; not legal advice). [name, summary, source ids, link to the text]
 export const LAWS = {
+  air: [
+    ["Air (Prevention and Control of Pollution) Act, 1981", "Lets the pollution control boards set limits, inspect and close polluting units, and declare air pollution control areas.", "", ""],
+    ["National Ambient Air Quality Standards, 2009", "India's limits: PM2.5 40 µg/m³ a year and 60 in a day; the WHO guideline is far lower (5 a year, 15 a day).", "", ""],
+    ["National Clean Air Programme (NCAP), 2019", "Funds cities that miss the standards to cut dust and smoke; Bengaluru is one of them.", "", ""],
+    ["Solid Waste Management Rules, 2016", "Ban open burning of waste anywhere.", "", "https://leap.unep.org/en/countries/in/national-legislation/solid-waste-management-rules-2016"],
+    ["Construction and Demolition Waste Management Rules, 2016", "Builders must manage debris and dust; cities must set up recycling.", "", ""]],
   animals: [
     ["Prevention of Cruelty to Animals Act, 1960", "Makes cruelty to any animal an offence: beating, overloading, starving, abandoning, cruel tying or confinement. Report to the police (112) or the Animal Welfare Board.", "", "https://www.indiacode.nic.in/handle/123456789/1547"],
     ["Animal Birth Control Rules, 2023", "Street dogs are to be sterilised, vaccinated and returned to the same area, not relocated; residents' associations should arrange feeding spots away from children's play areas.", "", "https://pib.gov.in/PressReleasePage.aspx?PRID=1917510"],
@@ -275,6 +295,7 @@ export const DIAGRAMS = {
 export const MODEL_LIST = [
   ["water", "Stock-and-flow mass balance (yearly difference equations)", "Demand vs Cauvery supply after losses, reuse and rain; the rest is pumped from the ground"],
   ["waste", "Mass balance + IPCC 2006 first-order decay", "Sorted, processed or landfilled waste; landfill methane"],
+  ["air", "Greenhouse-gas pathway + proportional rollback", "City inventory grown by sector with phased cuts; fine dust falls with each source's share"],
   ["traffic", "BPR volume-delay function t = t₀(1 + α(v/c)⁴)", "Rush-hour speed from vehicles against road capacity"],
   ["animals", "Birth-death population model with logistic carrying capacity", "Street dogs, neutered share and bites"],
   ["flooding", "Rational method Q = C·i·A with an IDF curve", "Peak storm flow against drain capacity by valley"],

@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from engine.registry import Registry
 from engine import briefs as BR, transfer, links, calibration
-from engine.modules import water, waste, traffic, dogs, household as H
+from engine.modules import water, waste, traffic, dogs, air, household as H
 from engine.adapters import flood
 
 OUT = os.path.join(HERE, "site", "data")
@@ -153,7 +153,8 @@ def fixtures(reg):
     return dict(water=water.run(reg.params("water"), yrs), waste=waste.run(reg.params("waste"), yrs), traffic=traffic.run(reg.params("traffic"), yrs),
                 dogs=dogs.run(reg.params("dogs"), yrs), flood=flood._fallback(reg.params("flood")), household=H.footprint(reg.params("household"), F),
                 factors=F, flood_valleys=flood.VALLEYS,
-                links=links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), yrs))
+                links=links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), yrs),
+                air=air.run(reg.params("air")))
 
 
 def main():

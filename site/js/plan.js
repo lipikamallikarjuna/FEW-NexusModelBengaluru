@@ -38,7 +38,7 @@ export function costFor(pb, w) {
   const q = wardQty(w), n = qtyFor(pb, q);
   const city = p.scope === "city", f = city ? q.popShare : 1;
   return { lo: p.low * n[0] * f, hi: p.high * n[0] * f, n: n[0] * f, qtyLabel: city ? `city-wide item; this ward's share by population (${(q.popShare * 100).toFixed(2)}%)` : n[1],
-           recurring: p.recurring === "per year", city, basis: p.basis };
+           recurring: p.recurring === "per year", city, basis: p.basis, kg: pb.carbon ? pb.carbon.kg_per_unit_yr * n[0] * f : 0 };
 }
 
 // Places for the 'Try it' tool. A street is taken as 1 km of residential road with about 200 homes either side.

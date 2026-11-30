@@ -2,8 +2,11 @@
 import { D, $, esc, fmt, inr, vals } from "./util.js";
 import { SIMS } from "./config.js";
 import { MODELS } from "./widgets.js";
+import { airRollback } from "./models.js";
 import { qtyFor, placeFor } from "./plan.js";
 
+// Greenhouse gas in plain units; and how many residents' yearly emissions that equals (1.84 t each, BCAP 2019).
+export const co2 = (kg) => (Math.abs(kg) >= 1e6 ? fmt(kg / 1e6, 1) + " thousand t" : Math.abs(kg) >= 1e3 ? fmt(kg / 1e3, 1) + " t" : fmt(kg) + " kg");
 const big = (x) => (x >= 1e7 ? fmt(x / 1e7, 1) + " crore" : x >= 1e5 ? fmt(x / 1e5, 1) + " lakh" : fmt(x));
 const LEVELS = [["home", "Your home"], ["street", "A street (1 km, ~200 homes)"], ["ward", "A ward"], ["city", "The whole city"]];
 const SHARE_RULES = new Set(["households_share", "road_km_share", "waste_tpd_share", "solar_kw", "roof_m2_share", "people_share", "meals_per_day"]);
@@ -55,9 +58,19 @@ export function tryPanel(host, pb) {
         const A = MODELS[e.sim.module](base).find((r) => r.year === 2035)[o.k], B = MODELS[e.sim.module]({ ...base, [e.sim.param]: base[e.sim.param] + total * e.sim.scale }).find((r) => r.year === 2035)[o.k];
         simOut = `<div class="o ${B < A ? "good" : ""}"><span>${esc(o.l)} in 2035</span><b>${fmt(A)} → ${fmt(B)} <small>${esc(o.u)}</small></b><em>from the city simulator</em></div>`; }
     }
+    const c = pb.carbon, kg = c ? c.kg_per_unit_yr * n * f : null;
+    const carbonOut = c ? `<div class="o ${kg >= 0 ? "good" : "bad"}"><span>Greenhouse gas ${kg >= 0 ? "saved" : "added"} a year</span><b>${co2(Math.abs(kg))} <small>CO₂e</small></b><em>${Math.abs(kg) >= 1840 ? `what ${fmt(Math.abs(kg) / 1840)} residents emit in a year · ` : ""}${esc(c.basis)}</em></div>` : "";
+    let pmOut = "";
+    if (pb.pm && (level === "city" || level === "ward")) {
+      const A = { ...vals("air") }, O = D.open || {}; A.pm25_now = O.openaq?.last_year?.pm25_mean ?? O.air?.last_year?.pm25_mean ?? A.pm25_now;
+      const key = { vehicles: "cut_vehicle_pct", dust: "cut_dust_pct", burning: "cut_burning_pct" }[pb.pm.source];
+      const scale = level === "city" ? Math.min(1, (shareable && p.param ? k / p.param : 1)) : 1;
+      const after = airRollback({ ...A, [key]: pb.pm.cut_pct * scale }).pm25_after;
+      pmOut = `<div class="o good"><span>Fine dust (PM2.5)${level === "ward" ? ", if every ward did this" : ""}</span><b>${fmt(A.pm25_now, 0)} → ${fmt(after, 1)} <small>µg/m³</small></b><em>${esc(pb.pm.note)}</em></div>`;
+    }
     $(".try-o", host).innerHTML = `<div class="o"><span>How much</span><b style="font-size:16px">${esc(label)}</b></div>
       <div class="o"><span>Cost${yr ? " each year" : ""}</span><b>${inr(lo, true)} – ${inr(hi, true)}</b><em>${level === "city" || level === "ward" ? inr(lo / q.pop) + " – " + inr(hi / q.pop) + " per resident" : ""}</em></div>
-      ${e ? `<div class="o good"><span>${esc(e.what)}</span><b>${big(total)}</b><em>${esc(e.unit.replace(/^per .*$/, "").replace(/ per [^,]*$/, "")) || ""}${e.note ? " · " + esc(e.note) : ""}</em></div>` : ""}${simOut}`;
+      ${e ? `<div class="o good"><span>${esc(e.what)}</span><b>${big(total)}</b><em>${esc(e.unit.replace(/^per .*$/, "").replace(/ per [^,]*$/, "")) || ""}${e.note ? " · " + esc(e.note) : ""}</em></div>` : ""}${carbonOut}${pmOut}${simOut}`;
     $(".try-n", host).textContent = `${note} Indicative: ${p.basis}. Unit cost ${inr(p.low)} – ${inr(p.high)} ${p.unit}.`;
   };
   host.querySelectorAll(".try-l button").forEach((b) => (b.onclick = () => { level = b.dataset.l; draw(); }));

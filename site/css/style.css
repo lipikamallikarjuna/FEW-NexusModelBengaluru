@@ -260,3 +260,9 @@ table.osm td:nth-child(n+2) { text-align: right; white-space: nowrap; }
 .words dt { font-weight: 700; } .words dd { margin: 2px 0 0; font-size: 13.5px; color: var(--text-2); }
 table.osm .cov { font-size: 11.5px; color: var(--text-2); margin-left: 4px; white-space: nowrap; }
 table.osm tr.weak td:nth-child(n+2) { color: var(--text-2); font-style: italic; }
+
+/* Source age and link status */
+.sa { display: inline-block; margin-left: 4px; font-size: 11px; padding: 0 5px; border-radius: 6px; background: color-mix(in srgb, var(--text-2) 10%, transparent); color: var(--text-2); white-space: nowrap; font-style: normal; }
+.sa.old { background: color-mix(in srgb, var(--warning, #b07d18) 16%, transparent); color: var(--warning, #8a6210); }
+.sa.broken { background: color-mix(in srgb, var(--critical) 14%, transparent); color: var(--critical); }
+.sa.ok { background: none; padding: 0; }

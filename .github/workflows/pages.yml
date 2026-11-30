@@ -5,7 +5,7 @@ on:
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Refresh open data"]
+    workflows: ["Refresh open data", "Check source links"]
     types: [completed]
 permissions:
   contents: read

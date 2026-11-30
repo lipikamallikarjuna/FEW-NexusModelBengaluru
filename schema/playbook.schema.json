@@ -233,6 +233,59 @@
       },
       "description": "Economic downsides: who pays, running costs, opportunity costs"
     },
+    "carbon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kg_per_unit_yr",
+        "basis"
+      ],
+      "description": "Greenhouse gas saved a year per plan unit (kg CO2e; negative = adds emissions), for 'Try it'",
+      "properties": {
+        "kg_per_unit_yr": {
+          "type": "number"
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+          }
+        }
+      }
+    },
+    "pm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "cut_pct",
+        "note"
+      ],
+      "description": "Fine dust (PM2.5) source this option cuts and by how much if done citywide (screening estimate)",
+      "properties": {
+        "source": {
+          "enum": [
+            "vehicles",
+            "dust",
+            "burning"
+          ]
+        },
+        "cut_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "plan": {
       "type": "object",
       "additionalProperties": false,

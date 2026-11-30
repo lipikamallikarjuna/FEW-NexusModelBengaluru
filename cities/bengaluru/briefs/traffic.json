@@ -155,6 +155,9 @@
   "bus_priority",
   "adaptive_signals_junctions",
   "congestion_pricing_parking",
+  "dust_control",
+  "stop_open_burning",
+  "ward_air_sensors",
   "wte_incineration",
   "complete_streets",
   "stray_cattle_management",
@@ -176,6 +179,11 @@
     "year": 2026
    },
    {
+    "text": "City greenhouse gas emissions in 2019: 18.73 million t CO2e (1.84 t per person). Stationary energy 68%, transport 21%, waste 11%. Electricity use is 59% of the total; homes 27%, commercial buildings 26%, on-road transport 20%. Trees outside forests absorb about 0.20 million t CO2 a year. Mean air temperature up 0.23 C per decade since 1975. Targets: cut emissions 34% by 2030 and 91% by 2050 in the most ambitious pathway.",
+    "source": "bcap_summary_2023",
+    "year": 2023
+   },
+   {
     "text": "Routes, stops, timetables and fares; 4,655 aggregated stops; the source app has known timetable errors.",
     "source": "vonter_bmtc_gtfs",
     "year": 2026
@@ -193,11 +201,6 @@
    {
     "text": "16.75-km Hebbal-Silk Board twin tunnel estimated at Rs 17,698 crore; lowest bids exceed the estimate; deadline moved from Oct 2026 to 2030; experts object on induced demand, geology at Lalbagh and the parallel Metro Phase 3A.",
     "source": "tunnel_road_reporting",
-    "year": 2026
-   },
-   {
-    "text": "Average congestion 74.4%; 10 km takes about 36 min on average and 45 min in the evening rush; rush-hour speed about 13.9 km/h, about 1 km/h slower than 2024.",
-    "source": "tomtom_index_2025",
     "year": 2026
    }
   ]
@@ -589,19 +592,19 @@
    "status": "in_twin"
   },
   {
+   "name": "Greenhouse-gas pathway from a city inventory",
+   "status": "in_twin"
+  },
+  {
+   "name": "Proportional rollback for air quality",
+   "status": "in_twin"
+  },
+  {
    "name": "LandGEM",
    "status": "catalogued"
   },
   {
    "name": "Vehicle routing optimisation for collection",
-   "status": "catalogued"
-  },
-  {
-   "name": "LEAP",
-   "status": "catalogued"
-  },
-  {
-   "name": "Four-step travel demand model",
    "status": "catalogued"
   }
  ],

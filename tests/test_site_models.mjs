@@ -27,6 +27,14 @@ for (const [v, o] of Object.entries(fx.flood.valleys)) near(fl[v].overflow_ratio
 const hh = M.footprint(vals("household"), fx.factors);
 near(hh.kgco2e_month, fx.household.kgco2e_month, 0.051, "household total");          // python rounds to 1 dp
 for (const [k, v] of Object.entries(fx.household.by_domain)) near(hh.by_domain[k], v, 0.051, `household ${k}`);
+// air and carbon: pathway 2019-2035 and rollback, at defaults and with every lever moved
+for (const tweak of [{}, { grid_cut_pct: 40, efficiency_pct: 20, transport_cut_pct: 30, waste_cut_pct: 50, cut_vehicle_pct: 50, cut_dust_pct: 30, cut_burning_pct: 70 }]) {
+  const pa = { ...vals("air"), ...tweak }, pw = M.airPathway(pa), rb = M.airRollback(pa);
+  if (!Object.keys(tweak).length) {
+    fx.air.pathway.forEach((row, i) => ["bau_mt", "total_mt", "electricity_mt", "other_energy_mt", "transport_mt", "waste_mt"].forEach((k) => close(pw[i][k], row[k], `air ${row.year} ${k}`)));
+    ["pm25_after", "cut_pct", "times_who"].forEach((k) => close(rb[k], fx.air.rollback[k], `air rollback ${k}`));
+  } else { checks++; if (!(pw.at(-1).total_mt < pw.at(-1).bau_mt && rb.pm25_after < rb.pm25_now)) { fails++; console.log("MISMATCH air levers do not cut"); } }
+}
 const lk = linked(vals("links"), vals("water"), vals("waste"), vals("traffic"), years);
 fx.links.forEach((row, i) => ["population_m", "water_demand_mld", "waste_tpd", "peak_speed_kmh", "ev_evening_mw", "pumping_mw", "co2_saved_kt"].forEach((k) => close(lk[i][k], row[k], `links ${row.year} ${k}`)));
 console.log(`${checks - fails}/${checks} checks match the Python models`);

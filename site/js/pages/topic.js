@@ -68,10 +68,33 @@ function topicSim(host, id, t) {
     const past = id === "animals" ? (k) => k === "dog_population" ? { name: "Counted", points: D.trends.dogs.points.map((p) => [p.year, p.value]) } : k === "sterilised_pct" ? { name: "Counted", points: D.trends.dogs.points.map((p) => [p.year, p.neutered]) } : null : null;
     return simulator(host, SIMS[id], { past, ink: "var(--ink)" });
   }
-  const f = { flooding: floodSim, food: foodSim, power: buildingSim, buildings: buildingSim, weather: weatherLive, budget: budgetCompare, underserved: segmentView,
+  const f = { air: airSim, flooding: floodSim, food: foodSim, power: buildingSim, buildings: buildingSim, weather: weatherLive, budget: budgetCompare, underserved: segmentView,
     road_safety: roadSafetyCalc, womens_safety: lightingCalc, crime: lightingCalc }[id];
   if (f) return f(host, t);
   host.innerHTML = `<p class="muted">No simulator for this topic yet. The options below give the steps.</p>`;
+}
+
+// Air and carbon: carbon pathway to 2035 and fine dust by proportional rollback (models.js airPathway / airRollback).
+function airSim(host, t) {
+  const base = vals("air"), O = D.open || {};
+  const measured = O.openaq?.last_year?.pm25_mean ?? O.air?.last_year?.pm25_mean;
+  if (measured) base.pm25_now = measured;
+  const st = { ...base };
+  const src = O.openaq?.last_year?.pm25_mean ? "the city's monitors over the last year" : O.air?.last_year?.pm25_mean ? "the satellite-and-model estimate for the last year" : "an assumed yearly average";
+  host.innerHTML = `<div class="grid-sim"><div><h3>Carbon: cuts by 2035</h3><div class="sl1"></div><h3>Fine dust: cut each source</h3><div class="sl2"></div></div>
+    <div><div class="out"></div><h3>The city's greenhouse gas, million tonnes CO₂e a year</h3><div class="ch1"></div><h3>Fine dust (PM2.5) by source, µg/m³</h3><div class="ch2"></div>
+    <p class="small muted">Carbon starts from the 2019 city inventory (18.7 million t) and grows ${fmt(st.bau_growth_pct, 1)}% a year if nothing changes; your cuts phase in from 2026 to 2035. Fine dust starts from ${src} (${fmt(base.pm25_now, 0)} µg/m³) and falls in proportion to the cut in each source's share. Both are screening estimates.</p></div></div>`;
+  const draw = () => {
+    const P0 = M.airPathway(base), P1 = M.airPathway(st), R = M.airRollback(st), e = P1.at(-1), e0 = P0.at(-1);
+    $(".out", host).innerHTML = `<div class="o ${e.total_mt < e0.total_mt ? "good" : ""}"><span>Greenhouse gas in 2035</span><b>${fmt(e.total_mt, 1)} <small>million t</small></b><em>${e.total_mt < e0.total_mt ? fmt(e0.total_mt - e.total_mt, 1) + " million t less than doing nothing; " : ""}${e.total_mt >= P1[0].total_mt ? "+" : ""}${fmt(100 * (e.total_mt / P1[0].total_mt - 1), 0)}% vs 2019</em></div>
+      <div class="o ${R.pm25_after < R.pm25_now ? "good" : ""}"><span>Fine dust (PM2.5)</span><b>${fmt(R.pm25_after, 0)} <small>µg/m³</small></b><em>${fmt(R.times_who, 1)}× the WHO yearly guideline (5); India's limit is 40</em></div>`;
+    lineChart($(".ch1", host), { series: [{ name: "If nothing changes", points: P0.map((r) => [r.year, r.bau_mt]), color: "var(--s2)" }, { name: "With your cuts", points: P1.map((r) => [r.year, r.total_mt]), color: t.ink }], unit: "million t", yMin: 0, decimals: 1 });
+    const L = { vehicles: "Vehicle exhaust", dust: "Road and building dust", burning: "Burning waste", other: "Everything else (industry, generators, cooking, blown in)" };
+    barChart($(".ch2", host), { bars: Object.entries(R.by_source).map(([k, v]) => ({ label: L[k], value: v, color: k === "other" ? "var(--s2)" : t.ink, note: k === "other" ? "not changed here" : `was ${fmt(base.pm25_now * base[`src_${k === "vehicles" ? "vehicle" : k}_pct`] / 100, 1)}` })), unit: "µg/m³", decimals: 1 });
+  };
+  sliderBlock($(".sl1", host), "air", ["grid_cut_pct", "efficiency_pct", "transport_cut_pct", "waste_cut_pct", "bau_growth_pct"], st, draw);
+  sliderBlock($(".sl2", host), "air", ["cut_vehicle_pct", "cut_dust_pct", "cut_burning_pct"], st, draw);
+  draw();
 }
 
 function floodSim(host, t) {

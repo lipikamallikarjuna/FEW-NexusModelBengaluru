@@ -117,3 +117,18 @@ def test_openaq_summary(tmp_path, monkeypatch):
     st = next(x for x in r["stations"] if x["name"] == "Silk Board")
     assert st["name"] == "Silk Board" and st["ward"] == w["no"] and st["pm25"] == 45.0 and st["over_india"] == 95 and st["over_who"] == 190
     assert r["last_year"]["stations"] == 1 and r["last_year"]["pm25_mean"] == 45.0
+
+
+def test_link_check_summary():
+    import socket
+    spec2 = importlib.util.spec_from_file_location("cl", ROOT / "tools/check_links.py")
+    cl = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(cl)
+    old = {"https://a.org": {"s": "ok", "ok": "2026-11-01"}, "https://b.org": {"s": "ok", "ok": "2026-10-01"}}
+    r = cl.summarise(old, [("https://a.org", 200, None), ("https://b.org", 403, None), ("https://c.org", 404, None), ("https://d.org", None, socket.gaierror())], "2026-11-30")
+    L = r["links"]
+    assert L["https://a.org"] == {"s": "ok", "code": 200, "ok": "2026-11-30"}
+    assert L["https://b.org"]["s"] == "unknown" and L["https://b.org"]["ok"] == "2026-10-01"   # keeps the last good date
+    assert L["https://c.org"]["s"] == "broken" and L["https://d.org"]["s"] == "broken"
+    assert r["summary"] == {"total": 4, "ok": 1, "broken": 2, "unknown": 1}
+    assert len(cl.urls()) > 100

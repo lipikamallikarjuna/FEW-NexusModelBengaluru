@@ -53,7 +53,8 @@
   "rooftop_solar_home",
   "safe_streets_lighting",
   "cnd_waste_recycling",
-  "home_energy_efficiency"
+  "home_energy_efficiency",
+  "dust_control"
  ],
  "traditions": [
   "courtyard_jaali_architecture",

@@ -6236,5 +6236,41 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "ghg_pathway",
+  "name": "Greenhouse-gas pathway from a city inventory",
+  "family": "systems",
+  "kind": "model",
+  "origin": "GPC / C40 city inventories; BCAP 2023",
+  "description": "Grows each sector's emissions and applies cuts phased in over time",
+  "topics": [
+   "climate_risk",
+   "air_quality",
+   "energy_power"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-30-air-carbon"
+ },
+ {
+  "id": "proportional_rollback",
+  "name": "Proportional rollback for air quality",
+  "family": "systems",
+  "kind": "model",
+  "origin": "US EPA screening practice; Guttikunda et al.",
+  "description": "Pollution falls in proportion to the cut in each source's share; a quick screening estimate",
+  "topics": [
+   "air_quality"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-11-30-air-carbon"
  }
 ]
