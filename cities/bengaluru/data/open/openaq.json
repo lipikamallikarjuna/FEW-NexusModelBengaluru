@@ -379,10 +379,10 @@
   }
  ],
  "last_year": {
-  "stations": 2,
-  "pm25_mean": 30.2,
-  "worst": "Hebbal, Bengaluru - KSPCB",
-  "worst_pm25": 31.7,
+  "stations": 4,
+  "pm25_mean": 41.5,
+  "worst": "RVCE-Mailasandra, Bengaluru - KSPCB",
+  "worst_pm25": 66.2,
   "cleanest": "Shivapura_Peenya, Bengaluru - KSPCB",
   "cleanest_pm25": 28.7
  },
