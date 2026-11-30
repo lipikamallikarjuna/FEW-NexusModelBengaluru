@@ -27,6 +27,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Cut Bengaluru out of the OpenStreetMap South India extract
+        continue-on-error: true      # if this fails, the script falls back to the Overpass API
+        run: |
+          sudo apt-get install -y -qq osmium-tool > /dev/null
+          curl -sSfL -o /tmp/south.pbf https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf
+          osmium extract --overwrite -b 77.40,12.78,77.82,13.18 /tmp/south.pbf -o /tmp/blr.pbf
+          osmium tags-filter --overwrite /tmp/blr.pbf n/highway=street_lamp,bus_stop w/highway nwr/amenity=toilets,shelter wr/leisure=park -o /tmp/blr_f.pbf
+          osmium export --overwrite /tmp/blr_f.pbf -f geojsonseq -o /tmp/blr.geojsonseq
+          echo "OSM_GEOJSONSEQ=/tmp/blr.geojsonseq" >> "$GITHUB_ENV"
+          echo "OSM_DATA_DATE=$(osmium fileinfo -g header.option.osmosis_replication_timestamp /tmp/south.pbf || date -u +%F)" >> "$GITHUB_ENV"
+          wc -l /tmp/blr.geojsonseq
       - name: Fetch and summarise
         continue-on-error: true      # keep whatever finished if one source is slow or down
         timeout-minutes: 50

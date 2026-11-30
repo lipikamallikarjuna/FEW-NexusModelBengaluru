@@ -70,3 +70,26 @@ def test_air_and_power(tmp_path, monkeypatch):
     p = fod.power(from_cache=True)
     assert p["annual"] == [{"year": 2024, "temp_c": 24.0, "rain_mm": 732, "sun_kwh_m2_day": 5.5}]
     assert p["solar"]["sun_kwh_m2_day_10y"] == 5.5
+
+
+def test_geojsonseq_reader(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    w = WARDS[0]
+    la, lo = w["lat"], w["lon"]
+    sq = [[lo - .0005, la - .0005], [lo + .0005, la - .0005], [lo + .0005, la + .0005], [lo - .0005, la + .0005], [lo - .0005, la - .0005]]
+    feats = [
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [lo, la]}, "properties": {"highway": "street_lamp"}},
+        {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[lo - .001, la], [lo + .001, la]]}, "properties": {"highway": "residential", "sidewalk": "left"}},
+        {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[lo - .001, la], [lo + .001, la]]}, "properties": {"highway": "service"}},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [lo, la]}, "properties": {"highway": "bus_stop", "shelter": "yes"}},
+        {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [sq]}, "properties": {"amenity": "toilets"}},
+        {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [sq]}, "properties": {"leisure": "park"}},
+    ]
+    f = tmp_path / "blr.geojsonseq"
+    f.write_text("".join("\x1e" + json.dumps(x) + "\n" for x in feats))
+    monkeypatch.setenv("OSM_GEOJSONSEQ", str(f))
+    r = fod.osm(fod.Wards(WARDS), from_cache=False)
+    x = r["wards"][str(w["no"])]
+    assert x["streetlights"] == 1 and x["bus_shelters"] == 1 and x["toilets"] == 1 and x["parks"] == 1
+    assert abs(x["road_km"] - 0.217) < 0.01 and abs(x["footpath_km"] - 0.217) < 0.01   # service road not counted
+    assert 0.9 < x["park_ha"] < 1.3 and "Geofabrik" in r["source"]

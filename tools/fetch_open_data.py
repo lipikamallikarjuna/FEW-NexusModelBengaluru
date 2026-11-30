@@ -173,13 +173,66 @@ def sidewalk_sides(tags: dict) -> int:
     return 2 if tags.get("sidewalk:both") == "yes" else n
 
 
+def raw_from_geojsonseq(path: str) -> dict:
+    """Sort an `osmium export` GeoJSON-sequence file into the same buckets the Overpass queries give.
+
+    The GitHub job downloads Geofabrik's South India extract, cuts out Bengaluru with osmium and exports it,
+    because the public Overpass servers often time out on a whole-city request.
+    """
+    import re
+    road_re = re.compile(rf"^({ROADS})(_link)?$")
+    raw = {k: {"elements": []} for k in QUERIES}
+    pts = lambda cs: [{"lat": c[1], "lon": c[0]} for c in cs]  # noqa: E731
+
+    def centre(g):
+        if g["type"] == "Point":
+            return {"lat": g["coordinates"][1], "lon": g["coordinates"][0]}
+        ring = g["coordinates"][0] if g["type"] == "Polygon" else g["coordinates"][0][0] if g["type"] == "MultiPolygon" else g["coordinates"]
+        return {"lat": sum(c[1] for c in ring) / len(ring), "lon": sum(c[0] for c in ring) / len(ring)}
+
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip().lstrip("\x1e")
+            if not line:
+                continue
+            ft = json.loads(line)
+            g, t = ft.get("geometry") or {}, ft.get("properties") or {}
+            kind, hw, am = g.get("type"), t.get("highway", ""), t.get("amenity", "")
+            if kind == "Point" and hw == "street_lamp":
+                raw["lamps"]["elements"].append({"type": "node", **centre(g)})
+            if kind == "LineString":
+                if road_re.match(hw):
+                    raw["roads"]["elements"].append({"type": "way", "tags": t, "geometry": pts(g["coordinates"])})
+                if (hw == "footway" and t.get("footway") == "sidewalk") or hw == "pedestrian":
+                    raw["footways"]["elements"].append({"type": "way", "tags": t, "geometry": pts(g["coordinates"])})
+            if hw == "bus_stop" or (am == "shelter" and t.get("shelter_type") == "public_transport"):
+                el = {"type": "node", "tags": t, **centre(g)} if kind == "Point" else {"type": "way", "tags": t, "center": centre(g)}
+                raw["bus"]["elements"].append(el)
+            if am == "toilets":
+                raw["toilets"]["elements"].append({"type": "node", "tags": t, **centre(g)} if kind == "Point" else {"type": "way", "tags": t, "center": centre(g)})
+            if t.get("leisure") == "park" and kind in ("Polygon", "MultiPolygon"):
+                polys = [g["coordinates"]] if kind == "Polygon" else g["coordinates"]
+                ha = sum(area_ha([(c[1], c[0]) for c in p[0]]) - sum(area_ha([(c[1], c[0]) for c in h]) for h in p[1:]) for p in polys)
+                raw["parks"]["elements"].append({"type": "way", "tags": t, "center": centre(g), "area_ha": ha})
+    return raw
+
+
 def osm(W: Wards, from_cache: bool) -> dict:
+    import os
     s, w, n, e = W.bbox
     box = (s - .01, w - .01, n + .01, e + .01)
     raw = {}
-    for k, q in QUERIES.items():
-        print(f"  osm {k}", flush=True)
-        raw[k] = cached(f"osm_{k}", lambda q=q, k=k: overpass_tiled(q, box, TILES.get(k, 2)), from_cache)
+    seq = os.environ.get("OSM_GEOJSONSEQ")
+    if seq and Path(seq).exists() and not from_cache:
+        print(f"  reading {seq}", flush=True)
+        raw = raw_from_geojsonseq(seq)
+        for k, v in raw.items():
+            (RAW / f"osm_{k}.json").parent.mkdir(parents=True, exist_ok=True)
+            (RAW / f"osm_{k}.json").write_text(json.dumps(v))
+    else:
+        for k, q in QUERIES.items():
+            print(f"  osm {k}", flush=True)
+            raw[k] = cached(f"osm_{k}", lambda q=q, k=k: overpass_tiled(q, box, TILES.get(k, 2)), from_cache)
     per = defaultdict(lambda: defaultdict(float))
 
     def pt(el):
@@ -225,7 +278,12 @@ def osm(W: Wards, from_cache: bool) -> dict:
         if no is not None:
             per[no]["toilets"] += 1
     for el in raw["parks"]["elements"]:
-        if el["type"] == "way" and el.get("geometry"):
+        if "area_ha" in el:
+            no = W.find(el["center"]["lat"], el["center"]["lon"])
+            if no is not None:
+                per[no]["parks"] += 1
+                per[no]["park_ha"] += el["area_ha"]
+        elif el["type"] == "way" and el.get("geometry"):
             g = [(q["lat"], q["lon"]) for q in el["geometry"]]
             c = (sum(p[0] for p in g) / len(g), sum(p[1] for p in g) / len(g))
             no = W.find(*c)
@@ -242,8 +300,8 @@ def osm(W: Wards, from_cache: bool) -> dict:
     for no, *_ in W.w:
         wards.setdefault(str(no), {k: 0 for k in keys})
     city = {k: round(sum(v[k] for v in wards.values()), 1) for k in keys}
-    stamp = raw["lamps"].get("osm3s", {}).get("timestamp_osm_base", "")
-    return {"source": "OpenStreetMap contributors (ODbL), via the Overpass API", "osm_data_as_of": stamp,
+    stamp = raw["lamps"].get("osm3s", {}).get("timestamp_osm_base", "") or os.environ.get("OSM_DATA_DATE", "")
+    return {"source": "OpenStreetMap contributors (ODbL)" + (", Geofabrik South India extract" if seq else ", via the Overpass API"), "osm_data_as_of": stamp,
             "note": "Counts what volunteers have mapped in OpenStreetMap. Streetlights, toilets and footpaths are under-mapped in Bengaluru, so low numbers can mean 'not mapped yet' as well as 'missing'.",
             "fields": {"road_km": "km of public road (main roads to residential lanes)", "footpath_km": "km of footpath (each side counted)",
                        "streetlights": "streetlights mapped", "bus_stops": "bus stops mapped", "bus_shelters": "bus stops with a shelter",
