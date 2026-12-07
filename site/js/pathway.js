@@ -1,5 +1,5 @@
 // Bengaluru 2026 -> 2050: the same equations as engine/pathway.py (checked by tests/test_pathway.mjs).
-// Two runs of the same models: business as usual, and with five strategies phased in by the full year.
+// Two runs of the same models: business as usual, and with six strategies phased in by the full year.
 import { water } from "./models.js";
 import { linked } from "./links.js";
 
@@ -13,7 +13,7 @@ function setYear(P, strategies, strength, y, full) {
   for (const s of strategies) {
     const k = strength[s.id] ?? 0;
     for (const lv of s.levers) {
-      if (lv.module === "solar" || lv.change == null) continue;
+      if (lv.module === "solar" || lv.module === "trees" || lv.change == null) continue;
       const f = lv.module === "links" ? 1 : phase(y, full);
       out[lv.module][lv.input] = P[lv.module][lv.input] + lv.change * k * f;
     }
@@ -45,6 +45,15 @@ function solarPath(sol, k, years) {
   return years.map((y) => sol.mw_2026 * (1 + g) ** (y - 2026) + extra * (y - 2026) / 24);
 }
 
+// Tree cover (%), hot-season ground temperature (C) and CO2 taken up by trees (Mt a year), as engine/pathway.py _trees
+function treePath(tr, k, years) {
+  const c0 = tr.cover_2026_pct;
+  return years.map((y) => {
+    const cover = c0 + tr.bau_change_pp_yr * (y - 2026) + tr.add_pp_2050 * k * (y - 2026) / 24;
+    return { tree_cover_pct: cover, surface_c: tr.surface_c_2026 - tr.cooling_c_per_pp * (cover - c0), tree_sink_mt: tr.sink_mt_2026 * cover / c0 };
+  });
+}
+
 function physical(P, S, strength, years, sol, full) {
   const L = P.links, g = L.pop_growth_pct / 100;
   const yearly = years.map((y) => setYear(P, S, strength, y, full));
@@ -59,6 +68,7 @@ function physical(P, S, strength, years, sol, full) {
 export function pathway(P, pw, strength = {}, years = YRS) {
   const S = pw.strategies, sol = pw.solar, full = pw.full_year, A = P.air, grid = P.links.grid_kg_per_kwh;
   const b = physical(P, S, {}, years, sol, full), x = physical(P, S, strength, years, sol, full);
+  const t0 = treePath(pw.trees, 0, years), t1 = treePath(pw.trees, strength.trees ?? 0, years);
   return years.map((y, i) => {
     const G = (1 + A.bau_growth_pct / 100) ** (y - 2019);
     const base = Object.fromEntries(["electricity", "other_energy", "transport", "waste"].map((k) => [k, A.ghg_2019_mt * A[`share_${k}_pct`] / 100 * G]));
@@ -67,12 +77,13 @@ export function pathway(P, pw, strength = {}, years = YRS) {
     const evKt = x.lk[i].co2_saved_kt - b.lk[i].co2_saved_kt;
     const parts = { electricity: Math.max(0, base.electricity * (1 - eff) - (waterKt + solarKt) / 1000), other_energy: base.other_energy * (1 - eff),
       transport: Math.max(0, base.transport - evKt / 1000), waste: base.waste * (b.a[i].ch4_kt ? x.a[i].ch4_kt / b.a[i].ch4_kt : 1) };
-    const pop = x.lk[i].population_m, ghg = parts.electricity + parts.other_energy + parts.transport + parts.waste, w = x.w[i], a = x.a[i];
+    const pop = x.lk[i].population_m, w = x.w[i], a = x.a[i];
+    const ghg = parts.electricity + parts.other_energy + parts.transport + parts.waste - (t1[i].tree_sink_mt - t0[i].tree_sink_mt);
     return { year: y, population_m: pop, water_demand_mld: w.demand_mld, piped_mld: w.delivered_mld, reuse_mld: w.reuse_mld, rwh_mld: x.yearly[i].water.rwh_mld,
       groundwater_mld: w.groundwater_mld, overdraft_mld: w.supply_gap_mld, water_energy_gwh: w.energy_gwh,
       waste_tpd: a.waste_tpd, wet_returned_tpd: a.wet_returned_tpd, landfilled_tpd: a.landfilled_tpd, legacy_mt: a.legacy_mt, ch4_kt: a.ch4_kt,
       solar_mw: x.s[i], solar_gwh: x.s[i] * KWH_PER_KW_YR / 1000, ev_evening_mw: x.lk[i].ev_evening_mw, pumping_mw: w.energy_gwh * 1000 / 8760,
       ghg_mt: ghg, ghg_bau_mt: base.electricity + base.other_energy + base.transport + base.waste, ghg_t_per_person: ghg / pop,
-      electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste };
+      electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste, ...t1[i] };
   });
 }

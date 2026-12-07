@@ -49,3 +49,24 @@ def test_bands_contain_central_run():
 def test_food_strategy_is_listed_but_not_counted():
     food = next(s for s in PW.STRATEGIES if s["id"] == "food")
     assert food["levers"] == [] and food["needs"]
+
+
+def test_trees_cool_the_ground_and_take_up_carbon():
+    b, p = PW.run(P)[-1], PW.run(P, PW.FULL)[-1]
+    tr = PW.TREES
+    assert abs(p["tree_cover_pct"] - (tr["cover_2026_pct"] + tr["add_pp_2050"])) < 1e-9          # full target by 2050
+    assert abs((b["surface_c"] - p["surface_c"]) - tr["cooling_c_per_pp"] * tr["add_pp_2050"]) < 1e-9
+    assert p["tree_sink_mt"] > b["tree_sink_mt"]
+
+
+def test_trees_alone_only_change_tree_rows_and_carbon():
+    b, t = PW.run(P), PW.run(P, {"trees": 1.0})
+    for rb, rt in zip(b, t):
+        assert rb["overdraft_mld"] == rt["overdraft_mld"] and rb["landfilled_tpd"] == rt["landfilled_tpd"]
+        assert abs((rb["ghg_mt"] - rt["ghg_mt"]) - (rt["tree_sink_mt"] - rb["tree_sink_mt"])) < 1e-9
+
+
+def test_trees_today_come_from_open_data():
+    tr = PW.trees_now("site/data/open.json")
+    assert 5 < tr["cover_2026_pct"] < 50 and 25 < tr["surface_c_2026"] < 50
+    assert PW.trees_now("no/such/file.json") == PW.TREES
