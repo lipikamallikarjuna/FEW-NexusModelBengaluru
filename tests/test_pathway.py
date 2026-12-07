@@ -46,10 +46,25 @@ def test_bands_contain_central_run():
         assert lo <= rows[-1]["ghg_mt"] <= hi and lo < hi
 
 
-def test_food_strategy_is_listed_but_not_counted():
-    food = next(s for s in PW.STRATEGIES if s["id"] == "food")
-    assert food["levers"] == [] and food["needs"]
+def test_food_carbon_agrees_with_household_model():
+    from engine import food
+    from engine.modules import household as H
+    F = H.factors(REG.factors)
+    per_month = food.person_day(P["food"], P["household"], F)["co2_kg"] * 365 / 12
+    hh = H.footprint(REG.params("household"), F)["by_domain"]["food"]   # household model also credits local buying (about 2%)
+    assert abs(per_month - hh) / hh < 0.03
 
+
+def test_food_strategy_cuts_water_carbon_and_waste():
+    b, f = PW.run(P)[-1], PW.run(P, {"food": 1.0})[-1]
+    assert f["food_blue_mld"] < b["food_blue_mld"] and f["food_ghg_mt"] < b["food_ghg_mt"] and f["food_waste_tpd"] < b["food_waste_tpd"]
+    assert f["waste_tpd"] < b["waste_tpd"] and f["ch4_kt"] < b["ch4_kt"]   # food not wasted is waste not made
+
+
+def test_food_is_reported_beside_city_carbon_not_inside_it():
+    b, f = PW.run(P)[-1], PW.run(P, {"food": 1.0})[-1]
+    # only the landfill methane from less food waste reaches the city's own inventory
+    assert abs((b["ghg_mt"] - f["ghg_mt"]) - (b["waste_mt"] - f["waste_mt"])) < 1e-9
 
 def test_trees_cool_the_ground_and_take_up_carbon():
     b, p = PW.run(P)[-1], PW.run(P, PW.FULL)[-1]

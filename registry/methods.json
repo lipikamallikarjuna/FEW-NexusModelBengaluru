@@ -6272,5 +6272,23 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-11-30-air-carbon"
+ },
+ {
+  "id": "diet_water_footprint",
+  "name": "Diet water footprint (blue water per kg of food)",
+  "family": "systems",
+  "kind": "model",
+  "origin": "Hoekstra water footprint method; Harris et al. 2017",
+  "description": "Water used to grow what a population eats: intake by food group times water per kg",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-07-food-module"
  }
 ]

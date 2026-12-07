@@ -527,6 +527,10 @@
    "status": "in_twin"
   },
   {
+   "name": "Diet water footprint (blue water per kg of food)",
+   "status": "in_twin"
+  },
+  {
    "name": "Generalized Global Sustainability Model (GGSM)",
    "status": "to_couple"
   },
@@ -548,10 +552,6 @@
   },
   {
    "name": "Food systems approach",
-   "status": "catalogued"
-  },
-  {
-   "name": "True cost accounting for food",
    "status": "catalogued"
   }
  ],

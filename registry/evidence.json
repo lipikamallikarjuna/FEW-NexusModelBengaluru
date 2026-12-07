@@ -3631,5 +3631,62 @@
   ],
   "place": "Bengaluru",
   "batch": "2026-11-29d-pollution-carbon"
+ },
+ {
+  "id": "harris2017_diet_water",
+  "title": "The water use of Indian diets and socio-demographic factors related to dietary blue water footprint",
+  "authors": "Harris F, Green RF, Joy EJM, Kayatz B, Haines A, Dangour AD",
+  "year": 2017,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Indian diets (n = 6,775): mean blue water footprint 737 L per person a day (SD 263) and green 2,531 L. Blue water by food group: wheat 30.9%, rice 18.7%, dairy and eggs 17.3%, fruit and vegetables 9.6%, vegetable oils 8.8%. Mean intakes (g/day): rice 169, wheat 182, meat 21, dairy and eggs 354, fruit and vegetables 392, oils 53.",
+  "numbers": "737 L/person/day blue; shares 30.9, 18.7, 17.3, 9.6, 8.8%",
+  "use_note": "Blue water per kg of food, derived (see the food-module batch).",
+  "url": "https://doi.org/10.1016/j.scitotenv.2017.02.085",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "place": "India",
+  "batch": "2026-12-07-food-module"
+ },
+ {
+  "id": "davis2018_alt_cereals",
+  "title": "Alternative cereals can improve water use and nutrient supply in India",
+  "authors": "Davis KF, Chiarelli DD, Rulli MC, Chhatre A, Richter B, Singh D, DeFries R",
+  "year": 2018,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "National average crop water requirements, irrigated monsoon (kharif) season, blue water: rice 307 mm, maize 49, sorghum 44, finger millet 59, pearl millet 46 mm (Table 1). Replacing rice with other cereals could cut India's blue water demand by about 32% and green by 21%.",
+  "numbers": "Blue CWR kharif: rice 307, sorghum 44, finger millet 59, pearl millet 46 mm; -32% blue",
+  "use_note": "Millets instead of rice: water saving per hectare.",
+  "url": "https://doi.org/10.1126/sciadv.aao1108",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "place": "India",
+  "batch": "2026-12-07-food-module"
+ },
+ {
+  "id": "unep_fwi_2024",
+  "title": "Food Waste Index Report 2024. Think Eat Save: Tracking Progress to Halve Global Food Waste",
+  "authors": "UNEP",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "India household food waste 55 kg per person a year, 78.2 million tonnes, medium confidence (annex). Indian city studies range from 20 kg (Dehradun) to 88 kg (Mangalore, Karnataka); national estimates need representative studies. SDG 12.3: halve food waste per person by 2030.",
+  "numbers": "India 55 kg/capita/yr; city studies 20-88",
+  "use_note": "Household food waste and the halving target.",
+  "url": "https://www.unep.org/resources/publication/food-waste-index-report-2024",
+  "topics": [
+   "food_security",
+   "solid_waste"
+  ],
+  "place": "India",
+  "batch": "2026-12-07-food-module"
  }
 ]

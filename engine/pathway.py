@@ -25,11 +25,14 @@ business-as-usual rate. The strategies then take off what the other models say t
     transport    -= CO2 saved by extra electric two-wheelers and buses (linked city model)
     waste        x= landfill methane with the strategies / landfill methane without (waste model, IPCC decay)
     total        -= extra CO2 taken up by the strategy's trees
-The food strategy has no model yet: it is listed but changes nothing until a food module exists."""
+Food (engine/food.py): what the city eats, the irrigation water and greenhouse gas used to grow it (outside the city, so
+reported beside the city's own figures, not added to them) and food wasted at home. Food not wasted is also waste not
+made: the waste model's waste per person falls by the food waste saved."""
 import math
 import random
 from .modules import water as WM
-from . import links as LK
+from . import links as LK, food as FD
+from .modules import household as H
 
 YEARS = list(range(2026, 2051))
 FULL_YEAR = 2040          # assumption: strategies are fully in place by 2040
@@ -60,9 +63,9 @@ STRATEGIES = [
     dict(id="trees", topic="greening", name="Shade where heat and people meet",
          what="Native trees, cool roofs and shaded footpaths, starting with the hottest, least-shaded, most crowded wards.",
          levers=[("trees", "cover_2050", None)]),
-    dict(id="food", topic="food", name="Fair access to varied, local food",
-         what="Street vendors, canteens and markets around the city kept and supported; less food wasted.",
-         levers=[], needs="A food module (diets by income group, food waste, food brought into the city) before this can be counted."),
+    dict(id="food", topic="food", name="Waste less food, eat more millets",
+         what="Half the food wasted at home (SDG 12.3), and a fifth of rice swapped for millets, through vendors, canteens and school meals.",
+         levers=[("food", "food_waste_cut_pct", 50), ("food", "rice_to_millet_pct", 20)]),
     dict(id="people", topic="underserved", name="One change a week, most from the biggest users",
          what="Habits at home that save power and water, asked first of the households that use the most.",
          levers=[("air", "efficiency_pct", 15), ("water", "demand_cut_pct", 5)]),
@@ -83,6 +86,9 @@ def _set(P, strength, y):
             if mod in ("solar", "trees") or d is None: continue
             f = 1.0 if mod == "links" else phase(y)
             out[mod][pid] = P[mod][pid] + d * k * f
+    if "food" in P:   # food not wasted at home is waste not made
+        cut = (out["food"]["food_waste_cut_pct"] - P["food"]["food_waste_cut_pct"]) / 100
+        out["waste"]["generation_kg_pc"] = P["waste"]["generation_kg_pc"] - P["food"]["household_waste_kg_yr"] / 365 * cut
     return out
 
 
@@ -94,7 +100,7 @@ def _waste(Pw, wa_by_year, years):
     for i, y in enumerate(years):
         p = wa_by_year[i]
         pop = Pw["population_m"] * (1 + Pw["pop_growth_pct"] / 100) ** i
-        gen = pop * 1e6 * Pw["generation_kg_pc"] / 1000
+        gen = pop * 1e6 * p["generation_kg_pc"] / 1000
         seg = gen * p["segregation_pct"] / 100
         wet, dry = seg * p["wet_share_pct"] / 100, seg * (1 - p["wet_share_pct"] / 100)
         wet_ret = wet * p["wet_processed_pct"] / 100
@@ -166,18 +172,19 @@ def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None):
                      waste=base["waste"] * (a1[i]["ch4_kt"] / a0[i]["ch4_kt"] if a0[i]["ch4_kt"] else 1.0))
         pop = l1[i]["population_m"]; ghg = sum(parts.values()) - (t1[i]["tree_sink_mt"] - t0[i]["tree_sink_mt"])
         w, a = w1[i], a1[i]
+        fd = FD.city(yearly[i]["food"], P["household"], P["factors"], pop) if "food" in P else {}
         rows.append(dict(year=y, population_m=pop,
                          water_demand_mld=w["demand_mld"], piped_mld=w["delivered_mld"], reuse_mld=w["reuse_mld"], rwh_mld=yearly[i]["water"]["rwh_mld"],
                          groundwater_mld=w["groundwater_mld"], overdraft_mld=w["supply_gap_mld"], water_energy_gwh=w["energy_gwh"],
                          waste_tpd=a["waste_tpd"], wet_returned_tpd=a["wet_returned_tpd"], landfilled_tpd=a["landfilled_tpd"], legacy_mt=a["legacy_mt"], ch4_kt=a["ch4_kt"],
                          solar_mw=s1[i], solar_gwh=s1[i] * SOLAR_KWH_PER_KW_YR / 1000, ev_evening_mw=l1[i]["ev_evening_mw"], pumping_mw=w["energy_gwh"] * 1000 / 8760,
-                         ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}, **t1[i]))
+                         ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}, **t1[i], **fd))
     return rows
 
 
 KEYS = ["population_m", "water_demand_mld", "piped_mld", "reuse_mld", "groundwater_mld", "overdraft_mld", "water_energy_gwh", "waste_tpd", "wet_returned_tpd",
         "landfilled_tpd", "legacy_mt", "ch4_kt", "solar_mw", "ev_evening_mw", "pumping_mw", "ghg_mt", "ghg_t_per_person",
-        "tree_cover_pct", "surface_c", "tree_sink_mt"]
+        "tree_cover_pct", "surface_c", "tree_sink_mt", "food_blue_mld", "food_ghg_mt", "food_waste_tpd", "food_bought_tpd"]
 FULL = {s: 1.0 for s in IDS}
 
 
@@ -206,13 +213,18 @@ def bands(P, ranges, n=300, seed=12345, years=YEARS, tr=None):
 
 
 def inputs(reg):
-    return {m: reg.params(m) for m in ("links", "water", "waste", "air", "traffic")}
+    P = {m: reg.params(m) for m in ("links", "water", "waste", "air", "traffic", "food")}
+    hh = reg.params("household")
+    F = H.factors(reg.factors)
+    P["household"] = {k: hh[k] for k in FD.FOODS}
+    P["factors"] = {k: F[k] for k in list(FD.FOODS.values()) + ["f_postfarm_uplift"]}
+    return P
 
 
 def uncertain(reg, kind):
     """Inputs to vary for the likely ranges: those with a tested range that are not choices (levers)."""
     return {(p["module"], p["id"]): (p["low"], p["high"]) for p in reg.parameters
-            if p["module"] in ("links", "water", "waste", "air") and p.get("low") is not None and p.get("high") is not None
+            if p["module"] in ("links", "water", "waste", "air", "food") and p.get("low") is not None and p.get("high") is not None
             and p["high"] > p["low"] and kind(p["id"]) == "unknown"}
 
 
@@ -250,4 +262,5 @@ def export(reg, kind, n=300, open_path=None):
                            target=p["value"] + d, status="assumption (pathway choice)", today_status=p["status"], source=p.get("source", "")))
         strat.append(dict({k: v for k, v in s.items() if k != "levers"}, levers=lv))
     return dict(years=YEARS, full_year=FULL_YEAR, runs=n, solar=SOLAR, trees=tr, strategies=strat, bau=bau, pathway=path,
-                bands=bands(P, uncertain(reg, kind), n=n, tr=tr), fixture_half=half)
+                bands=bands(P, uncertain(reg, kind), n=n, tr=tr), fixture_half=half,
+                food_inputs={k: P[k] for k in ("food", "household", "factors")})

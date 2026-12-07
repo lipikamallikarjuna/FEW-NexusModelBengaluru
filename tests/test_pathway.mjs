@@ -9,7 +9,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const pw = JSON.parse(fs.readFileSync(path.join(root, "site/data/pathway.json")));
 const Pr = JSON.parse(fs.readFileSync(path.join(root, "site/data/params.json")));
 const vals = (m) => Object.fromEntries(Object.entries(Pr[m]).map(([k, v]) => [k, v.value]));
-const P = Object.fromEntries(["links", "water", "waste", "air", "traffic"].map((m) => [m, vals(m)]));
+const P = { ...Object.fromEntries(["links", "water", "waste", "air", "traffic"].map((m) => [m, vals(m)])), ...(pw.food_inputs || {}) };
 const full = Object.fromEntries(pw.strategies.map((s) => [s.id, 1])), half = Object.fromEntries(pw.strategies.map((s) => [s.id, 0.5]));
 let checks = 0, fails = 0;
 for (const [name, st, ref] of [["bau", {}, pw.bau], ["pathway", full, pw.pathway], ["half", half, pw.fixture_half]]) {

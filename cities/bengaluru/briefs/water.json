@@ -720,11 +720,11 @@
    "status": "in_twin"
   },
   {
-   "name": "MODFLOW",
-   "status": "to_couple"
+   "name": "Diet water footprint (blue water per kg of food)",
+   "status": "in_twin"
   },
   {
-   "name": "EPANET",
+   "name": "MODFLOW",
    "status": "to_couple"
   }
  ],

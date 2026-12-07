@@ -7,7 +7,9 @@ import { pathway } from "../pathway.js";
 const ROWS = [
   ["water", "Water", [["water_demand_mld", "Water needed", "MLD"], ["piped_mld", "Piped water that arrives", "MLD"], ["reuse_mld", "Treated water reused", "MLD"],
     ["overdraft_mld", "Over-pumped from the ground (borewells, tankers)", "MLD", "down"], ["water_energy_gwh", "Power to move water", "GWh a year", "down"]]],
-  ["food", "Food and soil", [["wet_returned_tpd", "Wet waste back to soil or biogas", "t/day", "up"]]],
+  ["food", "Food and soil", [["food_blue_mld", "Irrigation water to grow the city's food (on farms elsewhere)", "MLD", "down"],
+    ["food_ghg_mt", "Greenhouse gas to grow the city's food (on farms elsewhere)", "Mt CO₂e a year", "down"],
+    ["food_waste_tpd", "Food wasted at home", "t/day", "down"], ["wet_returned_tpd", "Wet waste back to soil or biogas", "t/day", "up"]]],
   ["waste", "Waste", [["landfilled_tpd", "Waste to landfill", "t/day", "down"], ["legacy_mt", "Old waste still in dumps", "million t", "down"], ["ch4_kt", "Landfill methane", "kt a year", "down"]]],
   ["power", "Energy", [["solar_mw", "Rooftop solar", "MW", "up"], ["ev_evening_mw", "Evening power for electric vehicles", "MW"]]],
   ["greening", "Trees and heat", [["tree_cover_pct", "Tree cover", "% of the city", "up"], ["surface_c", "Ground temperature on hot-season mornings (city middle value)", "°C", "down"],
@@ -20,7 +22,7 @@ export function pagePathway(app) {
   setNav("2050");
   const pw = D.pathway;
   if (!pw) { app.innerHTML = `${crumbs("2050")}<p>The 2050 data has not been built yet.</p>`; return; }
-  const P = Object.fromEntries(["links", "water", "waste", "air", "traffic"].map((m) => [m, vals(m)]));
+  const P = { ...Object.fromEntries(["links", "water", "waste", "air", "traffic"].map((m) => [m, vals(m)])), ...(pw.food_inputs || {}) };
   const strength = Object.fromEntries(pw.strategies.map((s) => [s.id, 1]));
   const band = (sc, k) => pw.bands[sc][k].at(-1);
   const n = NUM[pw.strategies.length] || pw.strategies.length, tr = pw.trees;
@@ -35,6 +37,7 @@ export function pagePathway(app) {
       <div class="card"><h3>Tree cover (% of the city)</h3><div class="c5"></div></div><div class="card"><h3>Ground temperature on hot-season mornings (°C)</h3><div class="c6"></div></div></div>
     <div class="card">${more("How this is worked out", `<ul class="small">
       <li>Water: stock-and-flow balance. Demand grows with population and use per person; Cauvery supply is fixed by its pipes (Stage VI from 2030); whatever reuse, rain and the safe borewell yield cannot cover is over-pumped.</li>
+      <li>Food: what the city eats (household survey, urban Karnataka) times the irrigation water to grow each kind of food (worked out from ${srcLinks("harris2017_diet_water")}) and its greenhouse gas (Indian farm figures, as on the You &amp; home page). Food is grown outside the city, so its water and carbon sit beside the city's own figures, not inside them. Food wasted at home: ${fmt(pw.food_inputs.food.household_waste_kg_yr)} kg a person a year (${srcLinks("unep_fwi_2024")}); food not wasted is also waste not made. Millets need far less irrigation per hectare than rice (${srcLinks("davis2018_alt_cereals")}) but yield less, so per kg the saving is an assumption (${fmt(pw.food_inputs.food.millet_vs_rice_blue * 100)}% of rice's water, tested ${fmt(20)}–100%).</li>
       <li>Waste: mass balance with IPCC first-order decay for landfill methane; old dumps cleared by biomining.</li>
       <li>Energy: rooftop solar ${fmt(pw.solar.mw_2026)} MW today (${srcLinks(pw.solar.mw_2026_source)}), growing ${fmt(pw.solar.bau_growth_pct)}% a year if nothing changes (assumption); 2050 target ${fmt(pw.solar.mw_2050_target)} MW (${esc(pw.solar.mw_2050_status)}). Electric vehicles from the linked city model.</li>
       <li>Trees and heat: tree cover ${fmt(tr.cover_2026_pct)}% today (satellite map, ESA WorldCover 2021), unchanged if nothing changes (assumption; tested from ${fmt(tr.bau_change_range[0])} to +${fmt(tr.bau_change_range[1])} points a year); the strategy adds ${fmt(tr.add_pp_2050)} points by 2050 (assumption). Each point of tree cover goes with about ${fmt(tr.cooling_c_per_pp)} °C cooler ground (comparing the 198 wards with each other, holding buildings and water fixed; likely ${fmt(tr.cooling_range[0])}–${fmt(tr.cooling_range[1])} °C). Ground temperature is the satellite's ${fmt(tr.surface_c_2026)} °C city middle value on spring mornings, not air temperature. Trees take up ${fmt(tr.sink_mt_2026)} Mt CO₂ a year today (${srcLinks(tr.sink_source)}), scaled with tree cover. Young trees need water and years to grow: not counted.</li>
@@ -55,7 +58,11 @@ export function pagePathway(app) {
       <div class="out"><div class="o"><span>Water over-pumped in 2026</span><b>${fmt(t.overdraft_mld)} <small>MLD</small></b><em>more than the ground can safely give; met by borewells and tankers</em></div>
         <div class="o bad"><span>…in 2050 if nothing changes</span><b>${fmt(b.overdraft_mld)} <small>MLD</small></b></div>
         <div class="o good"><span>Saved by the strategies in 2050</span><b>${fmt(saved)} <small>MLD</small></b><em>but only ${fmt(eSaved)} GWh of pumping power</em></div></div>
-      <p class="small">Because Cauvery supply is capped by its pipes, water saved or reused goes first to demand that is not being met today, so it relieves the aquifer and the tanker bill more than the power bill. Where supply already meets demand, the same saving would show up mostly as less pumping.</p>`;
+      <p class="small">Because Cauvery supply is capped by its pipes, water saved or reused goes first to demand that is not being met today, so it relieves the aquifer and the tanker bill more than the power bill. Where supply already meets demand, the same saving would show up mostly as less pumping.</p>
+      ${t.food_blue_mld ? `<div class="out"><div class="o"><span>Water from the city's taps, 2026</span><b>${fmt(t.water_demand_mld)} <small>MLD</small></b></div>
+        <div class="o"><span>Irrigation water to grow the city's food, 2026</span><b>${fmt(t.food_blue_mld)} <small>MLD</small></b><em>${fmt(t.food_blue_mld / t.water_demand_mld, 1)} times the taps, drawn from farms and aquifers elsewhere</em></div>
+        <div class="o good"><span>Saved by the strategies in 2050</span><b>${fmt(b.food_blue_mld - x.food_blue_mld)} <small>MLD</small></b><em>less food wasted, some rice swapped for millets</em></div></div>
+      <p class="small">The city's biggest water use is on the plate, not in the pipe. Much of that irrigation runs on free or cheap farm power for pumps, so a kilo of food not wasted saves water and power on farms the city never sees.</p>` : ""}`;
     const S = (k, unit, d, o = {}) => lineChart($(`.c${d}`, app), { series: [
       { name: "If nothing changes", points: B.map((r) => [r.year, r[k]]), band: pw.bands.bau[k], color: "var(--text-2)", dashed: true },
       { name: "With the strategies", points: X.map((r) => [r.year, r[k]]), band: all ? pw.bands.pathway[k] : null, color: T.water.ink }], unit, height: 200, markerX: pw.full_year, markerLabel: "full by " + pw.full_year, ...o });
