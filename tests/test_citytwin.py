@@ -254,7 +254,7 @@ def test_all_five_corporations_by_function(reg):
 
 def test_factor_updates_keep_history(reg):
     g = next(f for f in reg.factors if f["id"] == "f_grid")
-    assert g["value"] == 0.678 and "was 0.727" in g["notes"]
+    assert g["value"] == 0.675 and "was 0.727" in g["notes"]
 
 
 def test_hces_segments_average_to_one(reg):

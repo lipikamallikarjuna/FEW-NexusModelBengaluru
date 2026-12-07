@@ -141,7 +141,8 @@ export function wardDogs({ area }, { perKm2 = 392.02, neutered = 71.81 } = {}) {
   const n = area * perKm2;
   return { dogs: n, unneutered: n * (1 - neutered / 100) };
 }
-export function rooftopSolar(kw, { yieldKwhPerKwDay = 4.2, grid = 0.678, subsidy = true } = {}) {
+// grid: CEA v22 2025-26 factor, kept equal to authoring/grid_factor.py
+export function rooftopSolar(kw, { yieldKwhPerKwDay = 4.2, grid = 0.675, subsidy = true } = {}) {
   const kwhMonth = kw * yieldKwhPerKwDay * 30;
   const sub = !subsidy ? 0 : kw >= 3 ? 78000 : kw >= 2 ? 60000 : kw >= 1 ? 30000 * kw : 30000 * kw;
   return { kwhMonth, co2Month: kwhMonth * grid, subsidy: sub };

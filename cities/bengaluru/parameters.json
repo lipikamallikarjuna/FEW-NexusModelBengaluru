@@ -1926,10 +1926,10 @@
   "id": "grid_kg_per_kwh",
   "module": "links",
   "label": "Grid emission factor",
-  "value": 0.678,
+  "value": 0.675,
   "unit": "kg CO2/kWh",
   "status": "sourced",
-  "source": "CEA CO2 baseline database v22",
+  "source": "cea_v22 (CEA CO2 baseline database v22, FY 2025-26)",
   "notes": ""
  },
  {

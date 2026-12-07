@@ -8,7 +8,9 @@
 - KPTCL/SLDC snapshot (28 Nov 2026 07:48), KPTCL procedures (FTC, FSDSM, AMR metering), IMD post-monsoon district rainfall
 - CAG Report No. 7 of 2026 (Bangalore Metro, confirmed from the CAG press release)
 """
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from grid_factor import GRID_KG_PER_KWH
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, "data_raw")
 BATCH = "2026-11-28-power-household-factors"
@@ -37,8 +39,9 @@ EVIDENCE = [
     "Coded payment and receipt lines with accounts, budget and revised estimates (about 1,500 lines a year).", "Long time series by department and work; five of the shared files were the same 2016-17 table.",
     local_file="data_raw/budgets/bbmp_line_items/", topics=["municipal_finance"], place="Bengaluru"),
  EV("cea_v22", "CO2 Baseline Database for the Indian Power Sector, Version 22.0", "Central Electricity Authority", 2026, "dataset", "descriptive",
-    "Weighted average grid emission rate including RE and captive: 0.678 tCO2/MWh in 2025-26 (0.729 in 2023-24, 0.712 in 2024-25); excluding RE 0.823; combined margin 0.708.",
-    "Use the weighted average (incl. RE) for consumption footprints; combined margin for project additionality.", local_file="data_raw/energy/cea_co2_baseline_v22.xlsx",
+    "User Guide v22.0 (August 2026), Table S: weighted average grid emission factor including RE and captive, adjusted for cross-border transfers, 0.675 tCO2/MWh in 2025-26 (1189.04 Mt / 1761.28 BU); 0.727 in 2023-24 and 0.710 in 2024-25 (restated). Operating margin 0.963, build margin 0.446, combined margin 0.705. Fossil stations only (excluding RE): 0.818 (0.823 not adjusted). Not adjusted for cross-border transfers (Table 4): 0.678 in 2025-26, combined margin 0.708.",
+    "Use the weighted average (incl. RE, adjusted for transfers) for consumption footprints; combined margin for project additionality.",
+    url="https://cea.nic.in/api/cdm-report-version/view-pdf/en/82", local_file="data_raw/energy/cea_co2_baseline_v22.xlsx",
     topics=["energy_power", "climate_risk"], place="India"),
  EV("indiaghgp_road_2015", "India Specific Road Transport Emission Factors (Version 1.0)", "India GHG Program (WRI India, CII, TERI)", 2015, "report", "descriptive",
     "Motorcycles 0.029-0.054 kg CO2/km by engine size; scooters 0.033-0.035; CNG auto 0.108 kg CO2/km; petrol hatchback under 1400 cc 0.130; intra-city bus 0.0152 kg CO2/passenger-km.",
@@ -97,7 +100,7 @@ BUDGET_LINES.append(dict(id="gba_2026_27_total", year="2026-27", body="Greater B
 
 # ---------------- factors
 FACTOR_UPDATES = {
- "f_grid": dict(value=0.678, status="sourced", evidence_id="cea_v22", notes="FY 2025-26 weighted average incl. RE and captive"),
+ "f_grid": dict(value=GRID_KG_PER_KWH, status="sourced", evidence_id="cea_v22", notes="FY 2025-26 weighted average incl. RE and captive, adjusted for cross-border transfers (CEA v22 Table S)"),
  "f_motorcycle": dict(value=0.0324, status="sourced", evidence_id="indiaghgp_road_2015", notes="Motorcycle under 135 cc; range 0.029-0.054 by engine size"),
  "f_car": dict(value=0.130, status="sourced", evidence_id="indiaghgp_road_2015", notes="Petrol hatchback under 1400 cc; SUVs 0.19-0.27"),
  "f_bus": dict(value=0.015161, status="sourced", evidence_id="indiaghgp_road_2015", notes="Intra-city bus per passenger-km"),

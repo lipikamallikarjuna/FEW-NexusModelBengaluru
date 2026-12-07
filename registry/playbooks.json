@@ -129,10 +129,10 @@
    }
   },
   "carbon": {
-   "kg_per_unit_yr": 113,
-   "basis": "78,000 L of piped Cauvery water not pumped (2.0 kWh/m³ × 0.727 kg/kWh)",
+   "kg_per_unit_yr": 105,
+   "basis": "78,000 L of piped Cauvery water not pumped (2.0 kWh/m³ × 0.675 kg/kWh)",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -261,10 +261,10 @@
    }
   },
   "carbon": {
-   "kg_per_unit_yr": 29,
+   "kg_per_unit_yr": 27,
    "basis": "20,000 L of piped water not pumped",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -604,10 +604,10 @@
    "unit": "million litres a year per MLD"
   },
   "carbon": {
-   "kg_per_unit_yr": 424568,
+   "kg_per_unit_yr": 394200,
    "basis": "Reused water replaces Cauvery water (2.0 kWh/m³ less about 0.4 to treat)",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -718,10 +718,10 @@
    "note": "about 50 litres a day of losses avoided"
   },
   "carbon": {
-   "kg_per_unit_yr": 26,
+   "kg_per_unit_yr": 24,
    "basis": "18,000 L of leaks not pumped",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -2528,10 +2528,10 @@
    "note": "4.2 kWh per kW a day"
   },
   "carbon": {
-   "kg_per_unit_yr": 1114,
-   "basis": "1,533 kWh a year from the sun instead of the grid (0.727 kg/kWh)",
+   "kg_per_unit_yr": 1035,
+   "basis": "1,533 kWh a year from the sun instead of the grid (0.675 kg/kWh)",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -3494,10 +3494,10 @@
    "unit": "per km"
   },
   "carbon": {
-   "kg_per_unit_yr": -6305,
+   "kg_per_unit_yr": -5854,
    "basis": "33 new 60 W LED lights a km for 12 hours a night ADD electricity use",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -4603,10 +4603,10 @@
    "unit": "kWh a year per home"
   },
   "carbon": {
-   "kg_per_unit_yr": 218,
-   "basis": "300 kWh a year saved (0.727 kg/kWh)",
+   "kg_per_unit_yr": 202,
+   "basis": "300 kWh a year saved (0.675 kg/kWh)",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -5210,10 +5210,10 @@
    "note": "about 6 charges a day per point"
   },
   "carbon": {
-   "kg_per_unit_yr": 1960,
+   "kg_per_unit_yr": 2045,
    "basis": "6 two-wheeler days a day switched from petrol (1.44 kg) to grid power (0.75 kWh)",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   },
   "pm": {
@@ -5413,10 +5413,10 @@
    "note": "rough; depends on sewage strength"
   },
   "carbon": {
-   "kg_per_unit_yr": 18575,
+   "kg_per_unit_yr": 17246,
    "basis": "70 kWh a day of biogas power instead of grid power",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -5522,10 +5522,10 @@
    "note": "assumes about 10% less use by heavy users"
   },
   "carbon": {
-   "kg_per_unit_yr": 15,
+   "kg_per_unit_yr": 14,
    "basis": "10,000 L of piped water not pumped",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -5623,10 +5623,10 @@
    "note": "assumes about 10% less pumping"
   },
   "carbon": {
-   "kg_per_unit_yr": 327,
+   "kg_per_unit_yr": 304,
    "basis": "300,000 L not lifted from deep borewells (about 1.5 kWh/m³, assumption)",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -6085,10 +6085,10 @@
    "note": "about 30% of a vegetable crop's water"
   },
   "carbon": {
-   "kg_per_unit_yr": 1636,
+   "kg_per_unit_yr": 1519,
    "basis": "1.5 million L not pumped from farm borewells (about 1.5 kWh/m³, assumption)",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },
@@ -6567,10 +6567,10 @@
    "unit": "kWh per kW"
   },
   "carbon": {
-   "kg_per_unit_yr": 1114,
+   "kg_per_unit_yr": 1035,
    "basis": "1,533 kWh a year from the sun instead of the grid",
    "evidence_ids": [
-    "cea_v20_weighted_2024"
+    "cea_v22"
    ]
   }
  },

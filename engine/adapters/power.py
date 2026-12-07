@@ -9,7 +9,7 @@ from . import has
 
 TECHS = ["nuclear", "thermal", "hydro", "small_hydro", "bio", "wind", "solar", "imports"]
 COST = {"nuclear": 1.0, "thermal": 3.5, "hydro": 0.5, "small_hydro": 0.5, "bio": 3.0, "wind": 0.0, "solar": 0.0, "imports": 6.0}  # Rs/kWh, placeholders
-EF = {"thermal": 0.95, "imports": 0.727}  # t CO2/MWh (coal fleet placeholder; imports at grid average)
+EF = {"thermal": 0.95, "imports": 0.675}  # t CO2/MWh (coal fleet placeholder; imports at grid average, CEA v22 2025-26, as in authoring/grid_factor.py)
 
 
 def shapes(p):

@@ -2,7 +2,7 @@
 and a carbon (and, where it applies, fine-dust) figure on existing options so "Try it" shows more than money.
 
 Carbon figures are kg CO2e a year per plan unit, worked from factors already in the model:
-  grid 0.727 kg CO2 per kWh (CEA v20, 2023-24); Cauvery water 2.0 kWh per m3 (water model);
+  grid 0.675 kg CO2 per kWh (CEA v22, 2025-26; authoring/grid_factor.py); Cauvery water 2.0 kWh per m3 (water model);
   wet waste kept out of a dump about 0.8 kg CO2e per kg (IPCC 2006 first-order decay defaults used in the waste model:
   DOC 0.15 x 0.5 x MCF 0.8 x 0.5 CH4 x 16/12 x 0.9 = 0.036 kg CH4 x GWP 28 = 1.0, less about 0.18 for composting);
   LPG 2.98 kg CO2 per kg (IPCC), 14.2 kg per cylinder; petrol two-wheeler 1.44 kg CO2 a day vs 0.75 kWh electric (links model).
@@ -11,10 +11,11 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from methods import M
+from grid_factor import GRID_KG_PER_KWH
 from b2026_11_28c_playbooks import PB as _PB
 
 BATCH = "2026-11-30-air-carbon"
-GRID, KWH_KL, WASTE = 0.727, 2.0, 0.8
+GRID, KWH_KL, WASTE = GRID_KG_PER_KWH, 2.0, 0.8
 
 
 def P_(id, label, value, unit, status, low=None, high=None, source="", notes=""):
@@ -122,25 +123,25 @@ PLAYBOOKS = [
 ]
 
 PLAYBOOK_UPDATES = {
- "rwh_home": dict(carbon=C(78 * KWH_KL * GRID, "78,000 L of piped Cauvery water not pumped (2.0 kWh/m³ × 0.727 kg/kWh)", ["cea_v20_weighted_2024"])),
- "rwh_apartment_campus": dict(carbon=C(20 * KWH_KL * GRID, "20,000 L of piped water not pumped", ["cea_v20_weighted_2024"])),
- "nrw_reduction": dict(carbon=C(18 * KWH_KL * GRID, "18,000 L of leaks not pumped", ["cea_v20_weighted_2024"])),
- "fair_water_tariff": dict(carbon=C(10 * KWH_KL * GRID, "10,000 L of piped water not pumped", ["cea_v20_weighted_2024"])),
- "borewell_registration_fee": dict(carbon=C(300 * 1.5 * GRID, "300,000 L not lifted from deep borewells (about 1.5 kWh/m³, assumption)", ["cea_v20_weighted_2024"])),
- "decentralised_stp_reuse": dict(carbon=C(365000 * 1.6 * GRID, "Reused water replaces Cauvery water (2.0 kWh/m³ less about 0.4 to treat)", ["cea_v20_weighted_2024"])),
- "drip_mulch_periurban": dict(carbon=C(1500 * 1.5 * GRID, "1.5 million L not pumped from farm borewells (about 1.5 kWh/m³, assumption)", ["cea_v20_weighted_2024"])),
+ "rwh_home": dict(carbon=C(78 * KWH_KL * GRID, f"78,000 L of piped Cauvery water not pumped (2.0 kWh/m³ × {GRID} kg/kWh)", ["cea_v22"])),
+ "rwh_apartment_campus": dict(carbon=C(20 * KWH_KL * GRID, "20,000 L of piped water not pumped", ["cea_v22"])),
+ "nrw_reduction": dict(carbon=C(18 * KWH_KL * GRID, "18,000 L of leaks not pumped", ["cea_v22"])),
+ "fair_water_tariff": dict(carbon=C(10 * KWH_KL * GRID, "10,000 L of piped water not pumped", ["cea_v22"])),
+ "borewell_registration_fee": dict(carbon=C(300 * 1.5 * GRID, "300,000 L not lifted from deep borewells (about 1.5 kWh/m³, assumption)", ["cea_v22"])),
+ "decentralised_stp_reuse": dict(carbon=C(365000 * 1.6 * GRID, "Reused water replaces Cauvery water (2.0 kWh/m³ less about 0.4 to treat)", ["cea_v22"])),
+ "drip_mulch_periurban": dict(carbon=C(1500 * 1.5 * GRID, "1.5 million L not pumped from farm borewells (about 1.5 kWh/m³, assumption)", ["cea_v22"])),
  "source_segregation_ward": dict(carbon=C(75 * WASTE, "75 kg of wet waste kept out of the dump (about 0.8 kg CO₂e per kg, IPCC defaults)", ["bcap_summary_2023"]),
                                  pm=PMx("burning", 20, "less mixed waste lying around to be burnt (screening estimate, if citywide)")),
  "home_composting": dict(carbon=C(90 * WASTE, "90 kg of wet waste kept out of the dump (about 0.8 kg CO₂e per kg)", ["bcap_summary_2023"])),
  "compost_to_farms": dict(carbon=C(365000 * WASTE, "365 t a year kept out of the dump", ["bcap_summary_2023"])),
  "biogas_wet_waste": dict(carbon=C(365000 * WASTE + 950 * 14.2 * 2.98, "365 t of wet waste kept out of the dump plus 950 LPG cylinders not burnt", ["bcap_summary_2023"])),
- "rooftop_solar_home": dict(carbon=C(1533 * GRID, "1,533 kWh a year from the sun instead of the grid (0.727 kg/kWh)", ["cea_v20_weighted_2024"])),
- "rooftop_first_solar": dict(carbon=C(1533 * GRID, "1,533 kWh a year from the sun instead of the grid", ["cea_v20_weighted_2024"])),
- "home_energy_efficiency": dict(carbon=C(300 * GRID, "300 kWh a year saved (0.727 kg/kWh)", ["cea_v20_weighted_2024"])),
- "sewage_energy_nutrients": dict(carbon=C(70 * 365 * GRID, "70 kWh a day of biogas power instead of grid power", ["cea_v20_weighted_2024"])),
- "electrification_readiness": dict(carbon=C(6 * 365 * (1.44 - 0.75 * GRID), "6 two-wheeler days a day switched from petrol (1.44 kg) to grid power (0.75 kWh)", ["cea_v20_weighted_2024"]),
+ "rooftop_solar_home": dict(carbon=C(1533 * GRID, f"1,533 kWh a year from the sun instead of the grid ({GRID} kg/kWh)", ["cea_v22"])),
+ "rooftop_first_solar": dict(carbon=C(1533 * GRID, "1,533 kWh a year from the sun instead of the grid", ["cea_v22"])),
+ "home_energy_efficiency": dict(carbon=C(300 * GRID, f"300 kWh a year saved ({GRID} kg/kWh)", ["cea_v22"])),
+ "sewage_energy_nutrients": dict(carbon=C(70 * 365 * GRID, "70 kWh a day of biogas power instead of grid power", ["cea_v22"])),
+ "electrification_readiness": dict(carbon=C(6 * 365 * (1.44 - 0.75 * GRID), "6 two-wheeler days a day switched from petrol (1.44 kg) to grid power (0.75 kWh)", ["cea_v22"]),
                                    pm=PMx("vehicles", 30, "if two-wheelers, autos and buses go largely electric across the city (screening estimate)")),
- "safe_streets_lighting": dict(carbon=C(-33 * 60 * 12 * 365 / 1000 * GRID, "33 new 60 W LED lights a km for 12 hours a night ADD electricity use", ["cea_v20_weighted_2024"])),
+ "safe_streets_lighting": dict(carbon=C(-33 * 60 * 12 * 365 / 1000 * GRID, "33 new 60 W LED lights a km for 12 hours a night ADD electricity use", ["cea_v22"])),
  "urban_forest": dict(carbon=C(200 * 20, "200 trees a km² each taking up about 20 kg CO₂ a year once growing (assumption)", ["bcap_summary_2023"])),
  "one_change_a_week": dict(carbon=C(120, "From the household footprint model")),
  "bus_priority": dict(pm=PMx("vehicles", 10, "if bus lanes shift car and two-wheeler trips across the city (screening estimate)")),

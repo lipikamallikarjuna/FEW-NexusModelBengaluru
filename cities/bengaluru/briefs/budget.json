@@ -307,7 +307,7 @@
   "household": [
    {
     "name": "Buy from farmer producer organisations or community-supported farms",
-    "saving_kg_month": 2.0,
+    "saving_kg_month": 2.1,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",

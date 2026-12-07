@@ -787,7 +787,7 @@
   "type": "dataset",
   "peer_reviewed": false,
   "evidence_grade": "descriptive",
-  "key_points": "Weighted average grid emission factor 0.727 t CO2/MWh for FY 2023-24 (0.716 in 2022-23). Version 22 for FY 2025-26 exists but could not be fetched here.",
+  "key_points": "Weighted average grid emission factor 0.727 t CO2/MWh for FY 2023-24 (0.716 in 2022-23). Superseded by Version 22 (cea_v22): 0.675 for FY 2025-26.",
   "use_note": "Use for household and city electricity emissions; update to v22 when the file is attached.",
   "topics": [
    "energy_power",
@@ -1923,8 +1923,8 @@
   "type": "dataset",
   "peer_reviewed": false,
   "evidence_grade": "descriptive",
-  "key_points": "Weighted average grid emission rate including RE and captive: 0.678 tCO2/MWh in 2025-26 (0.729 in 2023-24, 0.712 in 2024-25); excluding RE 0.823; combined margin 0.708.",
-  "use_note": "Use the weighted average (incl. RE) for consumption footprints; combined margin for project additionality.",
+  "key_points": "User Guide v22.0 (August 2026), Table S: weighted average grid emission factor including RE and captive, adjusted for cross-border transfers, 0.675 tCO2/MWh in 2025-26 (1189.04 Mt / 1761.28 BU); 0.727 in 2023-24 and 0.710 in 2024-25 (restated). Operating margin 0.963, build margin 0.446, combined margin 0.705. Fossil stations only (excluding RE): 0.818 (0.823 not adjusted). Not adjusted for cross-border transfers (Table 4): 0.678 in 2025-26, combined margin 0.708.",
+  "use_note": "Use the weighted average (incl. RE, adjusted for transfers) for consumption footprints; combined margin for project additionality.",
   "topics": [
    "energy_power",
    "climate_risk"
@@ -1932,6 +1932,7 @@
   "place": "India",
   "numbers": "",
   "batch": "2026-11-28-power-household-factors",
+  "url": "https://cea.nic.in/api/cdm-report-version/view-pdf/en/82",
   "local_file": "data_raw/energy/cea_co2_baseline_v22.xlsx"
  },
  {

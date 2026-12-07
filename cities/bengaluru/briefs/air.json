@@ -291,7 +291,7 @@
   "household": [
    {
     "name": "Install rooftop solar",
-    "saving_kg_month": 19.8,
+    "saving_kg_month": 19.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -303,7 +303,7 @@
    },
    {
     "name": "Choose 5-star appliances and LED lighting",
-    "saving_kg_month": 5.6,
+    "saving_kg_month": 5.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -327,7 +327,7 @@
    },
    {
     "name": "Work from home one day a week (where the job allows)",
-    "saving_kg_month": 1.9,
+    "saving_kg_month": 2.0,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -351,7 +351,7 @@
    },
    {
     "name": "Pressure-cook and soak grains and pulses",
-    "saving_kg_month": 1.1,
+    "saving_kg_month": 1.2,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -363,7 +363,7 @@
    },
    {
     "name": "Dry clothes in the sun and iron less",
-    "saving_kg_month": 0.8,
+    "saving_kg_month": 0.9,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -375,7 +375,7 @@
    },
    {
     "name": "Switch to an electric two-wheeler",
-    "saving_kg_month": 0.8,
+    "saving_kg_month": 0.9,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",

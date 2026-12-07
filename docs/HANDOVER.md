@@ -150,7 +150,7 @@ The `OPENAQ_KEY` secret is set: 4 government monitors have at least 120 days of 
 1. Ward population: WorldPop's own total for the 198 wards is only 6.0 million, so the site uses its pattern scaled to the city estimate; compare with a better source if one appears.
 2. Calibration checks for groundwater, pipe losses, bus ridership and power demand, once data exist.
 3. Coding reliability for cases: a second coder and Cohen's kappa. A transfer-score backtest.
-4. Update the grid carbon factor from CEA v20 (0.727 kg/kWh, 2023-24) to CEA v22 (September 2026) once its figures are checked; it feeds every carbon number.
+4. ~~Update the grid carbon factor to CEA v22.~~ Done 7 Dec 2026: 0.675 kg/kWh (FY 2025-26, checked against the v22 User Guide, August 2026). It lives in `authoring/grid_factor.py`; the JS default in `site/js/models.js` (`rooftopSolar`) and `engine/adapters/power.py` must match it.
 5. A Hugging Face chat assistant or semantic search (`HF_TOKEN`).
 6. Animal-law enforcement and a representatives layer (MLAs, ward officers).
 7. Kannada translation (IndicTrans2), last.

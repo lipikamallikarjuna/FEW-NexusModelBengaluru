@@ -25,7 +25,7 @@ FAO, IWMI, Future Earth, the EU WEFE pages, Cornell WRI, the Webber group, UMD a
 ## Data documents
 - **North corporation budget 2026-27:** function totals are exact and reconcile to ₹4,341.2 crore.
 - **Janaagraha's BBMP 2025-26 analysis:** function shares, budget variance and the 98-lakh-tonne legacy waste figure, which is now a sourced parameter.
-- **CEA v20:** grid factor 0.727 t/MWh.
+- **CEA v20:** grid factor 0.727 t/MWh (2023-24); superseded by **CEA v22:** 0.675 t/MWh (2025-26).
 - **India GHG Program 2015:** scooter factor.
 - **WRAP:** clothing life extension.
 - **IPCC 2006:** LPG factor.
@@ -88,7 +88,7 @@ FAO, IWMI, Future Earth, the EU WEFE pages, Cornell WRI, the Webber group, UMD a
 The GBA's own budget is ₹1,768 crore. It is separate from the corporations and is mostly grants, loans and contributions.
 
 **Factor changes:**
-- Grid factor 0.727 → 0.678 kg CO₂/kWh (CEA v22, 2025-26).
+- Grid factor 0.727 → 0.675 kg CO₂/kWh (CEA v22, 2025-26, Table S: adjusted for cross-border transfers). The 0.678 used until 7 Dec 2026 was v22's figure *not* adjusted for transfers. The value lives in `authoring/grid_factor.py`.
 - Motorcycle, car, bus and auto factors replaced with India GHG Program values; the auto factor assumes 1.5 passengers.
 - The metro factor is still a placeholder; it needs BMRCL traction energy.
 

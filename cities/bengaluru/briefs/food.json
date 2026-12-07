@@ -402,7 +402,7 @@
    },
    {
     "name": "Halve mutton and replace with pulses or eggs",
-    "saving_kg_month": 4.0,
+    "saving_kg_month": 4.1,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -414,7 +414,7 @@
    },
    {
     "name": "Cook to daily need and reuse leftovers",
-    "saving_kg_month": 2.8,
+    "saving_kg_month": 2.9,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -426,7 +426,7 @@
    },
    {
     "name": "Buy local and seasonal produce",
-    "saving_kg_month": 1.6,
+    "saving_kg_month": 1.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",
@@ -438,7 +438,7 @@
    },
    {
     "name": "One plant-forward day a week",
-    "saving_kg_month": 1.4,
+    "saving_kg_month": 1.5,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",

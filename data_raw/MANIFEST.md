@@ -33,3 +33,15 @@ To rebuild the registry from scratch, place them at these paths. Sources are lis
 | `data_raw/wards/README_datameet.md` | 1 KB |
 | `data_raw/wards/bbmp_wards_2012_census2011.geojson` | 1,837 KB |
 | `data_raw/wards/bbmp_wards_2022.geojson` | 2,054 KB |
+
+## Restored on 7 Dec 2026
+The full build (`citytwin.py build` and `tools/build_site.py`) was re-run on this date and reproduced the published registry and site data exactly. Where each file came from:
+- `wards/*.geojson`, `wards/README_datameet.md`: DataMeet, https://github.com/datameet/Municipal_Spatial_Data (`Bangalore/BBMP_oldWards.geojson` is the 2012 map, `Bangalore/BBMP.geojson` the 2022 map).
+- `budgets/bbmp_budget_tables_2024_25.xlsx`, `budgets/bbmp_budget_tables_2025_26.xlsx`: OpenCity, BBMP budget book tables (sheet "Table 5").
+- `budgets/bccc_2026_27.xlsx`, `budgets/bwcc_2026_27.xlsx`: corporation budget workbooks (compiled from the budget books).
+- `budgets/bwcc_financial_position_2026_27.csv`: written from sheet `1_Financial_Position` of the West workbook (Ref, Particulars, Budget Estimate 2026-27). OpenCity's CSV with the same layout is the Central corporation's, not the West's.
+- `dogs/dog_census_2023_zones.csv`: OpenCity, BBMP dog census 2023 by zone.
+- `food/owid_ghg_per_kg_food.csv`: Our World in Data, `ghg-per-kg-poore` (Poore and Nemecek 2018).
+- `energy/cea_co2_baseline_v22.xlsx`: CEA CO2 Baseline Database v22.0 (August 2026).
+- **Reconstructed, not original downloads:** `gtfs/ward_access_results.json` (copied from `cities/bengaluru/data/ward_transit_access.json`, which the build writes from it unchanged) and `gtfs/bmtc_2026/aggregated.csv` (rebuilt from `site/data/stops.json`; both round-trip exactly). To refresh them from source, use https://github.com/Vonter/bmtc-gtfs.
+- Not restored (not read by the build): `bbmp_line_items/`, `bncc_*`, `docs/ai_generated_paper_leads.json`, `gtfs/bmtc_2015_gtfs.zip`, the other `gtfs/bmtc_2026/` files, `household/hces_2023_24_karnataka_mpce.xlsx`.

@@ -1,6 +1,10 @@
 """Batch 2026-11-29c: a stronger backbone. Inputs for the linked city model (population, electric vehicles, evening peak),
 a shared population growth for the waste model, calibration of Stage V uptake to the recorded Cauvery draw, and sources
 for the checks against the past (TomTom Traffic Index, traffic-police speeds, Cornell Lake Source Cooling)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from grid_factor import GRID_KG_PER_KWH
+
 BATCH = "2026-11-29c-backbone"
 
 
@@ -24,7 +28,7 @@ NEW_PARAMETERS = [
  P("kwh_per_bus_day", "Electricity per electric bus a day", 260, "kWh", "derived", 200, 300, notes="200 km a day x 1.3 kWh/km"),
  P("evening_charging_share", "Share of charging in the 6-10 pm peak", 0.4, "share", "assumption", 0.2, 0.7),
  P("bescom_peak_mw", "BESCOM demand (reference)", 6200, "MW", "sourced", source="sldc_snapshot_20261128 (one November morning; the true annual peak is higher)"),
- P("grid_kg_per_kwh", "Grid emission factor", 0.678, "kg CO2/kWh", "sourced", source="CEA CO2 baseline database v22"),
+ P("grid_kg_per_kwh", "Grid emission factor", GRID_KG_PER_KWH, "kg CO2/kWh", "sourced", source="cea_v22 (CEA CO2 baseline database v22, FY 2025-26)"),
  P("petrol_kg_per_2w_day", "Petrol two-wheeler CO2 a day", 1.44, "kg", "derived", 1.1, 1.8, notes="25 km at 40 km/L x 2.3 kg CO2/L"),
  P("diesel_kg_per_bus_day", "Diesel bus CO2 a day", 134, "kg", "derived", 110, 160, notes="200 km at 4 km/L x 2.68 kg CO2/L"),
  P("pop_growth_pct", "Population growth", 2.0, "%/yr", "assumption", 1.0, 3.5, module="waste"),

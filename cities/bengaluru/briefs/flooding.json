@@ -373,7 +373,7 @@
   "household": [
    {
     "name": "Turn taps off while washing, brushing and soaping",
-    "saving_kg_month": 0.6,
+    "saving_kg_month": 0.7,
     "water_lpcd": 13.5,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",
@@ -385,7 +385,7 @@
    },
    {
     "name": "Bucket bath or shorter shower",
-    "saving_kg_month": 0.6,
+    "saving_kg_month": 0.7,
     "water_lpcd": 13.5,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",
@@ -397,7 +397,7 @@
    },
    {
     "name": "Harvest rooftop rain into a recharge well or sump",
-    "saving_kg_month": 0.6,
+    "saving_kg_month": 0.7,
     "water_lpcd": 13.5,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -409,7 +409,7 @@
    },
    {
     "name": "Fix leaks and stop overhead-tank overflow",
-    "saving_kg_month": 0.3,
+    "saving_kg_month": 0.4,
     "water_lpcd": 6.8,
     "landfill_kg_day": 0.0,
     "cost": "small_cost",
@@ -421,7 +421,7 @@
    },
    {
     "name": "Reuse RO reject and rinse water for plants and floors",
-    "saving_kg_month": 0.3,
+    "saving_kg_month": 0.4,
     "water_lpcd": 6.8,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",
