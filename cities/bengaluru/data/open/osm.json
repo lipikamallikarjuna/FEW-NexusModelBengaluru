@@ -1,6 +1,6 @@
 {
  "source": "OpenStreetMap contributors (ODbL), Geofabrik South India extract",
- "osm_data_as_of": "2026-11-29T21:21:19Z",
+ "osm_data_as_of": "2026-12-06T21:21:20Z",
  "note": "Counts what volunteers have mapped in OpenStreetMap. Streetlights, toilets and footpaths are under-mapped in Bengaluru, so low numbers can mean 'not mapped yet' as well as 'missing'.",
  "fields": {
   "road_km": "km of public road (main roads to residential lanes)",
@@ -13,14 +13,14 @@
   "park_ha": "park area in hectares"
  },
  "city": {
-  "road_km": 13985.5,
-  "footpath_km": 862.7,
-  "streetlights": 5851,
+  "road_km": 13995.9,
+  "footpath_km": 864.5,
+  "streetlights": 5837,
   "bus_stops": 2847,
   "bus_shelters": 1058,
-  "toilets": 531,
-  "parks": 1797,
-  "park_ha": 1500.7
+  "toilets": 530,
+  "parks": 1799,
+  "park_ha": 1501.4
  },
  "wards": {
   "24": {
@@ -34,8 +34,8 @@
    "park_ha": 2.61
   },
   "82": {
-   "road_km": 83.06,
-   "footpath_km": 17.94,
+   "road_km": 83.05,
+   "footpath_km": 17.93,
    "streetlights": 5,
    "bus_stops": 22,
    "bus_shelters": 10,
@@ -44,7 +44,7 @@
    "park_ha": 17.7
   },
   "150": {
-   "road_km": 295.34,
+   "road_km": 296.2,
    "footpath_km": 38.15,
    "streetlights": 571,
    "bus_stops": 36,
@@ -74,9 +74,9 @@
    "park_ha": 7.16
   },
   "59": {
-   "road_km": 42.65,
+   "road_km": 42.64,
    "footpath_km": 6.95,
-   "streetlights": 523,
+   "streetlights": 517,
    "bus_stops": 8,
    "bus_shelters": 2,
    "toilets": 4,
@@ -84,8 +84,8 @@
    "park_ha": 0.8
   },
   "79": {
-   "road_km": 31.35,
-   "footpath_km": 5.48,
+   "road_km": 31.37,
+   "footpath_km": 5.45,
    "streetlights": 11,
    "bus_stops": 18,
    "bus_shelters": 10,
@@ -144,7 +144,7 @@
    "park_ha": 0.69
   },
   "174": {
-   "road_km": 157.97,
+   "road_km": 157.98,
    "footpath_km": 28.52,
    "streetlights": 304,
    "bus_stops": 55,
@@ -194,7 +194,7 @@
    "park_ha": 4.26
   },
   "54": {
-   "road_km": 231.7,
+   "road_km": 231.63,
    "footpath_km": 9.44,
    "streetlights": 4,
    "bus_stops": 32,
@@ -204,7 +204,7 @@
    "park_ha": 22.47
   },
   "86": {
-   "road_km": 58.44,
+   "road_km": 59.64,
    "footpath_km": 4.18,
    "streetlights": 102,
    "bus_stops": 9,
@@ -214,7 +214,7 @@
    "park_ha": 2.14
   },
   "85": {
-   "road_km": 184.17,
+   "road_km": 186.07,
    "footpath_km": 43.67,
    "streetlights": 239,
    "bus_stops": 39,
@@ -226,7 +226,7 @@
   "60": {
    "road_km": 24.76,
    "footpath_km": 2.98,
-   "streetlights": 200,
+   "streetlights": 192,
    "bus_stops": 8,
    "bus_shelters": 4,
    "toilets": 0,
@@ -234,8 +234,8 @@
    "park_ha": 0.85
   },
   "110": {
-   "road_km": 58.15,
-   "footpath_km": 52.51,
+   "road_km": 58.16,
+   "footpath_km": 52.65,
    "streetlights": 123,
    "bus_stops": 65,
    "bus_shelters": 47,
@@ -254,7 +254,7 @@
    "park_ha": 14.82
   },
   "2": {
-   "road_km": 88.9,
+   "road_km": 89.99,
    "footpath_km": 0,
    "streetlights": 97,
    "bus_stops": 17,
@@ -274,7 +274,7 @@
    "park_ha": 9.18
   },
   "149": {
-   "road_km": 264.08,
+   "road_km": 263.8,
    "footpath_km": 8.92,
    "streetlights": 25,
    "bus_stops": 20,
@@ -304,14 +304,14 @@
    "park_ha": 6.11
   },
   "7": {
-   "road_km": 169.33,
+   "road_km": 169.23,
    "footpath_km": 3.47,
    "streetlights": 124,
    "bus_stops": 31,
    "bus_shelters": 15,
    "toilets": 6,
    "parks": 27,
-   "park_ha": 14.77
+   "park_ha": 14.89
   },
   "20": {
    "road_km": 37.38,
@@ -364,7 +364,7 @@
    "park_ha": 93.09
   },
   "177": {
-   "road_km": 57.13,
+   "road_km": 57.14,
    "footpath_km": 4.46,
    "streetlights": 24,
    "bus_stops": 14,
@@ -404,7 +404,7 @@
    "park_ha": 49.02
   },
   "1": {
-   "road_km": 94.21,
+   "road_km": 95.2,
    "footpath_km": 1.69,
    "streetlights": 91,
    "bus_stops": 25,
@@ -414,7 +414,7 @@
    "park_ha": 19.0
   },
   "198": {
-   "road_km": 449.65,
+   "road_km": 449.69,
    "footpath_km": 8.88,
    "streetlights": 38,
    "bus_stops": 66,
@@ -424,7 +424,7 @@
    "park_ha": 12.2
   },
   "78": {
-   "road_km": 38.98,
+   "road_km": 38.81,
    "footpath_km": 7.26,
    "streetlights": 76,
    "bus_stops": 23,
@@ -444,8 +444,8 @@
    "park_ha": 29.28
   },
   "90": {
-   "road_km": 28.71,
-   "footpath_km": 9.11,
+   "road_km": 28.66,
+   "footpath_km": 9.19,
    "streetlights": 1,
    "bus_stops": 9,
    "bus_shelters": 4,
@@ -461,7 +461,7 @@
    "bus_shelters": 14,
    "toilets": 11,
    "parks": 8,
-   "park_ha": 5.5
+   "park_ha": 5.46
   },
   "176": {
    "road_km": 72.24,
@@ -480,11 +480,11 @@
    "bus_stops": 21,
    "bus_shelters": 5,
    "toilets": 1,
-   "parks": 18,
-   "park_ha": 4.6
+   "parks": 19,
+   "park_ha": 4.69
   },
   "93": {
-   "road_km": 47.8,
+   "road_km": 47.66,
    "footpath_km": 20.64,
    "streetlights": 130,
    "bus_stops": 23,
@@ -524,7 +524,7 @@
    "park_ha": 4.51
   },
   "25": {
-   "road_km": 353.07,
+   "road_km": 353.09,
    "footpath_km": 1.05,
    "streetlights": 9,
    "bus_stops": 43,
@@ -534,7 +534,7 @@
    "park_ha": 45.13
   },
   "84": {
-   "road_km": 171.26,
+   "road_km": 172.76,
    "footpath_km": 10.78,
    "streetlights": 91,
    "bus_stops": 24,
@@ -554,7 +554,7 @@
    "park_ha": 11.88
   },
   "45": {
-   "road_km": 35.0,
+   "road_km": 34.99,
    "footpath_km": 10.89,
    "streetlights": 29,
    "bus_stops": 14,
@@ -594,7 +594,7 @@
    "park_ha": 15.89
   },
   "192": {
-   "road_km": 324.55,
+   "road_km": 324.9,
    "footpath_km": 1.75,
    "streetlights": 4,
    "bus_stops": 24,
@@ -624,7 +624,7 @@
    "park_ha": 2.62
   },
   "18": {
-   "road_km": 52.53,
+   "road_km": 52.48,
    "footpath_km": 9.43,
    "streetlights": 19,
    "bus_stops": 13,
@@ -634,7 +634,7 @@
    "park_ha": 5.68
   },
   "92": {
-   "road_km": 17.22,
+   "road_km": 17.23,
    "footpath_km": 0.25,
    "streetlights": 2,
    "bus_stops": 0,
@@ -644,8 +644,8 @@
    "park_ha": 0
   },
   "117": {
-   "road_km": 39.02,
-   "footpath_km": 7.72,
+   "road_km": 39.03,
+   "footpath_km": 7.79,
    "streetlights": 2,
    "bus_stops": 23,
    "bus_shelters": 12,
@@ -654,7 +654,7 @@
    "park_ha": 1.52
   },
   "197": {
-   "road_km": 126.44,
+   "road_km": 127.48,
    "footpath_km": 2.48,
    "streetlights": 8,
    "bus_stops": 30,
@@ -694,7 +694,7 @@
    "park_ha": 3.83
   },
   "44": {
-   "road_km": 49.5,
+   "road_km": 49.55,
    "footpath_km": 2.74,
    "streetlights": 37,
    "bus_stops": 10,
@@ -734,8 +734,8 @@
    "park_ha": 9.69
   },
   "55": {
-   "road_km": 48.13,
-   "footpath_km": 1.31,
+   "road_km": 48.14,
+   "footpath_km": 1.3,
    "streetlights": 1,
    "bus_stops": 8,
    "bus_shelters": 2,
@@ -754,7 +754,7 @@
    "park_ha": 53.7
   },
   "83": {
-   "road_km": 120.52,
+   "road_km": 120.46,
    "footpath_km": 11.07,
    "streetlights": 11,
    "bus_stops": 30,
@@ -824,7 +824,7 @@
    "park_ha": 3.56
   },
   "5": {
-   "road_km": 355.46,
+   "road_km": 356.21,
    "footpath_km": 1.97,
    "streetlights": 21,
    "bus_stops": 44,
@@ -844,7 +844,7 @@
    "park_ha": 2.53
   },
   "129": {
-   "road_km": 230.23,
+   "road_km": 230.21,
    "footpath_km": 4.99,
    "streetlights": 12,
    "bus_stops": 55,
@@ -864,8 +864,8 @@
    "park_ha": 8.45
   },
   "27": {
-   "road_km": 105.93,
-   "footpath_km": 6.09,
+   "road_km": 105.91,
+   "footpath_km": 6.75,
    "streetlights": 4,
    "bus_stops": 33,
    "bus_shelters": 6,
@@ -894,14 +894,14 @@
    "park_ha": 6.48
   },
   "193": {
-   "road_km": 141.28,
+   "road_km": 142.01,
    "footpath_km": 1.51,
    "streetlights": 0,
    "bus_stops": 12,
    "bus_shelters": 4,
    "toilets": 0,
    "parks": 22,
-   "park_ha": 10.91
+   "park_ha": 10.9
   },
   "187": {
    "road_km": 61.71,
@@ -944,7 +944,7 @@
    "park_ha": 13.75
   },
   "188": {
-   "road_km": 77.17,
+   "road_km": 77.81,
    "footpath_km": 3.0,
    "streetlights": 0,
    "bus_stops": 6,
@@ -1224,7 +1224,7 @@
    "park_ha": 0.88
   },
   "191": {
-   "road_km": 182.66,
+   "road_km": 182.72,
    "footpath_km": 1.97,
    "streetlights": 0,
    "bus_stops": 8,
@@ -1284,7 +1284,7 @@
    "park_ha": 0.22
   },
   "133": {
-   "road_km": 37.34,
+   "road_km": 37.23,
    "footpath_km": 3.1,
    "streetlights": 0,
    "bus_stops": 10,
@@ -1304,7 +1304,7 @@
    "park_ha": 4.01
   },
   "130": {
-   "road_km": 249.26,
+   "road_km": 249.27,
    "footpath_km": 0.01,
    "streetlights": 0,
    "bus_stops": 20,
@@ -1314,22 +1314,22 @@
    "park_ha": 14.66
   },
   "43": {
-   "road_km": 48.99,
+   "road_km": 48.97,
    "footpath_km": 0.35,
    "streetlights": 0,
    "bus_stops": 16,
    "bus_shelters": 3,
    "toilets": 0,
-   "parks": 11,
-   "park_ha": 4.51
+   "parks": 12,
+   "park_ha": 4.74
   },
   "38": {
-   "road_km": 85.68,
+   "road_km": 85.7,
    "footpath_km": 2.89,
    "streetlights": 0,
    "bus_stops": 36,
    "bus_shelters": 15,
-   "toilets": 11,
+   "toilets": 10,
    "parks": 12,
    "park_ha": 6.16
   },
@@ -1374,7 +1374,7 @@
    "park_ha": 2.51
   },
   "68": {
-   "road_km": 33.76,
+   "road_km": 33.72,
    "footpath_km": 0.55,
    "streetlights": 0,
    "bus_stops": 11,
@@ -1464,7 +1464,7 @@
    "park_ha": 0.66
   },
   "6": {
-   "road_km": 218.27,
+   "road_km": 218.22,
    "footpath_km": 0.24,
    "streetlights": 0,
    "bus_stops": 31,
@@ -1501,7 +1501,7 @@
    "bus_shelters": 9,
    "toilets": 2,
    "parks": 4,
-   "park_ha": 4.64
+   "park_ha": 4.95
   },
   "23": {
    "road_km": 61.71,
@@ -1544,7 +1544,7 @@
    "park_ha": 1.81
   },
   "52": {
-   "road_km": 107.48,
+   "road_km": 107.9,
    "footpath_km": 0.03,
    "streetlights": 0,
    "bus_stops": 13,
@@ -1604,8 +1604,8 @@
    "park_ha": 13.68
   },
   "96": {
-   "road_km": 19.03,
-   "footpath_km": 0.07,
+   "road_km": 18.84,
+   "footpath_km": 0.48,
    "streetlights": 0,
    "bus_stops": 10,
    "bus_shelters": 7,
@@ -1614,7 +1614,7 @@
    "park_ha": 1.08
   },
   "37": {
-   "road_km": 22.38,
+   "road_km": 22.37,
    "footpath_km": 0,
    "streetlights": 0,
    "bus_stops": 3,
@@ -1664,8 +1664,8 @@
    "park_ha": 0
   },
   "95": {
-   "road_km": 25.4,
-   "footpath_km": 1.69,
+   "road_km": 25.51,
+   "footpath_km": 2.18,
    "streetlights": 0,
    "bus_stops": 10,
    "bus_shelters": 6,
@@ -1824,7 +1824,7 @@
    "park_ha": 0.15
   },
   "190": {
-   "road_km": 87.58,
+   "road_km": 87.61,
    "footpath_km": 0.29,
    "streetlights": 0,
    "bus_stops": 5,
@@ -1844,7 +1844,7 @@
    "park_ha": 0
   },
   "175": {
-   "road_km": 52.61,
+   "road_km": 52.67,
    "footpath_km": 0,
    "streetlights": 0,
    "bus_stops": 3,
@@ -1874,7 +1874,7 @@
    "park_ha": 0.75
   },
   "69": {
-   "road_km": 55.53,
+   "road_km": 55.49,
    "footpath_km": 0.01,
    "streetlights": 0,
    "bus_stops": 9,
@@ -1924,7 +1924,7 @@
    "park_ha": 0.78
   },
   "101": {
-   "road_km": 30.12,
+   "road_km": 30.09,
    "footpath_km": 1.46,
    "streetlights": 0,
    "bus_stops": 11,
@@ -2004,5 +2004,5 @@
    "park_ha": 0.29
   }
  },
- "fetched": "2026-11-30"
+ "fetched": "2026-12-07"
 }

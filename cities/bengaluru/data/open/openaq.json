@@ -3,17 +3,17 @@
  "note": "Daily averages measured at the monitors. Monitors sit at fixed spots, often by busy roads, so they show what people breathe there, not everywhere.",
  "stations": [
   {
-   "name": "RVCE-Mailasandra, Bengaluru - KSPCB",
-   "lat": 12.921418,
-   "lon": 77.502466,
-   "ward": 198,
-   "monitor": true,
-   "provider": "CPCB",
-   "days": 171,
-   "pm25": 66.2,
-   "over_who": 148,
-   "over_india": 88,
-   "last": "2026-11-25"
+   "name": "Bellandur",
+   "lat": 12.9178128,
+   "lon": 77.6955288,
+   "ward": 150,
+   "monitor": false,
+   "provider": "AirGradient",
+   "days": 4,
+   "pm25": 77.5,
+   "over_who": 4,
+   "over_india": 3,
+   "last": "2025-12-10"
   },
   {
    "name": "Kumaraswamy Layout",
@@ -22,24 +22,24 @@
    "ward": 181,
    "monitor": false,
    "provider": "AirGradient",
-   "days": 26,
-   "pm25": 65.3,
-   "over_who": 26,
+   "days": 22,
+   "pm25": 71.9,
+   "over_who": 22,
    "over_india": 12,
    "last": "2026-04-23"
   },
   {
-   "name": "Bellandur",
-   "lat": 12.9178128,
-   "lon": 77.6955288,
-   "ward": 150,
-   "monitor": false,
-   "provider": "AirGradient",
-   "days": 11,
-   "pm25": 52.2,
-   "over_who": 11,
-   "over_india": 4,
-   "last": "2025-12-10"
+   "name": "RVCE-Mailasandra, Bengaluru - KSPCB",
+   "lat": 12.921418,
+   "lon": 77.502466,
+   "ward": 198,
+   "monitor": true,
+   "provider": "CPCB",
+   "days": 169,
+   "pm25": 67.1,
+   "over_who": 146,
+   "over_india": 89,
+   "last": "2026-12-05"
   },
   {
    "name": "BWSSB Kadabesanahalli, Bengaluru - CPCB",
@@ -48,10 +48,10 @@
    "ward": 150,
    "monitor": false,
    "provider": "CPCB",
-   "days": 195,
-   "pm25": 41.7,
-   "over_who": 161,
-   "over_india": 55,
+   "days": 188,
+   "pm25": 41.6,
+   "over_who": 154,
+   "over_india": 53,
    "last": "2026-10-11"
   },
   {
@@ -61,9 +61,9 @@
    "ward": 51,
    "monitor": true,
    "provider": "CPCB",
-   "days": 168,
-   "pm25": 39.2,
-   "over_who": 168,
+   "days": 161,
+   "pm25": 39.3,
+   "over_who": 161,
    "over_india": 3,
    "last": "2026-11-21"
   },
@@ -74,24 +74,24 @@
    "ward": 147,
    "monitor": false,
    "provider": "AirGradient",
-   "days": 303,
-   "pm25": 35.6,
-   "over_who": 251,
-   "over_india": 38,
-   "last": "2026-11-29"
+   "days": 310,
+   "pm25": 35.8,
+   "over_who": 258,
+   "over_india": 40,
+   "last": "2026-12-06"
   },
   {
-   "name": "Hebbal, Bengaluru - KSPCB",
-   "lat": 13.029152,
-   "lon": 77.585901,
-   "ward": 20,
+   "name": "Hombegowda Nagar, Bengaluru - KSPCB",
+   "lat": 12.938539,
+   "lon": 77.5901,
+   "ward": 153,
    "monitor": true,
    "provider": "CPCB",
-   "days": 331,
-   "pm25": 31.7,
-   "over_who": 222,
-   "over_india": 43,
-   "last": "2026-11-29"
+   "days": 334,
+   "pm25": 31.0,
+   "over_who": 271,
+   "over_india": 19,
+   "last": "2026-11-26"
   },
   {
    "name": "Shivapura_Peenya, Bengaluru - KSPCB",
@@ -101,10 +101,36 @@
    "monitor": true,
    "provider": "CPCB",
    "days": 204,
-   "pm25": 28.7,
+   "pm25": 28.4,
    "over_who": 196,
-   "over_india": 20,
-   "last": "2026-11-29"
+   "over_india": 19,
+   "last": "2026-12-06"
+  },
+  {
+   "name": "Bapuji Nagar, Bengaluru - KSPCB",
+   "lat": 12.951913,
+   "lon": 77.539784,
+   "ward": 133,
+   "monitor": true,
+   "provider": "CPCB",
+   "days": 312,
+   "pm25": 25.4,
+   "over_who": 231,
+   "over_india": 6,
+   "last": "2026-12-05"
+  },
+  {
+   "name": "Peenya, Bengaluru - CPCB",
+   "lat": 13.0270199,
+   "lon": 77.494094,
+   "ward": 40,
+   "monitor": true,
+   "provider": "CPCB",
+   "days": 254,
+   "pm25": 21.5,
+   "over_who": 157,
+   "over_india": 4,
+   "last": "2026-12-06"
   },
   {
    "name": "Malleswaram, Bangalore ",
@@ -185,36 +211,10 @@
    "last": null
   },
   {
-   "name": "Peenya, Bengaluru - CPCB",
-   "lat": 13.0270199,
-   "lon": 77.494094,
-   "ward": 40,
-   "monitor": true,
-   "provider": "CPCB",
-   "days": 0,
-   "pm25": null,
-   "over_who": 0,
-   "over_india": 0,
-   "last": null
-  },
-  {
    "name": "Jayanagar 5th Block, Bengaluru - KSPCB",
    "lat": 12.920984,
    "lon": 77.584908,
    "ward": 179,
-   "monitor": true,
-   "provider": "CPCB",
-   "days": 0,
-   "pm25": null,
-   "over_who": 0,
-   "over_india": 0,
-   "last": null
-  },
-  {
-   "name": "Bapuji Nagar, Bengaluru - KSPCB",
-   "lat": 12.951913,
-   "lon": 77.539784,
-   "ward": 133,
    "monitor": true,
    "provider": "CPCB",
    "days": 0,
@@ -237,10 +237,10 @@
    "last": null
   },
   {
-   "name": "Hombegowda Nagar, Bengaluru - KSPCB",
-   "lat": 12.938539,
-   "lon": 77.5901,
-   "ward": 153,
+   "name": "Hebbal, Bengaluru - KSPCB",
+   "lat": 13.029152,
+   "lon": 77.585901,
+   "ward": 20,
    "monitor": true,
    "provider": "CPCB",
    "days": 0,
@@ -278,113 +278,123 @@
  ],
  "monthly": [
   {
+   "month": "2025-02",
+   "pm2_5": 43.1,
+   "n": 51
+  },
+  {
    "month": "2025-03",
-   "pm2_5": 33.9,
-   "n": 117
+   "pm2_5": 33.1,
+   "n": 179
   },
   {
    "month": "2025-04",
-   "pm2_5": 36.0,
-   "n": 112
+   "pm2_5": 31.4,
+   "n": 170
   },
   {
    "month": "2025-05",
-   "pm2_5": 26.6,
-   "n": 114
+   "pm2_5": 24.8,
+   "n": 176
   },
   {
    "month": "2025-06",
-   "pm2_5": 30.1,
-   "n": 114
+   "pm2_5": 28.0,
+   "n": 174
   },
   {
    "month": "2025-07",
-   "pm2_5": 25.2,
-   "n": 109
+   "pm2_5": 23.4,
+   "n": 168
   },
   {
    "month": "2025-08",
-   "pm2_5": 23.8,
-   "n": 100
+   "pm2_5": 21.7,
+   "n": 162
   },
   {
    "month": "2025-09",
-   "pm2_5": 24.1,
-   "n": 74
+   "pm2_5": 24.2,
+   "n": 113
   },
   {
    "month": "2025-10",
-   "pm2_5": 31.3,
-   "n": 115
+   "pm2_5": 29.4,
+   "n": 177
   },
   {
    "month": "2025-11",
-   "pm2_5": 38.2,
-   "n": 109
+   "pm2_5": 32.7,
+   "n": 144
   },
   {
    "month": "2025-12",
-   "pm2_5": 54.8,
-   "n": 122
+   "pm2_5": 42.9,
+   "n": 153
   },
   {
    "month": "2026-01",
-   "pm2_5": 51.8,
-   "n": 87
+   "pm2_5": 42.2,
+   "n": 131
   },
   {
    "month": "2026-02",
-   "pm2_5": 60.5,
-   "n": 100
+   "pm2_5": 46.9,
+   "n": 153
   },
   {
    "month": "2026-03",
-   "pm2_5": 43.1,
-   "n": 87
+   "pm2_5": 39.7,
+   "n": 141
   },
   {
    "month": "2026-04",
-   "pm2_5": 37.1,
-   "n": 96
+   "pm2_5": 34.6,
+   "n": 152
   },
   {
    "month": "2026-05",
-   "pm2_5": 24.5,
-   "n": 76
+   "pm2_5": 24.4,
+   "n": 122
+  },
+  {
+   "month": "2026-06",
+   "pm2_5": 26.5,
+   "n": 75
   },
   {
    "month": "2026-07",
-   "pm2_5": 20.2,
-   "n": 49
+   "pm2_5": 21.4,
+   "n": 82
   },
   {
    "month": "2026-08",
-   "pm2_5": 19.5,
-   "n": 61
+   "pm2_5": 18.4,
+   "n": 116
   },
   {
    "month": "2026-09",
-   "pm2_5": 24.0,
-   "n": 56
+   "pm2_5": 19.4,
+   "n": 107
   },
   {
    "month": "2026-10",
-   "pm2_5": 31.2,
-   "n": 47
+   "pm2_5": 24.5,
+   "n": 100
   },
   {
    "month": "2026-11",
-   "pm2_5": 41.0,
-   "n": 54
+   "pm2_5": 35.1,
+   "n": 111
   }
  ],
  "last_year": {
-  "stations": 4,
-  "pm25_mean": 41.5,
+  "stations": 6,
+  "pm25_mean": 35.4,
   "worst": "RVCE-Mailasandra, Bengaluru - KSPCB",
-  "worst_pm25": 66.2,
-  "cleanest": "Shivapura_Peenya, Bengaluru - KSPCB",
-  "cleanest_pm25": 28.7
+  "worst_pm25": 67.1,
+  "cleanest": "Peenya, Bengaluru - CPCB",
+  "cleanest_pm25": 21.5
  },
- "fetched": "2026-11-30"
+ "fetched": "2026-12-07"
 }
