@@ -6,7 +6,7 @@ import csv, json, math, os, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from engine.registry import Registry
-from engine import briefs as BR, transfer, links, calibration
+from engine import briefs as BR, transfer, links, calibration, pathway
 from engine.modules import water, waste, traffic, dogs, air, household as H
 from engine.adapters import flood
 
@@ -159,11 +159,14 @@ def fixtures(reg):
 
 def main():
     reg = Registry()
+    if sys.argv[1:] == ["pathway"]:   # only the 2050 pathway (needs no raw data files)
+        print(f"pathway {dump('pathway.json', pathway.export(reg, BR.kind)) / 1024:8.0f} KB"); return
     sens = json.load(open(os.path.join(CITY, "data", "sensitivity.json")))
     ws = wards()
     sizes = dict(wards=dump("wards.json", ws), constituencies=dump("constituencies.json", constituencies(ws)), stops=dump("stops.json", stops()),
                  content=dump("content.json", content(reg, sens)), params=dump("params.json", params(reg)), sensitivity=dump("sensitivity.json", sens),
-                 trends=dump("trends.json", trends(reg)), calibration=dump("calibration.json", calibration.run(reg)), layers=dump("layers.json", json.load(open(os.path.join(HERE, "cities", "bengaluru", "layers.json")))), fixtures=dump("model_fixtures.json", fixtures(reg)))
+                 trends=dump("trends.json", trends(reg)), calibration=dump("calibration.json", calibration.run(reg)), layers=dump("layers.json", json.load(open(os.path.join(HERE, "cities", "bengaluru", "layers.json")))), fixtures=dump("model_fixtures.json", fixtures(reg)),
+                 pathway=dump("pathway.json", pathway.export(reg, BR.kind)))
     D = lambda f: json.load(open(os.path.join(CITY, "data", f)))
     budget = dict(lines=[l for l in reg.budget_lines if l["level"] in ("function", "total")], variance=reg.budget_function_variance)
     sizes["city"] = dump("city.json", dict(budget=budget, dog_zones=D("dog_census_2023_zones.json"), hces=D("hces_2023_24_karnataka_urban.json"),

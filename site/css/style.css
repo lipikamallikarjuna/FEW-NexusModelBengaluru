@@ -266,3 +266,11 @@ table.osm tr.weak td:nth-child(n+2) { color: var(--text-2); font-style: italic; 
 .sa.old { background: color-mix(in srgb, var(--warning, #b07d18) 16%, transparent); color: var(--warning, #8a6210); }
 .sa.broken { background: color-mix(in srgb, var(--critical) 14%, transparent); color: var(--critical); }
 .sa.ok { background: none; padding: 0; }
+
+/* 2050 pathway page */
+.ptable td:not(:first-child), .ptable th:not(:first-child) { text-align: right; white-space: nowrap; }
+.ptable tr.grp td { background: var(--tint0); color: var(--ink0); font-weight: 600; font-size: 13px; padding: 5px 8px; }
+.ptable td.goodc b { color: var(--good, #3d6b3d); }
+.strats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.strat { border: 1px solid var(--border); border-left: 4px solid var(--ink0); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.strat .sh { display: flex; flex-direction: column; gap: 6px; } .strat .slider input[type=range] { accent-color: var(--ink0); }

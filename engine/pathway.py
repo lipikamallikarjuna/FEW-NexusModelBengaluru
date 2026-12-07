@@ -1,0 +1,204 @@
+"""Bengaluru 2026 -> 2050: the same models run twice, once if nothing changes ("business as usual") and once with
+five strategies phased in. The website runs the same equations in site/js/pathway.js (tests/test_pathway.mjs checks them).
+
+What is held the same in both runs: population growth, the grid's carbon per unit, prices. So every difference between
+the two runs comes from the strategies, not from outside changes.
+
+Strategies change model inputs by a set amount (a "delta" from today's value). Each delta phases in on a straight line
+from 2026 and is complete by FULL_YEAR, then holds:
+    input(y) = today + delta x strength x phase(y),   phase = clamp((y - 2026) / (FULL_YEAR - 2026), 0, 1)
+Electric-vehicle targets use the linked city model's own ramp to 2035 instead. Rooftop solar grows on a straight line
+to its 2050 target.
+
+Carbon (Mt CO2e a year) starts from the city inventory split into four parts (engine/modules/air.py) and grows at the
+business-as-usual rate. The strategies then take off what the other models say they save:
+    electricity  -= efficiency share + (pumping energy saved + extra rooftop solar) x grid factor
+    other fuel   -= efficiency share
+    transport    -= CO2 saved by extra electric two-wheelers and buses (linked city model)
+    waste        x= landfill methane with the strategies / landfill methane without (waste model, IPCC decay)
+The food strategy has no model yet: it is listed but changes nothing until a food module exists."""
+import math
+import random
+from .modules import water as WM
+from . import links as LK
+
+YEARS = list(range(2026, 2051))
+FULL_YEAR = 2040          # assumption: strategies are fully in place by 2040
+SOLAR_KWH_PER_KW_YR = 1533  # 4.2 kWh per kW a day (playbook rooftop_solar_home)
+SOLAR = dict(mw_2026=460, mw_2026_source="bescom_solar_2026",
+             bau_growth_pct=5.0, bau_growth_range=(0.0, 15.0), bau_growth_status="assumption",
+             mw_2050_target=6000, mw_2050_status="placeholder (rooftop potential studies, 3,000-12,000 MW)")
+DOCF, F_CH4, OX, MCF = 0.5, 0.5, 0.1, 0.8  # same IPCC defaults as engine/modules/waste.py
+
+# Each lever: (module, input, change from today). Status of every change: assumption (a choice for the pathway).
+STRATEGIES = [
+    dict(id="water", topic="water", name="Reuse, rain and fair water prices",
+         what="Treated sewage reused, rainwater caught, leaks fixed, and a free first tier with higher prices for heavy users.",
+         levers=[("water", "reuse_pct", 35), ("water", "rwh_mld", 120), ("water", "nrw_pct", -11.5), ("water", "demand_cut_pct", 5)]),
+    dict(id="waste", topic="waste", name="Wet waste back to soil and energy",
+         what="Waste sorted at home, wet waste turned into compost and biogas for farms around the city, old dumps cleared.",
+         levers=[("waste", "segregation_pct", 30), ("waste", "wet_processed_pct", 40), ("waste", "dry_recovery_pct", 30), ("waste", "biomining_mt_per_yr", 0.7)]),
+    dict(id="energy", topic="power", name="Rooftops first, then electrify",
+         what="Solar on roofs, canals and car parks before farmland; more electric two-wheelers and buses, after a grid check.",
+         levers=[("solar", "mw_2050", None), ("links", "ev_2w_share_2035", 30), ("links", "ebus_share_2035", 40)]),
+    dict(id="food", topic="food", name="Fair access to varied, local food",
+         what="Street vendors, canteens and markets around the city kept and supported; less food wasted.",
+         levers=[], needs="A food module (diets by income group, food waste, food brought into the city) before this can be counted."),
+    dict(id="people", topic="underserved", name="One change a week, most from the biggest users",
+         what="Habits at home that save power and water, asked first of the households that use the most.",
+         levers=[("air", "efficiency_pct", 15), ("water", "demand_cut_pct", 5)]),
+]
+IDS = [s["id"] for s in STRATEGIES]
+
+
+def phase(y, full=FULL_YEAR):
+    return min(1.0, max(0.0, (y - 2026) / (full - 2026)))
+
+
+def _set(P, strength, y):
+    """Inputs for year y: today's values plus each strategy's phased change."""
+    out = {m: dict(v) for m, v in P.items()}
+    for s in STRATEGIES:
+        k = strength.get(s["id"], 0.0)
+        for mod, pid, d in s["levers"]:
+            if mod in ("solar",) or d is None: continue
+            f = 1.0 if mod == "links" else phase(y)
+            out[mod][pid] = P[mod][pid] + d * k * f
+    return out
+
+
+def _waste(Pw, wa_by_year, years):
+    """engine/modules/waste.py with inputs that change from year to year (same equations)."""
+    rows, legacy = [], Pw["legacy_mt"]
+    legacy_d = Pw["legacy_mt"] * 1e6 * Pw["doc_frac"] * DOCF * MCF * Pw["legacy_undecayed_frac"]
+    ddocm = 0.0
+    for i, y in enumerate(years):
+        p = wa_by_year[i]
+        pop = Pw["population_m"] * (1 + Pw["pop_growth_pct"] / 100) ** i
+        gen = pop * 1e6 * Pw["generation_kg_pc"] / 1000
+        seg = gen * p["segregation_pct"] / 100
+        wet, dry = seg * p["wet_share_pct"] / 100, seg * (1 - p["wet_share_pct"] / 100)
+        wet_ret = wet * p["wet_processed_pct"] / 100
+        processed = wet_ret + dry * p["dry_recovery_pct"] / 100
+        landfilled = gen - processed
+        dep = landfilled * 365 * p["doc_frac"] * DOCF * MCF
+        decayed = (ddocm + legacy_d) * (1 - math.exp(-p["k_decay"]))
+        share_new = ddocm / (ddocm + legacy_d) if ddocm + legacy_d else 0
+        ddocm = ddocm - decayed * share_new + dep
+        legacy_d -= decayed * (1 - share_new)
+        ch4 = decayed * F_CH4 * 16 / 12 * (1 - OX) / 1000
+        mined = min(legacy, p["biomining_mt_per_yr"])
+        if legacy > 0: legacy_d *= (1 - mined / legacy)
+        legacy -= mined
+        rows.append(dict(waste_tpd=gen, wet_returned_tpd=wet_ret, landfilled_tpd=landfilled, legacy_mt=legacy, ch4_kt=ch4))
+    return rows
+
+
+def _solar(strength, years, sol=SOLAR):
+    g = sol["bau_growth_pct"] / 100
+    bau = [sol["mw_2026"] * (1 + g) ** (y - 2026) for y in years]
+    extra = max(0.0, sol["mw_2050_target"] - sol["mw_2026"] * (1 + g) ** 24) * strength.get("energy", 0.0)
+    return [b + extra * (y - 2026) / 24 for b, y in zip(bau, years)]
+
+
+def _physical(P, strength, years, sol):
+    L = P["links"]; g = L["pop_growth_pct"] / 100
+    yearly = [_set(P, strength, y) for y in years]
+    # water: stateless, run one year at a time with that year's inputs
+    wrows = []
+    for i, y in enumerate(years):
+        W = dict(yearly[i]["water"], demand_growth_pct=((1 + g) * (1 + L["water_percap_growth_pct"] / 100) - 1) * 100)
+        wrows.append(WM.run(W, [y])[0])
+    Pw = dict(P["waste"], pop_growth_pct=L["pop_growth_pct"])
+    arows = _waste(Pw, [r["waste"] for r in yearly], years)
+    lk = LK.run(yearly[0]["links"], P["water"], Pw, P["traffic"], years)   # EV shares; links levers do not phase
+    solar = _solar(strength, years, sol)
+    return wrows, arows, lk, solar, yearly
+
+
+def run(P, strength=None, years=YEARS, sol=SOLAR):
+    """P: {links, water, waste, air, traffic: {input: value}}; strength: {strategy id: 0..1}. Returns one row a year."""
+    strength = strength or {}
+    A = P["air"]; L = P["links"]; grid = L["grid_kg_per_kwh"]
+    w0, a0, l0, s0, _ = _physical(P, {}, years, sol)
+    w1, a1, l1, s1, yearly = _physical(P, strength, years, sol)
+    rows = []
+    for i, y in enumerate(years):
+        G = (1 + A["bau_growth_pct"] / 100) ** (y - 2019)
+        base = {k: A["ghg_2019_mt"] * A[f"share_{k}_pct"] / 100 * G for k in ("electricity", "other_energy", "transport", "waste")}
+        eff = yearly[i]["air"]["efficiency_pct"] / 100
+        water_kt = (w0[i]["energy_gwh"] - w1[i]["energy_gwh"]) * grid
+        solar_kt = (s1[i] - s0[i]) * SOLAR_KWH_PER_KW_YR / 1000 * grid
+        ev_kt = l1[i]["co2_saved_kt"] - l0[i]["co2_saved_kt"]
+        parts = dict(electricity=max(0.0, base["electricity"] * (1 - eff) - (water_kt + solar_kt) / 1000),
+                     other_energy=base["other_energy"] * (1 - eff),
+                     transport=max(0.0, base["transport"] - ev_kt / 1000),
+                     waste=base["waste"] * (a1[i]["ch4_kt"] / a0[i]["ch4_kt"] if a0[i]["ch4_kt"] else 1.0))
+        pop = l1[i]["population_m"]; ghg = sum(parts.values())
+        w, a = w1[i], a1[i]
+        rows.append(dict(year=y, population_m=pop,
+                         water_demand_mld=w["demand_mld"], piped_mld=w["delivered_mld"], reuse_mld=w["reuse_mld"], rwh_mld=yearly[i]["water"]["rwh_mld"],
+                         groundwater_mld=w["groundwater_mld"], overdraft_mld=w["supply_gap_mld"], water_energy_gwh=w["energy_gwh"],
+                         waste_tpd=a["waste_tpd"], wet_returned_tpd=a["wet_returned_tpd"], landfilled_tpd=a["landfilled_tpd"], legacy_mt=a["legacy_mt"], ch4_kt=a["ch4_kt"],
+                         solar_mw=s1[i], solar_gwh=s1[i] * SOLAR_KWH_PER_KW_YR / 1000, ev_evening_mw=l1[i]["ev_evening_mw"], pumping_mw=w["energy_gwh"] * 1000 / 8760,
+                         ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}))
+    return rows
+
+
+KEYS = ["population_m", "water_demand_mld", "piped_mld", "reuse_mld", "groundwater_mld", "overdraft_mld", "water_energy_gwh", "waste_tpd", "wet_returned_tpd",
+        "landfilled_tpd", "legacy_mt", "ch4_kt", "solar_mw", "ev_evening_mw", "pumping_mw", "ghg_mt", "ghg_t_per_person"]
+FULL = {s: 1.0 for s in IDS}
+
+
+def bands(P, ranges, n=300, seed=12345, years=YEARS):
+    """Likely ranges (10th-90th percentile): vary every uncertain input across its tested range; strategies stay fixed.
+    ranges: {(module, input): (low, high)}. Returns per scenario {key: [[year, lo, hi], ...]}."""
+    rnd = random.Random(seed)
+    runs = {"bau": [], "pathway": []}
+    for _ in range(n):
+        Q = {m: dict(v) for m, v in P.items()}
+        for (m, pid), (lo, hi) in ranges.items(): Q[m][pid] = lo + rnd.random() * (hi - lo)
+        Q["waste"]["pop_growth_pct"] = Q["links"]["pop_growth_pct"]
+        sol = dict(SOLAR, bau_growth_pct=rnd.uniform(*SOLAR["bau_growth_range"]))
+        runs["bau"].append(run(Q, {}, years, sol)); runs["pathway"].append(run(Q, FULL, years, sol))
+    out = {}
+    for sc, rr in runs.items():
+        out[sc] = {}
+        for k in KEYS:
+            series = []
+            for i, y in enumerate(years):
+                v = sorted(r[i][k] for r in rr)
+                series.append([y, v[int(0.1 * n)], v[int(0.9 * n) - 1]])
+            out[sc][k] = series
+    return out
+
+
+def inputs(reg):
+    return {m: reg.params(m) for m in ("links", "water", "waste", "air", "traffic")}
+
+
+def uncertain(reg, kind):
+    """Inputs to vary for the likely ranges: those with a tested range that are not choices (levers)."""
+    return {(p["module"], p["id"]): (p["low"], p["high"]) for p in reg.parameters
+            if p["module"] in ("links", "water", "waste", "air") and p.get("low") is not None and p.get("high") is not None
+            and p["high"] > p["low"] and kind(p["id"]) == "unknown"}
+
+
+def export(reg, kind, n=300):
+    P = inputs(reg)
+    bau, path = run(P), run(P, FULL)
+    half = run(P, {s: 0.5 for s in IDS})
+    strat = []
+    for s in STRATEGIES:
+        lv = []
+        for mod, pid, d in s["levers"]:
+            if mod == "solar":
+                lv.append(dict(module="solar", input="mw_2050", label="Rooftop solar in 2050 (MW)", today=SOLAR["mw_2026"],
+                               target=SOLAR["mw_2050_target"], status=SOLAR["mw_2050_status"], source=SOLAR["mw_2026_source"]))
+                continue
+            p = reg.param(mod, pid)
+            lv.append(dict(module=mod, input=pid, label=p.get("label", pid), unit=p.get("unit", ""), today=p["value"], change=d,
+                           target=p["value"] + d, status="assumption (pathway choice)", today_status=p["status"], source=p.get("source", "")))
+        strat.append(dict({k: v for k, v in s.items() if k != "levers"}, levers=lv))
+    return dict(years=YEARS, full_year=FULL_YEAR, runs=n, solar=SOLAR, strategies=strat, bau=bau, pathway=path,
+                bands=bands(P, uncertain(reg, kind), n=n), fixture_half=half)

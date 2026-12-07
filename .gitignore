@@ -11,3 +11,11 @@ data_raw/*
 
 # raw open-data API answers (large; summaries are kept)
 cities/bengaluru/data/open/raw/
+
+# Course material and private drafts: never publish
+Global-Few-Lectures/
+*.pptx
+*.docx
+*.xlsx
+z.pdf
+.claude/

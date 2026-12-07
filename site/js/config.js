@@ -141,6 +141,8 @@ export const WARD_LAYERS = {
 
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
+  "If nothing changes": "Business as usual: the city keeps growing and nothing new is done, so today's trends simply carry on.",
+  "Over-pumped": "Groundwater taken out faster than rain refills it. The water table drops and borewells go dry.",
   MLD: "Million litres a day. One MLD is enough for about 7,400 people at 135 litres each.",
   "t/day": "Tonnes a day. One tonne is 1,000 kg, about one small truck-load of household waste.",
   lakh: "1,00,000 (one hundred thousand).",
