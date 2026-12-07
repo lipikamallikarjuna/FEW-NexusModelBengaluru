@@ -196,9 +196,9 @@
    "unit": "per house",
    "life_yr": 20,
    "t_co2e": {
-    "median": 34478,
-    "p10": 17759,
-    "p90": 51811
+    "median": 37105,
+    "p10": 19112,
+    "p90": 55759
    },
    "kl_water": {
     "median": 49,
@@ -212,9 +212,9 @@
    "unit": "per home (shared in the building)",
    "life_yr": 20,
    "t_co2e": {
-    "median": 38137,
-    "p10": 13589,
-    "p90": 65337
+    "median": 40962,
+    "p10": 14595,
+    "p90": 70177
    },
    "kl_water": {
     "median": 57,
@@ -239,9 +239,9 @@
    "unit": "per MLD of treatment",
    "life_yr": 20,
    "t_co2e": {
-    "median": 7293,
-    "p10": 5242,
-    "p90": 9534
+    "median": 7855,
+    "p10": 5645,
+    "p90": 10268
    },
    "kl_water": {
     "median": 8,
@@ -255,9 +255,9 @@
    "unit": "per connection",
    "life_yr": 15,
    "t_co2e": {
-    "median": 8984,
-    "p10": 5459,
-    "p90": 12943
+    "median": 9732,
+    "p10": 5914,
+    "p90": 14022
    },
    "kl_water": {
     "median": 13,
@@ -325,9 +325,9 @@
    "unit": "per kW",
    "life_yr": 25,
    "t_co2e": {
-    "median": 5102,
-    "p10": 4301,
-    "p90": 6021
+    "median": 5491,
+    "p10": 4629,
+    "p90": 6481
    }
   },
   {
@@ -336,9 +336,9 @@
    "unit": "per home",
    "life_yr": 10,
    "t_co2e": {
-    "median": 6089,
-    "p10": 2903,
-    "p90": 9836
+    "median": 6572,
+    "p10": 3133,
+    "p90": 10615
    }
   },
   {
@@ -347,9 +347,9 @@
    "unit": "per public charging point",
    "life_yr": 10,
    "t_co2e": {
-    "median": 15271,
-    "p10": 9094,
-    "p90": 22501
+    "median": 14637,
+    "p10": 8716,
+    "p90": 21566
    }
   },
   {
@@ -358,9 +358,9 @@
    "unit": "per MLD of sewage treated",
    "life_yr": 20,
    "t_co2e": {
-    "median": 55584,
-    "p10": 33473,
-    "p90": 79335
+    "median": 59868,
+    "p10": 36052,
+    "p90": 85448
    }
   },
   {
@@ -369,9 +369,9 @@
    "unit": "per connection",
    "life_yr": 10,
    "t_co2e": {
-    "median": 12548,
-    "p10": 6628,
-    "p90": 19252
+    "median": 13445,
+    "p10": 7101,
+    "p90": 20627
    },
    "kl_water": {
     "median": 18,
@@ -385,9 +385,9 @@
    "unit": "per borewell meter",
    "life_yr": 10,
    "t_co2e": {
-    "median": 8108,
-    "p10": 5296,
-    "p90": 11424
+    "median": 8722,
+    "p10": 5697,
+    "p90": 12288
    },
    "kl_water": {
     "median": 9,
@@ -401,9 +401,9 @@
    "unit": "per acre",
    "life_yr": 8,
    "t_co2e": {
-    "median": 8079,
-    "p10": 5709,
-    "p90": 10896
+    "median": 8701,
+    "p10": 6149,
+    "p90": 11735
    },
    "kl_water": {
     "median": 9,
@@ -444,9 +444,9 @@
    "unit": "per kW",
    "life_yr": 25,
    "t_co2e": {
-    "median": 5089,
-    "p10": 4298,
-    "p90": 6035
+    "median": 5478,
+    "p10": 4627,
+    "p90": 6496
    }
   }
  ],
@@ -799,7 +799,7 @@
     }
    ],
    "top20_share_of_people": 0.046,
-   "top20_heat_mean": -0.15
+   "top20_heat_mean": -0.17
   }
  }
 }
