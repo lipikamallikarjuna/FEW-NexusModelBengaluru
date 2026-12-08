@@ -1,4 +1,4 @@
-"""Batch 2026-12-08d: figures read from documents the project owner downloaded (BAHS 2025, BWSSB tariff 2025).
+"""Batch 2026-12-08d: figures read from documents the project owner downloaded (BAHS 2025, BWSSB tariff 2025, NSS 76th round).
 
   dairy  Karnataka milking herd and yields, 2024-25 (replaces a secondary summary of BAHS 2024)
   water  the BWSSB domestic tariff from April 2025, and the September 2025 revision for apartments
@@ -36,4 +36,15 @@ EVIDENCE = [
    "a month (cut from Rs 5,000-7,500).", "Apartments Rs 25-32/kL, Rs 55 above the minimum", "Water bills: apartments pay more per kL than houses.",
    "https://www.baf.org.in/docs/BWSSB_WaterTarrif_RevisedOrder_Sept2025", ["water_supply", "municipal_finance", "housing_informal"], "Bengaluru"),
 ]
+EVIDENCE.append(
+ E("nss76_dwsh_2018", "Drinking Water, Sanitation, Hygiene and Housing Condition: NSS 76th round, July-December 2018 (unit-level data, Schedule 1.2)",
+   "National Statistical Office, MoSPI", 2019, "dataset", False, "descriptive",
+   "Our tabulation of the public-use data (tools/nss76_water.py), urban Karnataka (2,399 households) and Bengaluru Urban district (840). Share of people "
+   "whose main water for cooking, washing and bathing is piped to the home or plot: 78% in urban Karnataka and 83% in Bengaluru, about the same in every "
+   "spending fifth. Borewells are the main source for 20% of Bengaluru's richest fifth and almost none of its poorest. Public taps serve 10% of "
+   "Bengaluru's poorest fifth and almost no one else. 42% of Bengaluru drinks bottled or can water. Bengaluru fifths have 99-292 households each, so "
+   "differences under about 8 points are not reliable. Before the 2024-25 Cauvery Stage V extension.",
+   "Bengaluru 2018: piped home water 83% (75-89% across fifths); borewell 0-20%; public tap 10% of poorest fifth",
+   "Who has a piped connection, by spending group.", "https://microdata.gov.in/NADA/index.php/catalog/153",
+   ["water_supply", "poverty_livelihoods", "housing_informal"], "Karnataka"))
 NEW_PARAMETERS, CASES, PLAYBOOKS = [], [], []

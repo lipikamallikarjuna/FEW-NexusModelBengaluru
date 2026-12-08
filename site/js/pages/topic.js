@@ -277,6 +277,24 @@ function segmentView(host, t) {
     barChart($(".ch1", host), { bars: rows.map((r, i) => ({ label: `${r.group.replace("-", "–")}%${i === 0 ? " (poorest)" : i === rows.length - 1 ? " (richest)" : ""}`, value: r[k] * 100, color: k === "piped_share" ? t.ink : "var(--s2)", note: `spends ₹${fmt(r.mpce)} a person a month` })), unit: "% of household spending", decimals: 1 }); };
   $(".wsrc", host).onchange = draw; draw();
   barChart($(".ch2", host), { bars: [["Lowest-spending 30%", "low"], ["Middle 50%", "mid"], ["Highest-spending 20%", "high"]].map(([l, s]) => ({ label: l, value: base * p[`seg_${s}_mult`], color: t.ink, note: `${Math.round(p[`seg_${s}_share`] * 100)}% of people; spends ${p[`seg_${s}_mult`]}× the average` })), unit: "kg CO₂e per person a month" });
+  waterAccess(host.appendChild(document.createElement("div")), t);
+}
+
+// Where homes got their water in 2018, by spending fifth (NSS 76th round unit data, tabulated by tools/nss76_water.py).
+const WA = [["piped_home_use", "Piped to the home (water for cooking, washing, bathing)"], ["borewell_home_use", "Borewell or well as the main source"],
+  ["public_source", "Relies on a public tap or source"], ["bottled_drinking", "Drinks bottled or can water"], ["not_enough", "Not enough water all year"]];
+function waterAccess(host, t) {
+  const W = D.city.water_access; if (!W) return;
+  host.innerHTML = `<h3>Where homes got their water in 2018, by spending fifth</h3>
+    <div class="row-f"><select class="wa-k">${WA.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select>
+      <select class="wa-a"><option value="bengaluru_urban">Bengaluru Urban district</option><option value="urban_karnataka">All towns and cities of Karnataka</option></select></div>
+    <div class="ch3"></div>
+    <p class="small">Piped water reached about four in five people in every spending fifth, so a piped connection was not mainly a privilege of the rich. What differs is the fallback: the richest fifth in Bengaluru leaned on borewells, while one in ten of the poorest fifth depended on a public tap. Strategies that fix leaks and supply reach nearly everyone; those that protect groundwater matter most to richer homes on the edge of the city; public taps and a free first tier matter most to the poorest.</p>
+    <p class="small muted">Our tabulation of the NSS 76th round household data, July–December 2018 (${srcLinks("nss76_dwsh_2018")}). Shares of people; spending fifths ranked within each area. Bengaluru's fifths have 99–292 sampled households each, so gaps under about 8 points are not reliable. This is before the Cauvery Stage V extension to the 110 villages (2024).</p>`;
+  const draw = () => { const k = $(".wa-k", host).value, A = W[$(".wa-a", host).value];
+    barChart($(".ch3", host), { bars: [...A.fifths.map((f, i) => ({ label: `${f.group}${i === 0 ? " (poorest)" : i === 4 ? " (richest)" : ""}`, value: f[k] * 100, color: t.ink,
+      note: `spends about ₹${fmt(f.mpce)} a person a month (2018); ${f.n} households sampled` })), { label: "Everyone", value: A.all[k] * 100, color: "var(--text-2)" }], unit: "% of people", decimals: 0 }); };
+  host.querySelectorAll("select").forEach((x) => (x.onchange = draw)); draw();
 }
 
 const MAPLAYER = {

@@ -190,7 +190,7 @@ def main():
                  pathway=dump("pathway.json", pathway.export(reg, BR.kind, open_path=OPEN_DATA)))
     D = lambda f: json.load(open(os.path.join(CITY, "data", f)))
     budget = dict(lines=[l for l in reg.budget_lines if l["level"] in ("function", "total")], variance=reg.budget_function_variance)
-    sizes["city"] = dump("city.json", dict(budget=budget, dog_zones=D("dog_census_2023_zones.json"), hces=D("hces_2023_24_karnataka_urban.json"),
+    sizes["city"] = dump("city.json", dict(budget=budget, dog_zones=D("dog_census_2023_zones.json"), hces=D("hces_2023_24_karnataka_urban.json"), water_access=D("nss76_water_by_spending.json"),
                                            sldc=D("sldc_snapshot_20261128.json"), rain=D("imd_district_rain_2026_postmonsoon.json"),
                                            access_summary={k: {kk: vv for kk, vv in v.items() if kk != "wards"} for k, v in json.load(open(os.path.join(CITY, "data", "ward_transit_access.json"))).items()}))
     for k, v in sizes.items(): print(f"{k:15s} {v / 1024:8.0f} KB")

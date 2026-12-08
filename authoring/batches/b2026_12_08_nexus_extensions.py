@@ -55,8 +55,9 @@ EVIDENCE = [
    "550 t/day -> 17,000 kg bio-CNG + 100 t compost", "Bio-CNG yield from city wet waste.", "https://pib.gov.in/PressReleasePage.aspx?PRID=1799603",
    ["solid_waste", "energy_power"], "Indore"),
  E("ipcc2006_v5_ch4", "2006 IPCC Guidelines, Volume 5 (Waste), Chapter 4: Biological treatment of solid waste", "IPCC", 2006, "report", True, "descriptive",
-   "Table 4.1 default factors, wet weight: composting 4 g CH4 and 0.3 g N2O per kg of waste treated; anaerobic digestion at biogas plants 0.8 g CH4 per kg, "
-   "N2O negligible. Values read from a secondary copy; to verify against the PDF (a secondary table gives 0.24 g N2O).", "Compost 4 g CH4, 0.3 g N2O; AD 0.8 g CH4 per kg wet",
+   "Table 4.1 default factors, wet weight (60% moisture): composting 4 g CH4 (range 0.03-8) and 0.24 g N2O (0.06-0.6) per kg of waste treated; "
+   "anaerobic digestion at biogas plants 0.8 g CH4 per kg (0-8), N2O negligible; the digestion factor already allows for gas recovered. Leaks are "
+   "usually 0-10% of the methane made (5% default). Checked against the PDF.", "Compost 4 g CH4, 0.24 g N2O; AD 0.8 g CH4 per kg wet",
    "Emissions from composting and biogas plants.", "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_4_Ch4_Bio_Treat.pdf", ["solid_waste", "climate_risk"], "Global"),
  E("ipcc2006_v2_ch1", "2006 IPCC Guidelines, Volume 2 (Energy), Chapter 1: Introduction (default fuel factors)", "IPCC", 2006, "report", True, "descriptive",
    "Default net calorific values: natural gas 48.0 TJ per Gg, LPG 47.3 TJ per Gg. Default CO2 factors: natural gas 56,100 kg per TJ, LPG 63,100 kg per TJ.",
@@ -157,9 +158,9 @@ NEW_PARAMETERS = [
  P_(B, "cbg_gj_per_t", "Energy in a tonne of bio-CNG", 48, "GJ/t", "sourced", source="ipcc2006_v2_ch1", notes="Natural gas net calorific value"),
  P_(B, "gas_kg_co2_per_gj", "CO2 from natural gas (what bio-CNG replaces)", 56.1, "kg/GJ", "sourced", source="ipcc2006_v2_ch1",
     notes="IPCC 2006 Vol. 2 default for natural gas"),
- P_(B, "compost_ch4_g_kg", "Methane from composting", 4, "g/kg wet waste", "sourced", 0.03, 8, "ipcc2006_v5_ch4", "Table 4.1; to verify against the PDF"),
- P_(B, "compost_n2o_g_kg", "Nitrous oxide from composting", 0.3, "g/kg wet waste", "sourced", 0.06, 0.6, "ipcc2006_v5_ch4", "Table 4.1; to verify (0.24 in a secondary copy)"),
- P_(B, "ad_ch4_g_kg", "Methane leaking from biogas plants", 0.8, "g/kg wet waste", "sourced", 0, 8, "ipcc2006_v5_ch4", "Table 4.1"),
+ P_(B, "compost_ch4_g_kg", "Methane from composting", 4, "g/kg wet waste", "sourced", 0.03, 8, "ipcc2006_v5_ch4", "Table 4.1, wet weight"),
+ P_(B, "compost_n2o_g_kg", "Nitrous oxide from composting", 0.24, "g/kg wet waste", "sourced", 0.06, 0.6, "ipcc2006_v5_ch4", "Table 4.1, wet weight"),
+ P_(B, "ad_ch4_g_kg", "Methane leaking from biogas plants", 0.8, "g/kg wet waste", "sourced", 0, 8, "ipcc2006_v5_ch4", "Table 4.1, wet weight; already allows for gas recovered"),
  P_(B, "stp_cap_2026_mld", "Sewage treatment capacity today", 1348.5, "MLD", "sourced", source="dh_stp_2029"),
  P_(B, "stp_cap_2029_mld", "Sewage treatment capacity by 2029 (planned)", 2511, "MLD", "sourced", source="dh_stp_2029"),
  P_(B, "stp_kwh_m3", "Electricity used to treat sewage", 0.3, "kWh/m3", "assumption", 0.2, 0.45, "", "Activated-sludge plants; plant audits to verify"),

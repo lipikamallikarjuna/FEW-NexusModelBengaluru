@@ -33,6 +33,8 @@ To rebuild the registry from scratch, place them at these paths. Sources are lis
 | `data_raw/wards/README_datameet.md` | 1 KB |
 | `data_raw/wards/bbmp_wards_2012_census2011.geojson` | 1,837 KB |
 | `data_raw/wards/bbmp_wards_2022.geojson` | 2,054 KB |
+| `data_raw/nss76/CSV_DSHH_76.zip` (NSS 76th round Schedule 1.2 unit data; `python3 tools/nss76_water.py`) | 16,240 KB |
+| `data_raw/nss76/NSS_76_sch_1.2.pdf` | 213 KB |
 
 ## Restored on 7 Dec 2026
 The full build (`citytwin.py build` and `tools/build_site.py`) was re-run on this date and reproduced the published registry and site data exactly. Where each file came from:

@@ -3831,8 +3831,8 @@
   "type": "report",
   "peer_reviewed": true,
   "evidence_grade": "descriptive",
-  "key_points": "Table 4.1 default factors, wet weight: composting 4 g CH4 and 0.3 g N2O per kg of waste treated; anaerobic digestion at biogas plants 0.8 g CH4 per kg, N2O negligible. Values read from a secondary copy; to verify against the PDF (a secondary table gives 0.24 g N2O).",
-  "numbers": "Compost 4 g CH4, 0.3 g N2O; AD 0.8 g CH4 per kg wet",
+  "key_points": "Table 4.1 default factors, wet weight (60% moisture): composting 4 g CH4 (range 0.03-8) and 0.24 g N2O (0.06-0.6) per kg of waste treated; anaerobic digestion at biogas plants 0.8 g CH4 per kg (0-8), N2O negligible; the digestion factor already allows for gas recovered. Leaks are usually 0-10% of the methane made (5% default). Checked against the PDF.",
+  "numbers": "Compost 4 g CH4, 0.24 g N2O; AD 0.8 g CH4 per kg wet",
   "use_note": "Emissions from composting and biogas plants.",
   "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_4_Ch4_Bio_Treat.pdf",
   "topics": [
@@ -4614,6 +4614,26 @@
    "housing_informal"
   ],
   "place": "Bengaluru",
+  "batch": "2026-12-08d-documents"
+ },
+ {
+  "id": "nss76_dwsh_2018",
+  "title": "Drinking Water, Sanitation, Hygiene and Housing Condition: NSS 76th round, July-December 2018 (unit-level data, Schedule 1.2)",
+  "authors": "National Statistical Office, MoSPI",
+  "year": 2019,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Our tabulation of the public-use data (tools/nss76_water.py), urban Karnataka (2,399 households) and Bengaluru Urban district (840). Share of people whose main water for cooking, washing and bathing is piped to the home or plot: 78% in urban Karnataka and 83% in Bengaluru, about the same in every spending fifth. Borewells are the main source for 20% of Bengaluru's richest fifth and almost none of its poorest. Public taps serve 10% of Bengaluru's poorest fifth and almost no one else. 42% of Bengaluru drinks bottled or can water. Bengaluru fifths have 99-292 households each, so differences under about 8 points are not reliable. Before the 2024-25 Cauvery Stage V extension.",
+  "numbers": "Bengaluru 2018: piped home water 83% (75-89% across fifths); borewell 0-20%; public tap 10% of poorest fifth",
+  "use_note": "Who has a piped connection, by spending group.",
+  "url": "https://microdata.gov.in/NADA/index.php/catalog/153",
+  "topics": [
+   "water_supply",
+   "poverty_livelihoods",
+   "housing_informal"
+  ],
+  "place": "Karnataka",
   "batch": "2026-12-08d-documents"
  }
 ]

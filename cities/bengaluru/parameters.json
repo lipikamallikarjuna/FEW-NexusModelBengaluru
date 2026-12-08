@@ -2484,7 +2484,7 @@
   "unit": "g/kg wet waste",
   "status": "sourced",
   "source": "ipcc2006_v5_ch4",
-  "notes": "Table 4.1; to verify against the PDF",
+  "notes": "Table 4.1, wet weight",
   "low": 0.03,
   "high": 8
  },
@@ -2492,11 +2492,11 @@
   "id": "compost_n2o_g_kg",
   "module": "bioenergy",
   "label": "Nitrous oxide from composting",
-  "value": 0.3,
+  "value": 0.24,
   "unit": "g/kg wet waste",
   "status": "sourced",
   "source": "ipcc2006_v5_ch4",
-  "notes": "Table 4.1; to verify (0.24 in a secondary copy)",
+  "notes": "Table 4.1, wet weight",
   "low": 0.06,
   "high": 0.6
  },
@@ -2508,7 +2508,7 @@
   "unit": "g/kg wet waste",
   "status": "sourced",
   "source": "ipcc2006_v5_ch4",
-  "notes": "Table 4.1",
+  "notes": "Table 4.1, wet weight; already allows for gas recovered",
   "low": 0,
   "high": 8
  },

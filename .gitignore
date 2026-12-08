@@ -20,3 +20,6 @@ Global-Few-Lectures/
 z.pdf
 .claude/
 private/
+*.rar
+*.sh
+*.dta

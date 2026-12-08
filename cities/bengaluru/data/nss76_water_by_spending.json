@@ -1,0 +1,157 @@
+{
+ "source": "nss76_dwsh_2018",
+ "year": "July-December 2018",
+ "note": "Shares of people; fifths by spending per person within each area",
+ "urban_karnataka": {
+  "all": {
+   "group": "All",
+   "n": 2399,
+   "mpce": 4360,
+   "piped_home_use": 0.784,
+   "borewell_home_use": 0.115,
+   "tanker_home_use": 0.01,
+   "piped_drinking": 0.636,
+   "bottled_drinking": 0.246,
+   "public_source": 0.062,
+   "not_enough": 0.096
+  },
+  "fifths": [
+   {
+    "group": "Fifth 1",
+    "n": 407,
+    "mpce": 1593,
+    "piped_home_use": 0.773,
+    "borewell_home_use": 0.056,
+    "tanker_home_use": 0.003,
+    "piped_drinking": 0.777,
+    "bottled_drinking": 0.127,
+    "public_source": 0.137,
+    "not_enough": 0.151
+   },
+   {
+    "group": "Fifth 2",
+    "n": 502,
+    "mpce": 2520,
+    "piped_home_use": 0.775,
+    "borewell_home_use": 0.08,
+    "tanker_home_use": 0.014,
+    "piped_drinking": 0.683,
+    "bottled_drinking": 0.176,
+    "public_source": 0.1,
+    "not_enough": 0.076
+   },
+   {
+    "group": "Fifth 3",
+    "n": 512,
+    "mpce": 3399,
+    "piped_home_use": 0.814,
+    "borewell_home_use": 0.117,
+    "tanker_home_use": 0.007,
+    "piped_drinking": 0.629,
+    "bottled_drinking": 0.229,
+    "public_source": 0.046,
+    "not_enough": 0.097
+   },
+   {
+    "group": "Fifth 4",
+    "n": 449,
+    "mpce": 4846,
+    "piped_home_use": 0.777,
+    "borewell_home_use": 0.158,
+    "tanker_home_use": 0.008,
+    "piped_drinking": 0.521,
+    "bottled_drinking": 0.332,
+    "public_source": 0.016,
+    "not_enough": 0.091
+   },
+   {
+    "group": "Fifth 5",
+    "n": 529,
+    "mpce": 9431,
+    "piped_home_use": 0.781,
+    "borewell_home_use": 0.16,
+    "tanker_home_use": 0.018,
+    "piped_drinking": 0.569,
+    "bottled_drinking": 0.362,
+    "public_source": 0.011,
+    "not_enough": 0.065
+   }
+  ]
+ },
+ "bengaluru_urban": {
+  "all": {
+   "group": "All",
+   "n": 840,
+   "mpce": 6252,
+   "piped_home_use": 0.828,
+   "borewell_home_use": 0.083,
+   "tanker_home_use": 0.015,
+   "piped_drinking": 0.55,
+   "bottled_drinking": 0.421,
+   "public_source": 0.028,
+   "not_enough": 0.071
+  },
+  "fifths": [
+   {
+    "group": "Fifth 1",
+    "n": 121,
+    "mpce": 2427,
+    "piped_home_use": 0.822,
+    "borewell_home_use": 0.002,
+    "tanker_home_use": 0.019,
+    "piped_drinking": 0.642,
+    "bottled_drinking": 0.339,
+    "public_source": 0.101,
+    "not_enough": 0.074
+   },
+   {
+    "group": "Fifth 2",
+    "n": 131,
+    "mpce": 3880,
+    "piped_home_use": 0.891,
+    "borewell_home_use": 0.061,
+    "tanker_home_use": 0.008,
+    "piped_drinking": 0.524,
+    "bottled_drinking": 0.451,
+    "public_source": 0.004,
+    "not_enough": 0.07
+   },
+   {
+    "group": "Fifth 3",
+    "n": 197,
+    "mpce": 5254,
+    "piped_home_use": 0.827,
+    "borewell_home_use": 0.055,
+    "tanker_home_use": 0.011,
+    "piped_drinking": 0.481,
+    "bottled_drinking": 0.518,
+    "public_source": 0.007,
+    "not_enough": 0.101
+   },
+   {
+    "group": "Fifth 4",
+    "n": 292,
+    "mpce": 6965,
+    "piped_home_use": 0.844,
+    "borewell_home_use": 0.101,
+    "tanker_home_use": 0.016,
+    "piped_drinking": 0.577,
+    "bottled_drinking": 0.381,
+    "public_source": 0.026,
+    "not_enough": 0.08
+   },
+   {
+    "group": "Fifth 5",
+    "n": 99,
+    "mpce": 12710,
+    "piped_home_use": 0.754,
+    "borewell_home_use": 0.195,
+    "tanker_home_use": 0.023,
+    "piped_drinking": 0.528,
+    "bottled_drinking": 0.415,
+    "public_source": 0.0,
+    "not_enough": 0.029
+   }
+  ]
+ }
+}
