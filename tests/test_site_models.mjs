@@ -37,5 +37,16 @@ for (const tweak of [{}, { grid_cut_pct: 40, efficiency_pct: 20, transport_cut_p
 }
 const lk = linked(vals("links"), vals("water"), vals("waste"), vals("traffic"), years);
 fx.links.forEach((row, i) => ["population_m", "water_demand_mld", "waste_tpd", "peak_speed_kmh", "ev_evening_mw", "pumping_mw", "co2_saved_kt"].forEach((k) => close(lk[i][k], row[k], `links ${row.year} ${k}`)));
+// water bills by spending group
+{ const city = JSON.parse(fs.readFileSync(path.join(root, "site/data/city.json")));
+  const wb = M.waterBillsByGroup(vals("stress"), vals("household"), city.hces.fractiles);
+  fx.water_bills.forEach((row, i) => ["budget_rs", "piped_share", "tanker_share", "drought_share"].forEach((k) => close(wb[i][k], row[k], `water bill ${row.group} ${k}`))); }
+// groundwater: python rounds drawdowns to 1 dp and the decline to 2 dp
+for (const c of fx.groundwater.cases) {
+  const g = M.groundwater({ ...vals("groundwater"), ...c.change }, fx.groundwater.shape), o = c.out, tag = `groundwater ${JSON.stringify(c.change)}`;
+  near(g.drawdown_centre_m, o.drawdown_centre_m, 0.051, `${tag} centre`); near(g.mean_drawdown_m, o.mean_drawdown_m, 0.051, `${tag} mean`);
+  near(g.net_overdraft_mld, o.net_overdraft_mld, 0.51, `${tag} net`); checks++; if (g.steady_state_feasible !== o.steady_state_feasible) { fails++; console.log("MISMATCH", tag, "feasible"); }
+  if (o.implied_decline_m_per_yr != null) near(g.implied_decline_m_per_yr, o.implied_decline_m_per_yr, 0.0051, `${tag} decline`);
+}
 console.log(`${checks - fails}/${checks} checks match the Python models`);
 process.exit(fails ? 1 : 0);

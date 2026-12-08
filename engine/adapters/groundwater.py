@@ -36,6 +36,24 @@ def _fallback(p, n=41):
     return out
 
 
+def shape(n=41):
+    """The same grid with a unit source in every interior cell and zero head on the edge: the head it gives at the centre and
+    on average. The model is linear, so drawdown = (pumping - recharge per m2 per day) x dx^2 / T x these numbers. The website
+    uses them (site/js/models.js groundwater) instead of solving the grid in the browser."""
+    from scipy.sparse import lil_matrix
+    from scipy.sparse.linalg import spsolve
+    N = n * n; A = lil_matrix((N, N)); b = np.zeros(N)
+    for i in range(n):
+        for j in range(n):
+            k = i * n + j
+            if i in (0, n - 1) or j in (0, n - 1): A[k, k] = 1; continue
+            A[k, k] = -4
+            for a, bb in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)): A[k, a * n + bb] = 1
+            b[k] = -1
+    phi = spsolve(A.tocsr(), b).reshape(n, n)
+    return dict(n=n, centre=float(phi[n // 2, n // 2]), mean=float(phi.mean()))
+
+
 def build_flopy(p, workspace):
     """MODFLOW 6 model with the same geometry (written; not run here)."""
     import flopy

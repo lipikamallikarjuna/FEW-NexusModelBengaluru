@@ -173,3 +173,34 @@ export function airRollback(p) {
     by_source: { vehicles: p.pm25_now * p.src_vehicle_pct / 100 * (1 - p.cut_vehicle_pct / 100), dust: p.pm25_now * p.src_dust_pct / 100 * (1 - p.cut_dust_pct / 100),
       burning: p.pm25_now * p.src_burning_pct / 100 * (1 - p.cut_burning_pct / 100), other: p.pm25_now * other / 100 } };
 }
+
+// Groundwater under the city: the same steady 2D grid as engine/adapters/groundwater.py. The model is linear, so the
+// drawdown is the net pumping per square metre x dx² / T x the grid's shape numbers (worked out once in Python: fixtures.groundwater.shape).
+export function groundwater(p, shape) {
+  const L = p.domain_km * 1000, n = shape.n, dx = L / (n - 1), area = L * L;
+  const R = (p.recharge_mld + (p.pipe_leak_recharge_mld || 0)) * 1000 / area;          // m/day over the whole area
+  const Q = p.pumping_mld * 1000 / ((n - 2) ** 2 * dx * dx);                            // m/day over the inner cells
+  const k = (Q - R) * dx * dx / p.transmissivity_m2_d;
+  const dd = k * shape.centre, net = p.pumping_mld - p.recharge_mld - (p.pipe_leak_recharge_mld || 0);
+  const out = { drawdown_centre_m: dd, mean_drawdown_m: k * shape.mean, net_overdraft_mld: net, steady_state_feasible: dd < (p.aquifer_thickness_m ?? 150) };
+  if (!out.steady_state_feasible) out.implied_decline_m_per_yr = Math.max(0, net) * 1000 * 365 / (area * (p.specific_yield ?? 0.02));
+  return out;
+}
+
+// The same water as a share of spending in each spending group (twin of engine/nexus.py water_bills_by_group).
+export function waterBillsByGroup(s, hh, fractiles) {
+  const kl = hh.water_lpcd * hh.household_size * 365 / 12 / 1000;
+  return fractiles.map((f) => { const budget = f.mpce * hh.household_size;
+    return { group: f.range, mpce: f.mpce, budget_rs: budget, piped_share: kl * s.piped_rs_kl / budget, tanker_share: kl * s.tanker_rs_kl / budget, drought_share: kl * s.tanker_drought_rs_kl / budget }; });
+}
+
+// Ward food-energy-water ledger: the city's 2026 business-as-usual figures (2050 pathway, engine/pathway.py) shared out
+// by the ward's share of people, plus home power and cooking gas per household, and rain on the ward's own roofs.
+// r: pathway bau row for 2026; hh: household inputs; popNow, homes, roofM2 from the ward.
+export function wardLedger(r, hh, { popNow, homes, roofM2 }) {
+  const s = popNow / (r.population_m * 1e6);
+  return { share: s, water_mld: r.water_demand_mld * s, overdraft_mld: r.overdraft_mld * s, pump_kwh_day: r.water_energy_gwh * 1e6 / 365 * s,
+    home_kwh_day: homes * hh.electricity_kwh / 30, lpg_kg_day: homes * hh.lpg_kg / 30, food_tpd: r.food_bought_tpd * s, food_water_mld: r.food_blue_mld * s,
+    food_co2_tpd: r.food_ghg_mt * 1e6 / 365 * s, food_wasted_tpd: r.food_waste_tpd * s, waste_tpd: r.waste_tpd * s, wet_tpd: r.wet_returned_tpd * s,
+    roof_rain_mld: roofM2 * RAIN_MM / 1000 * 0.8 / 365 / 1000 };
+}

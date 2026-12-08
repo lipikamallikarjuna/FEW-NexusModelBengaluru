@@ -6,9 +6,9 @@ import csv, json, math, os, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from engine.registry import Registry
-from engine import briefs as BR, transfer, links, calibration, pathway
+from engine import briefs as BR, transfer, links, calibration, pathway, nexus as NX
 from engine.modules import water, waste, traffic, dogs, air, household as H
-from engine.adapters import flood
+from engine.adapters import flood, groundwater
 
 OUT = os.path.join(HERE, "site", "data")
 RAW = os.path.join(HERE, "data_raw")
@@ -155,7 +155,15 @@ def fixtures(reg):
                 dogs=dogs.run(reg.params("dogs"), yrs), flood=flood._fallback(reg.params("flood")), household=H.footprint(reg.params("household"), F),
                 factors=F, flood_valleys=flood.VALLEYS,
                 links=links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), yrs),
-                air=air.run(reg.params("air")))
+                air=air.run(reg.params("air")), groundwater=_gw(reg.params("groundwater")),
+                water_bills=NX.water_bills_by_group(reg.params("stress"), reg.params("household"),
+                                                    json.load(open(os.path.join(CITY, "data", "hces_2023_24_karnataka_urban.json")))["fractiles"]))
+
+
+def _gw(p):
+    """Groundwater fixtures: today's inputs, more recharge, less pumping, and a thin aquifer that is mined from storage."""
+    cases = [{}, dict(recharge_mld=700), dict(pumping_mld=800), dict(aquifer_thickness_m=60, transmissivity_m2_d=150)]
+    return dict(shape=groundwater.shape(), cases=[dict(change=c, out=groundwater._fallback(dict(p, **c))) for c in cases])
 
 
 def main():

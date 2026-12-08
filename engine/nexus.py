@@ -70,6 +70,19 @@ def tanker_value_cr(s, overdraft_mld, drought=False):
     return overdraft_mld * 1000 * (s["tanker_drought_rs_kl"] if drought else s["tanker_rs_kl"]) * 365 / 1e7
 
 
+def water_bills_by_group(s, hh, fractiles):
+    """The same water (norm litres a day per person) as a share of spending in each spending group (HCES fractiles, urban
+    Karnataka): piped, tanker in a normal year, tanker in a drought. Same household size and use for every group, so the
+    differences come from spending alone."""
+    kl = hh["water_lpcd"] * hh["household_size"] * 365 / 12 / 1000
+    out = []
+    for f in fractiles:
+        budget = f["mpce"] * hh["household_size"]
+        out.append(dict(group=f["range"], mpce=f["mpce"], budget_rs=budget, piped_share=kl * s["piped_rs_kl"] / budget,
+                        tanker_share=kl * s["tanker_rs_kl"] / budget, drought_share=kl * s["tanker_drought_rs_kl"] / budget))
+    return out
+
+
 def water_bill(s, hh, drought=False):
     """Share of a low-income household's monthly spending that goes on water: piped vs bought from tankers."""
     kl = hh["water_lpcd"] * hh["household_size"] * 365 / 12 / 1000

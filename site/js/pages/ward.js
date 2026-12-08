@@ -7,8 +7,23 @@ import { optionCard, osmWardBlock, satWardBlock } from "../widgets.js";
 import { co2 } from "../try.js";
 import { costFor, wardQty, wardBudget, loadPlan, savePlan, ROAD_KM_PER_KM2 } from "../plan.js";
 import { floodCount } from "../util.js";
+import { modelsStrip } from "../explain.js";
 
 const fmts = { pct, int: (x) => fmt(x) };
+
+// The ward's food-energy-water ledger (models.js wardLedger): a day in the ward, and how the three are tied together.
+function ledgerBlock(host, w, q) {
+  const r = D.pathway?.bau?.[0]; if (!r) { host.innerHTML = `<p class="muted">The 2050 data did not load.</p>`; return; }
+  const hh = Object.fromEntries(Object.entries(D.params.household).map(([k, v]) => [k, v.value]));
+  const L = M.wardLedger(r, hh, { popNow: q.pop, homes: q.homes, roofM2: q.roofM2 }), kl = (mld) => fmt(mld * 1000);
+  const col = (title, rows) => `<div><h3>${title}</h3><table class="ptable">${rows.map(([a, b]) => `<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join("")}</table></div>`;
+  host.innerHTML = `<p class="small">One day in ${esc(w.name)}, about ${fmt(q.pop)} people (${fmt(L.share * 100, 2)}% of the city).</p>
+    <div class="g3">${col("Water", [["Water used", `${kl(L.water_mld)} m³`], ["Over-pumped from the ground (city share)", `${kl(L.overdraft_mld)} m³`], ["Rain on its roofs, if caught", `${kl(L.roof_rain_mld)} m³`]])}
+      ${col("Energy", [["Power to pump and treat its water", `${fmt(L.pump_kwh_day)} kWh`], ["Power used at home", `${fmt(L.home_kwh_day)} kWh`], ["Cooking gas (LPG)", `${fmt(L.lpg_kg_day)} kg`]])}
+      ${col("Food and waste", [["Food bought", `${fmt(L.food_tpd, 1)} t`], ["Farm water to grow it", `${kl(L.food_water_mld)} m³`], ["Food wasted at home", `${fmt(L.food_wasted_tpd, 1)} t`], ["Waste collected", `${fmt(L.waste_tpd, 1)} t`], ["Wet waste composted or digested", `${fmt(L.wet_tpd, 1)} t`]])}</div>
+    <p class="small"><b>How they are tied together:</b> the farm water behind this ward's food is about ${fmt(L.food_water_mld / L.water_mld, 1)} times the water it uses from taps and borewells. Pumping and treating its water takes about ${fmt(100 * L.pump_kwh_day / L.home_kwh_day)}% as much power as all its homes use. Every tonne of food not wasted saves farm water and power, and is waste that never has to be collected.</p>
+    <p class="small muted">Estimate: the city's 2026 figures from the 2050 model, shared out by the ward's share of people; home power and gas use per-household averages (${fmt(hh.electricity_kwh)} kWh and ${fmt(hh.lpg_kg)} kg a month, placeholders). Only rain on roofs uses the ward's own area. Real ward data (BWSSB bills, BESCOM feeders, waste weighbridges) would replace the shares when published.</p>`;
+}
 
 export function pageWards(app) {
   setNav("wards");
@@ -54,6 +69,7 @@ export function pageWard(app, no) {
     <div class="ward-h"><div><h1>${esc(w.name)}</h1><p class="lead">Ward ${w.no} · ${esc(w.ac)} constituency · about ${fmt(q.pop)} people today</p></div></div><div class="tl"></div>
     <div class="ward-g"><div class="ward-main">
       <div class="card"><h2>What this ward needs most</h2><div class="sig"></div><p class="small muted">From the ward's data: bus access, flood-prone spots, crowding, SC/ST share and black spots. Rules are simple on purpose so they can be questioned.</p></div>
+      <div class="card"><h2>Food, energy and water in this ward (estimate)</h2><div class="ledger"></div>${modelsStrip(["ward_ledger"], "How this works")}</div>
       <div class="card"><h2>Combine issues</h2><p class="small">Some problems are best solved together. Pick a pair to see options that help both.</p><div class="combos"></div>
         <div class="row-f"><select class="ca">${TOPICS.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select> + <select class="cb">${TOPICS.map((t, i) => `<option value="${t.id}" ${i === 1 ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select><button class="cgo">Combine</button></div>
         <div class="cout"></div></div>
@@ -66,6 +82,7 @@ export function pageWard(app, no) {
   statTiles($(".tl", app), [{ value: fmt(w.pop), label: "people in 2011", note: `about ${fmt(q.pop)} today (estimate)` }, { value: fmt(w.area, 2) + " km²", label: "area" },
     { value: fmt(w.density), label: "people per km² (2011)" }, { value: pct(w.covf100), label: "live near a frequent bus stop", note: `city ${pct(D.city.covf100)}` },
     { value: fmt(floodCount(w)), label: "flood-prone spots" }, { value: inr(wardBudget(w), true), label: "ward's share of the city budget", note: "by population, 2026-27" }]);
+  ledgerBlock($(".ledger", app), w, q);
   osmWardBlock($(".osmw", app), w);
   satWardBlock($(".satw", app), w);
   // signals

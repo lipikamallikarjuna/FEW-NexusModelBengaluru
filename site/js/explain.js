@@ -75,6 +75,20 @@ export const MODELS = {
     inputs: "Distance, your time, days a year, mode; city speeds from TomTom and the traffic police", outputs: "Your speed, hours in traffic and lost a year, carbon a year",
     limits: "City averages hide the worst junctions and stretches, where 5 km in 45 minutes (under 7 km/h) is common at peak. The free-flow speed is a placeholder. No route-level data.",
     origin: "Travel-time index (as in the TomTom Traffic Index)", code: "site/js/pages/topic.js" },
+  groundwater: { name: "Groundwater under the city (2D aquifer)", topic: "water", q: "How far does the water table fall, and can it settle at all?",
+    plain: "The rock under the city is treated as one big sponge, held at its natural level at the edges. Rain and leaking pipes add water, borewells take it out. Where more comes out than goes in, the water table sinks most in the middle. If it would have to sink deeper than the water-bearing rock, it can never settle: the city is living off stored water, which runs down by a measurable amount each year.",
+    steps: ["Split the area into a 41 × 41 grid", "Each cell gains rain and pipe leakage and loses its share of pumping", "Water flows from high to low level, faster where the rock passes water easily (transmissivity)", "Solve for the level in every cell, with the edges held at the natural level", "If the drop is deeper than the water-bearing rock: yearly fall = extra pumping ÷ (area × how much water the rock holds)"],
+    formula: "T (∂²h/∂x² + ∂²h/∂y²) = −(recharge − pumping); yearly fall = net overdraft ÷ (area × specific yield)",
+    inputs: "Pumping, rain recharge, pipe-leak recharge, transmissivity, thickness and specific yield of the aquifer", outputs: "Drop in the middle and on average, or the yearly fall if it cannot settle",
+    limits: "One layer, steady state, even pumping everywhere; real Bengaluru aquifers are patchy fractured rock. Most inputs are placeholders until the CGWB aquifer maps (NAQUIM) are added.",
+    origin: "Finite-difference groundwater flow (as in MODFLOW); a MODFLOW 6 version is written by engine/adapters/groundwater.py when FloPy is installed", code: "engine/adapters/groundwater.py; site/js/models.js → groundwater()" },
+  ward_ledger: { name: "Ward food-energy-water ledger", topic: "water", q: "What does one ward use in a day, and how are water, energy and food linked there?",
+    plain: "Each ward gets its share of the city's daily water, power, food and waste by its share of people, plus home power and cooking gas from household averages and the rain falling on its own roofs. Set side by side, it shows that the water hidden in food is far larger than the water from the tap, and how much power the water itself takes.",
+    steps: ["The ward's people today (2011 count × city growth)", "Its share of the city's people", "City's 2026 water, pumping power, food, food water, food waste and waste × that share", "Homes × average power and gas per home", "Roof area × rainfall × 0.8 runoff for rain"],
+    formula: "ward value = city value in 2026 × ward people ÷ city people",
+    inputs: "Ward population and area; the 2050 model's 2026 run; household averages", outputs: "A day's water, energy, food and waste in the ward, and the ratios between them",
+    limits: "Every ward gets the city average per person, so richer and poorer wards look alike; real ward data (water bills, feeder readings, weighbridges) is not public yet.",
+    origin: "Urban metabolism accounting, scaled down (as in MuSIASEM)", code: "site/js/models.js → wardLedger(); site/js/pages/ward.js" },
   potholes: { name: "Potholes: what is known", topic: "roads", q: "How many potholes are there, and do repairs hold?",
     plain: "The city does not publish pothole data, so this view brings together the figures reported in the news: how many were found, how many filled, and where. It shows what is known and what is missing, not a model.",
     steps: ["Counts identified and still open (September 2025)", "Counts filled (April to December 2025)", "Split by ward roads and main roads", "What each corporation reported, where known"],
@@ -197,7 +211,7 @@ export const MODELS = {
 
 // Which explainers belong to which topic page.
 export const TOPIC_MODELS = {
-  water: ["water_balance", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
+  water: ["water_balance", "groundwater", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
   animals: ["dogs"], flooding: ["rational"], food: ["footprint", "diet_water", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
   buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit", "who_pays"], weather: ["alerts"], greening: ["trees_heat"],
 };

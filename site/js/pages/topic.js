@@ -19,6 +19,7 @@ export function pageTopic(app, id) {
     <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Try it</a><a href="#s-opt">Options</a><a href="#s-else">Worked elsewhere</a><a href="#s-now">Bengaluru now</a><a href="#s-money">Money</a><a href="#s-tech">Tech &amp; tools</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Facts &amp; sources</a></nav>
     <div class="card" id="s-trend"><h2>What has been happening</h2><div class="trends g2"></div></div>
     <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
+    ${id === "water" ? `<div class="card" id="s-gw"><h2>Groundwater under the city</h2><div class="gw"></div>${modelsStrip(["groundwater"], "How this works")}</div>` : ""}
     ${id === "traffic" ? `<div class="card" id="s-commute"><h2>Your commute: why 5 km can take 45 minutes</h2><div class="commute"></div>${modelsStrip(["commute"], "How this works")}</div>` : ""}
     <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
@@ -40,6 +41,7 @@ export function pageTopic(app, id) {
   if (!trs.length) th.innerHTML = `<p class="muted">No past series yet for this topic. <a href="${issueURL("5_data_source.yml", "Data for " + t.name + ": ")}" target="_blank">Share data</a>.</p>`;
   trs.forEach(([title, fn]) => { const d = node(`<div><h3>${esc(title)}</h3><div></div></div>`); th.appendChild(d); fn(d.lastElementChild); });
   const sim = topicSim($(".sc", app), id, { ...t, ink: "var(--ink)" });
+  if (id === "water") groundwaterSim($(".gw", app), { ...t, ink: "var(--ink)" });
   if (id === "traffic") commuteCalc($(".commute", app), { ...t, ink: "var(--ink)" });
   // options
   const oh = $(".opts", app); b.playbooks.map((p) => D.pb[p]).filter(Boolean).forEach((p) => oh.appendChild(optionCard(p, { topic: id })));
@@ -167,6 +169,21 @@ function commuteCalc(host, t) {
   a.oninput = b.oninput = c.oninput = m.onchange = go; go();
 }
 
+// Groundwater: steady 2D aquifer under the city (models.js groundwater, the twin of engine/adapters/groundwater.py).
+function groundwaterSim(host, t) {
+  const base = vals("groundwater"), st = { ...base }, shape = D.model_fixtures.groundwater.shape;
+  host.innerHTML = `<div class="grid-sim"><div class="sl"></div><div><div class="out"></div><h3>How far the water table drops, metres</h3><div class="ch"></div></div></div>
+    <p class="small muted">The city is treated as one hard-rock aquifer, ${fmt(base.domain_km)} km across, held at its natural level at the edges. Water comes in from rain and from leaking pipes and goes out through borewells. If the drop in the middle is deeper than the water-bearing rock, the level cannot settle: the aquifer is being used up, and the drop each year is shown instead. Almost every input here is a placeholder until the CGWB aquifer maps for Bengaluru Urban are added, so read the direction of change, not the exact metres.</p>`;
+  const draw = () => {
+    const r = M.groundwater(st, shape), r0 = M.groundwater(base, shape);
+    $(".out", host).innerHTML = `<div class="o ${r.net_overdraft_mld > 0 ? "bad" : "good"}"><span>Pumped beyond what comes back</span><b>${fmt(r.net_overdraft_mld)} <small>MLD</small></b><em>${r.net_overdraft_mld > 0 ? "more out than in" : "recharge keeps up"}</em></div>
+      <div class="o ${r.steady_state_feasible ? "" : "bad"}"><span>${r.steady_state_feasible ? "Water table drop in the middle" : "Being used up"}</span><b>${r.steady_state_feasible ? `${fmt(r.drawdown_centre_m)} <small>m</small>` : `${fmt(r.implied_decline_m_per_yr, 1)} <small>m a year</small>`}</b><em>${r.steady_state_feasible ? `average ${fmt(r.mean_drawdown_m)} m; was ${fmt(r0.drawdown_centre_m)} m` : "the drop would be deeper than the water-bearing rock"}</em></div>`;
+    barChart($(".ch", host), { bars: [{ label: "Middle of the city", value: Math.max(0, r.drawdown_centre_m), color: r.steady_state_feasible ? t.ink : "var(--s2)" }, { label: "Average", value: Math.max(0, r.mean_drawdown_m), color: t.ink },
+      { label: "Water-bearing rock", value: st.aquifer_thickness_m, color: "var(--text-2)", note: "if the drop goes past this, the aquifer is used up" }], unit: "m" });
+  };
+  sliderBlock($(".sl", host), "groundwater", ["pumping_mld", "recharge_mld", "pipe_leak_recharge_mld", "transmissivity_m2_d", "aquifer_thickness_m", "specific_yield"], st, draw); draw();
+}
+
 // Roads: potholes as reported (the city's own data is not published).
 function potholesView(host, t) {
   host.innerHTML = `<div class="g2"><div><h3>The backlog</h3><div class="out"></div></div><div><h3>Where they are (one dataset, 2025)</h3><div class="ch"></div>
@@ -214,9 +231,19 @@ function budgetCompare(host, t) {
 }
 
 function segmentView(host, t) {
-  const p = vals("household"), F = D.model_fixtures.factors, base = M.footprint(p, F).kgco2e_month;
-  host.innerHTML = `<p>Richer households have a much bigger footprint; poorer households need services more. Survey spending groups for urban Karnataka:</p><div class="ch"></div><p class="small muted">Footprint scaled by each group's spending compared with the average (approximate).</p>`;
-  barChart($(".ch", host), { bars: [["Lowest-spending 30%", "low"], ["Middle 50%", "mid"], ["Highest-spending 20%", "high"]].map(([l, s]) => ({ label: l, value: base * p[`seg_${s}_mult`], color: t.ink, note: `${Math.round(p[`seg_${s}_share`] * 100)}% of people; spends ${p[`seg_${s}_mult`]}× the average` })), unit: "kg CO₂e per person a month" });
+  const p = vals("household"), F = D.model_fixtures.factors, base = M.footprint(p, F).kgco2e_month, S = vals("stress");
+  const rows = M.waterBillsByGroup(S, p, D.city.hces.fractiles), pc = (x) => `${fmt(x * 100, x < 0.01 ? 2 : 1)}%`;
+  const kl = p.water_lpcd * p.household_size * 365 / 12 / 1000;
+  host.innerHTML = `<div class="g2"><div><h3>The same water, by spending group</h3>
+      <label class="small">Water bought <select class="wsrc"><option value="tanker_share">from tankers (normal year)</option><option value="drought_share">from tankers in a drought</option><option value="piped_share">piped from BWSSB</option></select></label>
+      <div class="ch1"></div></div>
+    <div><h3>Carbon footprint by spending group</h3><div class="ch2"></div><p class="small muted">Footprint scaled by each group's spending compared with the average (approximate).</p></div></div>
+    <p class="small">Every group here uses the same ${fmt(p.water_lpcd)} litres a person a day (${fmt(kl, 1)} kL a month for ${fmt(p.household_size, 1)} people), so the differences come from what each group spends. Piped water costs everyone well under 2% of their spending. Bought from tankers, the same water takes ${pc(rows[0].tanker_share)} of the poorest 5%'s spending (${pc(rows[0].drought_share)} in a drought) against ${pc(rows.at(-1).tanker_share)} for the richest 5%. Homes without a piped connection carry that gap; richer households have much bigger carbon footprints.</p>
+    <p class="small muted">Spending per person a month by group: household consumption survey 2023-24, urban Karnataka (${srcLinks("hces_2023_24_report")}). Water prices: ${srcLinks(D.params.stress.piped_rs_kl.source)} (piped, ₹${fmt(S.piped_rs_kl)}/kL, to verify), ${srcLinks(D.params.stress.tanker_rs_kl.source)} (tanker, ₹${fmt(S.tanker_rs_kl)}/kL), ${srcLinks(D.params.stress.tanker_drought_rs_kl.source)} (drought, ₹${fmt(S.tanker_drought_rs_kl)}/kL). Household size and litres a day are the same for every group (a simplification: poorer households often use less water and have more members).</p>`;
+  const draw = () => { const k = $(".wsrc", host).value;
+    barChart($(".ch1", host), { bars: rows.map((r, i) => ({ label: `${r.group.replace("-", "–")}%${i === 0 ? " (poorest)" : i === rows.length - 1 ? " (richest)" : ""}`, value: r[k] * 100, color: k === "piped_share" ? t.ink : "var(--s2)", note: `spends ₹${fmt(r.mpce)} a person a month` })), unit: "% of household spending", decimals: 1 }); };
+  $(".wsrc", host).onchange = draw; draw();
+  barChart($(".ch2", host), { bars: [["Lowest-spending 30%", "low"], ["Middle 50%", "mid"], ["Highest-spending 20%", "high"]].map(([l, s]) => ({ label: l, value: base * p[`seg_${s}_mult`], color: t.ink, note: `${Math.round(p[`seg_${s}_share`] * 100)}% of people; spends ${p[`seg_${s}_mult`]}× the average` })), unit: "kg CO₂e per person a month" });
 }
 
 const MAPLAYER = {

@@ -144,6 +144,10 @@ export const WARD_LAYERS = {
 
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
+  "Aquifer": "Rock or soil underground that holds water and lets it move, so wells can draw from it.",
+  "Transmissivity": "How easily water moves through an aquifer. In Bengaluru's hard rock it is low and patchy, so wells dry up locally.",
+  "Specific yield": "The share of an aquifer's volume that is water a well can actually drain out; in hard rock only 1-3%.",
+  "Water table": "The level below ground where the rock is full of water. It sinks when more is pumped than rain refills.",
   "Dashcam": "A small camera fixed in a vehicle that records the road ahead. With GPS and an AI model it can map potholes as the vehicle drives.",
   "Arterial road": "A main road that carries traffic between parts of the city, as opposed to the smaller ward roads where people live.",
   "Rush hour": "The busiest hours on the road, usually the morning and evening trips to and from work.",
