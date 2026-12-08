@@ -53,7 +53,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 
 /* header */
 header.top { position: sticky; top: 0; z-index: 1000; background: var(--head); color: var(--head-text); box-shadow: 0 2px 10px rgba(0,0,0,.12); }
-.bar { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 16px; flex-wrap: wrap; }
+.bar { margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px var(--gutter); flex-wrap: wrap; }
 .brand { font-weight: 700; color: var(--head-text); font-size: 16px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .logo { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 60%, #f3ede1 0 35%, transparent 36%), linear-gradient(135deg, #6fa98f, #2f6f8f); }
@@ -65,12 +65,16 @@ nav.levels a:hover { background: var(--head-2); text-decoration: none; opacity: 
 #q::placeholder { color: var(--head-text); opacity: .6; }
 #suggest, #theme { background: transparent; color: var(--head-text); border: 1px solid rgba(243,237,225,.35); padding: 4px 10px; font-size: 13px; }
 .subbar { background: var(--surface); border-bottom: 1px solid var(--border); }
-nav.topics { max-width: 1280px; margin: 0 auto; display: flex; gap: 6px; padding: 7px 16px; overflow-x: auto; scrollbar-width: thin; }
+nav.topics { margin: 0 auto; display: flex; gap: 6px; padding: 7px var(--gutter); overflow-x: auto; scrollbar-width: thin; }
 nav.topics a { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 3px 10px; border-radius: 999px; font-size: 13px; color: var(--ink); background: var(--tint); border: 1px solid transparent; }
 nav.topics a:hover { text-decoration: none; border-color: var(--ink); } nav.topics a.on { border-color: var(--ink); font-weight: 600; }
 
-main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
-footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; font-size: 12.5px; color: var(--text-2); }
+/* Full width: content uses the whole window; side padding grows with the screen. Running text keeps a readable line length. */
+:root { --gutter: clamp(16px, 2.2vw, 44px); --measure: 110ch; }
+main { margin: 0 auto; padding: 20px var(--gutter) 60px; }
+main p, main li { max-width: var(--measure); }
+main .o, main .tcard, main .levels a, main .tip { max-width: none; }
+footer { margin: 0 auto; padding: 0 var(--gutter) 40px; font-size: 12.5px; color: var(--text-2); }
 .crumbs { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
 button, .btn { font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-block; }
 button:hover, .btn:hover { border-color: var(--text-2); text-decoration: none; }
@@ -300,3 +304,10 @@ dialog.xdlg::backdrop { background: rgba(20, 20, 20, .45); }
 .xdlg .xclose { font: inherit; font-size: 18px; border: none; background: none; cursor: pointer; color: var(--text-2, #555); padding: 2px 6px; }
 .xdlg pre.xf { background: var(--surface-2, #f4f1ea); padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }
 .storms { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; } .storms button { font-size: 13px; }
+/* Let grid columns shrink on small screens instead of pushing the page wider than the phone. */
+.g2 > *, .g3 > *, .grid-sim > *, .ward-g > *, .cm > *, .sig > *, .sigi > * { min-width: 0; }
+select { max-width: 100%; }
+@media (max-width: 700px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .osm td { white-space: normal; }
+}

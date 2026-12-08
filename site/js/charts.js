@@ -31,7 +31,7 @@ function legend(host, items) {
 // series: [{name, points:[[x,y],...], dashed, color}]
 export function lineChart(host, { series, unit = "", yLabel = "", xLabel = "", height = 240, yMin, markerX, markerLabel, decimals }) {
   host.innerHTML = ""; host.classList.add("chart");
-  const W = Math.max(320, Math.round(host.clientWidth || 640)), H = height, m = { l: 56, r: 16, t: 26, b: 32 };
+  const W = Math.max(320, Math.round(host.clientWidth || 640)), H = Math.min(360, Math.max(height, Math.round(W * 0.2))), m = { l: 56, r: 16, t: 26, b: 32 };  // taller on wide screens
   const xs = series.flatMap((s) => s.points.map((p) => p[0])), ys = series.flatMap((s) => [...s.points.map((p) => p[1]), ...(s.band || []).flatMap((b) => [b[1], b[2]])]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
   let y0 = yMin ?? Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1;
