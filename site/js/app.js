@@ -6,6 +6,7 @@ import { pageTopic } from "./pages/topic.js";
 import { pageWards, pageWard } from "./pages/ward.js";
 import { pageYou, pageHousehold } from "./pages/people.js";
 import { pagePathway } from "./pages/pathway.js";
+import "./explain.js";   // "How this model works" pop-ups
 import { pageGuide, pageTrends, pageSearch, pageCombine, pageAbout, pageModels } from "./pages/other.js";
 
 async function load() {

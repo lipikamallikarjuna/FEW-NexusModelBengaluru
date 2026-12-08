@@ -4,6 +4,7 @@ import { wardMap } from "../map.js";
 import { floodCount } from "../util.js";
 import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, srcLinks, srcNote, issueURL, setNav, crumbs, more, g } from "../util.js";
 import { T, SIMS, CASE_TRY, TECH, LAWS, DIAGRAMS, REPO } from "../config.js";
+import { modelsStrip, TOPIC_MODELS, COMMON } from "../explain.js";
 import { calibrationBlock, simulator, sliderBlock, sensitivityChart, optionCard, caseCard, projectsList, traditionsList, factsList, spendBlock, topicTrends, keyTiles, explainModel } from "../widgets.js";
 
 const MOD = { water: "water", waste: "waste", traffic: "traffic", animals: "dogs", flooding: "flood", food: "household_food", power: "power" };
@@ -17,7 +18,7 @@ export function pageTopic(app, id) {
     <section class="hero" style="${tstyle(id)}"><div class="hero-t">${icon(id, 40)}<div><h1>${esc(t.name)}</h1><p>${esc(t.blurb)}</p></div></div><div class="tl"></div></section>
     <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Try it</a><a href="#s-opt">Options</a><a href="#s-else">Worked elsewhere</a><a href="#s-now">Bengaluru now</a><a href="#s-money">Money</a><a href="#s-tech">Tech &amp; tools</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Facts &amp; sources</a></nav>
     <div class="card" id="s-trend"><h2>What has been happening</h2><div class="trends g2"></div></div>
-    <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}</div>
+    <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
     <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
     <div class="card" id="s-opt"><h2>Options to fix it</h2><p class="small muted">Step-by-step guides. Costs are indicative. Open a ward page to put options into a costed plan for that ward.</p><div class="opts"></div>

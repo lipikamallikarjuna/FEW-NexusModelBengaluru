@@ -4,10 +4,10 @@
 
 export const REPO = "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru";
 export const SITE_TITLE = "Bengaluru Nexus Model";
-// Optional: a free TomTom Maps API key (developer.tomtom.com) turns on the live-traffic layer. Restrict the key to this site's address.
 // CARTO basemap key (free: carto.com/basemaps/apikey). Without it the map tiles carry an "API KEY REQUIRED" stamp.
 // It is sent with every tile request, so anyone can see it: in the CARTO dashboard, restrict it to this site's hosts.
 export const CARTO_KEY = "";
+// Optional: a free TomTom Maps API key (developer.tomtom.com) turns on the live-traffic layer. Restrict the key to this site's address.
 export const TRAFFIC_KEY = "HJPL8PWRhM6a3CvtgV8ffG8M5E2vZwZ1";
 // Colour palette: "garden" (sand and deep green), "monsoon" (cool grey-blue), "silk" (warm ivory and plum), "ink" (quiet off-white and charcoal).
 export const DEFAULT_PALETTE = "garden";

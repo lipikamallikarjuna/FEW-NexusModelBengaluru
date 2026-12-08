@@ -285,3 +285,17 @@ table.osm tr.weak td:nth-child(n+2) { color: var(--text-2); font-style: italic; 
 .adapt-svg .agrid { stroke: var(--border, #ddd); stroke-width: 1; }
 .adapt-svg .abar { fill: var(--critical, #b55); opacity: .75; } .adapt-svg .ahold { fill: var(--good, #3d6b3d); opacity: .85; }
 .adapt-svg .av.in { fill: #fff; text-anchor: end; font-weight: 600; }
+/* "How this model works" buttons and pop-up (site/js/explain.js) */
+.xbtn { font: inherit; font-size: 12.5px; padding: 3px 10px; margin: 2px 4px 2px 0; border-radius: 999px; border: 1px solid var(--border, #ccc);
+  background: var(--surface-2, #f4f1ea); color: var(--text, #222); cursor: pointer; }
+.xbtn:hover, .xbtn:focus-visible { border-color: var(--ink0, #3d6b3d); color: var(--ink0, #3d6b3d); }
+.xstrip { margin: 8px 0 4px; line-height: 2; } .xlist { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.mrow .xbtn { margin-top: 4px; }
+dialog.xdlg { overflow: auto; max-width: 720px; width: calc(100% - 32px); max-height: 85vh; border: none; border-radius: 14px; padding: 0; background: var(--surface, #fffdf8); color: var(--text, #222);
+  box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+dialog.xdlg::backdrop { background: rgba(20, 20, 20, .45); }
+.xdlg .xin { padding: 18px 22px 20px; } .xdlg .xh { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.xdlg h2 { margin: 0 0 6px; font-size: 20px; } .xdlg h3 { font-size: 14px; margin: 14px 0 4px; }
+.xdlg .xq { font-weight: 600; color: var(--text-2, #555); margin: 0 0 8px; }
+.xdlg .xclose { font: inherit; font-size: 18px; border: none; background: none; cursor: pointer; color: var(--text-2, #555); padding: 2px 6px; }
+.xdlg pre.xf { background: var(--surface-2, #f4f1ea); padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }

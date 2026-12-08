@@ -3,6 +3,7 @@ import { D, $, $$, esc, fmt, vals, crumbs, more, setNav, chip, tstyle, srcLinks 
 import { T } from "../config.js";
 import { lineChart } from "../charts.js";
 import { pathway } from "../pathway.js";
+import { xbtn, modelsStrip, PATHWAY_MODELS } from "../explain.js";
 
 const ROWS = [
   ["water", "Water", [["water_demand_mld", "Water needed", "MLD"], ["piped_mld", "Piped water that arrives", "MLD"], ["reuse_mld", "Treated water reused", "MLD"],
@@ -36,17 +37,18 @@ export function pagePathway(app) {
   const n = NUM[pw.strategies.length] || pw.strategies.length, tr = pw.trees;
   app.innerHTML = `${crumbs("2050")}<h1>Bengaluru 2026 → 2050</h1>
     <p class="lead">The city today, from the simulator's models. Then the same models run to 2050 twice: once if nothing changes, and once with ${n} strategies in place by ${pw.full_year} (trees by 2050, as they take years to grow). Population, prices and the grid's carbon are the same in both runs, so every difference comes from the strategies.</p>
+    ${modelsStrip(PATHWAY_MODELS, "How each part is worked out (click to read)")}
     <div class="card"><h2>Today and two futures</h2><div class="ptab"></div>
-      <p class="small muted">Likely range: 10th to 90th percentile over ${fmt(pw.runs)} runs that vary every uncertain input across its tested range. The strategies' targets are choices, not forecasts.</p></div>
+      <p class="small muted">Likely range: 10th to 90th percentile over ${fmt(pw.runs)} runs that vary every uncertain input across its tested range. The strategies' targets are choices, not forecasts. ${xbtn("monte_carlo", "How likely ranges work")}</p></div>
     <div class="card"><h2>What the nexus means in a city like this</h2><div class="nexus"></div></div>
-    <div class="g2"><div class="card"><h2>Who pays for water</h2><div class="equity"></div></div>
-      <div class="card"><h2>A drought year (stress test)</h2><div class="drought"></div></div></div>
+    <div class="g2"><div class="card"><h2>Who pays for water</h2>${xbtn("who_pays", "How this is worked out")}<div class="equity"></div></div>
+      <div class="card"><h2>A drought year (stress test)</h2>${xbtn("drought", "How this is worked out")}<div class="drought"></div></div></div>
     <div class="card"><h2>${n[0].toUpperCase() + n.slice(1)} strategies</h2><p class="small muted">Move a slider to see how much each strategy is worth. 100% is the full target by ${pw.full_year}.</p><div class="strats"></div></div>
     <div class="g2"><div class="card"><h3>Greenhouse gas (Mt CO₂e a year)</h3><div class="c1"></div></div><div class="card"><h3>Over-pumped groundwater (MLD)</h3><div class="c2"></div></div>
       <div class="card"><h3>Waste to landfill (t/day)</h3><div class="c3"></div></div><div class="card"><h3>Rooftop solar (MW)</h3><div class="c4"></div></div>
       <div class="card"><h3>Tree cover (% of the city)</h3><div class="c5"></div></div><div class="card"><h3>Ground temperature on hot-season mornings (°C)</h3><div class="c6"></div></div></div>
-    <div class="card"><h2>Each strategy on one card</h2><p class="small muted">What each strategy changes in 2050 on its own, against "if nothing changes". Green is better, red is worse, grey is no change. Reading across shows the trade-offs.</p><div class="score"></div></div>
-    <div class="card"><h2>How long each step holds (adaptive pathways)</h2><p class="small muted">Steps are added one at a time. A bar ends in the year the goal is first missed (the step's <b>tipping point</b>): before then the next step must be in place. A bar reaching 2050 holds to 2050. Method: Haasnoot et al. (2013).</p><div class="adapt"></div></div>
+    <div class="card"><h2>Each strategy on one card</h2>${xbtn("scorecard", "How this is worked out")}<p class="small muted">What each strategy changes in 2050 on its own, against "if nothing changes". Green is better, red is worse, grey is no change. Reading across shows the trade-offs.</p><div class="score"></div></div>
+    <div class="card"><h2>How long each step holds (adaptive pathways)</h2><p class="small muted">Steps are added one at a time. A bar ends in the year the goal is first missed (the step's <b>tipping point</b>): before then the next step must be in place. A bar reaching 2050 holds to 2050. Method: Haasnoot et al. (2013). ${xbtn("adaptive", "How this is worked out")}</p><div class="adapt"></div></div>
     <div class="card">${more("How this is worked out", `<ul class="small">
       <li>Water: stock-and-flow balance. Demand grows with population and use per person; Cauvery supply is fixed by its pipes (Stage VI from 2030); whatever reuse, rain and the safe borewell yield cannot cover is over-pumped.</li>
       <li>Food: what the city eats (household survey, urban Karnataka) times the irrigation water to grow each kind of food (worked out from ${srcLinks("harris2017_diet_water")}) and its greenhouse gas (Indian farm figures, as on the You &amp; home page). Food is grown outside the city, so its water and carbon sit beside the city's own figures, not inside them. Food wasted at home: ${fmt(pw.food_inputs.food.household_waste_kg_yr)} kg a person a year (${srcLinks("unep_fwi_2024")}); food not wasted is also waste not made. Millets need far less irrigation per hectare than rice (${srcLinks("davis2018_alt_cereals")}) but yield less, so per kg the saving is an assumption (${fmt(pw.food_inputs.food.millet_vs_rice_blue * 100)}% of rice's water, tested ${fmt(20)}–100%).</li>
