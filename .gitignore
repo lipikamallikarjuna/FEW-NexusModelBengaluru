@@ -21,5 +21,5 @@ z.pdf
 .claude/
 private/
 *.rar
-*.sh
+wget_*.sh
 *.dta
