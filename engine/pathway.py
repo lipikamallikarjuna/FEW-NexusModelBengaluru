@@ -308,10 +308,17 @@ def adaptive(P, tr, sol=SOLAR):
     return out
 
 
-def equity(reg, P):
+def equity(reg, P, access=None):
     hh = reg.params("household")
-    return dict(normal=NX.water_bill(P["stress"], hh), drought=NX.water_bill(P["stress"], hh, True), stress=P["stress"],
-                household=dict(water_lpcd=hh["water_lpcd"], household_size=hh["household_size"]))
+    out = dict(normal=NX.water_bill(P["stress"], hh), drought=NX.water_bill(P["stress"], hh, True), stress=P["stress"],
+               household=dict(water_lpcd=hh["water_lpcd"], household_size=hh["household_size"]))
+    if access:   # NSS 2018 survey by spending fifth (cities/<city>/data/nss76_water_by_spending.json)
+        gap = P["stress"]["reach_gap_pts"]
+        out["who_gains"] = dict(source=access["source"], year=access["year"], gap_pts=gap,
+                                areas={a: dict(n=access[a]["all"]["n"], mpce=[g["mpce"] for g in access[a]["fifths"]],
+                                               n_fifths=[g["n"] for g in access[a]["fifths"]], rows=NX.who_gains(access[a], gap))
+                                       for a in ("bengaluru_urban", "urban_karnataka")})
+    return out
 
 
 def inputs(reg):
@@ -342,7 +349,7 @@ def trees_now(open_path):
     return tr
 
 
-def export(reg, kind, n=300, open_path=None):
+def export(reg, kind, n=300, open_path=None, access=None):
     P = inputs(reg)
     tr = trees_now(open_path) if open_path else TREES
     bau, path = run(P, None, YEARS, SOLAR, tr), run(P, FULL, YEARS, SOLAR, tr)
@@ -368,4 +375,4 @@ def export(reg, kind, n=300, open_path=None):
                 food_inputs={k: P[k] for k in ("food", "household", "factors")}, nexus_inputs={k: P[k] for k in NEXUS},
                 drought=dict(bau=run(P, None, YEARS, SOLAR, tr, drought=True), pathway=run(P, FULL, YEARS, SOLAR, tr, drought=True)),
                 clean_grid=dict(bau=run(P, None, YEARS, SOLAR, tr, clean_grid=True), pathway=run(P, FULL, YEARS, SOLAR, tr, clean_grid=True)),
-                scorecard=scorecard(P, tr), adaptive=adaptive(P, tr), equity=equity(reg, P))
+                scorecard=scorecard(P, tr), adaptive=adaptive(P, tr), equity=equity(reg, P, access))

@@ -31,6 +31,7 @@ Every model on the website has a "How this model works" button that explains it 
 | Your commute | **Travel-time index**: your speed = distance ÷ time, against TomTom and traffic-police averages | Hours a year in traffic and lost to it, carbon by mode | `site/js/pages/topic.js` → `commuteCalc()` |
 | Potholes | Reported counts side by side (no model; the city's data is not published) | The backlog, repairs claimed, ward roads against main roads | `site/js/pages/topic.js` → `potholesView()` |
 | Groundwater under the city | **Steady 2D finite-difference aquifer** (41 × 41 grid, fixed edge level); the browser uses the grid's shape numbers worked out in Python, since the model is linear | Water-table drop in the middle and on average, or the yearly fall when it cannot settle | `engine/adapters/groundwater.py`, `site/js/models.js` → `groundwater()` |
+| Who each strategy reaches | **Distributional reach** by spending fifth from household survey microdata | Share of people in each fifth whose home has what a 2050 strategy works through (piped water, city garbage pickup, own house, sheet roof); richest-minus-poorest gap; gaps under 8 points read as even | `engine/nexus.py` → `who_gains()`, `site/js/models.js` → `whoGains`, `tools/nss76_water.py` |
 | Water bills by spending group | **Affordability ratio** over the 12 spending groups of the household survey (urban Karnataka) | The same water as a share of spending: piped, tanker, tanker in a drought | `engine/nexus.py` → `water_bills_by_group()`, `site/js/models.js` |
 | Ward food-energy-water ledger | **Urban metabolism, scaled down**: the city's 2026 figures × the ward's share of people, plus household averages and roof rain | A day's water, pumping power, home power, gas, food, farm water and waste in each ward | `site/js/models.js` → `wardLedger()` |
 | Ward plans | **Unit-cost scaling** | Cost = unit cost × quantity in the ward (homes, km of road, roof area, tonnes of waste, dogs). | `site/js/plan.js` |
@@ -74,6 +75,7 @@ The tools that are not used: Markov chains, machine-learning forecasts and black
 | BBMP budget against actual spending | BBMP budget tables | 2023-24 | Spending credibility |
 | Street dogs by zone | BBMP / WVS / ICAR-NIVEDI survey | 2023 (and 2019) | Animals |
 | Household spending by group | NSS Household Consumption Expenditure Survey | 2023-24 | Food, underserved, footprint |
+| Water source, tenure, house and roof type, garbage pickup by spending fifth | NSS 76th round unit data (Schedule 1.2), urban Karnataka and Bengaluru Urban | 2018 | Water, underserved, 2050 (who each strategy reaches) |
 | Milking herd and milk per animal, Karnataka | Basic Animal Husbandry Statistics 2025 (DAHD) | 2024-25 | Dairy herd and dung biogas in the 2050 pathway |
 | Water tariff (domestic slabs, sewerage and meter charges; apartments) | BWSSB ready reckoner (April 2025) and notification (September 2025) | 2025 | Water bills by spending group, cost of water in the 2050 pathway |
 | Power supply snapshot | Karnataka SLDC | 28 Nov 2026 | Energy |

@@ -188,6 +188,9 @@ NEW_PARAMETERS = [
  P_(S, "piped_rs_kl", "Piped water, full cost per kL for a typical home", 17.8, "Rs/kL", "derived", 11, 20, "bwssb_tariff_2025",
     "BWSSB tariff from April 2025, for 14.8 kL a month (3.6 people at 135 L): Rs 263 a month = water Rs 163 (8.5/kL up to 8 kL, then 14/kL) "
     "+ sanitary charge 31.25% + meter charge Rs 50. Water alone is Rs 11/kL. Rises 3% each April; 2014 rates were Rs 7 and 11"),
+ P_(S, "reach_gap_pts", "Smallest gap between the richest and poorest fifth read as a real difference", 8, "points", "assumption", 5, 12, "nss76_dwsh_2018",
+    "Bengaluru fifths in the NSS 2018 survey have 99-292 households each: a share near 50% from 100 households has a standard error of about 5 points, "
+    "so a gap between two fifths needs about 7-8 points to stand out. Screening rule, not a significance test"),
 ]
 
 METHODS = [

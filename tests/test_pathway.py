@@ -137,6 +137,15 @@ def test_tanker_water_costs_poor_households_far_more():
     assert n["tanker_share"] > 5 * n["piped_share"] and d["tanker_share"] > n["tanker_share"]
 
 
+def test_who_gains_reads_the_survey_by_spending_fifth():
+    acc = dict(all=dict(piped_home_use=0.8, city_garbage_pickup=0.8, own_house_with_roof=0.3, sheet_roof=0.1),
+               fifths=[dict(piped_home_use=0.80, city_garbage_pickup=0.60, own_house_with_roof=0.30, sheet_roof=0.20)] * 4
+               + [dict(piped_home_use=0.85, city_garbage_pickup=0.90, own_house_with_roof=0.10, sheet_roof=0.00)])
+    rows = {r["id"]: r for r in NX.who_gains(acc, 8)}
+    assert rows["water"]["lean"] == "even" and rows["waste"]["lean"] == "richer"
+    assert rows["energy"]["lean"] == "poorer" and abs(rows["trees"]["gap_pts"] + 20) < 1e-9
+
+
 def test_awd_nitrous_oxide_offsets_part_of_the_methane_cut():
     from engine import nexus as NX
     h = dict(awd_share_pct=100, awd_water_cut_pct=23.4, awd_ch4_cut_pct=53, rice_ch4_share=0.6, awd_n2o_rise_pct=105, rice_n2o_share=0.08)

@@ -145,6 +145,9 @@ export const WARD_LAYERS = {
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
   "Aquifer": "Rock or soil underground that holds water and lets it move, so wells can draw from it.",
+  "Spending fifth": "One of five equal groups of people, ranked from the lowest to the highest household spending per person. The poorest fifth is the lowest-spending 20%.",
+  "NSS": "National Sample Survey: India's official household surveys. The 76th round (2018) asked about water, sanitation and housing.",
+  "Cool roof": "A roof painted or covered in a light, reflective material so it absorbs less sun and keeps the room below cooler.",
   "Linear reservoir": "A simple way to model how runoff is slowed: water flows out at a rate proportional to how much is stored, like a leaky bucket.",
   "Catchment": "All the land whose rain drains to one place, such as a lake or a valley's main drain.",
   "Runoff": "Rain that flows off the ground instead of soaking in. Paved ground produces much more of it.",

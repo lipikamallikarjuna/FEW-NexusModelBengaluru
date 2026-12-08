@@ -311,3 +311,12 @@ select { max-width: 100%; }
   main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .osm td { white-space: normal; }
 }
+
+/* who each strategy reaches: five small bars, poorest to richest fifth */
+.wgbars { display: flex; gap: 4px; align-items: flex-end; height: 64px; width: 210px; }
+.wgbars span { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+.wgbars i { display: block; width: 100%; background: var(--accent, #2f6f8f); border-radius: 2px 2px 0 0; opacity: .8; }
+.wgbars b { font-size: 11px; font-weight: 600; margin-top: 2px; }
+.ptable.wg td, .ptable.wg th { vertical-align: middle; text-align: left; white-space: normal; }
+.ptable.wg td:first-child { min-width: 9em; font-weight: 600; }
+.ptable.wg td.sgood { color: var(--good, #3d6b3d); font-weight: 600; } .ptable.wg td.sbad { color: var(--critical, #a33); font-weight: 600; }

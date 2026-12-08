@@ -2735,6 +2735,18 @@
   "high": 20
  },
  {
+  "id": "reach_gap_pts",
+  "module": "stress",
+  "label": "Smallest gap between the richest and poorest fifth read as a real difference",
+  "value": 8,
+  "unit": "points",
+  "status": "assumption",
+  "source": "nss76_dwsh_2018",
+  "notes": "Bengaluru fifths in the NSS 2018 survey have 99-292 households each: a share near 50% from 100 households has a standard error of about 5 points, so a gap between two fifths needs about 7-8 points to stand out. Screening rule, not a significance test",
+  "low": 5,
+  "high": 12
+ },
+ {
   "id": "tomtom_10km_min",
   "module": "commute",
   "label": "Time for 10 km on an average day (TomTom)",

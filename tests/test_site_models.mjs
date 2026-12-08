@@ -47,6 +47,12 @@ fx.links.forEach((row, i) => ["population_m", "water_demand_mld", "waste_tpd", "
 { const city = JSON.parse(fs.readFileSync(path.join(root, "site/data/city.json")));
   const wb = M.waterBillsByGroup(vals("stress"), vals("household"), city.hces.fractiles);
   fx.water_bills.forEach((row, i) => ["budget_rs", "piped_share", "tanker_share", "drought_share"].forEach((k) => close(wb[i][k], row[k], `water bill ${row.group} ${k}`))); }
+// who each 2050 strategy reaches, by spending fifth (python result is in pathway.json)
+{ const city = JSON.parse(fs.readFileSync(path.join(root, "site/data/city.json"))), pwj = JSON.parse(fs.readFileSync(path.join(root, "site/data/pathway.json")));
+  const wg = pwj.equity.who_gains;
+  for (const [a, A] of Object.entries(wg.areas)) { const js = M.whoGains(city.water_access[a], vals("stress").reach_gap_pts);
+    A.rows.forEach((row, i) => { close(js[i].gap_pts, row.gap_pts, `who gains ${a} ${row.id} gap`); row.fifths.forEach((v, j) => close(js[i].fifths[j], v, `who gains ${a} ${row.id} ${j}`));
+      checks++; if (js[i].lean !== row.lean || js[i].id !== row.id) { fails++; console.log("MISMATCH who gains", a, row.id, js[i].lean, row.lean); } }); } }
 // groundwater: python rounds drawdowns to 1 dp and the decline to 2 dp
 for (const c of fx.groundwater.cases) {
   const g = M.groundwater({ ...vals("groundwater"), ...c.change }, fx.groundwater.shape), o = c.out, tag = `groundwater ${JSON.stringify(c.change)}`;

@@ -43,7 +43,9 @@ EVIDENCE.append(
    "whose main water for cooking, washing and bathing is piped to the home or plot: 78% in urban Karnataka and 83% in Bengaluru, about the same in every "
    "spending fifth. Borewells are the main source for 20% of Bengaluru's richest fifth and almost none of its poorest. Public taps serve 10% of "
    "Bengaluru's poorest fifth and almost no one else. 42% of Bengaluru drinks bottled or can water. Bengaluru fifths have 99-292 households each, so "
-   "differences under about 8 points are not reliable. Before the 2024-25 Cauvery Stage V extension.",
+   "differences under about 8 points are not reliable. Before the 2024-25 Cauvery Stage V extension. "
+   "Also by fifth, Bengaluru (poorest to richest): city garbage pickup 65, 86, 90, 90, 74%; metal or asbestos sheet roof 16, 1, 4, 1, 0%; "
+   "owns an independent house 25, 21, 18, 15, 23%. In urban Karnataka owning an independent house falls from 59% (poorest) to 23% (richest).",
    "Bengaluru 2018: piped home water 83% (75-89% across fifths); borewell 0-20%; public tap 10% of poorest fifth",
    "Who has a piped connection, by spending group.", "https://microdata.gov.in/NADA/index.php/catalog/153",
    ["water_supply", "poverty_livelihoods", "housing_informal"], "Karnataka"))

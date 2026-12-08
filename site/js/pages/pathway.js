@@ -43,6 +43,7 @@ export function pagePathway(app) {
     <div class="card"><h2>What the nexus means in a city like this</h2><div class="nexus"></div></div>
     <div class="g2"><div class="card"><h2>Who pays for water</h2>${xbtn("who_pays", "How this is worked out")}<div class="equity"></div></div>
       <div class="card"><h2>A drought year (stress test)</h2>${xbtn("drought", "How this is worked out")}<div class="drought"></div></div></div>
+    ${pw.equity.who_gains ? `<div class="card"><h2>Who each strategy reaches, by spending group</h2>${xbtn("who_gains", "How this is worked out")}<div class="wgains"></div></div>` : ""}
     <div class="g2"><div class="card"><h2>If the grid gets cleaner</h2>${xbtn("clean_grid", "How this is worked out")}<div class="cgrid"></div></div>
       <div class="card"><h2>Risks not yet in the numbers</h2><div class="risks"></div></div></div>
     <div class="card"><h2>${n[0].toUpperCase() + n.slice(1)} strategies</h2><p class="small muted">Move a slider to see how much each strategy is worth. 100% is the full target by ${pw.full_year}.</p><div class="strats"></div></div>
@@ -118,6 +119,24 @@ export function pagePathway(app) {
       <div class="o bad"><span>From tankers, normal year</span><b>₹${fmt(eq.normal.tanker_rs)} <small>a month</small></b><em>${pc(eq.normal.tanker_share)} of its spending</em></div>
       <div class="o bad"><span>From tankers, drought year</span><b>₹${fmt(eq.drought.tanker_rs)} <small>a month</small></b><em>${pc(eq.drought.tanker_share)} of its spending</em></div></div>
     <p class="small">The same water costs ${fmt(eq.normal.tanker_rs / eq.normal.piped_rs)} times more from a tanker, and homes off the piped network pay that gap. In 2018 about four in five people in every spending group had piped water; the richest leaned on borewells and the poorest on public taps (see the Underserved page). That is why the water strategy starts with leaks and a free first tier, and why the over-pumped water above is also shown in rupees. Real households off the network often use less than ${fmt(eq.household.water_lpcd)} litres; the shares scale with use.</p>`;
+
+  const wg = pw.equity.who_gains;
+  if (wg) {
+    const sName = Object.fromEntries(pw.strategies.map((s) => [s.id, s.name])), host = $(".wgains", app), AREAS = { bengaluru_urban: "Bengaluru Urban district", urban_karnataka: "All towns and cities in Karnataka" };
+    const LEAN = { poorer: ["sgood", "Reaches the poorer more"], richer: ["sbad", "Reaches the richer more"], even: ["muted", "About even"] };
+    const draw = (a) => { const A = wg.areas[a], linked = new Set(A.rows.map((r) => r.id));
+      host.querySelector(".wgt").innerHTML = `<div class="scroll"><table class="ptable wg"><thead><tr><th>Strategy</th><th>Reaches homes where…</th>
+        <th>Share of people, poorest fifth → richest fifth</th><th>Leans</th></tr></thead><tbody>${A.rows.map((r) => `<tr><td>${esc(sName[r.id])}</td>
+        <td>${esc(r.reach)}<div class="tiny muted">${esc(r.why)}</div></td>
+        <td><div class="wgbars">${r.fifths.map((v, i) => `<span title="Fifth ${i + 1}: ${Math.round(v * 100)}%"><i style="height:${Math.max(2, v * 100)}%"></i><b>${Math.round(v * 100)}%</b></span>`).join("")}</div></td>
+        <td class="${LEAN[r.lean][0]}">${LEAN[r.lean][1]}<div class="tiny muted">gap ${r.gap_pts > 0 ? "+" : "−"}${Math.round(Math.abs(r.gap_pts))} points</div></td></tr>`).join("")}</tbody></table></div>
+        <p class="small muted">Fifths have ${A.n_fifths.map((x) => fmt(x)).join(", ")} households in the survey (${fmt(A.n)} in all), spending about ₹${fmt(A.mpce[0])} to ₹${fmt(A.mpce.at(-1))} a person a month in 2018. Gaps under ${fmt(wg.gap_pts)} points are read as even.
+        Not tied to a home, so not shown: ${pw.strategies.filter((s) => !linked.has(s.id)).map((s) => esc(s.name)).join("; ")}.</p>`; };
+    host.innerHTML = `<p class="small">Each strategy works through something a home has, or lacks. The ${esc(wg.year)} national household survey (NSS 76th round) shows how common that is in each fifth of people, ranked from lowest to highest spending. A strategy that reaches the poorest fifth as much as the richest is fair by that measure; one that reaches the richer more needs a fix built in.</p>
+      <label class="small">Area <select class="wga">${Object.entries(AREAS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label><div class="wgt"></div>
+      <p class="small">What this shows: city garbage pickup misses about a third of the poorest fifth in Bengaluru, so waste sorting must start by extending collection there. Metal and asbestos sheet roofs are mostly on the poorest homes, so cool roofs and shade reach them first. Rooftop solar does not favour the rich by roof (poorer households more often own an independent house), but paying for panels is a further barrier the survey does not show. The survey is from 2018, before the Cauvery Stage V extension.</p>`;
+    const sel = host.querySelector(".wga"); sel.onchange = () => draw(sel.value); draw(sel.value);
+  }
 
   const SC = [["overdraft_mld", "Over-pumped", "MLD", -1], ["overdraft_drought_mld", "…in a drought", "MLD", -1], ["tanker_value_cr", "At tanker prices", "₹ crore", -1],
     ["ghg_mt", "City carbon", "Mt", -1], ["landfilled_tpd", "Landfill", "t/day", -1], ["food_blue_mld", "Farm irrigation", "MLD", -1],

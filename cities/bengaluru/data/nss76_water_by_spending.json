@@ -13,7 +13,14 @@
    "piped_drinking": 0.636,
    "bottled_drinking": 0.246,
    "public_source": 0.062,
-   "not_enough": 0.096
+   "not_enough": 0.096,
+   "owns_home": 0.563,
+   "independent_house": 0.625,
+   "own_house_with_roof": 0.448,
+   "sheet_roof": 0.119,
+   "city_garbage_pickup": 0.806,
+   "flooded_5y": 0.016,
+   "slum": 0.062
   },
   "fifths": [
    {
@@ -26,7 +33,14 @@
     "piped_drinking": 0.777,
     "bottled_drinking": 0.127,
     "public_source": 0.137,
-    "not_enough": 0.151
+    "not_enough": 0.151,
+    "owns_home": 0.657,
+    "independent_house": 0.837,
+    "own_house_with_roof": 0.586,
+    "sheet_roof": 0.254,
+    "city_garbage_pickup": 0.68,
+    "flooded_5y": 0.005,
+    "slum": 0.166
    },
    {
     "group": "Fifth 2",
@@ -38,7 +52,14 @@
     "piped_drinking": 0.683,
     "bottled_drinking": 0.176,
     "public_source": 0.1,
-    "not_enough": 0.076
+    "not_enough": 0.076,
+    "owns_home": 0.621,
+    "independent_house": 0.774,
+    "own_house_with_roof": 0.55,
+    "sheet_roof": 0.201,
+    "city_garbage_pickup": 0.773,
+    "flooded_5y": 0.023,
+    "slum": 0.097
    },
    {
     "group": "Fifth 3",
@@ -50,7 +71,14 @@
     "piped_drinking": 0.629,
     "bottled_drinking": 0.229,
     "public_source": 0.046,
-    "not_enough": 0.097
+    "not_enough": 0.097,
+    "owns_home": 0.577,
+    "independent_house": 0.707,
+    "own_house_with_roof": 0.497,
+    "sheet_roof": 0.088,
+    "city_garbage_pickup": 0.841,
+    "flooded_5y": 0.025,
+    "slum": 0.019
    },
    {
     "group": "Fifth 4",
@@ -62,7 +90,14 @@
     "piped_drinking": 0.521,
     "bottled_drinking": 0.332,
     "public_source": 0.016,
-    "not_enough": 0.091
+    "not_enough": 0.091,
+    "owns_home": 0.518,
+    "independent_house": 0.517,
+    "own_house_with_roof": 0.379,
+    "sheet_roof": 0.041,
+    "city_garbage_pickup": 0.901,
+    "flooded_5y": 0.025,
+    "slum": 0.018
    },
    {
     "group": "Fifth 5",
@@ -74,7 +109,14 @@
     "piped_drinking": 0.569,
     "bottled_drinking": 0.362,
     "public_source": 0.011,
-    "not_enough": 0.065
+    "not_enough": 0.065,
+    "owns_home": 0.442,
+    "independent_house": 0.29,
+    "own_house_with_roof": 0.229,
+    "sheet_roof": 0.009,
+    "city_garbage_pickup": 0.835,
+    "flooded_5y": 0.003,
+    "slum": 0.007
    }
   ]
  },
@@ -89,7 +131,14 @@
    "piped_drinking": 0.55,
    "bottled_drinking": 0.421,
    "public_source": 0.028,
-   "not_enough": 0.071
+   "not_enough": 0.071,
+   "owns_home": 0.396,
+   "independent_house": 0.332,
+   "own_house_with_roof": 0.204,
+   "sheet_roof": 0.044,
+   "city_garbage_pickup": 0.807,
+   "flooded_5y": 0.018,
+   "slum": 0.044
   },
   "fifths": [
    {
@@ -102,7 +151,14 @@
     "piped_drinking": 0.642,
     "bottled_drinking": 0.339,
     "public_source": 0.101,
-    "not_enough": 0.074
+    "not_enough": 0.074,
+    "owns_home": 0.384,
+    "independent_house": 0.556,
+    "own_house_with_roof": 0.25,
+    "sheet_roof": 0.163,
+    "city_garbage_pickup": 0.647,
+    "flooded_5y": 0.028,
+    "slum": 0.2
    },
    {
     "group": "Fifth 2",
@@ -114,7 +170,14 @@
     "piped_drinking": 0.524,
     "bottled_drinking": 0.451,
     "public_source": 0.004,
-    "not_enough": 0.07
+    "not_enough": 0.07,
+    "owns_home": 0.438,
+    "independent_house": 0.367,
+    "own_house_with_roof": 0.212,
+    "sheet_roof": 0.007,
+    "city_garbage_pickup": 0.857,
+    "flooded_5y": 0.048,
+    "slum": 0.005
    },
    {
     "group": "Fifth 3",
@@ -126,7 +189,14 @@
     "piped_drinking": 0.481,
     "bottled_drinking": 0.518,
     "public_source": 0.007,
-    "not_enough": 0.101
+    "not_enough": 0.101,
+    "owns_home": 0.305,
+    "independent_house": 0.262,
+    "own_house_with_roof": 0.184,
+    "sheet_roof": 0.039,
+    "city_garbage_pickup": 0.899,
+    "flooded_5y": 0.01,
+    "slum": 0.003
    },
    {
     "group": "Fifth 4",
@@ -138,7 +208,14 @@
     "piped_drinking": 0.577,
     "bottled_drinking": 0.381,
     "public_source": 0.026,
-    "not_enough": 0.08
+    "not_enough": 0.08,
+    "owns_home": 0.407,
+    "independent_house": 0.226,
+    "own_house_with_roof": 0.148,
+    "sheet_roof": 0.012,
+    "city_garbage_pickup": 0.899,
+    "flooded_5y": 0.005,
+    "slum": 0.013
    },
    {
     "group": "Fifth 5",
@@ -150,7 +227,14 @@
     "piped_drinking": 0.528,
     "bottled_drinking": 0.415,
     "public_source": 0.0,
-    "not_enough": 0.029
+    "not_enough": 0.029,
+    "owns_home": 0.447,
+    "independent_house": 0.248,
+    "own_house_with_roof": 0.226,
+    "sheet_roof": 0.0,
+    "city_garbage_pickup": 0.735,
+    "flooded_5y": 0.0,
+    "slum": 0.001
    }
   ]
  }

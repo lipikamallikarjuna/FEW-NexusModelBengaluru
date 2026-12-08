@@ -242,6 +242,16 @@ export function waterBillsByGroup(s, hh, fractiles) {
     return { group: f.range, mpce: f.mpce, budget_rs: budget, piped_share: kl * s.piped_rs_kl / budget, tanker_share: kl * s.tanker_rs_kl / budget, drought_share: kl * s.tanker_drought_rs_kl / budget }; });
 }
 
+// Who each 2050 strategy reaches, by spending fifth (twin of engine/nexus.py who_gains): the share of people in each fifth
+// with the survey item, the richest-minus-poorest gap in points, and which way it leans (gaps under gapPts read as even).
+export const REACH = [
+  { id: "water", item: "piped_home_use" }, { id: "waste", item: "city_garbage_pickup" },
+  { id: "energy", item: "own_house_with_roof" }, { id: "trees", item: "sheet_roof" }];
+export function whoGains(access, gapPts) {
+  return REACH.map((r) => { const f = access.fifths.map((g) => g[r.item]), gap = (f[f.length - 1] - f[0]) * 100;
+    return { id: r.id, item: r.item, fifths: f, all: access.all[r.item], gap_pts: gap, lean: Math.abs(gap) < gapPts ? "even" : gap > 0 ? "richer" : "poorer" }; });
+}
+
 // Ward food-energy-water ledger: the city's 2026 business-as-usual figures (2050 pathway, engine/pathway.py) shared out
 // by the ward's share of people, plus home power and cooking gas per household, and rain on the ward's own roofs.
 // r: pathway bau row for 2026; hh: household inputs; popNow, homes, roofM2 from the ward.

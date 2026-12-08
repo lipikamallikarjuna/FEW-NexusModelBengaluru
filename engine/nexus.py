@@ -90,3 +90,30 @@ def water_bill(s, hh, drought=False):
     t = s["tanker_drought_rs_kl"] if drought else s["tanker_rs_kl"]
     return dict(kl_month=kl, budget_rs=budget, piped_rs=kl * s["piped_rs_kl"], tanker_rs=kl * t,
                 piped_share=kl * s["piped_rs_kl"] / budget, tanker_share=kl * t / budget)
+
+
+# Who each 2050 strategy reaches, by spending fifth. Each strategy that works through the home is tied to one item of the
+# NSS 2018 housing survey (tools/nss76_water.py): the share of people in each fifth the strategy can reach directly.
+# Strategies that work through farms, the grid or city plants are not tied to a home, so they have no item.
+REACH = [
+    dict(id="water", item="piped_home_use", reach="Main water for the home is piped",
+         why="Leak fixes, more supply and the free first tier reach homes on the piped network."),
+    dict(id="waste", item="city_garbage_pickup", reach="Garbage is collected by the city",
+         why="Sorting at home and wet-waste processing start from homes the city already collects from."),
+    dict(id="energy", item="own_house_with_roof", reach="Owns an independent house (a roof of its own for solar)",
+         why="Rooftop solar needs a roof you own. Paying for the panels is a further barrier this item does not show."),
+    dict(id="trees", item="sheet_roof", reach="Lives under a metal or asbestos sheet roof",
+         why="The hottest homes; cool roofs and shade help them most."),
+]
+
+
+def who_gains(access, gap_pts):
+    """For each strategy with a survey item: the share of people it reaches in each spending fifth, the gap between the
+    richest and the poorest fifth (points), and which way it leans. Gaps under gap_pts are treated as even (sample size)."""
+    out = []
+    for r in REACH:
+        f = [g[r["item"]] for g in access["fifths"]]
+        gap = (f[-1] - f[0]) * 100
+        lean = "even" if abs(gap) < gap_pts else ("richer" if gap > 0 else "poorer")
+        out.append(dict(r, fifths=f, all=access["all"][r["item"]], gap_pts=gap, lean=lean))
+    return out

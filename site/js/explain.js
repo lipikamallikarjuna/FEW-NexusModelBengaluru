@@ -190,6 +190,13 @@ export const MODELS = {
     formula: "share = kL a month × ₹ per kL / monthly spending",
     inputs: "Tanker price cap and drought prices (2024), piped tariff, household survey", outputs: "Water bills and their share of spending",
     limits: "Uses the 135 L planning norm, which poorer households often do not reach; the piped tariff is to verify.", origin: "Affordability analysis (water bill as a share of spending)", code: "engine/nexus.py" },
+  who_gains: { name: "Who each strategy reaches", topic: "underserved", q: "Does each 2050 strategy reach poorer homes as much as richer ones?",
+    plain: "Each strategy that works through the home is tied to one thing a home has: a piped connection, city garbage pickup, a roof of its own, or a hot sheet roof. The 2018 national household survey says how common that is in each fifth of people, ranked by spending. If the richest fifth has it much more often than the poorest, the strategy reaches the richer more.",
+    steps: ["Rank surveyed people by spending per person and split them into five equal groups", "Share of people in each group whose home has the item (survey weights)", "Gap = richest fifth minus poorest fifth", "Gaps under 8 points are read as even, because each fifth has only 99-292 households"],
+    formula: "gap (points) = 100 × (share in richest fifth − share in poorest fifth)",
+    inputs: "NSS 76th round (2018) household data for Bengaluru Urban and urban Karnataka", outputs: "Share reached in each fifth and which way each strategy leans",
+    limits: "Shows who can be reached, not how much each home gains. 2018 data, before newer Cauvery supply. Small samples per fifth. Paying for panels or other upfront costs is not in the survey. Strategies through farms, the grid or city plants are not tied to a home.",
+    origin: "Distributional (who benefits) analysis of city policies, using household survey microdata", code: "engine/nexus.py (who_gains), tools/nss76_water.py" },
   scorecard: { name: "Scorecard: each strategy on one card", topic: "air", q: "What does each strategy do to everything else?",
     plain: "Each strategy is run on its own and its 2050 effect is read off on water, money, carbon, landfill, farm water and power, the evening peak, heat and land, all in one row. Reading across shows the trade-offs.",
     steps: ["Run one strategy at a time", "Compare 2050 with 'if nothing changes'", "Colour: better, worse or no change"], formula: "",
@@ -220,10 +227,10 @@ export const MODELS = {
 export const TOPIC_MODELS = {
   water: ["water_balance", "groundwater", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
   animals: ["dogs"], flooding: ["rational", "kc_valley"], food: ["footprint", "diet_water", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
-  buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit", "who_pays"], weather: ["alerts"], greening: ["trees_heat"],
+  buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit", "who_pays", "who_gains"], weather: ["alerts"], greening: ["trees_heat"],
 };
 export const COMMON = ["sensitivity", "hindcast", "case_fit"];
-export const PATHWAY_MODELS = ["pathway", "water_balance", "waste_fod", "diet_water", "farms", "bioenergy", "trees_heat", "carbon_pathway", "linked_city", "drought", "clean_grid", "who_pays", "scorecard", "adaptive", "monte_carlo"];
+export const PATHWAY_MODELS = ["pathway", "water_balance", "waste_fod", "diet_water", "farms", "bioenergy", "trees_heat", "carbon_pathway", "linked_city", "drought", "clean_grid", "who_pays", "who_gains", "scorecard", "adaptive", "monte_carlo"];
 
 export const xbtn = (id, label) => MODELS[id] ? `<button type="button" class="xbtn" data-explain="${id}" aria-haspopup="dialog">ⓘ ${esc(label || MODELS[id].name)}</button>` : "";
 export const modelsStrip = (ids, title = "The models behind this page") =>
