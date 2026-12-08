@@ -47,4 +47,21 @@ EVIDENCE.append(
    "Bengaluru 2018: piped home water 83% (75-89% across fifths); borewell 0-20%; public tap 10% of poorest fifth",
    "Who has a piped connection, by spending group.", "https://microdata.gov.in/NADA/index.php/catalog/153",
    ["water_supply", "poverty_livelihoods", "housing_informal"], "Karnataka"))
+EVIDENCE += [
+ E("yang2026_diet_transitions", "Strategies for achieving healthy, sustainable, and equitable dietary transitions (Science, 2026)",
+   "Yang Y, Tilman D, Bellemare MF, Fanzo J, ... Barrett CB", 2026, "paper", True, "descriptive",
+   "Review across seven intervention areas: research and product innovation; affordability and access (food assistance, supply chains, pricing "
+   "spillovers); food as medicine; rules shaping food environments; public procurement standards; metrics and data; education and social norms. Key "
+   "finding: consumers' knowledge and willpower are often overridden by food environments that manufacturers, retailers and restaurants shape "
+   "through procurement, marketing, formulation, taste, availability and price, so nudges aimed at individuals have limited effect alone. Calls for "
+   "study of online food-delivery platforms.", "7 intervention domains; individual nudges alone have limited impact",
+   "Food: why the diet-shift strategy leans on school meals, canteens and retailers, not only advice.", "https://doi.org/10.1126/science.adr7162",
+   ["food_security", "nutrition_health", "household_action"], "Global"),
+ E("jmp2025_wash", "Progress on household drinking water, sanitation and hygiene 2000-2024: special focus on inequalities (WHO/UNICEF JMP, 2025)",
+   "WHO and UNICEF Joint Monitoring Programme", 2025, "report", False, "descriptive",
+   "The first report with a full 'safely managed drinking water' estimate for India, made possible by newly compiled data on urban drinking-water "
+   "quality. Safely managed means water on the premises, available when needed and free of contamination; having a pipe is not enough.",
+   "India's first full safely-managed estimate (urban water-quality data)", "Water: access is more than a pipe (quality and reliability count).",
+   "https://washdata.org/reports/jmp-2025-wash-households", ["water_supply", "water_quality", "public_health"], "Global"),
+]
 NEW_PARAMETERS, CASES, PLAYBOOKS = [], [], []
