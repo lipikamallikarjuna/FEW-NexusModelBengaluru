@@ -27,11 +27,19 @@ business-as-usual rate. The strategies then take off what the other models say t
     total        -= extra CO2 taken up by the strategy's trees
 Food (engine/food.py): what the city eats, the irrigation water and greenhouse gas used to grow it (outside the city, so
 reported beside the city's own figures, not added to them) and food wasted at home. Food not wasted is also waste not
-made: the waste model's waste per person falls by the food waste saved."""
+made: the waste model's waste per person falls by the food waste saved.
+The farms that feed the city, energy from waste, sewage and dung, and who pays for water: engine/nexus.py. Their carbon
+inside the city (composting and digester gas, gas and power they replace) changes the city total:
+    waste        += digester and compost gas with the strategies - without
+    other fuel   -= fossil gas replaced by bio-CNG (with - without)
+    electricity  -= power from sewage sludge (with - without) x grid factor
+Farm pumping, agrivoltaics and dung biogas happen outside the city, so they are reported beside it.
+Drought year (stress test): safe groundwater yield, harvested rain and Cauvery supply are cut by the stress inputs, in
+both runs, after the strategies are applied."""
 import math
 import random
 from .modules import water as WM
-from . import links as LK, food as FD
+from . import links as LK, food as FD, nexus as NX
 from .modules import household as H
 
 YEARS = list(range(2026, 2051))
@@ -66,6 +74,12 @@ STRATEGIES = [
     dict(id="food", topic="food", name="Waste less food, eat more millets",
          what="Half the food wasted at home (SDG 12.3), and a fifth of rice swapped for millets, through vendors, canteens and school meals.",
          levers=[("food", "food_waste_cut_pct", 50), ("food", "rice_to_millet_pct", 20)]),
+    dict(id="farms", topic="food", name="Farms that feed the city",
+         what="Rice grown with alternate wetting and drying, solar farm pumps that pay farmers to pump less, the city's treated sewage sent to farm tanks as designed, and solar panels over working farmland.",
+         levers=[("hinterland", "awd_share_pct", 30), ("hinterland", "solar_pump_pct", 45), ("hinterland", "farm_reuse_mld", 310), ("hinterland", "agrivoltaic_mw", 1000)]),
+    dict(id="bioenergy", topic="waste", name="Energy from wet waste, sewage and dung",
+         what="Most processed wet waste to bio-CNG instead of compost, gas engines on sewage sludge, and dung from the city's milk herd to biogas.",
+         levers=[("bioenergy", "biogas_share_pct", 50), ("bioenergy", "sludge_digester_pct", 60), ("dairy", "dung_biogas_pct", 45)]),
     dict(id="people", topic="underserved", name="One change a week, most from the biggest users",
          what="Habits at home that save power and water, asked first of the households that use the most.",
          levers=[("air", "efficiency_pct", 15), ("water", "demand_cut_pct", 5)]),
@@ -77,18 +91,24 @@ def phase(y, full=FULL_YEAR):
     return min(1.0, max(0.0, (y - 2026) / (full - 2026)))
 
 
-def _set(P, strength, y):
-    """Inputs for year y: today's values plus each strategy's phased change."""
+def _set(P, strength, y, drought=False, only=None):
+    """Inputs for year y: today's values plus each strategy's phased change (only: the levers to use, all if None)."""
     out = {m: dict(v) for m, v in P.items()}
     for s in STRATEGIES:
         k = strength.get(s["id"], 0.0)
         for mod, pid, d in s["levers"]:
             if mod in ("solar", "trees") or d is None: continue
+            if only is not None and (mod, pid) not in only: continue
             f = 1.0 if mod == "links" else phase(y)
             out[mod][pid] = P[mod][pid] + d * k * f
     if "food" in P:   # food not wasted at home is waste not made
         cut = (out["food"]["food_waste_cut_pct"] - P["food"]["food_waste_cut_pct"]) / 100
         out["waste"]["generation_kg_pc"] = P["waste"]["generation_kg_pc"] - P["food"]["household_waste_kg_yr"] / 365 * cut
+    if drought:
+        S, w = P["stress"], out["water"]
+        for k in ("cauvery_mld", "stage5_mld", "stage6_mld"): w[k] *= 1 - S["drought_cauvery_cut_pct"] / 100
+        w["gw_safe_mld"] *= 1 - S["drought_gw_cut_pct"] / 100
+        w["rwh_mld"] *= 1 - S["drought_rain_cut_pct"] / 100
     return out
 
 
@@ -136,9 +156,9 @@ def _trees(strength, years, tr=TREES):
     return out
 
 
-def _physical(P, strength, years, sol):
+def _physical(P, strength, years, sol, drought=False, only=None):
     L = P["links"]; g = L["pop_growth_pct"] / 100
-    yearly = [_set(P, strength, y) for y in years]
+    yearly = [_set(P, strength, y, drought, only) for y in years]
     # water: stateless, run one year at a time with that year's inputs
     wrows = []
     for i, y in enumerate(years):
@@ -151,12 +171,13 @@ def _physical(P, strength, years, sol):
     return wrows, arows, lk, solar, yearly
 
 
-def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None):
-    """P: {links, water, waste, air, traffic: {input: value}}; strength: {strategy id: 0..1}. Returns one row a year."""
+def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None, drought=False, only=None):
+    """P: {links, water, waste, air, traffic, food, household, factors, hinterland, bioenergy, dairy, stress: {input: value}};
+    strength: {strategy id: 0..1}; drought: every year a drought year; only: the levers to use. Returns one row a year."""
     strength, tr = strength or {}, tr or TREES
     A = P["air"]; L = P["links"]; grid = L["grid_kg_per_kwh"]
-    w0, a0, l0, s0, _ = _physical(P, {}, years, sol)
-    w1, a1, l1, s1, yearly = _physical(P, strength, years, sol)
+    w0, a0, l0, s0, y0 = _physical(P, {}, years, sol, drought)
+    w1, a1, l1, s1, yearly = _physical(P, strength, years, sol, drought, only)
     t0, t1 = _trees({}, years, tr), _trees(strength, years, tr)
     rows = []
     for i, y in enumerate(years):
@@ -166,25 +187,36 @@ def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None):
         water_kt = (w0[i]["energy_gwh"] - w1[i]["energy_gwh"]) * grid
         solar_kt = (s1[i] - s0[i]) * SOLAR_KWH_PER_KW_YR / 1000 * grid
         ev_kt = l1[i]["co2_saved_kt"] - l0[i]["co2_saved_kt"]
-        parts = dict(electricity=max(0.0, base["electricity"] * (1 - eff) - (water_kt + solar_kt) / 1000),
-                     other_energy=base["other_energy"] * (1 - eff),
+        tr0 = NX.treated_mld(y0[i]["bioenergy"], w0[i]["delivered_mld"] + w0[i]["groundwater_mld"], y)
+        tr1 = NX.treated_mld(yearly[i]["bioenergy"], w1[i]["delivered_mld"] + w1[i]["groundwater_mld"], y)
+        b0 = NX.bioenergy(y0[i]["bioenergy"], a0[i]["wet_returned_tpd"], tr0, grid)
+        b1 = NX.bioenergy(yearly[i]["bioenergy"], a1[i]["wet_returned_tpd"], tr1, grid)
+        parts = dict(electricity=max(0.0, base["electricity"] * (1 - eff) - (water_kt + solar_kt) / 1000 - (b1["sludge_co2_mt"] - b0["sludge_co2_mt"])),
+                     other_energy=max(0.0, base["other_energy"] * (1 - eff) - (b1["cbg_co2_mt"] - b0["cbg_co2_mt"])),
                      transport=max(0.0, base["transport"] - ev_kt / 1000),
-                     waste=base["waste"] * (a1[i]["ch4_kt"] / a0[i]["ch4_kt"] if a0[i]["ch4_kt"] else 1.0))
+                     waste=base["waste"] * (a1[i]["ch4_kt"] / a0[i]["ch4_kt"] if a0[i]["ch4_kt"] else 1.0) + b1["wet_process_mt"] - b0["wet_process_mt"])
         pop = l1[i]["population_m"]; ghg = sum(parts.values()) - (t1[i]["tree_sink_mt"] - t0[i]["tree_sink_mt"])
         w, a = w1[i], a1[i]
-        fd = FD.city(yearly[i]["food"], P["household"], P["factors"], pop) if "food" in P else {}
+        h = yearly[i]["hinterland"]; rw, rc = NX.rice_factors(h)
+        fd = FD.city(yearly[i]["food"], P["household"], P["factors"], pop, rw, rc)
+        hl = NX.hinterland(h, fd["food_blue_mld"], tr1 - w1[i]["reuse_mld"], grid)
+        dy = NX.dairy(yearly[i]["dairy"], P["household"]["milk_kg"] / FD.D, pop)
         rows.append(dict(year=y, population_m=pop,
                          water_demand_mld=w["demand_mld"], piped_mld=w["delivered_mld"], reuse_mld=w["reuse_mld"], rwh_mld=yearly[i]["water"]["rwh_mld"],
                          groundwater_mld=w["groundwater_mld"], overdraft_mld=w["supply_gap_mld"], water_energy_gwh=w["energy_gwh"],
                          waste_tpd=a["waste_tpd"], wet_returned_tpd=a["wet_returned_tpd"], landfilled_tpd=a["landfilled_tpd"], legacy_mt=a["legacy_mt"], ch4_kt=a["ch4_kt"],
                          solar_mw=s1[i], solar_gwh=s1[i] * SOLAR_KWH_PER_KW_YR / 1000, ev_evening_mw=l1[i]["ev_evening_mw"], pumping_mw=w["energy_gwh"] * 1000 / 8760,
-                         ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}, **t1[i], **fd))
+                         ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}, **t1[i], **fd, **hl, **b1, **dy,
+                         tanker_value_cr=NX.tanker_value_cr(P["stress"], w["supply_gap_mld"], drought)))
     return rows
 
 
 KEYS = ["population_m", "water_demand_mld", "piped_mld", "reuse_mld", "groundwater_mld", "overdraft_mld", "water_energy_gwh", "waste_tpd", "wet_returned_tpd",
         "landfilled_tpd", "legacy_mt", "ch4_kt", "solar_mw", "ev_evening_mw", "pumping_mw", "ghg_mt", "ghg_t_per_person",
-        "tree_cover_pct", "surface_c", "tree_sink_mt", "food_blue_mld", "food_ghg_mt", "food_waste_tpd", "food_bought_tpd"]
+        "tree_cover_pct", "surface_c", "tree_sink_mt", "food_blue_mld", "food_ghg_mt", "food_waste_tpd", "food_bought_tpd",
+        "farm_gw_mld", "farm_pump_gwh", "farm_pump_co2_mt", "farm_reuse_mld", "agri_gwh", "agri_land_ha", "cbg_tpd", "sewage_treated_mld", "sludge_gwh",
+        "milk_tpd", "dairy_herd_k", "dung_biogas_m3pd", "tanker_value_cr"]
+NEXUS = ("hinterland", "bioenergy", "dairy", "stress")
 FULL = {s: 1.0 for s in IDS}
 
 
@@ -212,8 +244,66 @@ def bands(P, ranges, n=300, seed=12345, years=YEARS, tr=None):
     return out
 
 
+SCORE = ["overdraft_mld", "tanker_value_cr", "ghg_mt", "landfilled_tpd", "food_blue_mld", "farm_pump_gwh", "ev_evening_mw", "surface_c", "agri_land_ha"]
+
+
+def scorecard(P, tr, sol=SOLAR):
+    """Each strategy on its own: change in 2050 from 'if nothing changes', on the same card (the WEF Nexus Tool idea)."""
+    b, bd = run(P, {}, YEARS, sol, tr)[-1], run(P, {}, YEARS, sol, tr, drought=True)[-1]
+    out = []
+    for s in STRATEGIES:
+        x, xd = run(P, {s["id"]: 1.0}, YEARS, sol, tr)[-1], run(P, {s["id"]: 1.0}, YEARS, sol, tr, drought=True)[-1]
+        out.append(dict(id=s["id"], **{k: x[k] - b[k] for k in SCORE}, overdraft_drought_mld=xd["overdraft_mld"] - bd["overdraft_mld"]))
+    x, xd = run(P, FULL, YEARS, sol, tr)[-1], run(P, FULL, YEARS, sol, tr, drought=True)[-1]
+    out.append(dict(id="all", **{k: x[k] - b[k] for k in SCORE}, overdraft_drought_mld=xd["overdraft_mld"] - bd["overdraft_mld"]))
+    return out
+
+
+WATER_STAGES = [("Fix leaks", [("water", "nrw_pct")]), ("Save water at home", [("water", "demand_cut_pct")]),
+                ("Catch rain", [("water", "rwh_mld")]), ("Reuse treated water", [("water", "reuse_pct")])]
+CARBON_STAGES = [("Rooftop solar and electric vehicles", "energy"), ("Save energy at home and work", "people"), ("Energy from waste, sewage and dung", "bioenergy"),
+                 ("Wet waste out of landfills", "waste"), ("Trees", "trees")]
+
+
+def _sell_by(rows, key, limit):
+    for r in rows:
+        if r[key] > limit + 1e-9: return r["year"]
+    return None
+
+
+def adaptive(P, tr, sol=SOLAR):
+    """Adaptive pathways (Haasnoot et al. 2013): add actions one by one and find the year each set stops meeting the goal
+    (its tipping point, or 'sell-by' year). Water goal: over-pumping no worse than today. Carbon goal: per person no more than today."""
+    t0 = run(P, {}, YEARS, sol, tr)[0]
+    out = {}
+    for key, goal, label in (("overdraft_mld", t0["overdraft_mld"], "Over-pumping no worse than today"),):
+        stages, only = [], set()
+        for drought in (False, True):
+            only, rows = set(), [dict(name="If nothing changes", sell_by=_sell_by(run(P, {}, YEARS, sol, tr, drought), key, goal))]
+            for name, lv in WATER_STAGES:
+                only |= set(lv)
+                rr = run(P, {"water": 1.0, "people": 1.0}, YEARS, sol, tr, drought, only)
+                rows.append(dict(name="+ " + name, sell_by=_sell_by(rr, key, goal), value_2050=rr[-1][key]))
+            stages.append(dict(drought=drought, rows=rows))
+        out["water"] = dict(key=key, goal=goal, label=label, runs=stages)
+    k = "ghg_t_per_person"
+    st, rows = {}, [dict(name="If nothing changes", sell_by=_sell_by(run(P, {}, YEARS, sol, tr), k, t0[k]))]
+    for name, sid in CARBON_STAGES:
+        st[sid] = 1.0
+        rr = run(P, dict(st), YEARS, sol, tr)
+        rows.append(dict(name="+ " + name, sell_by=_sell_by(rr, k, t0[k]), value_2050=rr[-1][k]))
+    out["carbon"] = dict(key=k, goal=t0[k], label="Greenhouse gas per person no more than today", runs=[dict(drought=False, rows=rows)])
+    return out
+
+
+def equity(reg, P):
+    hh = reg.params("household")
+    return dict(normal=NX.water_bill(P["stress"], hh), drought=NX.water_bill(P["stress"], hh, True), stress=P["stress"],
+                household=dict(water_lpcd=hh["water_lpcd"], household_size=hh["household_size"]))
+
+
 def inputs(reg):
-    P = {m: reg.params(m) for m in ("links", "water", "waste", "air", "traffic", "food")}
+    P = {m: reg.params(m) for m in ("links", "water", "waste", "air", "traffic", "food") + NEXUS}
     hh = reg.params("household")
     F = H.factors(reg.factors)
     P["household"] = {k: hh[k] for k in FD.FOODS}
@@ -224,7 +314,7 @@ def inputs(reg):
 def uncertain(reg, kind):
     """Inputs to vary for the likely ranges: those with a tested range that are not choices (levers)."""
     return {(p["module"], p["id"]): (p["low"], p["high"]) for p in reg.parameters
-            if p["module"] in ("links", "water", "waste", "air", "food") and p.get("low") is not None and p.get("high") is not None
+            if p["module"] in ("links", "water", "waste", "air", "food") + NEXUS and p.get("low") is not None and p.get("high") is not None
             and p["high"] > p["low"] and kind(p["id"]) == "unknown"}
 
 
@@ -263,4 +353,6 @@ def export(reg, kind, n=300, open_path=None):
         strat.append(dict({k: v for k, v in s.items() if k != "levers"}, levers=lv))
     return dict(years=YEARS, full_year=FULL_YEAR, runs=n, solar=SOLAR, trees=tr, strategies=strat, bau=bau, pathway=path,
                 bands=bands(P, uncertain(reg, kind), n=n, tr=tr), fixture_half=half,
-                food_inputs={k: P[k] for k in ("food", "household", "factors")})
+                food_inputs={k: P[k] for k in ("food", "household", "factors")}, nexus_inputs={k: P[k] for k in NEXUS},
+                drought=dict(bau=run(P, None, YEARS, SOLAR, tr, drought=True), pathway=run(P, FULL, YEARS, SOLAR, tr, drought=True)),
+                scorecard=scorecard(P, tr), adaptive=adaptive(P, tr), equity=equity(reg, P))

@@ -1,7 +1,7 @@
 // City map on a light street basemap (Leaflet), with layers you can switch on and off.
 // Layers are listed in LAYERS below: to add one, give it a label, a colour and a draw() that returns a Leaflet layer.
 import { D, esc, pct, fmt, floodCount } from "./util.js";
-import { T, TOPICS, TRAFFIC_KEY } from "./config.js";
+import { T, TOPICS, TRAFFIC_KEY, CARTO_KEY } from "./config.js";
 import * as Mo from "./models.js";
 import { osmCoverage } from "./widgets.js";
 
@@ -90,7 +90,7 @@ export function cityMap(host, { height = 460, onWard } = {}) {
   if (!L) { host.querySelector(".cm-map").innerHTML = `<p class="muted" style="padding:20px">The map library did not load.</p>`; return; }
   const map = L.map(host.querySelector(".cm-map"), { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([12.97, 77.59], 11);
   const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, { maxZoom: 18, subdomains: "abcd",
+  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png${CARTO_KEY ? `?key=${encodeURIComponent(CARTO_KEY)}` : ""}`, { maxZoom: 18, subdomains: "abcd",
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
   let mode = "none", wl;
   const shade = () => {

@@ -274,3 +274,14 @@ table.osm tr.weak td:nth-child(n+2) { color: var(--text-2); font-style: italic; 
 .strats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .strat { border: 1px solid var(--border); border-left: 4px solid var(--ink0); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
 .strat .sh { display: flex; flex-direction: column; gap: 6px; } .strat .slider input[type=range] { accent-color: var(--ink0); }
+/* 2050 page: scorecard and adaptive pathways */
+.scroll { overflow-x: auto; }
+.ptable.score td, .ptable.score th { font-size: 12.5px; padding: 4px 6px; }
+.ptable.score td.sgood { color: var(--good, #3d6b3d); font-weight: 600; } .ptable.score td.sbad { color: var(--critical, #a33); font-weight: 600; }
+.ptable.score tr.tot td { border-top: 2px solid var(--border, #ccc); font-weight: 600; }
+.adapt-svg { width: 100%; height: auto; max-width: 760px; display: block; margin: 4px 0 10px; }
+.adapt-svg .al { font-size: 12.5px; fill: var(--text, #222); } .adapt-svg .ah { font-size: 12.5px; font-weight: 600; fill: var(--text-2, #555); }
+.adapt-svg .av, .adapt-svg .at { font-size: 11px; fill: var(--text-2, #555); } .adapt-svg .at { text-anchor: middle; }
+.adapt-svg .agrid { stroke: var(--border, #ddd); stroke-width: 1; }
+.adapt-svg .abar { fill: var(--critical, #b55); opacity: .75; } .adapt-svg .ahold { fill: var(--good, #3d6b3d); opacity: .85; }
+.adapt-svg .av.in { fill: #fff; text-anchor: end; font-weight: 600; }

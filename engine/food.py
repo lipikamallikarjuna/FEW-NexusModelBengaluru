@@ -9,6 +9,7 @@ Per person a day, from the household diet (HCES 2023-24, urban Karnataka; kg per
                          + rest + (millets' - millets) x wf_rice x millet ratio ]
             where rest = the five groups today x (1 / covered share - 1): foods not in the five groups, held at today's level
   carbon (kg CO2e) = k x sum(kg x farm-gate factor) x post-farm uplift      (same factors as the household model)
+  rice grown with alternate wetting and drying (engine/nexus.py): rice's water x rw and rice's carbon x rc, both 1 by default
 City totals multiply by population. Food is grown outside the city, so its water and carbon are reported beside the
 city's own figures, not added to them."""
 D = 365 / 12
@@ -21,7 +22,7 @@ def _five(d, pf):
             + (d["vegetables_kg"] + d["fruit_kg"]) * pf["blue_wf_fruit_veg"] + d["oil_kg"] * pf["blue_wf_oil"])
 
 
-def person_day(pf, hh, F):
+def person_day(pf, hh, F, rw=1.0, rc=1.0):
     """pf: food inputs (with food_waste_cut_pct, rice_to_millet_pct); hh: household diet (kg/person/month); F: factors."""
     base = {k: hh[k] / D for k in FOODS}
     s, c = pf["rice_to_millet_pct"] / 100, pf["food_waste_cut_pct"] / 100
@@ -30,12 +31,12 @@ def person_day(pf, hh, F):
     waste = pf["household_waste_kg_yr"] / 365
     k = 1 - waste * c * pf["waste_edible_share"] / bought
     rest = _five(base, pf) * (1 / pf["blue_covered_share"] - 1)
-    blue = k * (_five(d, pf) + rest + base["rice_kg"] * s * pf["blue_wf_rice"] * pf["millet_vs_rice_blue"])
-    co2 = k * sum(d[f] * F[fid] for f, fid in FOODS.items()) * F["f_postfarm_uplift"]
+    blue = k * (_five(d, pf) - d["rice_kg"] * pf["blue_wf_rice"] * (1 - rw) + rest + base["rice_kg"] * s * pf["blue_wf_rice"] * pf["millet_vs_rice_blue"])
+    co2 = k * (sum(d[f] * F[fid] for f, fid in FOODS.items()) - d["rice_kg"] * F["f_rice"] * (1 - rc)) * F["f_postfarm_uplift"]
     return dict(bought_kg=bought * k, blue_l=blue, co2_kg=co2, waste_kg=waste * (1 - c))
 
 
-def city(pf, hh, F, pop_m):
-    p = person_day(pf, hh, F)
+def city(pf, hh, F, pop_m, rw=1.0, rc=1.0):
+    p = person_day(pf, hh, F, rw, rc)
     return dict(food_bought_tpd=p["bought_kg"] * pop_m * 1000, food_blue_mld=p["blue_l"] * pop_m, food_ghg_mt=p["co2_kg"] * pop_m * 365 / 1000,
                 food_waste_tpd=p["waste_kg"] * pop_m * 1000, food_blue_lpcd=p["blue_l"])

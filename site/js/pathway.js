@@ -8,7 +8,7 @@ const YRS = Array.from({ length: 25 }, (_, i) => 2026 + i);
 const phase = (y, full) => Math.min(1, Math.max(0, (y - 2026) / (full - 2026)));
 
 // strategies: [{id, levers:[{module, input, change}]}] as in site/data/pathway.json
-function setYear(P, strategies, strength, y, full) {
+function setYear(P, strategies, strength, y, full, drought = false) {
   const out = Object.fromEntries(Object.entries(P).map(([m, v]) => [m, { ...v }]));
   for (const s of strategies) {
     const k = strength[s.id] ?? 0;
@@ -21,6 +21,11 @@ function setYear(P, strategies, strength, y, full) {
   if (P.food) {   // food not wasted at home is waste not made
     const cut = (out.food.food_waste_cut_pct - P.food.food_waste_cut_pct) / 100;
     out.waste.generation_kg_pc = P.waste.generation_kg_pc - P.food.household_waste_kg_yr / 365 * cut;
+  }
+  if (drought) {   // stress test: a drought year like 2024, after the strategies
+    const S = P.stress, w = out.water;
+    for (const k of ["cauvery_mld", "stage5_mld", "stage6_mld"]) w[k] *= 1 - S.drought_cauvery_cut_pct / 100;
+    w.gw_safe_mld *= 1 - S.drought_gw_cut_pct / 100; w.rwh_mld *= 1 - S.drought_rain_cut_pct / 100;
   }
   return out;
 }
@@ -49,16 +54,39 @@ const DAYS = 365 / 12, FOODS = { rice_kg: "f_rice", wheat_kg: "f_wheat", other_c
   fruit_kg: "f_fruit", milk_kg: "f_milk", chicken_kg: "f_chicken", mutton_kg: "f_mutton", eggs_kg: "f_eggs", oil_kg: "f_oil" };
 const five = (d, f) => d.rice_kg * f.blue_wf_rice + d.wheat_kg * f.blue_wf_wheat + (d.milk_kg + d.eggs_kg) * f.blue_wf_dairy_eggs
   + (d.vegetables_kg + d.fruit_kg) * f.blue_wf_fruit_veg + d.oil_kg * f.blue_wf_oil;
-export function foodCity(pf, hh, F, popM) {
+export function foodCity(pf, hh, F, popM, rw = 1, rc = 1) {
   const base = Object.fromEntries(Object.keys(FOODS).map((k) => [k, hh[k] / DAYS]));
   const s = pf.rice_to_millet_pct / 100, c = pf.food_waste_cut_pct / 100;
   const d = { ...base, rice_kg: base.rice_kg * (1 - s), other_cereals_kg: base.other_cereals_kg + base.rice_kg * s };
   const bought = Object.values(base).reduce((a, b) => a + b, 0), waste = pf.household_waste_kg_yr / 365;
   const k = 1 - waste * c * pf.waste_edible_share / bought, rest = five(base, pf) * (1 / pf.blue_covered_share - 1);
-  const blue = k * (five(d, pf) + rest + base.rice_kg * s * pf.blue_wf_rice * pf.millet_vs_rice_blue);
-  const co2 = k * Object.entries(FOODS).reduce((a, [f, id]) => a + d[f] * F[id], 0) * F.f_postfarm_uplift;
+  const blue = k * (five(d, pf) - d.rice_kg * pf.blue_wf_rice * (1 - rw) + rest + base.rice_kg * s * pf.blue_wf_rice * pf.millet_vs_rice_blue);
+  const co2 = k * (Object.entries(FOODS).reduce((a, [f, id]) => a + d[f] * F[id], 0) - d.rice_kg * F.f_rice * (1 - rc)) * F.f_postfarm_uplift;
   return { food_blue_mld: blue * popM, food_ghg_mt: co2 * popM * 365 / 1000, food_waste_tpd: waste * (1 - c) * popM * 1000,
     food_bought_tpd: bought * k * popM * 1000, food_blue_lpcd: blue };
+}
+
+// The nexus beyond the city's pipes and bins, as engine/nexus.py: farms that feed it, energy from waste, sewage and dung, who pays.
+const GWP_CH4 = 27, GWP_N2O = 273;
+export const riceFactors = (h) => { const a = h.awd_share_pct / 100; return [1 - a * h.awd_water_cut_pct / 100, 1 - a * h.awd_ch4_cut_pct / 100 * h.rice_ch4_share]; };
+const kwhM3 = (h) => 9.81 * h.pump_head_m / (3600 * h.pump_eff);
+export function hinterland(h, foodBlue, spare, grid) {
+  const gw = foodBlue * h.gw_share, gwh = gw * kwhM3(h) * 365 / 1000, agri = h.agrivoltaic_mw * KWH_PER_KW_YR / 1000, land = h.agrivoltaic_mw * h.ha_per_mw;
+  return { farm_gw_mld: gw, farm_pump_gwh: gwh, farm_pump_co2_mt: gwh * (1 - h.solar_pump_pct / 100) * grid / 1000,
+    farm_reuse_mld: Math.max(0, Math.min(h.farm_reuse_mld, spare)), agri_gwh: agri, agri_co2_mt: agri * grid / 1000, agri_land_ha: land, agri_rent_cr: land * 2.471 * h.rent_rs_acre_yr / 1e7 };
+}
+const treatedMld = (b, used, y) => Math.min(0.8 * used, b.stp_cap_2026_mld + (b.stp_cap_2029_mld - b.stp_cap_2026_mld) * Math.min(1, Math.max(0, (y - 2026) / 3)));
+export function bioenergy(b, wet, treated, grid) {
+  const s = b.biogas_share_pct / 100, cbg = wet * s * b.cbg_yield;
+  const ch4 = wet * (s * b.ad_ch4_g_kg + (1 - s) * b.compost_ch4_g_kg) / 1000, n2o = wet * (1 - s) * b.compost_n2o_g_kg / 1000;
+  const sludge = treated * b.stp_kwh_m3 * b.sludge_selfsuff * b.sludge_digester_pct / 100 * 365 / 1000;
+  return { cbg_tpd: cbg, cbg_co2_mt: cbg * 365 * b.cbg_gj_per_t * b.gas_kg_co2_per_gj / 1e9, wet_process_mt: (ch4 * GWP_CH4 + n2o * GWP_N2O) * 365 / 1e6,
+    sewage_treated_mld: treated, sludge_gwh: sludge, sludge_co2_mt: sludge * grid / 1000 };
+}
+export function dairy(d, milkPpd, popM) {
+  const milk = milkPpd * popM * 1000, yld = d.crossbred_share * d.yield_crossbred + (1 - d.crossbred_share) * d.yield_indigenous, herd = milk * 1000 / yld;
+  const m3 = herd * d.dung_kg_day * d.dung_biogas_pct / 100 * d.biogas_m3_kg;
+  return { milk_tpd: milk, dairy_herd_k: herd / 1000, dung_biogas_m3pd: m3, dung_co2_mt: m3 * d.biogas_mj_m3 * 365 / 1000 * d.lpg_kg_co2_per_gj / 1e9 };
 }
 
 function solarPath(sol, k, years) {
@@ -75,9 +103,9 @@ function treePath(tr, k, years) {
   });
 }
 
-function physical(P, S, strength, years, sol, full) {
+function physical(P, S, strength, years, sol, full, drought) {
   const L = P.links, g = L.pop_growth_pct / 100;
-  const yearly = years.map((y) => setYear(P, S, strength, y, full));
+  const yearly = years.map((y) => setYear(P, S, strength, y, full, drought));
   const w = years.map((y, i) => water({ ...yearly[i].water, demand_growth_pct: ((1 + g) * (1 + L.water_percap_growth_pct / 100) - 1) * 100 }, [y])[0]);
   const Pw = { ...P.waste, pop_growth_pct: L.pop_growth_pct };
   const a = wasteYears(Pw, yearly.map((r) => r.waste), years);
@@ -85,10 +113,11 @@ function physical(P, S, strength, years, sol, full) {
   return { w, a, lk, s: solarPath(sol, strength.energy ?? 0, years), yearly };
 }
 
-// P: {links, water, waste, air, traffic, food, household, factors} (food, household and factors from pw.food_inputs); pw: site/data/pathway.json (strategies, solar, full_year); strength: {id: 0..1}
-export function pathway(P, pw, strength = {}, years = YRS) {
+// P: {links, water, waste, air, traffic, food, household, factors, hinterland, bioenergy, dairy, stress} (from pw.food_inputs and pw.nexus_inputs);
+// pw: site/data/pathway.json (strategies, solar, full_year); strength: {id: 0..1}; drought: every year a drought year
+export function pathway(P, pw, strength = {}, years = YRS, drought = false) {
   const S = pw.strategies, sol = pw.solar, full = pw.full_year, A = P.air, grid = P.links.grid_kg_per_kwh;
-  const b = physical(P, S, {}, years, sol, full), x = physical(P, S, strength, years, sol, full);
+  const b = physical(P, S, {}, years, sol, full, drought), x = physical(P, S, strength, years, sol, full, drought);
   const t0 = treePath(pw.trees, 0, years), t1 = treePath(pw.trees, strength.trees ?? 0, years);
   return years.map((y, i) => {
     const G = (1 + A.bau_growth_pct / 100) ** (y - 2019);
@@ -96,16 +125,22 @@ export function pathway(P, pw, strength = {}, years = YRS) {
     const eff = x.yearly[i].air.efficiency_pct / 100;
     const waterKt = (b.w[i].energy_gwh - x.w[i].energy_gwh) * grid, solarKt = (x.s[i] - b.s[i]) * KWH_PER_KW_YR / 1000 * grid;
     const evKt = x.lk[i].co2_saved_kt - b.lk[i].co2_saved_kt;
-    const parts = { electricity: Math.max(0, base.electricity * (1 - eff) - (waterKt + solarKt) / 1000), other_energy: base.other_energy * (1 - eff),
-      transport: Math.max(0, base.transport - evKt / 1000), waste: base.waste * (b.a[i].ch4_kt ? x.a[i].ch4_kt / b.a[i].ch4_kt : 1) };
+    const tr0 = treatedMld(b.yearly[i].bioenergy, b.w[i].delivered_mld + b.w[i].groundwater_mld, y), tr1 = treatedMld(x.yearly[i].bioenergy, x.w[i].delivered_mld + x.w[i].groundwater_mld, y);
+    const b0 = bioenergy(b.yearly[i].bioenergy, b.a[i].wet_returned_tpd, tr0, grid), b1 = bioenergy(x.yearly[i].bioenergy, x.a[i].wet_returned_tpd, tr1, grid);
+    const parts = { electricity: Math.max(0, base.electricity * (1 - eff) - (waterKt + solarKt) / 1000 - (b1.sludge_co2_mt - b0.sludge_co2_mt)),
+      other_energy: Math.max(0, base.other_energy * (1 - eff) - (b1.cbg_co2_mt - b0.cbg_co2_mt)),
+      transport: Math.max(0, base.transport - evKt / 1000), waste: base.waste * (b.a[i].ch4_kt ? x.a[i].ch4_kt / b.a[i].ch4_kt : 1) + b1.wet_process_mt - b0.wet_process_mt };
     const pop = x.lk[i].population_m, w = x.w[i], a = x.a[i];
-    const fd = P.food ? foodCity(x.yearly[i].food, P.household, P.factors, pop) : {};
+    const [rw, rc] = riceFactors(x.yearly[i].hinterland);
+    const fd = foodCity(x.yearly[i].food, P.household, P.factors, pop, rw, rc);
+    const hl = hinterland(x.yearly[i].hinterland, fd.food_blue_mld, tr1 - w.reuse_mld, grid), dy = dairy(x.yearly[i].dairy, P.household.milk_kg / DAYS, pop);
+    const tanker = w.supply_gap_mld * 1000 * (drought ? P.stress.tanker_drought_rs_kl : P.stress.tanker_rs_kl) * 365 / 1e7;
     const ghg = parts.electricity + parts.other_energy + parts.transport + parts.waste - (t1[i].tree_sink_mt - t0[i].tree_sink_mt);
     return { year: y, population_m: pop, water_demand_mld: w.demand_mld, piped_mld: w.delivered_mld, reuse_mld: w.reuse_mld, rwh_mld: x.yearly[i].water.rwh_mld,
       groundwater_mld: w.groundwater_mld, overdraft_mld: w.supply_gap_mld, water_energy_gwh: w.energy_gwh,
       waste_tpd: a.waste_tpd, wet_returned_tpd: a.wet_returned_tpd, landfilled_tpd: a.landfilled_tpd, legacy_mt: a.legacy_mt, ch4_kt: a.ch4_kt,
       solar_mw: x.s[i], solar_gwh: x.s[i] * KWH_PER_KW_YR / 1000, ev_evening_mw: x.lk[i].ev_evening_mw, pumping_mw: w.energy_gwh * 1000 / 8760,
       ghg_mt: ghg, ghg_bau_mt: base.electricity + base.other_energy + base.transport + base.waste, ghg_t_per_person: ghg / pop,
-      electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste, ...t1[i], ...fd };
+      electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste, ...t1[i], ...fd, ...hl, ...b1, ...dy, tanker_value_cr: tanker };
   });
 }

@@ -340,6 +340,20 @@
     "verification": "verified"
    },
    {
+    "case": "apfamgs",
+    "title": "Farmer-managed groundwater in Andhra Pradesh (APFAMGS)",
+    "place": "Andhra Pradesh, India",
+    "status": "mixed",
+    "promise": 39.0,
+    "evidence": "before_after",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "People who pump must see the water budget",
+    "intervention": "programme",
+    "verification": "verified"
+   },
+   {
     "case": "aguaclara_plants",
     "title": "AguaClara gravity-powered water treatment",
     "place": "Honduras, Nicaragua and India, Multiple",
@@ -362,20 +376,6 @@
     "lesson": "",
     "intervention": "traditional_practice",
     "verification": "to_verify"
-   },
-   {
-    "case": "mp_demand_supply",
-    "title": "Madhya Pradesh feeder separation plus recharge",
-    "place": "Madhya Pradesh, India",
-    "status": "worked",
-    "promise": 34.9,
-    "evidence": "descriptive",
-    "missing_here": [
-     "metering (partial)"
-    ],
-    "lesson": "Pair demand and supply measures",
-    "intervention": "programme",
-    "verification": "verified"
    }
   ],
   "failures": [
@@ -504,6 +504,20 @@
     "verification": "verified"
    },
    {
+    "case": "apfamgs",
+    "title": "Farmer-managed groundwater in Andhra Pradesh (APFAMGS)",
+    "place": "Andhra Pradesh, India",
+    "status": "mixed",
+    "promise": 39.0,
+    "evidence": "before_after",
+    "missing_here": [
+     "open_data (partial)"
+    ],
+    "lesson": "People who pump must see the water budget",
+    "intervention": "programme",
+    "verification": "verified"
+   },
+   {
     "case": "aguaclara_plants",
     "title": "AguaClara gravity-powered water treatment",
     "place": "Honduras, Nicaragua and India, Multiple",
@@ -527,22 +541,6 @@
     ],
     "lesson": "Pair demand and supply measures",
     "intervention": "programme",
-    "verification": "verified"
-   },
-   {
-    "case": "cape_town_day_zero",
-    "title": "Cape Town 'Day Zero' demand management",
-    "place": "Cape Town, South Africa",
-    "status": "worked",
-    "promise": 34.8,
-    "evidence": "before_after",
-    "missing_here": [
-     "metering (partial)",
-     "volumetric_tariffs (partial)",
-     "public_trust (partial)"
-    ],
-    "lesson": "Communication and data transparency drove behaviour",
-    "intervention": "pricing",
     "verification": "verified"
    }
   ],
@@ -724,8 +722,8 @@
    "status": "in_twin"
   },
   {
-   "name": "MODFLOW",
-   "status": "to_couple"
+   "name": "Dynamic adaptive policy pathways (DAPP)",
+   "status": "in_twin"
   }
  ],
  "trust": {

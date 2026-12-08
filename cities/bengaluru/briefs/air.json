@@ -415,12 +415,12 @@
    "status": "in_twin"
   },
   {
-   "name": "PyPSA",
-   "status": "to_couple"
+   "name": "Dynamic adaptive policy pathways (DAPP)",
+   "status": "in_twin"
   },
   {
-   "name": "Generalized Global Sustainability Model (GGSM)",
-   "status": "to_couple"
+   "name": "Drought-year stress test",
+   "status": "in_twin"
   }
  ],
  "trust": {
