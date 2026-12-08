@@ -135,3 +135,20 @@ def test_tanker_water_costs_poor_households_far_more():
     hh = REG.params("household")
     n, d = NX.water_bill(P["stress"], hh), NX.water_bill(P["stress"], hh, True)
     assert n["tanker_share"] > 10 * n["piped_share"] and d["tanker_share"] > n["tanker_share"]
+
+
+def test_awd_nitrous_oxide_offsets_part_of_the_methane_cut():
+    from engine import nexus as NX
+    h = dict(awd_share_pct=100, awd_water_cut_pct=23.4, awd_ch4_cut_pct=53, rice_ch4_share=0.6, awd_n2o_rise_pct=105, rice_n2o_share=0.08)
+    rw, rc = NX.rice_factors(h)
+    no_n2o = NX.rice_factors(dict(h, awd_n2o_rise_pct=0))[1]
+    assert no_n2o < rc < 1.0          # still a net cut, but smaller than methane alone suggests
+    assert abs(rc - (1 - (0.53 * 0.6 - 1.05 * 0.08))) < 1e-12
+
+
+def test_cleaner_grid_lowers_carbon_in_both_runs():
+    n, c = PW.run(P, PW.FULL)[-1], PW.run(P, PW.FULL, clean_grid=True)[-1]
+    nb, cb = PW.run(P)[-1], PW.run(P, None, clean_grid=True)[-1]
+    assert c["ghg_mt"] < n["ghg_mt"] and cb["ghg_bau_mt"] < nb["ghg_bau_mt"]
+    assert abs(c["grid_kg_per_kwh"] - P["links"]["grid_2030_kg_per_kwh"]) < 1e-12
+    assert PW.run(P, None, clean_grid=True)[0]["grid_kg_per_kwh"] == P["links"]["grid_kg_per_kwh"]

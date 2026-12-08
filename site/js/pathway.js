@@ -68,7 +68,10 @@ export function foodCity(pf, hh, F, popM, rw = 1, rc = 1) {
 
 // The nexus beyond the city's pipes and bins, as engine/nexus.py: farms that feed it, energy from waste, sewage and dung, who pays.
 const GWP_CH4 = 27, GWP_N2O = 273;
-export const riceFactors = (h) => { const a = h.awd_share_pct / 100; return [1 - a * h.awd_water_cut_pct / 100, 1 - a * h.awd_ch4_cut_pct / 100 * h.rice_ch4_share]; };
+export const riceFactors = (h) => { const a = h.awd_share_pct / 100; return [1 - a * h.awd_water_cut_pct / 100, 1 - a * (h.awd_ch4_cut_pct / 100 * h.rice_ch4_share - h.awd_n2o_rise_pct / 100 * h.rice_n2o_share)]; };
+// cleaner grid (CEA plan): from today's factor in 2026 to the 2029-30 factor in 2030, then held (no source for later years)
+export const gridAt = (L, y, clean) => clean ? L.grid_kg_per_kwh + (L.grid_2030_kg_per_kwh - L.grid_kg_per_kwh) * Math.min(1, Math.max(0, (y - 2026) / 4)) : L.grid_kg_per_kwh;
+const evKwhYr = (L, r) => r.ev_evening_mw * 4 * 1000 / L.evening_charging_share * 365;
 const kwhM3 = (h) => 9.81 * h.pump_head_m / (3600 * h.pump_eff);
 export function hinterland(h, foodBlue, spare, grid) {
   const gw = foodBlue * h.gw_share, gwh = gw * kwhM3(h) * 365 / 1000, agri = h.agrivoltaic_mw * KWH_PER_KW_YR / 1000, land = h.agrivoltaic_mw * h.ha_per_mw;
@@ -115,16 +118,17 @@ function physical(P, S, strength, years, sol, full, drought) {
 
 // P: {links, water, waste, air, traffic, food, household, factors, hinterland, bioenergy, dairy, stress} (from pw.food_inputs and pw.nexus_inputs);
 // pw: site/data/pathway.json (strategies, solar, full_year); strength: {id: 0..1}; drought: every year a drought year
-export function pathway(P, pw, strength = {}, years = YRS, drought = false) {
-  const S = pw.strategies, sol = pw.solar, full = pw.full_year, A = P.air, grid = P.links.grid_kg_per_kwh;
+export function pathway(P, pw, strength = {}, years = YRS, drought = false, cleanGrid = false) {
+  const S = pw.strategies, sol = pw.solar, full = pw.full_year, A = P.air, grid0 = P.links.grid_kg_per_kwh;
   const b = physical(P, S, {}, years, sol, full, drought), x = physical(P, S, strength, years, sol, full, drought);
   const t0 = treePath(pw.trees, 0, years), t1 = treePath(pw.trees, strength.trees ?? 0, years);
   return years.map((y, i) => {
     const G = (1 + A.bau_growth_pct / 100) ** (y - 2019);
-    const base = Object.fromEntries(["electricity", "other_energy", "transport", "waste"].map((k) => [k, A.ghg_2019_mt * A[`share_${k}_pct`] / 100 * G]));
+    const grid = gridAt(P.links, y, cleanGrid);
+    const base = Object.fromEntries(["electricity", "other_energy", "transport", "waste"].map((k) => [k, A.ghg_2019_mt * A[`share_${k}_pct`] / 100 * G * (k === "electricity" ? grid / grid0 : 1)]));
     const eff = x.yearly[i].air.efficiency_pct / 100;
     const waterKt = (b.w[i].energy_gwh - x.w[i].energy_gwh) * grid, solarKt = (x.s[i] - b.s[i]) * KWH_PER_KW_YR / 1000 * grid;
-    const evKt = x.lk[i].co2_saved_kt - b.lk[i].co2_saved_kt;
+    const evKt = x.lk[i].co2_saved_kt - b.lk[i].co2_saved_kt + (grid0 - grid) * (evKwhYr(P.links, x.lk[i]) - evKwhYr(P.links, b.lk[i])) / 1e6;
     const tr0 = treatedMld(b.yearly[i].bioenergy, b.w[i].delivered_mld + b.w[i].groundwater_mld, y), tr1 = treatedMld(x.yearly[i].bioenergy, x.w[i].delivered_mld + x.w[i].groundwater_mld, y);
     const b0 = bioenergy(b.yearly[i].bioenergy, b.a[i].wet_returned_tpd, tr0, grid), b1 = bioenergy(x.yearly[i].bioenergy, x.a[i].wet_returned_tpd, tr1, grid);
     const parts = { electricity: Math.max(0, base.electricity * (1 - eff) - (waterKt + solarKt) / 1000 - (b1.sludge_co2_mt - b0.sludge_co2_mt)),
@@ -141,6 +145,6 @@ export function pathway(P, pw, strength = {}, years = YRS, drought = false) {
       waste_tpd: a.waste_tpd, wet_returned_tpd: a.wet_returned_tpd, landfilled_tpd: a.landfilled_tpd, legacy_mt: a.legacy_mt, ch4_kt: a.ch4_kt,
       solar_mw: x.s[i], solar_gwh: x.s[i] * KWH_PER_KW_YR / 1000, ev_evening_mw: x.lk[i].ev_evening_mw, pumping_mw: w.energy_gwh * 1000 / 8760,
       ghg_mt: ghg, ghg_bau_mt: base.electricity + base.other_energy + base.transport + base.waste, ghg_t_per_person: ghg / pop,
-      electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste, ...t1[i], ...fd, ...hl, ...b1, ...dy, tanker_value_cr: tanker };
+      grid_kg_per_kwh: grid, electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste, ...t1[i], ...fd, ...hl, ...b1, ...dy, tanker_value_cr: tanker };
   });
 }

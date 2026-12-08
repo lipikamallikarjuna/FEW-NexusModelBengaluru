@@ -2733,5 +2733,89 @@
   "notes": "To verify against the current BWSSB tariff",
   "low": 7,
   "high": 12
+ },
+ {
+  "id": "tomtom_10km_min",
+  "module": "commute",
+  "label": "Time for 10 km on an average day (TomTom)",
+  "value": 36,
+  "unit": "min",
+  "status": "sourced",
+  "source": "tomtom_index_2025",
+  "notes": "2025"
+ },
+ {
+  "id": "tomtom_10km_rush_min",
+  "module": "commute",
+  "label": "Time for 10 km in the evening rush (TomTom)",
+  "value": 45,
+  "unit": "min",
+  "status": "sourced",
+  "source": "tomtom_index_2025",
+  "notes": "2025"
+ },
+ {
+  "id": "police_rush_kmh",
+  "module": "commute",
+  "label": "Average rush-hour speed (traffic police)",
+  "value": 18.2,
+  "unit": "km/h",
+  "status": "sourced",
+  "source": "dh_btp_speed_2025",
+  "notes": "2025; TomTom gives 13.9-15.8"
+ },
+ {
+  "id": "hours_lost_yr",
+  "module": "commute",
+  "label": "Hours a year lost to traffic per commuter (TomTom)",
+  "value": 168,
+  "unit": "hours",
+  "status": "sourced",
+  "source": "dc_tomtom_2025",
+  "notes": ""
+ },
+ {
+  "id": "work_days_yr",
+  "module": "commute",
+  "label": "Days a year with a commute",
+  "value": 240,
+  "unit": "days",
+  "status": "assumption",
+  "source": "",
+  "notes": "About 5 days a week, 48 weeks",
+  "low": 200,
+  "high": 300
+ },
+ {
+  "id": "awd_n2o_rise_pct",
+  "module": "hinterland",
+  "label": "Rise in nitrous oxide from rice fields under alternate wetting and drying",
+  "value": 105,
+  "unit": "%",
+  "status": "sourced",
+  "source": "jiang2019_awd_ghg",
+  "notes": "From a small base"
+ },
+ {
+  "id": "rice_n2o_share",
+  "module": "hinterland",
+  "label": "Share of rice's carbon footprint that is field nitrous oxide under flooding",
+  "value": 0.08,
+  "unit": "fraction",
+  "status": "assumption",
+  "source": "",
+  "notes": "Small under continuous flooding; replace with a field study for Karnataka",
+  "low": 0.03,
+  "high": 0.15
+ },
+ {
+  "id": "grid_2030_kg_per_kwh",
+  "module": "links",
+  "label": "Grid carbon per unit in 2029-30 (CEA plan)",
+  "value": 0.477,
+  "unit": "kg CO2/kWh",
+  "status": "sourced",
+  "source": "cea_optimal_mix_2023",
+  "notes": "Net, all-India; to verify against the CEA report. Held flat after 2030 (no source for later years)"
  }
 ]

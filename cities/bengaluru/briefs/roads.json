@@ -85,6 +85,8 @@
  "playbooks": [
   "complete_streets",
   "road_maintenance_performance",
+  "dashcam_road_condition",
+  "potholes_start_with_water",
   "adaptive_signals_junctions",
   "wildlife_crossings",
   "black_spot_fixes",
@@ -101,9 +103,29 @@
     "year": 2025
    },
    {
-    "text": "Only 24,014 works (28%) completed; works split to stay under Rs 2 crore; unspent funds accumulated to Rs 17,320 crore by end of 2020-21.",
-    "source": "cag_kridl",
-    "year": 2022
+    "text": "Potholes rose by 63% even after about Rs 12 crore was spent on filling them. Figures from a news report; to verify against city records.",
+    "source": "dh_potholes_rise_2025",
+    "year": 2025
+   },
+   {
+    "text": "A dataset built from citizen complaints and traffic police inputs: about 9,973 potholes on ward roads and 4,400 on arterial and sub-arterial roads. West Corporation had the most potholes (3,639) and the lowest repair rate; North Corporation fixed 3,057 of 4,870 (62.8%). Read from a search summary; the article could not be opened, so the figures are to verify.",
+    "source": "dh_potholes_dataset_2025",
+    "year": 2025
+   },
+   {
+    "text": "Municipal data in September 2025: 14,795 potholes identified, 8,046 still to be repaired. Attribution to verify.",
+    "source": "theweek_potholes_2025",
+    "year": 2025
+   },
+   {
+    "text": "The GBA Chief Commissioner said 22,539 potholes had been filled since April 2025 (7 December 2025), up from about 18,000 in early November; a new app will collect feedback after repairs. Earlier citizen reporting app: Raste Gundi Gamana. To verify.",
+    "source": "dh_gba_potholes_2025",
+    "year": 2025
+   },
+   {
+    "text": "Bengaluru East City Corporation uses vehicle-mounted cameras and AI to find potholes and road damage. Year to verify.",
+    "source": "yourstory_ai_potholes_2025",
+    "year": 2025
    }
   ]
  },
@@ -184,9 +206,14 @@
     "summary": "Reports flow; repair quality and recurrence remain issues"
    },
    {
-    "title": "Comprehensive Mobility Plan 2020",
+    "title": "AI pothole surveys in Bengaluru East and North",
+    "status": "new",
+    "summary": "North's survey found over 14,000 potholes, about as many as the whole city's complaint list; whether repairs follow is not yet reported"
+   },
+   {
+    "title": "Bengaluru's pothole-filling drives (2025)",
     "status": "mixed",
-    "summary": "Experts estimate only 20-30% of objectives met by 2026; plan being reworked"
+    "summary": "Over 22,000 filled by December 2025, but potholes rose 63% after an earlier ₹12 crore round: patches fail where water stands and roads are dug up again"
    }
   ]
  },

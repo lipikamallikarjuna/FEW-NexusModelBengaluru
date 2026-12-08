@@ -10607,5 +10607,104 @@
    "cui2018_stb"
   ],
   "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "bengaluru_ai_pothole_survey",
+  "title": "AI pothole surveys in Bengaluru East and North",
+  "place": {
+   "city": "Bengaluru",
+   "country": "India",
+   "level": "city"
+  },
+  "period": "2025-",
+  "topics": [
+   "roads_infrastructure",
+   "governance_data"
+  ],
+  "intervention_type": "technology",
+  "description": "Vehicle-mounted cameras and AI map potholes and road damage street by street",
+  "outcome": {
+   "status": "new",
+   "summary": "North's survey found over 14,000 potholes, about as many as the whole city's complaint list; whether repairs follow is not yet reported",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 3,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 3,
+   "decentralisation": 3,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [
+   "gis_base_maps",
+   "open_data",
+   "enforcement_capacity"
+  ],
+  "mechanism": "",
+  "lessons": "A survey finds more than complaints do; publish it and check the repairs",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "news",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "yourstory_ai_potholes_2025",
+   "swarajya_ai_potholes_north"
+  ],
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "bengaluru_pothole_drives",
+  "title": "Bengaluru's pothole-filling drives (2025)",
+  "place": {
+   "city": "Bengaluru",
+   "country": "India",
+   "level": "city"
+  },
+  "period": "2025",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "intervention_type": "programme",
+  "description": "Deadline-driven drives to fill reported potholes across the five corporations",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Over 22,000 filled by December 2025, but potholes rose 63% after an earlier ₹12 crore round: patches fail where water stands and roads are dug up again",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 3,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 3,
+   "decentralisation": 3,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [
+   "enforcement_capacity",
+   "open_data"
+  ],
+  "mechanism": "",
+  "lessons": "Fix the drainage and the digging, not only the hole",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "news",
+  "sources": [],
+  "verification": "to_verify",
+  "evidence_ids": [
+   "dh_potholes_rise_2025",
+   "dh_gba_potholes_2025",
+   "theweek_potholes_2025"
+  ],
+  "batch": "2026-12-08b-roads-commute-links"
  }
 ]

@@ -25,7 +25,8 @@ SOLAR_KWH = 1533              # kWh per kW a year, as engine/pathway.py
 
 def rice_factors(h):
     a = h["awd_share_pct"] / 100
-    return 1 - a * h["awd_water_cut_pct"] / 100, 1 - a * h["awd_ch4_cut_pct"] / 100 * h["rice_ch4_share"]
+    # carbon: methane falls, but field nitrous oxide rises (Jiang et al. 2019: +105% from a small base)
+    return 1 - a * h["awd_water_cut_pct"] / 100, 1 - a * (h["awd_ch4_cut_pct"] / 100 * h["rice_ch4_share"] - h["awd_n2o_rise_pct"] / 100 * h["rice_n2o_share"])
 
 
 def kwh_per_m3(h):

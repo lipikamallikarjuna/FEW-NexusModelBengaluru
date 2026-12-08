@@ -19,6 +19,7 @@ export function pageTopic(app, id) {
     <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Try it</a><a href="#s-opt">Options</a><a href="#s-else">Worked elsewhere</a><a href="#s-now">Bengaluru now</a><a href="#s-money">Money</a><a href="#s-tech">Tech &amp; tools</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Facts &amp; sources</a></nav>
     <div class="card" id="s-trend"><h2>What has been happening</h2><div class="trends g2"></div></div>
     <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
+    ${id === "traffic" ? `<div class="card" id="s-commute"><h2>Your commute: why 5 km can take 45 minutes</h2><div class="commute"></div>${modelsStrip(["commute"], "How this works")}</div>` : ""}
     <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
     <div class="card" id="s-opt"><h2>Options to fix it</h2><p class="small muted">Step-by-step guides. Costs are indicative. Open a ward page to put options into a costed plan for that ward.</p><div class="opts"></div>
@@ -39,6 +40,7 @@ export function pageTopic(app, id) {
   if (!trs.length) th.innerHTML = `<p class="muted">No past series yet for this topic. <a href="${issueURL("5_data_source.yml", "Data for " + t.name + ": ")}" target="_blank">Share data</a>.</p>`;
   trs.forEach(([title, fn]) => { const d = node(`<div><h3>${esc(title)}</h3><div></div></div>`); th.appendChild(d); fn(d.lastElementChild); });
   const sim = topicSim($(".sc", app), id, { ...t, ink: "var(--ink)" });
+  if (id === "traffic") commuteCalc($(".commute", app), { ...t, ink: "var(--ink)" });
   // options
   const oh = $(".opts", app); b.playbooks.map((p) => D.pb[p]).filter(Boolean).forEach((p) => oh.appendChild(optionCard(p, { topic: id })));
   if (!b.playbooks.length) oh.innerHTML = `<p class="muted">No guides yet.</p>`;
@@ -70,7 +72,7 @@ function topicSim(host, id, t) {
     return simulator(host, SIMS[id], { past, ink: "var(--ink)" });
   }
   const f = { air: airSim, flooding: floodSim, food: foodSim, power: buildingSim, buildings: buildingSim, weather: weatherLive, budget: budgetCompare, underserved: segmentView,
-    road_safety: roadSafetyCalc, womens_safety: lightingCalc, crime: lightingCalc }[id];
+    road_safety: roadSafetyCalc, roads: potholesView, womens_safety: lightingCalc, crime: lightingCalc }[id];
   if (f) return f(host, t);
   host.innerHTML = `<p class="muted">No simulator for this topic yet. The options below give the steps.</p>`;
 }
@@ -136,6 +138,46 @@ function roadSafetyCalc(host, t) {
     const base = 900, afterSpeed = base * (1 - s) ** 4, saved = base - afterSpeed + n * 0.5;
     $(".out", host).innerHTML = `<div class="o good"><span>Lives saved a year (estimate)</span><b>${fmt(saved, 0)}</b><em>from ${base} deaths</em></div><div class="o"><span>From slower speeds</span><b>${fmt(base - afterSpeed, 0)}</b></div><div class="o"><span>From black-spot fixes</span><b>${fmt(n * 0.5, 0)}</b></div>`; };
   a.oninput = b.oninput = go; go();
+}
+
+// Your commute: real speed from distance and time, against the city's averages; hours and carbon a year.
+const MODES = { two_wheeler: ["Two-wheeler (petrol)", "f_scooter"], car: ["Car (petrol)", "f_car"], bus: ["Bus", "f_bus"], metro: ["Metro", "f_metro"], auto: ["Auto", "f_auto"] };
+function commuteCalc(host, t) {
+  const C = vals("commute"), F = D.model_fixtures.factors, ff = D.params.traffic?.free_flow_kmh?.value ?? 40;
+  const avg = 600 / C.tomtom_10km_min, rush = 600 / C.tomtom_10km_rush_min;
+  host.innerHTML = `<div class="grid-sim"><div>
+      <div class="slider"><label><span>Distance one way</span><b><span class="v1">5</span> km</b></label><input type="range" min="1" max="40" step="0.5" value="5"></div>
+      <div class="slider"><label><span>Your usual time one way</span><b><span class="v2">45</span> min</b></label><input type="range" min="5" max="150" step="1" value="45"></div>
+      <div class="slider"><label><span>Days a year you make the trip</span><b><span class="v3">${C.work_days_yr}</span></b></label><input type="range" min="20" max="365" step="5" value="${C.work_days_yr}"></div>
+      <label class="small">How you travel <select class="mode">${Object.entries(MODES).map(([k, [n]]) => `<option value="${k}">${esc(n)}</option>`).join("")}</select></label></div>
+    <div><div class="out"></div><h3>The same trip at different speeds, minutes</h3><div class="ch"></div></div></div>
+    <p class="small muted">City speeds: TomTom 2025, 10 km in ${fmt(C.tomtom_10km_min)} minutes on an average day and ${fmt(C.tomtom_10km_rush_min)} in the evening rush (${srcLinks("tomtom_index_2025")}); traffic police ${fmt(C.police_rush_kmh, 1)} km/h at rush hour (${srcLinks("dh_btp_speed_2025")}). TomTom puts the time lost at ${fmt(C.hours_lost_yr)} hours a year per commuter (${srcLinks("dc_tomtom_2025")}). These are city averages: the worst junctions and stretches are much slower, which is how 5 km can take 45 minutes. ${g("Free-flow speed")} ${fmt(ff)} km/h is a placeholder. Carbon: kg CO₂ per km for each mode, as on the You &amp; home page; bus, metro and auto are per passenger.</p>`;
+  const [a, b, c] = host.querySelectorAll("input[type=range]"), m = $(".mode", host);
+  const go = () => {
+    const km = +a.value, min = +b.value, days = +c.value, sp = km / (min / 60);
+    $(".v1", host).textContent = km; $(".v2", host).textContent = min; $(".v3", host).textContent = days;
+    const hrs = 2 * days * min / 60, lost = Math.max(0, 2 * days * (min - km / ff * 60) / 60), kg = 2 * km * days * F[MODES[m.value][1]];
+    $(".out", host).innerHTML = `<div class="o ${sp < rush ? "bad" : sp > avg ? "good" : ""}"><span>Your speed</span><b>${fmt(sp, 1)} <small>km/h</small></b><em>${sp < rush ? "slower than the city's evening-rush average" : sp > avg ? "faster than the city's average day" : "between the city's rush-hour and average speeds"}</em></div>
+      <div class="o"><span>Time on this trip a year</span><b>${fmt(hrs)} <small>hours</small></b><em>about ${fmt(hrs / 24, 1)} full days</em></div>
+      <div class="o ${lost > C.hours_lost_yr ? "bad" : ""}"><span>Lost to traffic a year</span><b>${fmt(lost)} <small>hours</small></b><em>compared with an empty road; TomTom's city average is ${fmt(C.hours_lost_yr)}</em></div>
+      <div class="o"><span>Carbon a year</span><b>${fmt(kg)} <small>kg CO₂</small></b><em>by ${esc(MODES[m.value][0].toLowerCase())}</em></div>`;
+    barChart($(".ch", host), { bars: [["Your trip", sp, true], ["City, evening rush (TomTom)", rush], ["Police, rush-hour average", C.police_rush_kmh], ["City, average day (TomTom)", avg], ["Empty road (placeholder)", ff]]
+      .map(([label, v, me]) => ({ label, value: km / v * 60, color: me ? "var(--s2)" : t.ink, note: `${fmt(v, 1)} km/h` })), unit: "minutes" });
+  };
+  a.oninput = b.oninput = c.oninput = m.onchange = go; go();
+}
+
+// Roads: potholes as reported (the city's own data is not published).
+function potholesView(host, t) {
+  host.innerHTML = `<div class="g2"><div><h3>The backlog</h3><div class="out"></div></div><div><h3>Where they are (one dataset, 2025)</h3><div class="ch"></div>
+    <p class="small">North Corporation fixed 3,057 of 4,870 (63%); West had the most (3,639) and the lowest repair rate. The other corporations' figures were not reported.</p></div></div>
+    <p class="small">Why they come back: water standing on a road and badly restored trenches break patches within weeks. See the guide <a href="#/guide/potholes_start_with_water">Stop potholes coming back</a>; to find them before complaints, see <a href="#/guide/dashcam_road_condition">Map road damage from dashcams</a>. Report one on Sahaaya or Raste Gundi Gamana.</p>
+    <p class="small muted">The city does not publish pothole data by ward, so there is no map yet. These figures come from news reports on different dates and are to verify: ${srcLinks("theweek_potholes_2025; dh_gba_potholes_2025; dh_potholes_rise_2025; dh_potholes_dataset_2025; swarajya_ai_potholes_north")}.</p>`;
+  $(".out", host).innerHTML = `<div class="o bad"><span>Identified by Sept 2025</span><b>14,795</b><em>8,046 still open then</em></div>
+    <div class="o good"><span>Filled, April to Dec 2025</span><b>22,539</b><em>as claimed by the GBA</em></div>
+    <div class="o bad"><span>After a ₹12 crore round</span><b>+63%</b><em>more potholes, not fewer</em></div>
+    <div class="o"><span>One AI survey, North only</span><b>14,000+</b><em>about as many as the whole city's list</em></div>`;
+  barChart($(".ch", host), { bars: [{ label: "Ward roads", value: 9973, color: t.ink }, { label: "Main (arterial) roads", value: 4400, color: t.ink }], unit: "potholes" });
 }
 
 function lightingCalc(host, t) {

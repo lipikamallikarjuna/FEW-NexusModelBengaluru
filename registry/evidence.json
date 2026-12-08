@@ -4110,5 +4110,303 @@
   ],
   "place": "China",
   "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "dh_potholes_rise_2025",
+  "title": "BBMP spends Rs 12 crore but Bengaluru sees 63% rise in potholes (Deccan Herald, 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Potholes rose by 63% even after about Rs 12 crore was spent on filling them. Figures from a news report; to verify against city records.",
+  "numbers": "Rs 12 crore spent; potholes +63%",
+  "use_note": "Roads: why potholes come back.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-spends-rs-12-cr-but-bengaluru-sees-63-rise-in-potholes-3696898",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "dh_potholes_dataset_2025",
+  "title": "Outer Bengaluru in worst shape, as dataset shows reality of pothole conditions (Deccan Herald, 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "A dataset built from citizen complaints and traffic police inputs: about 9,973 potholes on ward roads and 4,400 on arterial and sub-arterial roads. West Corporation had the most potholes (3,639) and the lowest repair rate; North Corporation fixed 3,057 of 4,870 (62.8%). Read from a search summary; the article could not be opened, so the figures are to verify.",
+  "numbers": "Ward roads 9,973; main roads 4,400; West 3,639; North 3,057 of 4,870 fixed",
+  "use_note": "Roads: where potholes are worst.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/outer-bengaluru-in-worst-shape-as-dataset-showsreality-of-pothole-conditions-3739487",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "theweek_potholes_2025",
+  "title": "'City of potholes'? Why Bengaluru's road crisis persists (The Week, 27 September 2025)",
+  "authors": "The Week",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Municipal data in September 2025: 14,795 potholes identified, 8,046 still to be repaired. Attribution to verify.",
+  "numbers": "14,795 identified; 8,046 unrepaired",
+  "use_note": "Roads: the size of the backlog.",
+  "url": "https://www.theweek.in/news/india/2025/09/27/city-of-potholes-why-bengaluru-s-road-crisis-persists-despite-political-corruption-claims.html",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "dh_gba_potholes_2025",
+  "title": "GBA makes big claim over Bengaluru potholes (Deccan Herald, December 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The GBA Chief Commissioner said 22,539 potholes had been filled since April 2025 (7 December 2025), up from about 18,000 in early November; a new app will collect feedback after repairs. Earlier citizen reporting app: Raste Gundi Gamana. To verify.",
+  "numbers": "22,539 filled April-December 2025",
+  "use_note": "Roads: repairs claimed.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/gba-makes-big-claim-over-bengaluru-potholes-3790779",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "yourstory_ai_potholes_2025",
+  "title": "Bengaluru East deploys AI to detect potholes (YourStory)",
+  "authors": "YourStory",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Bengaluru East City Corporation uses vehicle-mounted cameras and AI to find potholes and road damage. Year to verify.",
+  "numbers": "",
+  "use_note": "Roads: AI surveys already used in the city.",
+  "url": "https://yourstory.com/ai-story/bengaluru-ai-pothole-detection-road-monitoring",
+  "topics": [
+   "roads_infrastructure",
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "swarajya_ai_potholes_north",
+  "title": "AI survey detects over 14,000 potholes on North Bengaluru roads (Swarajya)",
+  "authors": "Swarajya",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "An AI-based road survey found more than 14,000 potholes in North Bengaluru. Year and method to verify.",
+  "numbers": "Over 14,000 potholes (North)",
+  "use_note": "Roads: AI surveys find more than complaints do.",
+  "url": "https://swarajyamag.com/news-brief/ai-survey-detects-over-14000-potholes-on-north-bengaluru-roads",
+  "topics": [
+   "roads_infrastructure",
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "iwatchroad_2025",
+  "title": "iWatchRoad v2: pothole detection, geospatial mapping and intelligent road governance (arXiv, 2025)",
+  "authors": "NISER Bhubaneswar team",
+  "year": 2025,
+  "type": "paper",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Dashcam video, a YOLO detector trained on over 7,000 Indian road frames, GPS tags and OpenStreetMap; later uploads check whether repairs held. Licence is non-commercial (to check before reuse).",
+  "numbers": "7,000+ annotated frames",
+  "use_note": "Roads: how dashcam pothole mapping works.",
+  "url": "https://arxiv.org/abs/2510.16375",
+  "topics": [
+   "roads_infrastructure",
+   "governance_data"
+  ],
+  "place": "India",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "dc_tomtom_2025",
+  "title": "Bengaluru named world's second most congested city in 2025 (Deccan Chronicle)",
+  "authors": "Deccan Chronicle",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "TomTom Traffic Index 2025: second most congested city in the world; 168 hours a year lost per commuter; rush-hour speed 13.9 km/h, down from about 18 km/h in 2024.",
+  "numbers": "168 hours a year lost; 13.9 km/h at rush hour",
+  "use_note": "Commute: hours lost.",
+  "url": "https://www.deccanchronicle.com/nation/bengaluru-named-worlds-second-most-congested-city-in-2025-1931959",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "scroll_traffic_cost",
+  "title": "Why Bengaluru has among the worst traffic in India (Scroll)",
+  "authors": "Scroll",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "A 2023 study puts the cost of congestion at about Rs 20,000 crore a year; another estimate is Rs 19,725 crore. Older and narrower estimates differ and should not be added together. Year of article to verify.",
+  "numbers": "About Rs 20,000 crore a year",
+  "use_note": "Commute: cost to the city.",
+  "url": "https://scroll.in/article/1085588/why-bengaluru-has-among-the-worst-traffic-in-india",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "arcadis_astram",
+  "title": "Transforming Bengaluru traffic with the ASTraM initiative (Arcadis)",
+  "authors": "Arcadis",
+  "year": 2024,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "ASTraM predicts congestion hot spots and simulates event disruptions using Google, Bing and TomTom data. Claims of up to 20% less congestion on critical corridors and 30% faster emergency response come from the firm that built it.",
+  "numbers": "Up to -20% congestion (vendor claim)",
+  "use_note": "Traffic: AI already used by the traffic police.",
+  "url": "https://www.arcadis.com/en/projects/asia/india/transforming-bengaluru-traffic-with-the-astram-initiative/",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "hans_btp_google",
+  "title": "Bengaluru becomes first city to collaborate with Google to ease traffic congestion (The Hans India)",
+  "authors": "The Hans India",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Traffic police and Google pilot signal-timing changes to cut waiting at signals, and show speed limits on Google Maps.",
+  "numbers": "",
+  "use_note": "Traffic: signal timing from navigation data.",
+  "url": "https://thehansindia.com/karnataka/bengaluru-becomes-first-city-to-collaborate-with-google-to-ease-traffic-congestion-755530",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "dh_signal_countdown_2025",
+  "title": "How Bengaluru rewired its traffic signals to beat gridlock (Deccan Herald, December 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Drivers using navigation apps or in-car systems can see the time left on red and green lights; linked with ASTraM for incidents.",
+  "numbers": "",
+  "use_note": "Traffic: signal countdowns in navigation apps.",
+  "url": "https://www.deccanherald.com/opinion/how-bengaluru-rewired-its-traffic-signals-to-beat-gridlock-3832080",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "cea_optimal_mix_2023",
+  "title": "Report on optimal generation capacity mix for 2029-30, version 2.0 (CEA, 2023; summary by Power Line)",
+  "authors": "Central Electricity Authority",
+  "year": 2023,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "modelled",
+  "key_points": "India's average grid emission factor is projected to fall to about 0.477 kg CO2 per kWh (net) by 2029-30, as coal's share of generation falls to about 55%. Read from a trade-press summary; to verify against section 10 of the CEA report.",
+  "numbers": "0.477 kg CO2/kWh in 2029-30",
+  "use_note": "Cleaner-grid option on the 2050 page.",
+  "url": "https://powerline.net.in/2023/06/06/demand-projections-key-highlights-of-the-ceas-revised-report-on-the-optimal-generation-mix/",
+  "topics": [
+   "energy_power",
+   "climate_risk"
+  ],
+  "place": "India",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "fssai_nmqs_2019",
+  "title": "National Milk Safety and Quality Survey 2018 (FSSAI, final report October 2019)",
+  "authors": "Food Safety and Standards Authority of India",
+  "year": 2019,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "77 of 6,432 milk samples (1.2%) had antibiotic residues above the permitted limits; Madhya Pradesh had the most (23 of 335). Aflatoxin M1 and antibiotics were a bigger problem than adulteration. Karnataka's figures are in the state tables (to read).",
+  "numbers": "1.2% of samples above antibiotic limits",
+  "use_note": "Dairy: antibiotics in milk (One Health).",
+  "url": "https://mail.fssai.gov.in/upload/uploadfiles/files/Report_Milk_Survey_NMQS_Final_18_10_2019.pdf",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health",
+   "food_security"
+  ],
+  "place": "India",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "dh_iisc_kolar_metals",
+  "title": "IISc warns of heavy metals in Kolar lakes (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2018,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "An IISc report to the High Court found heavy metals in water from two KC Valley treatment outlets and two Kolar lakes (Lakshmisagara and Narasapura). The state says the water meets norms; a later IISc study (2023) reports better groundwater. Year to verify.",
+  "numbers": "",
+  "use_note": "KC Valley: water-quality risk.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/iisc-warns-of-heavy-metals-in-kolar-lakes-695344.html",
+  "topics": [
+   "wastewater_reuse",
+   "water_quality",
+   "farmer_welfare"
+  ],
+  "place": "Kolar",
+  "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "cm_kc_monitoring",
+  "title": "KC Valley project: monitoring lapses, data gaps raise doubts over treated water quality (Citizen Matters)",
+  "authors": "Citizen Matters",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Neither IISc nor KSPCB has released its water-quality reports or data for KC Valley; only news reports describe them. Year to verify.",
+  "numbers": "",
+  "use_note": "KC Valley: the data is not public.",
+  "url": "https://citizenmatters.in/kc-valley-project-paani-earth-bwssb-kspcb-iisc/",
+  "topics": [
+   "wastewater_reuse",
+   "water_quality",
+   "governance_data"
+  ],
+  "place": "Kolar",
+  "batch": "2026-12-08b-roads-commute-links"
  }
 ]

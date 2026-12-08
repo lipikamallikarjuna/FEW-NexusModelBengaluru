@@ -43,6 +43,8 @@ export function pagePathway(app) {
     <div class="card"><h2>What the nexus means in a city like this</h2><div class="nexus"></div></div>
     <div class="g2"><div class="card"><h2>Who pays for water</h2>${xbtn("who_pays", "How this is worked out")}<div class="equity"></div></div>
       <div class="card"><h2>A drought year (stress test)</h2>${xbtn("drought", "How this is worked out")}<div class="drought"></div></div></div>
+    <div class="g2"><div class="card"><h2>If the grid gets cleaner</h2>${xbtn("clean_grid", "How this is worked out")}<div class="cgrid"></div></div>
+      <div class="card"><h2>Risks not yet in the numbers</h2><div class="risks"></div></div></div>
     <div class="card"><h2>${n[0].toUpperCase() + n.slice(1)} strategies</h2><p class="small muted">Move a slider to see how much each strategy is worth. 100% is the full target by ${pw.full_year}.</p><div class="strats"></div></div>
     <div class="g2"><div class="card"><h3>Greenhouse gas (Mt CO₂e a year)</h3><div class="c1"></div></div><div class="card"><h3>Over-pumped groundwater (MLD)</h3><div class="c2"></div></div>
       <div class="card"><h3>Waste to landfill (t/day)</h3><div class="c3"></div></div><div class="card"><h3>Rooftop solar (MW)</h3><div class="c4"></div></div>
@@ -88,6 +90,17 @@ export function pagePathway(app) {
       <tr><td>2050 if nothing changes</td><td>${fmt(b.overdraft_mld)}</td><td><b>${fmt(db.overdraft_mld)}</b></td></tr>
       <tr><td>2050 with the strategies${all ? "" : " (your settings)"}</td><td>${fmt(x.overdraft_mld)}</td><td><b>${fmt(dx.overdraft_mld)}</b></td></tr></tbody></table>
       <p class="small">A drought in 2026 leaves about ${fmt(d0.overdraft_mld)} MLD to over-pump, close to the 500 MLD shortfall reported in 2024 (a rough check, not a match: the Cauvery Stage V pipeline was not yet running in 2024). At drought tanker prices that gap is worth ₹${fmt(dx.tanker_value_cr)} crore a year in 2050 even with the strategies (₹${fmt(db.tanker_value_cr)} crore if nothing changes). Strategies that only add supply in wet years do not hold in dry ones; cutting demand and reusing water do.</p>`;
+    const XC = all ? pw.clean_grid.pathway : pathway(P, pw, strength, undefined, false, true), BC = pw.clean_grid.bau, cb = BC.at(-1), cx = XC.at(-1);
+    $(".cgrid", app).innerHTML = `<p class="small">The city cannot clean the grid itself, so this is a background condition, not a strategy. The national plan expects each unit of power to carry ${fmt(cx.grid_kg_per_kwh, 3)} kg of CO₂ by 2029-30, against ${fmt(t.grid_kg_per_kwh, 3)} today (${srcLinks("cea_optimal_mix_2023")}; to verify). After 2030 it is held there, because no source gives later years.</p>
+      <table class="ptable"><thead><tr><th>Greenhouse gas in 2050 (Mt CO₂e)</th><th>Today's grid</th><th>Cleaner grid</th></tr></thead><tbody>
+      <tr><td>If nothing changes</td><td>${fmt(b.ghg_mt, 1)}</td><td><b>${fmt(cb.ghg_mt, 1)}</b></td></tr>
+      <tr><td>With the strategies${all ? "" : " (your settings)"}</td><td>${fmt(x.ghg_mt, 1)}</td><td><b>${fmt(cx.ghg_mt, 1)}</b></td></tr>
+      <tr><td>Per person, with the strategies</td><td>${fmt(x.ghg_t_per_person, 2)} t</td><td><b>${fmt(cx.ghg_t_per_person, 2)} t</b></td></tr></tbody></table>
+      <p class="small">A cleaner grid makes electric scooters and buses cleaner still, but each unit of power saved, or made by rooftop and pump solar, now avoids less carbon. ${cb.ghg_mt > x.ghg_mt ? `The strategies still matter: the cleaner grid alone leaves ${fmt(cb.ghg_mt, 1)} Mt, more than the strategies on today's grid (${fmt(x.ghg_mt, 1)} Mt).` : ""}</p>`;
+    $(".risks", app).innerHTML = `<ul class="small">
+      <li><b>Treated sewage on farms (KC Valley).</b> It refills tanks and wells around Kolar, but an IISc report found heavy metals at two treatment outlets and two lakes, and the state says the water meets norms. Neither IISc nor the pollution board has published its test data (${srcLinks("dh_iisc_kolar_metals; cm_kc_monitoring; mongabay_kc_2023")}). Until it is public, the farm-reuse strategy carries an unmeasured health risk.</li>
+      <li><b>Antibiotics in milk (One Health).</b> In a national survey 1.2% of milk samples had antibiotic residues above the limit (${srcLinks("fssai_nmqs_2019")}). Overuse in dairy animals feeds drug resistance in people; a bigger herd for a bigger city needs vets and testing, not only fodder.</li>
+      <li><b>Now counted:</b> alternate wetting and drying of rice cuts methane but raises nitrous oxide (+${fmt(pw.nexus_inputs.hinterland.awd_n2o_rise_pct)}% from a small base, ${srcLinks("jiang2019_awd_ghg")}); the food carbon above is net of both.</li></ul>`;
     const S = (k, unit, d, o = {}) => lineChart($(`.c${d}`, app), { series: [
       { name: "If nothing changes", points: B.map((r) => [r.year, r[k]]), band: pw.bands.bau[k], color: "var(--text-2)", dashed: true },
       { name: "With the strategies", points: X.map((r) => [r.year, r[k]]), band: all ? pw.bands.pathway[k] : null, color: T.water.ink }], unit, height: 200, markerX: pw.full_year, markerLabel: "full by " + pw.full_year, ...o });

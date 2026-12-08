@@ -171,22 +171,34 @@ def _physical(P, strength, years, sol, drought=False, only=None):
     return wrows, arows, lk, solar, yearly
 
 
-def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None, drought=False, only=None):
+def grid_at(L, y, clean=False):
+    """Cleaner grid (CEA plan): today's factor in 2026 to the 2029-30 factor in 2030, then held (no source for later years)."""
+    if not clean: return L["grid_kg_per_kwh"]
+    return L["grid_kg_per_kwh"] + (L["grid_2030_kg_per_kwh"] - L["grid_kg_per_kwh"]) * min(1.0, max(0.0, (y - 2026) / 4))
+
+
+def _ev_kwh_yr(L, r):
+    return r["ev_evening_mw"] * 4 * 1000 / L["evening_charging_share"] * 365
+
+
+def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None, drought=False, only=None, clean_grid=False):
     """P: {links, water, waste, air, traffic, food, household, factors, hinterland, bioenergy, dairy, stress: {input: value}};
     strength: {strategy id: 0..1}; drought: every year a drought year; only: the levers to use. Returns one row a year."""
     strength, tr = strength or {}, tr or TREES
-    A = P["air"]; L = P["links"]; grid = L["grid_kg_per_kwh"]
+    A = P["air"]; L = P["links"]; grid0 = L["grid_kg_per_kwh"]
     w0, a0, l0, s0, y0 = _physical(P, {}, years, sol, drought)
     w1, a1, l1, s1, yearly = _physical(P, strength, years, sol, drought, only)
     t0, t1 = _trees({}, years, tr), _trees(strength, years, tr)
     rows = []
     for i, y in enumerate(years):
         G = (1 + A["bau_growth_pct"] / 100) ** (y - 2019)
-        base = {k: A["ghg_2019_mt"] * A[f"share_{k}_pct"] / 100 * G for k in ("electricity", "other_energy", "transport", "waste")}
+        grid = grid_at(L, y, clean_grid)
+        base = {k: A["ghg_2019_mt"] * A[f"share_{k}_pct"] / 100 * G * (grid / grid0 if k == "electricity" else 1.0)
+                for k in ("electricity", "other_energy", "transport", "waste")}
         eff = yearly[i]["air"]["efficiency_pct"] / 100
         water_kt = (w0[i]["energy_gwh"] - w1[i]["energy_gwh"]) * grid
         solar_kt = (s1[i] - s0[i]) * SOLAR_KWH_PER_KW_YR / 1000 * grid
-        ev_kt = l1[i]["co2_saved_kt"] - l0[i]["co2_saved_kt"]
+        ev_kt = l1[i]["co2_saved_kt"] - l0[i]["co2_saved_kt"] + (grid0 - grid) * (_ev_kwh_yr(L, l1[i]) - _ev_kwh_yr(L, l0[i])) / 1e6
         tr0 = NX.treated_mld(y0[i]["bioenergy"], w0[i]["delivered_mld"] + w0[i]["groundwater_mld"], y)
         tr1 = NX.treated_mld(yearly[i]["bioenergy"], w1[i]["delivered_mld"] + w1[i]["groundwater_mld"], y)
         b0 = NX.bioenergy(y0[i]["bioenergy"], a0[i]["wet_returned_tpd"], tr0, grid)
@@ -206,7 +218,7 @@ def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None, drought=False, only=N
                          groundwater_mld=w["groundwater_mld"], overdraft_mld=w["supply_gap_mld"], water_energy_gwh=w["energy_gwh"],
                          waste_tpd=a["waste_tpd"], wet_returned_tpd=a["wet_returned_tpd"], landfilled_tpd=a["landfilled_tpd"], legacy_mt=a["legacy_mt"], ch4_kt=a["ch4_kt"],
                          solar_mw=s1[i], solar_gwh=s1[i] * SOLAR_KWH_PER_KW_YR / 1000, ev_evening_mw=l1[i]["ev_evening_mw"], pumping_mw=w["energy_gwh"] * 1000 / 8760,
-                         ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}, **t1[i], **fd, **hl, **b1, **dy,
+                         grid_kg_per_kwh=grid, ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}, **t1[i], **fd, **hl, **b1, **dy,
                          tanker_value_cr=NX.tanker_value_cr(P["stress"], w["supply_gap_mld"], drought)))
     return rows
 
@@ -355,4 +367,5 @@ def export(reg, kind, n=300, open_path=None):
                 bands=bands(P, uncertain(reg, kind), n=n, tr=tr), fixture_half=half,
                 food_inputs={k: P[k] for k in ("food", "household", "factors")}, nexus_inputs={k: P[k] for k in NEXUS},
                 drought=dict(bau=run(P, None, YEARS, SOLAR, tr, drought=True), pathway=run(P, FULL, YEARS, SOLAR, tr, drought=True)),
+                clean_grid=dict(bau=run(P, None, YEARS, SOLAR, tr, clean_grid=True), pathway=run(P, FULL, YEARS, SOLAR, tr, clean_grid=True)),
                 scorecard=scorecard(P, tr), adaptive=adaptive(P, tr), equity=equity(reg, P))

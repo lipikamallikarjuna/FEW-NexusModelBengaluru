@@ -26,6 +26,9 @@ Every model on the website has a "How this model works" button that explains it 
 | Who pays | **Affordability ratio** | Water bill as a share of spending, tanker against piped, low-income household | `engine/nexus.py` → `water_bill` |
 | Each strategy on its own | **One-at-a-time scorecard** | What each strategy changes alone by 2050 | `engine/pathway.py` → `scorecard()` |
 | How long each step holds | **Dynamic adaptive policy pathways (DAPP)**: the "sell-by" year when a step stops meeting its goal | Sell-by years for water and carbon, normal and drought years | `engine/pathway.py` → `adaptive()` |
+| Cleaner grid | **Scenario on the grid emission factor**: today's factor to the CEA 2029-30 projection (0.477 kg/kWh, to verify) by 2030, then held | 2050 carbon with and without a cleaner grid; electric vehicles recounted | `engine/pathway.py` → `grid_at()` |
+| Your commute | **Travel-time index**: your speed = distance ÷ time, against TomTom and traffic-police averages | Hours a year in traffic and lost to it, carbon by mode | `site/js/pages/topic.js` → `commuteCalc()` |
+| Potholes | Reported counts side by side (no model; the city's data is not published) | The backlog, repairs claimed, ward roads against main roads | `site/js/pages/topic.js` → `potholesView()` |
 | Ward plans | **Unit-cost scaling** | Cost = unit cost × quantity in the ward (homes, km of road, roof area, tonnes of waste, dogs). | `site/js/plan.js` |
 
 | Uncertainty ranges on every simulator chart | **Monte Carlo simulation** (120 seeded draws; every uncertain input varied uniformly across its tested range; choices held fixed) | The shaded likely range (10th–90th percentile) around each line | `site/js/links.js` → `bands()` |

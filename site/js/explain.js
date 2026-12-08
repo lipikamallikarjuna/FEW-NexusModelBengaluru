@@ -68,6 +68,20 @@ export const MODELS = {
     inputs: "Deaths today, speed change, black spots fixed", outputs: "Lives saved",
     limits: "A rule of thumb from many countries; does not model individual roads.",
     origin: "Nilsson (2004); Elvik's re-estimates", code: "site/js/pages/topic.js" },
+  commute: { name: "Your commute (time, hours lost and carbon)", topic: "traffic", q: "Why does 5 km sometimes take 45 minutes, and what does it cost a year?",
+    plain: "Your trip time divided into your distance gives your real speed. That is compared with the city's average and rush-hour speeds, and with a nearly empty road. The difference, over a year of trips, is the time lost to traffic; distance times an emission factor gives the carbon.",
+    steps: ["Your distance and usual time one way", "Your speed = distance ÷ time", "Compare with TomTom's 10 km in 36 minutes (average) and 45 minutes (evening rush), and the traffic police's 18.2 km/h", "Hours a year = 2 trips × time × days", "Hours lost = the same trips minus the time at free-flow speed", "Carbon = 2 × distance × days × kg CO₂ per km for your mode"],
+    formula: "speed = km ÷ (minutes/60); hours lost a year = 2 × days × (minutes − km ÷ free-flow speed × 60) ÷ 60",
+    inputs: "Distance, your time, days a year, mode; city speeds from TomTom and the traffic police", outputs: "Your speed, hours in traffic and lost a year, carbon a year",
+    limits: "City averages hide the worst junctions and stretches, where 5 km in 45 minutes (under 7 km/h) is common at peak. The free-flow speed is a placeholder. No route-level data.",
+    origin: "Travel-time index (as in the TomTom Traffic Index)", code: "site/js/pages/topic.js" },
+  potholes: { name: "Potholes: what is known", topic: "roads", q: "How many potholes are there, and do repairs hold?",
+    plain: "The city does not publish pothole data, so this view brings together the figures reported in the news: how many were found, how many filled, and where. It shows what is known and what is missing, not a model.",
+    steps: ["Counts identified and still open (September 2025)", "Counts filled (April to December 2025)", "Split by ward roads and main roads", "What each corporation reported, where known"],
+    formula: "No formula: reported counts side by side",
+    inputs: "News reports of city figures (to verify)", outputs: "A picture of the backlog",
+    limits: "Figures come from different dates and methods and cannot all be added up; AI surveys find far more potholes than complaints.",
+    origin: "Deccan Herald, The Week and city statements (2025)", code: "site/js/pages/topic.js" },
   dispatch: { name: "Power dispatch (least-cost, hour by hour)", topic: "power", q: "Can the grid meet demand every hour, and at what carbon?",
     plain: "For each hour of a day, the cheapest available plants are switched on first until demand is met: sun and wind (free fuel), then hydro, then coal and imports. Batteries can shift solar power into the evening.",
     steps: ["Demand shape over 24 hours, scaled to the peak", "Solar and wind available each hour", "A linear program picks the cheapest mix that meets demand", "Reports power not supplied, solar or wind wasted, coal burned and CO₂"],
@@ -137,6 +151,13 @@ export const MODELS = {
     formula: "ground temperature = today − 0.094 × (cover − today's cover)",
     inputs: "Tree cover, ground temperature, ward regression", outputs: "Ground temperature, tree cover, CO₂ taken up",
     limits: "Comparing wards is not the same as change over time; ground temperature is not air temperature; young trees need water and years.", origin: "Cross-sectional regression on satellite data", code: "engine/pathway.py (trees) · tools/paper_analysis.py" },
+  clean_grid: { name: "A cleaner grid (CEA plan)", topic: "power", q: "What if each unit of electricity carries less carbon?",
+    plain: "The national power plan expects coal's share to fall, so each unit of electricity releases less carbon dioxide. The same two runs are repeated with that cleaner grid: electricity's emissions shrink, and electric vehicles, solar pumps and power saved are recounted with the new figure.",
+    steps: ["Today's grid factor in 2026", "Falls in a straight line to the 2029-30 figure in the national plan", "Held flat after 2030 (no source for later years)", "Electricity emissions × (new factor ÷ today's)", "Electric vehicles: petrol and diesel avoided minus the power they use at the new factor"],
+    formula: "grid(year) = today + (2030 value − today) × min(1, (year − 2026) ÷ 4)",
+    inputs: "Today's factor (CEA database v22) and the 2029-30 projection (CEA optimal mix report)", outputs: "Greenhouse gas in 2050 with and without a cleaner grid",
+    limits: "All-India average, not Karnataka's mix; the 2030 figure is read from a summary and is to verify; holding it flat after 2030 is cautious.",
+    origin: "CEA, Optimal generation capacity mix 2029-30 (2023)", code: "engine/pathway.py → grid_at(); site/js/pathway.js → gridAt()" },
   drought: { name: "Drought-year stress test", topic: "water", q: "Does the plan still hold in a dry year like 2024?",
     plain: "The same models are run as if every year were a drought: less safe groundwater (in 2024 about half the city's public borewells dried up), less rain caught, Cauvery drinking water held. If a strategy only works in wet years, this shows it.",
     steps: ["Safe groundwater yield cut (2024: 6,900 of 14,000 borewells dry)", "Rainwater caught cut", "Cauvery supply held (it was protected in 2024)", "Both runs repeated; over-pumping compared"],
@@ -176,12 +197,12 @@ export const MODELS = {
 
 // Which explainers belong to which topic page.
 export const TOPIC_MODELS = {
-  water: ["water_balance", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "linked_city"],
-  animals: ["dogs"], flooding: ["rational"], food: ["footprint", "diet_water", "farms"], road_safety: ["nilsson"], power: ["dispatch", "linked_city"],
+  water: ["water_balance", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
+  animals: ["dogs"], flooding: ["rational"], food: ["footprint", "diet_water", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
   buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit", "who_pays"], weather: ["alerts"], greening: ["trees_heat"],
 };
 export const COMMON = ["sensitivity", "hindcast", "case_fit"];
-export const PATHWAY_MODELS = ["pathway", "water_balance", "waste_fod", "diet_water", "farms", "bioenergy", "trees_heat", "carbon_pathway", "linked_city", "drought", "who_pays", "scorecard", "adaptive", "monte_carlo"];
+export const PATHWAY_MODELS = ["pathway", "water_balance", "waste_fod", "diet_water", "farms", "bioenergy", "trees_heat", "carbon_pathway", "linked_city", "drought", "clean_grid", "who_pays", "scorecard", "adaptive", "monte_carlo"];
 
 export const xbtn = (id, label) => MODELS[id] ? `<button type="button" class="xbtn" data-explain="${id}" aria-haspopup="dialog">ⓘ ${esc(label || MODELS[id].name)}</button>` : "";
 export const modelsStrip = (ids, title = "The models behind this page") =>

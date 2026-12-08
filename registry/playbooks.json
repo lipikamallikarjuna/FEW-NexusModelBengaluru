@@ -7047,5 +7047,182 @@
    "param": 3,
    "param_label": "sensors per ward"
   }
+ },
+ {
+  "id": "dashcam_road_condition",
+  "title": "Map road damage from bus and truck dashcams",
+  "topics": [
+   "roads_infrastructure",
+   "governance_data"
+  ],
+  "problem": "Potholes are found only when people complain, and nobody checks whether a repair held. Buses and garbage trucks already drive most roads every day.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "BMTC",
+   "GBA roads and engineering",
+   "Traffic police",
+   "A college or start-up"
+  ],
+  "components": [
+   {
+    "item": "Cameras on vehicles that already go everywhere",
+    "what": "Dashcams with GPS on buses and waste trucks"
+   },
+   {
+    "item": "Detection model",
+    "what": "An open or licensed model trained on Indian roads finds potholes and cracks"
+   },
+   {
+    "item": "Public map",
+    "what": "Every pothole on an open map with the date found, the date fixed and whether it came back"
+   },
+   {
+    "item": "Repair check",
+    "what": "Later drives show whether the patch held"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Pilot one corporation",
+    "detail": "Fit cameras on 50-100 buses for a monsoon season; compare with complaints.",
+    "who": "BMTC, GBA"
+   },
+   {
+    "step": "Check the model",
+    "detail": "Engineers check a sample of detections on the ground; fix false alarms.",
+    "who": "GBA engineering, a college"
+   },
+   {
+    "step": "Publish and assign",
+    "detail": "Put detections on an open map and send each to the ward engineer with a deadline.",
+    "who": "GBA"
+   },
+   {
+    "step": "Pay for results",
+    "detail": "Tie maintenance contracts to the share of the network free of potholes.",
+    "who": "GBA"
+   }
+  ],
+  "cost": "Indicative only: dashcams cost a few thousand rupees each; the model, data and checking cost more (to verify)",
+  "time": "One monsoon for a pilot",
+  "upkeep": "Model updates and data hosting every year",
+  "benefits": [
+   "Potholes found before crashes",
+   "Repairs that can be checked",
+   "Data for paying contractors by results"
+  ],
+  "downsides": [
+   "Cameras record people and number plates: blur faces and plates and keep only road data",
+   "False alarms waste crews' time unless the model is checked",
+   "A map with no repair budget only shows the problem"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_ai_pothole_survey",
+   "chile_crema",
+   "fixmystreet"
+  ],
+  "traditions": [],
+  "methods": [
+   "pothole_ml",
+   "pci"
+  ],
+  "rules": [],
+  "evidence_ids": [
+   "iwatchroad_2025",
+   "swarajya_ai_potholes_north"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-12-08b-roads-commute-links",
+  "economic": []
+ },
+ {
+  "id": "potholes_start_with_water",
+  "title": "Stop potholes coming back: water and digging first",
+  "topics": [
+   "roads_infrastructure",
+   "flooding_drainage"
+  ],
+  "problem": "Water standing on a road softens it and traffic breaks it up; trenches dug for pipes and cables are often patched badly. Filling holes alone does not last.",
+  "scale": [
+   "ward",
+   "city"
+  ],
+  "actors": [
+   "GBA roads and engineering",
+   "BWSSB",
+   "BESCOM and telecom firms",
+   "Ward committee"
+  ],
+  "components": [
+   {
+    "item": "Drain the road",
+    "what": "Camber, side drains and clear inlets so water runs off"
+   },
+   {
+    "item": "One dig, then restore",
+    "what": "Utilities dig together and restore to the same standard"
+   },
+   {
+    "item": "Proper patching",
+    "what": "Cut square, clean, tack coat and compact, not loose fill"
+   }
+  ],
+  "steps": [
+   {
+    "step": "Map where holes return",
+    "detail": "Overlay pothole reports with flood-prone spots and recent digging.",
+    "who": "GBA"
+   },
+   {
+    "step": "Fix the water",
+    "detail": "Clear or add side drains where water stands on the road.",
+    "who": "GBA, BWSSB"
+   },
+   {
+    "step": "Coordinate digging",
+    "detail": "One permit calendar for all utilities on a road; deposit refunded only after a proper restoration.",
+    "who": "GBA"
+   },
+   {
+    "step": "Patch properly",
+    "detail": "Use the standard patching method and record each repair.",
+    "who": "Contractors, ward engineer"
+   }
+  ],
+  "cost": "Indicative only (to verify)",
+  "time": "One or two monsoons",
+  "upkeep": "Drain cleaning before each monsoon",
+  "benefits": [
+   "Fewer potholes coming back",
+   "Less flooding on roads",
+   "Fewer crashes from swerving"
+  ],
+  "downsides": [
+   "Takes longer than a quick fill before a deadline",
+   "Utilities resist sharing a calendar and paying deposits"
+  ],
+  "preconditions": [],
+  "bengaluru_notes": "",
+  "examples": [
+   "bengaluru_pothole_drives",
+   "tender_sure"
+  ],
+  "traditions": [],
+  "methods": [
+   "pci"
+  ],
+  "rules": [],
+  "evidence_ids": [
+   "dh_potholes_rise_2025",
+   "dh_gba_potholes_2025"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-12-08b-roads-commute-links",
+  "economic": []
  }
 ]
