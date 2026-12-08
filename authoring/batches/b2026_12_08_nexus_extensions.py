@@ -166,9 +166,13 @@ NEW_PARAMETERS = [
  P_(B, "sludge_selfsuff", "Share of a plant's electricity met by its sludge biogas", 0.33, "fraction", "sourced", 0.25, 0.5, "rsc2023_delhi_stp"),
  P_(B, "sludge_digester_pct", "Share of treated sewage at plants with sludge digesters and gas engines", 10, "%", "assumption", 0, 30, "", "Today's share to verify"),
  # dairy
- P_(D, "yield_crossbred", "Milk per crossbred or exotic cow a day", 8.43, "kg/day", "sourced", 7.5, 9.5, "bahs2024_milk", "Secondary summary; to verify"),
- P_(D, "yield_indigenous", "Milk per indigenous cow a day", 3.54, "kg/day", "sourced", 3.0, 4.0, "bahs2024_milk", "Secondary summary; to verify"),
- P_(D, "crossbred_share", "Share of the city's milk from crossbred cows", 0.6, "fraction", "assumption", 0.4, 0.8, "", "Buffaloes counted with indigenous"),
+ P_(D, "yield_crossbred", "Milk per crossbred or exotic cow a day", 10.71, "kg/day", "sourced", 9.5, 11.5, "bahs2025",
+    "Karnataka 2024-25, BAHS 2025 Table 49(A); 9.57 in 2023-24. India 9.05"),
+ P_(D, "yield_indigenous", "Milk per indigenous cow or buffalo a day", 4.14, "kg/day", "derived", 3.45, 4.95, "bahs2025",
+    "Karnataka 2024-25, BAHS 2025 Tables 48-49: indigenous cows 3.45, non-descript 3.82, buffaloes 4.95 and 4.16, weighted by animals in milk"),
+ P_(D, "crossbred_share", "Share of milking cows and buffaloes that are crossbred", 0.418, "fraction", "derived", 0.35, 0.6, "bahs2025",
+    "Karnataka 2024-25, BAHS 2025 Table 48: 2.30 million crossbred of 5.51 million cows and buffaloes in milk (60% of cows alone); "
+    "with the yields above this gives 13.85 million t of milk a year, against 13.84 in Table 50"),
  P_(D, "dung_kg_day", "Dung per animal a day", 15, "kg/day", "placeholder", 10, 20, "iitd_biogas", "10 kg (IIT Delhi notes) to 15-20 kg (other sources); middle used"),
  P_(D, "biogas_m3_kg", "Biogas per kg of fresh dung", 0.036, "m3/kg", "placeholder", 0.036, 0.04, "iitd_biogas"),
  P_(D, "biogas_mj_m3", "Energy in a m3 of biogas", 21.5, "MJ/m3", "derived", 20, 23, "", "About 60% methane x 35.8 MJ/m3"),
@@ -180,7 +184,9 @@ NEW_PARAMETERS = [
  P_(S, "drought_cauvery_cut_pct", "Cauvery supply cut in a drought year", 0, "%", "assumption", 0, 20, "dh_500mld_2024", "2024: drinking water from the Cauvery was held"),
  P_(S, "tanker_rs_kl", "Tanker water price, normal year (the price cap)", 100, "Rs/kL", "derived", 80, 131, "dh_tanker_cap_2024", "Rs 600 per 6,000 L"),
  P_(S, "tanker_drought_rs_kl", "Tanker water price, drought year", 167, "Rs/kL", "derived", 131, 238, "hindu_tanker_2024", "Over Rs 2,000 per 12,000 L; up to Rs 2,850"),
- P_(S, "piped_rs_kl", "Piped water price, first slab", 7, "Rs/kL", "sourced", 7, 12, "cm_bwssb_tariff", "To verify against the current BWSSB tariff"),
+ P_(S, "piped_rs_kl", "Piped water, full cost per kL for a typical home", 17.8, "Rs/kL", "derived", 11, 20, "bwssb_tariff_2025",
+    "BWSSB tariff from April 2025, for 14.8 kL a month (3.6 people at 135 L): Rs 263 a month = water Rs 163 (8.5/kL up to 8 kL, then 14/kL) "
+    "+ sanitary charge 31.25% + meter charge Rs 50. Water alone is Rs 11/kL. Rises 3% each April; 2014 rates were Rs 7 and 11"),
 ]
 
 METHODS = [

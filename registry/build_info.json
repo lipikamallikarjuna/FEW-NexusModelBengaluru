@@ -17,13 +17,14 @@
   "2026-12-07-food-module",
   "2026-12-08-nexus-extensions",
   "2026-12-08b-roads-commute-links",
-  "2026-12-08c-kc-valley-flood"
+  "2026-12-08c-kc-valley-flood",
+  "2026-12-08d-documents"
  ],
  "counts": {
   "topics": 29,
   "methods": 288,
   "cases": 237,
-  "evidence": 253,
+  "evidence": 256,
   "factors": 44,
   "practices": 33,
   "projects": 24,

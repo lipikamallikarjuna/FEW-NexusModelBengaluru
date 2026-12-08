@@ -2572,37 +2572,37 @@
   "id": "yield_crossbred",
   "module": "dairy",
   "label": "Milk per crossbred or exotic cow a day",
-  "value": 8.43,
+  "value": 10.71,
   "unit": "kg/day",
   "status": "sourced",
-  "source": "bahs2024_milk",
-  "notes": "Secondary summary; to verify",
-  "low": 7.5,
-  "high": 9.5
+  "source": "bahs2025",
+  "notes": "Karnataka 2024-25, BAHS 2025 Table 49(A); 9.57 in 2023-24. India 9.05",
+  "low": 9.5,
+  "high": 11.5
  },
  {
   "id": "yield_indigenous",
   "module": "dairy",
-  "label": "Milk per indigenous cow a day",
-  "value": 3.54,
+  "label": "Milk per indigenous cow or buffalo a day",
+  "value": 4.14,
   "unit": "kg/day",
-  "status": "sourced",
-  "source": "bahs2024_milk",
-  "notes": "Secondary summary; to verify",
-  "low": 3.0,
-  "high": 4.0
+  "status": "derived",
+  "source": "bahs2025",
+  "notes": "Karnataka 2024-25, BAHS 2025 Tables 48-49: indigenous cows 3.45, non-descript 3.82, buffaloes 4.95 and 4.16, weighted by animals in milk",
+  "low": 3.45,
+  "high": 4.95
  },
  {
   "id": "crossbred_share",
   "module": "dairy",
-  "label": "Share of the city's milk from crossbred cows",
-  "value": 0.6,
+  "label": "Share of milking cows and buffaloes that are crossbred",
+  "value": 0.418,
   "unit": "fraction",
-  "status": "assumption",
-  "source": "",
-  "notes": "Buffaloes counted with indigenous",
-  "low": 0.4,
-  "high": 0.8
+  "status": "derived",
+  "source": "bahs2025",
+  "notes": "Karnataka 2024-25, BAHS 2025 Table 48: 2.30 million crossbred of 5.51 million cows and buffaloes in milk (60% of cows alone); with the yields above this gives 13.85 million t of milk a year, against 13.84 in Table 50",
+  "low": 0.35,
+  "high": 0.6
  },
  {
   "id": "dung_kg_day",
@@ -2725,14 +2725,14 @@
  {
   "id": "piped_rs_kl",
   "module": "stress",
-  "label": "Piped water price, first slab",
-  "value": 7,
+  "label": "Piped water, full cost per kL for a typical home",
+  "value": 17.8,
   "unit": "Rs/kL",
-  "status": "sourced",
-  "source": "cm_bwssb_tariff",
-  "notes": "To verify against the current BWSSB tariff",
-  "low": 7,
-  "high": 12
+  "status": "derived",
+  "source": "bwssb_tariff_2025",
+  "notes": "BWSSB tariff from April 2025, for 14.8 kL a month (3.6 people at 135 L): Rs 263 a month = water Rs 163 (8.5/kL up to 8 kL, then 14/kL) + sanitary charge 31.25% + meter charge Rs 50. Water alone is Rs 11/kL. Rises 3% each April; 2014 rates were Rs 7 and 11",
+  "low": 11,
+  "high": 20
  },
  {
   "id": "tomtom_10km_min",

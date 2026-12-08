@@ -134,7 +134,7 @@ def test_adaptive_pathways_hold_longer_as_steps_are_added():
 def test_tanker_water_costs_poor_households_far_more():
     hh = REG.params("household")
     n, d = NX.water_bill(P["stress"], hh), NX.water_bill(P["stress"], hh, True)
-    assert n["tanker_share"] > 10 * n["piped_share"] and d["tanker_share"] > n["tanker_share"]
+    assert n["tanker_share"] > 5 * n["piped_share"] and d["tanker_share"] > n["tanker_share"]
 
 
 def test_awd_nitrous_oxide_offsets_part_of_the_methane_cut():

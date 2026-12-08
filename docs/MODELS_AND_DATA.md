@@ -74,6 +74,8 @@ The tools that are not used: Markov chains, machine-learning forecasts and black
 | BBMP budget against actual spending | BBMP budget tables | 2023-24 | Spending credibility |
 | Street dogs by zone | BBMP / WVS / ICAR-NIVEDI survey | 2023 (and 2019) | Animals |
 | Household spending by group | NSS Household Consumption Expenditure Survey | 2023-24 | Food, underserved, footprint |
+| Milking herd and milk per animal, Karnataka | Basic Animal Husbandry Statistics 2025 (DAHD) | 2024-25 | Dairy herd and dung biogas in the 2050 pathway |
+| Water tariff (domestic slabs, sewerage and meter charges; apartments) | BWSSB ready reckoner (April 2025) and notification (September 2025) | 2025 | Water bills by spending group, cost of water in the 2050 pathway |
 | Power supply snapshot | Karnataka SLDC | 28 Nov 2026 | Energy |
 | Rainfall by district | IMD | 2026 post-monsoon | Weather |
 | Flood-prone spots (211, with coordinates) | BBMP storm-water drain department | 2020 | Flood layer, ward flood counts |
