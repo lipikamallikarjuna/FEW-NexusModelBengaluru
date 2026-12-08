@@ -82,6 +82,6 @@ Mallikarjuna, L. (2026). *Bengaluru Nexus Model: an open, multi-scale simulator 
 
 See also [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Author ORCID: [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).
 
-## For maintainers
+## More detail
 
-Start with [`docs/HANDOVER.md`](docs/HANDOVER.md): what exists, how to run and test it, the weekly data jobs, keys, rules and open tasks.
+See [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md): what exists, how the models work, how to run and test it, the weekly data jobs, map keys and what comes next.

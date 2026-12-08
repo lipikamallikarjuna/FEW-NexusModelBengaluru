@@ -1,6 +1,6 @@
-# Handover: Bengaluru Nexus Model
+# Bengaluru Nexus Model: project guide
 
-*Last updated 8 December 2026. Owner: Lipika Mallikarjuna (Cornell University), ORCID [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).*
+*What the simulator is, how it works, how to run it and what comes next. Last updated 8 December 2026. Author: Lipika Mallikarjuna (Cornell University), ORCID [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).*
 
 **Citation DOI (v1.0.0):** [10.5281/zenodo.24698520](https://doi.org/10.5281/zenodo.24698520). Each new GitHub release gets its own DOI from Zenodo automatically.
 
@@ -132,17 +132,15 @@ Data commits reuse the last human author's name, so contributors stay as they ar
 | OpenAQ | GitHub secret `OPENAQ_KEY` | Never in code or chat |
 | Hugging Face (later) | GitHub secret `HF_TOKEN` | Never in code or chat |
 
-## 6. Rules to keep
+## 6. Principles
 
-- **Commits** show only *Lipika Mallikarjuna*, using her GitHub no-reply email. No co-author or AI trailer lines.
-- **Privacy:** keep her personal email private. Never put it in files or chat.
-- **The OneDrive course folder is read-only.** Do not change anything there without permission.
 - **No made-up numbers.** Every figure has a source, or is marked *assumption* / *to verify* / *screening estimate*.
-- **Layman first:** show, don't explain; plain words, key numbers kept; technical terms go in the glossary.
+- **Plain words first:** show rather than explain, keep the key numbers, and put technical terms in the glossary (`GLOSSARY` in `site/js/config.js`).
+- **Show downsides** and who might lose out, for every option.
 - **Colours** are earthy on the Garden palette. Topic colours are set inline as `--ink0` / `--tint0`.
 - **Kannada translation comes last**, after everything else is finished.
 
-## 7. Status and open tasks
+## 7. Status and what comes next
 
 **Done:**
 - 17 topics, every level, ward plans, Try it on every option;

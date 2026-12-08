@@ -1,6 +1,6 @@
 # Notes for Claude Code
 
-Read `docs/HANDOVER.md` first: what the project is, where everything lives, how to run it and what is open.
+Read `docs/PROJECT_GUIDE.md` first: what the project is, where everything lives, how to run it and what is open.
 
 ## Must-follow rules
 - Commit as the repository owner only (Lipika Mallikarjuna, her GitHub no-reply email). Do **not** add `Co-Authored-By`, `Claude-Session` or any AI attribution lines to commits or PRs. Never write her personal email anywhere.
