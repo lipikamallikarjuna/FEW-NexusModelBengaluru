@@ -299,3 +299,4 @@ dialog.xdlg::backdrop { background: rgba(20, 20, 20, .45); }
 .xdlg .xq { font-weight: 600; color: var(--text-2, #555); margin: 0 0 8px; }
 .xdlg .xclose { font: inherit; font-size: 18px; border: none; background: none; cursor: pointer; color: var(--text-2, #555); padding: 2px 6px; }
 .xdlg pre.xf { background: var(--surface-2, #f4f1ea); padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }
+.storms { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; } .storms button { font-size: 13px; }

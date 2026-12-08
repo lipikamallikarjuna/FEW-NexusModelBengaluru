@@ -81,6 +81,54 @@ export function flood(p, valleys) {
   return out;
 }
 
+// K&C valley routed network: twin of engine/adapters/flood.py kc_valley (five-minute steps, linear reservoirs, street ponding, lake spill).
+export function kcValley(p, parts, lakes, dtMin = 5, hours = 24, every = 3) {
+  const dt = dtMin * 60, n = Math.floor(hours * 60 / dtMin);
+  const rain = p.design_intensity_mm_h * p.areal_reduction_factor * (1 - p.rwh_capture_share);
+  const gain = 1 + p.drain_capacity_gain, bank = p.lake_bank_m;
+  const S = {}, P = {}, L = {}, o = {}, lo = {}, series = [];
+  for (const k in parts) { S[k] = 0; P[k] = 0; o[k] = { peak_in: 0, street_ml: 0, street_peak_ml: 0, hours_over: 0 }; }
+  for (const [k, d] of Object.entries(lakes)) { L[k] = -p.lake_drawdown_m * d.area_ha * 1e4; lo[k] = { peak_in: 0, peak_out: 0, rise_m: 0, spill_ml: 0 }; }
+  for (let t = 0; t < n; t++) {
+    const r = t * dtMin < p.storm_hours * 60 ? rain : 0;
+    const inflow = {}, dq = {}, rq = {};
+    for (const k in lakes) inflow[k] = 0;
+    for (const [k, d] of Object.entries(parts)) {
+      const imp = Math.max(0, d.imperv - p.imperv_reduction), C = 0.9 * imp + 0.2 * (1 - imp);
+      S[k] += C * r / 1000 / 3600 * d.area_ha * 1e4 * dt;
+      const q = S[k] / (d.k_h * 3600); S[k] -= q * dt;
+      const cap = d.cap * gain, out = Math.min(cap, q + P[k] / dt);
+      P[k] = Math.max(0, P[k] + (q - out) * dt);
+      o[k].peak_in = Math.max(o[k].peak_in, q);
+      o[k].street_peak_ml = Math.max(o[k].street_peak_ml, P[k] / 1000);
+      o[k].street_ml += Math.max(0, q - cap) * dt / 1000;
+      if (P[k] > 1) o[k].hours_over += dt / 3600;
+      inflow[d.to] += out; dq[k] = out; rq[k] = q;
+    }
+    for (const [k, d] of Object.entries(lakes)) {
+      const A = d.area_ha * 1e4;
+      L[k] += inflow[k] * dt;
+      const q = Math.min(d.cap * gain, Math.max(0, L[k]) / (d.k_h * 3600));
+      L[k] -= q * dt;
+      const spill = Math.max(0, L[k] - bank * A);
+      L[k] -= spill;
+      lo[k].spill_ml += spill / 1000;
+      lo[k].peak_in = Math.max(lo[k].peak_in, inflow[k]); lo[k].peak_out = Math.max(lo[k].peak_out, q);
+      lo[k].rise_m = Math.max(lo[k].rise_m, L[k] / A);
+      if (d.to) inflow[d.to] += q;
+    }
+    if (t % every === 0) series.push({ h: t * dtMin / 60, k100_runoff: rq.k100, k100_drain: dq.k100, bellandur_in: inflow.bellandur, bellandur_rise_m: L.bellandur / (lakes.bellandur.area_ha * 1e4) });
+  }
+  const partsOut = {}, lakesOut = {};
+  for (const [k, v] of Object.entries(o)) partsOut[k] = { label: parts[k].label, peak_in_m3s: v.peak_in, capacity_m3s: parts[k].cap * gain, street_ml: v.street_ml,
+    street_peak_ml: v.street_peak_ml, hours_over: v.hours_over, floods: v.street_ml > 0 };
+  for (const [k, v] of Object.entries(lo)) lakesOut[k] = { label: lakes[k].label, peak_in_m3s: v.peak_in, peak_out_m3s: v.peak_out, rise_m: v.rise_m, spill_ml: v.spill_ml, spills: v.spill_ml > 0 };
+  const area = Object.values(parts).reduce((a, d) => a + d.area_ha, 0);
+  const sum = (O, f) => Object.values(O).reduce((a, v) => a + v[f], 0);
+  return { rain_mm_h: rain, rain_ml: rain * p.storm_hours / 1000 * area * 1e4 / 1000, street_ml: sum(partsOut, "street_ml"), lake_spill_ml: sum(lakesOut, "spill_ml"),
+    parts: partsOut, lakes: lakesOut, series };
+}
+
 const FOOD = { rice_kg: "f_rice", wheat_kg: "f_wheat", other_cereals_kg: "f_other_cereals", pulses_kg: "f_pulses", vegetables_kg: "f_vegetables",
   fruit_kg: "f_fruit", milk_kg: "f_milk", chicken_kg: "f_chicken", mutton_kg: "f_mutton", eggs_kg: "f_eggs", oil_kg: "f_oil" };
 const W0 = 0.10;

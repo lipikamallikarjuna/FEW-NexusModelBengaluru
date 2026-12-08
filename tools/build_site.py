@@ -153,11 +153,23 @@ def fixtures(reg):
     yrs = list(range(2026, 2036))
     return dict(water=water.run(reg.params("water"), yrs), waste=waste.run(reg.params("waste"), yrs), traffic=traffic.run(reg.params("traffic"), yrs),
                 dogs=dogs.run(reg.params("dogs"), yrs), flood=flood._fallback(reg.params("flood")), household=H.footprint(reg.params("household"), F),
-                factors=F, flood_valleys=flood.VALLEYS,
+                factors=F, flood_valleys=flood.VALLEYS, kc=_kc(reg.params("flood")),
                 links=links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), yrs),
                 air=air.run(reg.params("air")), groundwater=_gw(reg.params("groundwater")),
                 water_bills=NX.water_bills_by_group(reg.params("stress"), reg.params("household"),
                                                     json.load(open(os.path.join(CITY, "data", "hces_2023_24_karnataka_urban.json")))["fractiles"]))
+
+
+def _kc(p):
+    """K&C valley network and test cases: today's storm, the old design storm, a recent peak, lakes lowered, sponge + wider drains."""
+    cases = [{}, dict(design_intensity_mm_h=75, storm_hours=1), dict(design_intensity_mm_h=125, storm_hours=1), dict(lake_drawdown_m=1),
+             dict(rwh_capture_share=0.15, imperv_reduction=0.1, drain_capacity_gain=0.3)]
+    runs = []
+    for c in cases:
+        r = flood.kc_valley(dict(p, **c))
+        runs.append(dict(change=c, street_ml=r["street_ml"], lake_spill_ml=r["lake_spill_ml"],
+                         parts={k: v["street_ml"] for k, v in r["parts"].items()}, lakes={k: v["rise_m"] for k, v in r["lakes"].items()}))
+    return dict(parts=flood.KC_PARTS, lakes=flood.KC_LAKES, cases=runs)
 
 
 def _gw(p):

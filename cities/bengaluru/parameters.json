@@ -1546,8 +1546,8 @@
   "unit": "mm/h",
   "status": "placeholder",
   "source": "IMD / KSNDMC IDF curves for Bengaluru",
-  "low": 40,
-  "high": 100
+  "low": 20,
+  "high": 130
  },
  {
   "id": "areal_reduction_factor",
@@ -2817,5 +2817,41 @@
   "status": "sourced",
   "source": "cea_optimal_mix_2023",
   "notes": "Net, all-India; to verify against the CEA report. Held flat after 2030 (no source for later years)"
+ },
+ {
+  "id": "storm_hours",
+  "module": "flood",
+  "label": "How long the storm lasts",
+  "value": 2,
+  "unit": "hours",
+  "status": "assumption",
+  "source": "",
+  "notes": "Bengaluru's floods mostly follow 1-3 hour cloudbursts; May 2022 brought about 100 mm in 1.5 hours (news)",
+  "low": 1,
+  "high": 6
+ },
+ {
+  "id": "lake_drawdown_m",
+  "module": "flood",
+  "label": "How far lakes are lowered before the rains",
+  "value": 0,
+  "unit": "m",
+  "status": "assumption",
+  "source": "",
+  "notes": "0 = lakes kept full, as most are today (sewage inflow keeps them topped up)",
+  "low": 0,
+  "high": 1.5
+ },
+ {
+  "id": "lake_bank_m",
+  "module": "flood",
+  "label": "How far a lake can rise before it spills onto land around it",
+  "value": 1.0,
+  "unit": "m",
+  "status": "placeholder",
+  "source": "",
+  "notes": "Bund heights are not published; to verify with the lake authority",
+  "low": 0.5,
+  "high": 2
  }
 ]

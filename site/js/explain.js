@@ -54,6 +54,13 @@ export const MODELS = {
     inputs: "Storm intensity, valley area, paved share, rain caught, drain capacity", outputs: "Peak flow and overflow ratio per valley",
     limits: "A quick screening method for areas this large; valley sizes and drain capacities are placeholders. A full drain-network model (SWMM) is the proper tool.",
     origin: "Rational method (Mulvaney 1851; Kuichling 1889)", code: "engine/adapters/flood.py · site/js/models.js" },
+  kc_valley: { name: "Storm routed through one valley (drains and lakes)", topic: "flooding", q: "Where does a storm overflow first, and do lakes help?",
+    plain: "The Koramangala–Challaghatta valley is split into four parts, each with a main drain, and four lakes in a chain. Every five minutes, rain on each part runs off (paved ground sheds most of it), flows into its drain up to what the drain can carry, and the rest stands on the streets until there is room. Drains empty into lakes; each lake lets water out at a limited rate, and if it rises too far it spills onto the land around it. A lake kept lower before the rains has room to hold a storm.",
+    steps: ["A storm: so many mm an hour for so many hours, less what rooftops and sponge measures catch", "Runoff from each part, slowed as it crosses the valley (a 'linear reservoir')", "Drain carries up to its capacity; the rest ponds on streets and drains back later", "Lakes fill and let water out downstream; above their banks they spill", "Totals: water on streets, water spilled from lakes, how high each lake rose"],
+    formula: "runoff Q = S / k;  drain flow = min(capacity, runoff + ponded water);  lake outflow = min(outlet, S / k);  spill = storage above bank height",
+    inputs: "Storm intensity and length, paved share, rain caught, drain capacity, lake lowering; valley and lake sizes", outputs: "Water the drains could not carry, lake rise and spill, the storm over time",
+    limits: "Four parts stand in for hundreds of drains, and drain and outlet capacities are placeholders until the city's drain survey is published. It does not say which street floods. A SWMM file of the same network is written for anyone who wants to run the full model.",
+    origin: "Linear-reservoir routing (Nash 1957) and level-pool lake routing; the same network is written as an EPA SWMM 5 input", code: "engine/adapters/flood.py · site/js/models.js" },
   footprint: { name: "Household footprint (emission factors)", topic: "food", q: "Where does a household's carbon come from?",
     plain: "Everything a household uses (food, electricity, cooking gas, travel, clothes, waste) is multiplied by how much greenhouse gas each unit causes. Adding them up gives the footprint, by income group.",
     steps: ["What a household eats, buys and uses (national household survey)", "Times a carbon factor per kg, kWh or km", "Food factors are farm-gate (Indian farm data) plus an uplift for transport and processing", "Practices change the amounts; not every household can adopt every practice"],
@@ -212,7 +219,7 @@ export const MODELS = {
 // Which explainers belong to which topic page.
 export const TOPIC_MODELS = {
   water: ["water_balance", "groundwater", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
-  animals: ["dogs"], flooding: ["rational"], food: ["footprint", "diet_water", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
+  animals: ["dogs"], flooding: ["rational", "kc_valley"], food: ["footprint", "diet_water", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
   buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit", "who_pays"], weather: ["alerts"], greening: ["trees_heat"],
 };
 export const COMMON = ["sensitivity", "hindcast", "case_fit"];

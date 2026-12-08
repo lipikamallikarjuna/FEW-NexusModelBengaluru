@@ -63,9 +63,19 @@
     "year": 2025
    },
    {
+    "text": "Varthur lake 180.40 ha, the second largest in the city; Agara lake 80 acres (32 ha). Encyclopaedia figures; to verify against the lake authority's records.",
+    "source": "wiki_lakes_blr",
+    "year": 2025
+   },
+   {
     "text": "World Bank financing USD 426 million plus USD 180 million government contribution; 372 flood hotspots identified; flooding driven by rising rainfall intensity and an incomplete storm-water network.",
     "source": "wb_kwsrp_pid",
     "year": 2024
+   },
+   {
+    "text": "The K-100 is the first primary storm-water drain of the Koramangala valley. It runs from near Majestic to Bellandur lake and serves a catchment of 32 sq km.",
+    "source": "cm_k100_drain",
+    "year": 2023
    },
    {
     "text": "KSNDMC has installed 134 water-level sensors in flood-prone areas; Rs 1,500 crore granted to remodel 158 km of peripheral storm drains on top of Rs 972 crore.",
@@ -76,16 +86,6 @@
     "text": "Covers 2013-18. No robust storm water policy; drains documented differently by agencies; water bodies and drains not inter-connected, causing frequent flooding; mandatory rainwater harvesting not adopted; sewage flowing in storm drains.",
     "source": "cag_2021_stormwater",
     "year": 2021
-   },
-   {
-    "text": "211 flood-prone locations (58 severely and 153 moderately vulnerable) with latitude, longitude and buffer radius; RR Nagara (39) and West (38) divisions have the most.",
-    "source": "bbmp_swd_vulnerable_2020",
-    "year": 2020
-   },
-   {
-    "text": "211 flood-prone areas, 58 severely and 153 moderately vulnerable; RR Nagar zone has 39 spots and West Bengaluru 38.",
-    "source": "dh_211_flood_prone",
-    "year": 2020
    }
   ]
  },
@@ -497,7 +497,7 @@
   }
  ],
  "trust": {
-  "parameters": 6,
+  "parameters": 9,
   "sourced_or_derived": 0,
   "strongest_levers": [
    {

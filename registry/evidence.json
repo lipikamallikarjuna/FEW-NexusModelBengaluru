@@ -4408,5 +4408,153 @@
   ],
   "place": "Kolar",
   "batch": "2026-12-08b-roads-commute-links"
+ },
+ {
+  "id": "iisc_etr116_bellandur",
+  "title": "Bellandur and Varthur Lakes Rejuvenation Blueprint (IISc ENVIS Technical Report 116, 2017)",
+  "authors": "Ramachandra T.V. et al.",
+  "year": 2017,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The Koramangala-Challaghatta valley is the largest of Bengaluru's three main valleys, about 255 sq km of the 741 sq km city. Bellandur lake covers 366.89 ha (906 acres 25 guntas) in the village land records. Other IISc pages give 290 sq km for the valley.",
+  "numbers": "K&C valley 255 sq km; Bellandur lake 366.89 ha",
+  "use_note": "Flooding: size of the valley and of its biggest lake.",
+  "url": "https://wgbis.ces.iisc.ac.in/energy/water/paper/ETR116/sec2.html",
+  "topics": [
+   "flooding_drainage",
+   "groundwater_lakes"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
+ },
+ {
+  "id": "cse_bellandur_catchment",
+  "title": "Cases on protection of lakes: Bellandur (Centre for Science and Environment)",
+  "authors": "Centre for Science and Environment",
+  "year": 2016,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The catchment of Bellandur tank is about 148 sq km. Wider boundaries in other sources give up to 279-287 sq km.",
+  "numbers": "Bellandur catchment about 148 sq km",
+  "use_note": "Flooding: how much of the valley drains into Bellandur.",
+  "url": "https://www.cseindia.org/cases-on-protection-of-lakes-2572",
+  "topics": [
+   "flooding_drainage",
+   "groundwater_lakes"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
+ },
+ {
+  "id": "cm_k100_drain",
+  "title": "Tracing the K-100 storm-water drain network (Citizen Matters)",
+  "authors": "Citizen Matters",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The K-100 is the first primary storm-water drain of the Koramangala valley. It runs from near Majestic to Bellandur lake and serves a catchment of 32 sq km.",
+  "numbers": "K-100 catchment 32 sq km",
+  "use_note": "Flooding: the central-city branch of the valley.",
+  "url": "https://citizenmatters.in/the-k-100-drain-tour/",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
+ },
+ {
+  "id": "iisc_etr131_koramangala",
+  "title": "Koramangala floods (IISc ENVIS Technical Report 131)",
+  "authors": "Ramachandra T.V. et al.",
+  "year": 2017,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "modelled",
+  "key_points": "The Koramangala drain narrowed from 45 m (land records) to about 20 m. Restored channels 15-18 m wide with up to 2 m of water would carry up to about 62 cubic metres a second. A modelled figure for a restored channel, not a measured capacity.",
+  "numbers": "Channel 45 m to 20 m; restored channel up to 61.96 m3/s",
+  "use_note": "Flooding: a rough size for a main drain's capacity.",
+  "url": "https://wgbis.ces.iisc.ac.in/energy/water/paper/ETR131/section3.html",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
+ },
+ {
+  "id": "iisc_madiwala_lake",
+  "title": "Madiwala lake extent (IISc wetlands study)",
+  "authors": "Ramachandra T.V. et al.",
+  "year": 2016,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Madiwala lake: total extent 272 acres (110.07 ha), of which about 200 acres (80.93 ha) is water spread and 72 acres wetland.",
+  "numbers": "Madiwala 110 ha (81 ha water spread)",
+  "use_note": "Flooding: lake storage in the Challaghatta branch.",
+  "url": "https://wgbis.ces.iisc.ac.in/energy/water/paper/ETR95/wetlands.html",
+  "topics": [
+   "flooding_drainage",
+   "groundwater_lakes"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
+ },
+ {
+  "id": "wiki_lakes_blr",
+  "title": "Lakes in Bangalore and Agara Lake (Wikipedia)",
+  "authors": "Wikipedia contributors",
+  "year": 2025,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Varthur lake 180.40 ha, the second largest in the city; Agara lake 80 acres (32 ha). Encyclopaedia figures; to verify against the lake authority's records.",
+  "numbers": "Varthur 180.4 ha; Agara 32 ha",
+  "use_note": "Flooding: lake storage downstream of Bellandur.",
+  "url": "https://en.wikipedia.org/wiki/Agara_Lake",
+  "topics": [
+   "flooding_drainage",
+   "groundwater_lakes"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
+ },
+ {
+  "id": "dh_drains_75mm",
+  "title": "Monsoon flood fury: not yet battle ready (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2019,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Older drains were designed for peak rain of about 75 mm an hour; peaks over the last decade have been around 125 mm an hour. Other officials and experts quote 60-70 mm an hour. Year of the article to verify.",
+  "numbers": "Drains built for 75 mm/h; recent peaks about 125 mm/h",
+  "use_note": "Flooding: design storm and recent storms.",
+  "url": "https://www.deccanherald.com/specials/point-blank/monsoon-flood-fury-not-yet-battle-ready-734464.html",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
+ },
+ {
+  "id": "bbmp_swd_masterplan",
+  "title": "Master plan project report on remodelling of storm water drains (BBMP)",
+  "authors": "Bruhat Bengaluru Mahanagara Palike",
+  "year": 2012,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "About 840 km of storm-water drains in the BBMP area: 415 km primary and 425 km secondary. The CAG audit (2021) gives 842 km and 856.74 km including drains outside the city used in the hydraulic study. Drain capacities by reach are in the master plan, which is not openly published.",
+  "numbers": "840 km of drains (415 primary, 425 secondary)",
+  "use_note": "Flooding: the drain network; where capacities would come from.",
+  "url": "https://www.slideshare.net/slideshow/master-plan-project-report-on-remodeling-of-storm-water-drainsbbmp/70542920",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08c-kc-valley-flood"
  }
 ]

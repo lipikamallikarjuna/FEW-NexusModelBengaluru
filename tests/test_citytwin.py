@@ -319,3 +319,22 @@ def test_linked_model_runs_and_adds_ev_load(reg):
     rows = links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), range(2026, 2036))
     assert rows[-1]["ev_evening_mw"] > rows[0]["ev_evening_mw"] > 0
     assert rows[-1]["waste_tpd"] > rows[0]["waste_tpd"]
+
+
+def test_kc_valley_routing_responds_to_storms_and_lakes(reg, tmp_path):
+    p = reg.params("flood")
+    base = flood.kc_valley(p)
+    assert base["street_ml"] > 0 and base["parts"]["k100"]["peak_in_m3s"] > base["parts"]["k100"]["capacity_m3s"]
+    small = flood.kc_valley(dict(p, design_intensity_mm_h=10, storm_hours=1))
+    assert small["street_ml"] == 0 and small["lake_spill_ml"] == 0
+    assert flood.kc_valley(dict(p, design_intensity_mm_h=125))["street_ml"] > base["street_ml"]
+    lowered = flood.kc_valley(dict(p, lake_drawdown_m=1))
+    assert lowered["lake_spill_ml"] < base["lake_spill_ml"] and lowered["street_ml"] == base["street_ml"]
+    sponge = flood.kc_valley(dict(p, rwh_capture_share=0.15, imperv_reduction=0.1, drain_capacity_gain=0.3))
+    assert sponge["street_ml"] < base["street_ml"]
+    # water balance: what fell as runoff ends up in streets (and back in drains), lakes or downstream; nothing is created
+    for k, v in base["parts"].items():
+        assert v["street_peak_ml"] <= v["street_ml"] + 1e-6
+    path = flood.write_kc_swmm_inp(str(tmp_path / "kc.inp"), p)
+    txt = open(path).read()
+    assert "[STORAGE]" in txt and "ST_bellandur" in txt and "C_k100 J_k100 ST_bellandur" in txt

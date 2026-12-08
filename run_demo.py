@@ -89,6 +89,8 @@ ad["clews_no_land_cap"] = clews.run(cl); ad["clews_land_cap_15000ha"] = clews.ru
 fl = reg.params("flood")
 ad["flood_today"] = flood.run(fl); ad["flood_sponge_and_drains"] = flood.run(dict(fl, rwh_capture_share=0.15, imperv_reduction=0.1, drain_capacity_gain=0.3))
 flood.write_swmm_inp(os.path.join(OUT, "bengaluru_valleys.inp"), fl)
+ad["kc_valley_today"] = {k: v for k, v in flood.kc_valley(fl).items() if k != "series"}
+flood.write_kc_swmm_inp(os.path.join(OUT, "kc_valley.inp"), fl)
 lk = dict(reg.params("leakage"), nrw_pct=reg.params("water")["nrw_pct"])
 ad["leakage_pressure_15_to_10m"] = leakage.run(lk, pressure_after_m=10)
 gw = reg.params("groundwater")

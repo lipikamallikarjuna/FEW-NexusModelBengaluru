@@ -57,7 +57,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
 | Waste | Mass balance plus IPCC 2006 first-order decay for landfill methane |
 | Traffic | BPR volume-delay function t = t₀(1 + α(v/c)^β) |
 | Dogs | Birth-death population with logistic carrying capacity and neutering coverage |
-| Flooding | Rational method Q = CiA per valley against drain capacity |
+| Flooding | Rational method Q = CiA per valley against drain capacity; a routed drain-and-lake model of the Koramangala–Challaghatta valley |
 | Household | Emission-factor footprint (food, energy, transport, goods) |
 | Power | Nilsson-style supply mix; linear-programming dispatch adapter |
 | 2050 pathway | Linked water, food, energy, waste and carbon to 2050; farms around the city; biogas, sludge and dairy energy; drought stress test; who pays; scorecard; adaptive pathways |

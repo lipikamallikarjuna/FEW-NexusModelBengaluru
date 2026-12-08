@@ -24,6 +24,12 @@ for (const [m, fn, keys] of [["water", M.water, ["demand_mld", "delivered_mld", 
 const fl = M.flood(vals("flood"), fx.flood_valleys);
 const near = (a, b, tol, label) => { checks++; if (Math.abs(a - b) > tol) { fails++; console.log("MISMATCH", label, a, b); } };
 for (const [v, o] of Object.entries(fx.flood.valleys)) near(fl[v].overflow_ratio, o.overflow_ratio, 0.005, `flood ${v}`);   // python rounds to 2 dp
+for (const c of fx.kc.cases) {   // K&C valley routing: python rounds volumes to 0.1 ML and rises to 0.01 m
+  const r = M.kcValley({ ...vals("flood"), ...c.change }, fx.kc.parts, fx.kc.lakes), tag = JSON.stringify(c.change);
+  near(r.street_ml, c.street_ml, 0.6, `kc street ${tag}`); near(r.lake_spill_ml, c.lake_spill_ml, 0.6, `kc spill ${tag}`);
+  for (const [k, v] of Object.entries(c.parts)) near(r.parts[k].street_ml, v, 0.06, `kc ${k} ${tag}`);
+  for (const [k, v] of Object.entries(c.lakes)) near(r.lakes[k].rise_m, v, 0.006, `kc ${k} rise ${tag}`);
+}
 const hh = M.footprint(vals("household"), fx.factors);
 near(hh.kgco2e_month, fx.household.kgco2e_month, 0.051, "household total");          // python rounds to 1 dp
 for (const [k, v] of Object.entries(fx.household.by_domain)) near(hh.by_domain[k], v, 0.051, `household ${k}`);

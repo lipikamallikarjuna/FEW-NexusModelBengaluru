@@ -48,6 +48,120 @@ def write_swmm_inp(path, p, valleys=VALLEYS, hours=3):
     return path
 
 
+# ---------------------------------------------------------------------------------------------------------------------------
+# Koramangala-Challaghatta (K&C) valley: a routed network, one five-minute step at a time.
+#   Each part of the valley is a linear reservoir (runoff Q = S / k). Its drain carries up to `cap` m3/s; anything more ponds on the
+#   streets and drains back once there is room. Lakes are reservoirs too: outflow = S / k up to the outlet's capacity. A lake lowered
+#   before the rains must first refill (S starts below zero). Above `lake_bank_m` of rise, water spills onto the land around it.
+# Areas: K-100 32 sq km (Citizen Matters); Bellandur catchment 148 sq km (CSE); whole valley 255 sq km (IISc ETR 116). The split of
+# the remaining area between branches is an assumption. Lake areas: IISc and Wikipedia. Drain and outlet capacities are placeholders,
+# sized from IISc's 62 m3/s for a restored main drain, until the city's drain master plan is published.
+KC_PARTS = {  # area ha, paved share, runoff time constant h, drain capacity m3/s, where it drains
+    "k100": dict(label="K-100 drain (Majestic to Koramangala)", area_ha=3200, imperv=0.85, k_h=1.0, cap=62, to="bellandur"),
+    "challaghatta": dict(label="Challaghatta branch", area_ha=4000, imperv=0.75, k_h=1.2, cap=45, to="madiwala"),
+    "bellandur_local": dict(label="Around Bellandur (HSR, Sarjapur Rd, ORR)", area_ha=7600, imperv=0.70, k_h=1.5, cap=80, to="bellandur"),
+    "varthur_local": dict(label="Around Varthur (Whitefield side)", area_ha=10700, imperv=0.55, k_h=2.0, cap=90, to="varthur"),
+}
+KC_LAKES = {  # area ha, outflow time constant h, outlet capacity m3/s, next lake (None = leaves the city), in upstream-first order
+    "madiwala": dict(label="Madiwala lake", area_ha=110, k_h=3, cap=40, to="agara"),
+    "agara": dict(label="Agara lake", area_ha=32, k_h=2, cap=45, to="bellandur"),
+    "bellandur": dict(label="Bellandur lake", area_ha=367, k_h=8, cap=150, to="varthur"),
+    "varthur": dict(label="Varthur lake", area_ha=180, k_h=6, cap=200, to=None),
+}
+
+
+def kc_valley(p, parts=KC_PARTS, lakes=KC_LAKES, dt_min=5, hours=24, every=3):
+    """Route a block storm (design_intensity_mm_h for storm_hours) through the K&C valley."""
+    dt = dt_min * 60.0
+    n = int(hours * 60 / dt_min)
+    rain = p["design_intensity_mm_h"] * p["areal_reduction_factor"] * (1 - p["rwh_capture_share"])  # mm/h reaching the ground as runoff source
+    gain = 1 + p["drain_capacity_gain"]
+    bank = p["lake_bank_m"]
+    S = {k: 0.0 for k in parts}; P = {k: 0.0 for k in parts}
+    L = {k: -p["lake_drawdown_m"] * d["area_ha"] * 1e4 for k, d in lakes.items()}
+    o = {k: dict(peak_in=0.0, street_ml=0.0, street_peak_ml=0.0, hours_over=0.0) for k in parts}
+    lo = {k: dict(peak_in=0.0, peak_out=0.0, rise_m=0.0, spill_ml=0.0) for k in lakes}
+    series = []
+    for t in range(n):
+        r = rain if t * dt_min < p["storm_hours"] * 60 else 0.0
+        inflow = {k: 0.0 for k in lakes}
+        drain_q, runoff_q = {}, {}
+        for k, d in parts.items():
+            C = runoff_coeff(max(0.0, d["imperv"] - p["imperv_reduction"]))
+            S[k] += C * r / 1000 / 3600 * d["area_ha"] * 1e4 * dt
+            q = S[k] / (d["k_h"] * 3600); S[k] -= q * dt
+            cap = d["cap"] * gain
+            want = q + P[k] / dt
+            out = min(cap, want)
+            P[k] = max(0.0, P[k] + (q - out) * dt)
+            o[k]["peak_in"] = max(o[k]["peak_in"], q)
+            o[k]["street_peak_ml"] = max(o[k]["street_peak_ml"], P[k] / 1000)
+            o[k]["street_ml"] += max(0.0, q - cap) * dt / 1000
+            if P[k] > 1: o[k]["hours_over"] += dt / 3600
+            inflow[d["to"]] += out; drain_q[k] = out; runoff_q[k] = q
+        for k, d in lakes.items():
+            A = d["area_ha"] * 1e4
+            L[k] += inflow[k] * dt
+            q = min(d["cap"] * gain, max(0.0, L[k]) / (d["k_h"] * 3600))
+            L[k] -= q * dt
+            spill = max(0.0, L[k] - bank * A)
+            L[k] -= spill
+            lo[k]["spill_ml"] += spill / 1000
+            lo[k]["peak_in"] = max(lo[k]["peak_in"], inflow[k]); lo[k]["peak_out"] = max(lo[k]["peak_out"], q)
+            lo[k]["rise_m"] = max(lo[k]["rise_m"], L[k] / A)
+            if d["to"]: inflow[d["to"]] += q
+        if t % every == 0:
+            series.append(dict(h=round(t * dt_min / 60, 2), k100_runoff=round(runoff_q["k100"], 2), k100_drain=round(drain_q["k100"], 2),
+                               bellandur_in=round(inflow["bellandur"], 2), bellandur_rise_m=round(L["bellandur"] / (lakes["bellandur"]["area_ha"] * 1e4), 3)))
+    rd = lambda x, n=1: round(x, n)
+    parts_out = {k: dict(label=parts[k]["label"], peak_in_m3s=rd(v["peak_in"]), capacity_m3s=rd(parts[k]["cap"] * gain), street_ml=rd(v["street_ml"]),
+                         street_peak_ml=rd(v["street_peak_ml"]), hours_over=rd(v["hours_over"], 2), floods=v["street_ml"] > 0) for k, v in o.items()}
+    lakes_out = {k: dict(label=lakes[k]["label"], peak_in_m3s=rd(v["peak_in"]), peak_out_m3s=rd(v["peak_out"]), rise_m=rd(v["rise_m"], 2),
+                         spill_ml=rd(v["spill_ml"]), spills=v["spill_ml"] > 0) for k, v in lo.items()}
+    total_rain_ml = rain * p["storm_hours"] / 1000 * sum(d["area_ha"] for d in parts.values()) * 1e4 / 1000
+    street = sum(v["street_ml"] for v in parts_out.values()); spill = sum(v["spill_ml"] for v in lakes_out.values())
+    return dict(engine="kc-valley-routing", rain_mm_h=rd(rain), rain_ml=rd(total_rain_ml, 0), street_ml=rd(street, 0), lake_spill_ml=rd(spill, 0),
+                parts=parts_out, lakes=lakes_out, series=series)
+
+
+KC_ELEV = dict(k100=895, challaghatta=900, bellandur_local=885, varthur_local=875, madiwala=885, agara=878, bellandur=870, varthur=860, out=850)  # m, rough
+KC_LEN = dict(k100=15000, challaghatta=6000, bellandur_local=5000, varthur_local=6000, madiwala=1500, agara=2000, bellandur=4000, varthur=3000)  # m, rough
+
+
+def write_kc_swmm_inp(path, p, parts=KC_PARTS, lakes=KC_LAKES, hours=24, normal_depth=2.0):
+    """SWMM 5 input for the K&C network: one subcatchment and junction per part, a storage unit per lake, conduits capped at capacity.
+    Elevations and lengths are rough; streets pond above junctions (ALLOW_PONDING). For anyone with EPA SWMM or pyswmm to run in full.
+    Not yet run through SWMM here: check its continuity errors before trusting the numbers."""
+    rain = p["design_intensity_mm_h"] * p["areal_reduction_factor"] * (1 - p["rwh_capture_share"])
+    gain = 1 + p["drain_capacity_gain"]
+    sh = p["storm_hours"]
+    L = ["[TITLE]", "Koramangala-Challaghatta valley - generated by citytwin (engine/adapters/flood.py)", "", "[OPTIONS]", "FLOW_UNITS CMS",
+         "INFILTRATION HORTON", "FLOW_ROUTING DYNWAVE", "ALLOW_PONDING YES", "START_DATE 01/01/2026", "START_TIME 00:00:00", "END_DATE 01/01/2026",
+         f"END_TIME {hours - 1}:59:00", "REPORT_STEP 00:15:00", "WET_STEP 00:01:00", "DRY_STEP 00:05:00", "ROUTING_STEP 00:00:10", "",
+         "[RAINGAGES]", "RG1 INTENSITY 0:05 1.0 TIMESERIES storm", "", "[SUBCATCHMENTS]"]
+    for k, d in parts.items():
+        L.append(f"S_{k} RG1 J_{k} {d['area_ha']} {100 * max(0, d['imperv'] - p['imperv_reduction']):.0f} {d['area_ha'] * 1e4 / 1500:.0f} 1.0 0")
+    L += ["", "[SUBAREAS]"] + [f"S_{k} 0.015 0.2 1.5 5 25 OUTLET" for k in parts]
+    L += ["", "[INFILTRATION]"] + [f"S_{k} 50 5 4 7 0" for k in parts]
+    L += ["", "[JUNCTIONS]"] + [f"J_{k} {KC_ELEV[k]} 4 0 0 {d['area_ha'] * 1e4 * 0.2:.0f}" for k, d in parts.items()]
+    L += ["", "[OUTFALLS]", f"OUT {KC_ELEV['out']} FREE NO", "", "[STORAGE]"]
+    for k, d in lakes.items():
+        L.append(f"ST_{k} {KC_ELEV[k]} {normal_depth + p['lake_bank_m']} {max(0, normal_depth - p['lake_drawdown_m'])} FUNCTIONAL 0 0 {d['area_ha'] * 1e4:.0f} 0 0")
+    L += ["", "[CONDUITS]"]
+    node = lambda k: "OUT" if k is None else f"ST_{k}"
+    for k, d in parts.items():
+        L.append(f"C_{k} J_{k} {node(d['to'])} {KC_LEN[k]} 0.03 0 {normal_depth} 0 {d['cap'] * gain:.1f}")
+    for k, d in lakes.items():
+        L.append(f"C_{k} ST_{k} {node(d['to'])} {KC_LEN[k]} 0.03 {normal_depth} {normal_depth if d['to'] else 0} 0 {d['cap'] * gain:.1f}")
+    L += ["", "[XSECTIONS]"]
+    for k, d in list(parts.items()) + list(lakes.items()):
+        L.append(f"C_{k} RECT_OPEN 3 {max(4.0, d['cap'] * gain / 7):.1f} 0 0 1")
+    end = min(sh, hours)
+    L += ["", "[TIMESERIES]", f"storm 0:00 {rain:.2f}", f"storm {int(end)}:{int(round(end % 1 * 60)):02d} 0", f"storm {hours}:00 0", ""]
+    open(path, "w").write("\n".join(L))
+    return path
+
+
 def run(p, prefer_real=True, inp_path=None):
     if prefer_real and has("pyswmm") and inp_path:
         from pyswmm import Simulation, Nodes

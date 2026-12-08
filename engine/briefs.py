@@ -60,7 +60,7 @@ LEVERS = {"stage5_uptake_pct", "demand_cut_pct", "rwh_mld", "biomining_mt_per_yr
           "vaccination_pct", "waste_food_cut_pct", "rwh_capture_share", "imperv_reduction", "drain_capacity_gain", "battery_mw", "battery_mwh",
           "secondhand_share", "home_compost_share", "dry_recycled_share", "ev_2w_share_2035", "ebus_share_2035",
           "food_waste_cut_pct", "rice_to_millet_pct", "awd_share_pct", "solar_pump_pct", "farm_reuse_mld", "agrivoltaic_mw",
-          "biogas_share_pct", "sludge_digester_pct", "dung_biogas_pct"}
+          "biogas_share_pct", "sludge_digester_pct", "dung_biogas_pct", "lake_drawdown_m"}
 BOTH = {"nrw_pct", "reuse_pct", "segregation_pct", "wet_processed_pct", "dry_recovery_pct", "pt_share_pct", "food_waste_pct", "car_km", "two_wheeler_km",
         "electricity_kwh", "mutton_kg", "chicken_kg", "milk_kg", "evening_charging_share"}
 def kind(pid): return "lever" if pid in LEVERS else "both" if pid in BOTH else "unknown"

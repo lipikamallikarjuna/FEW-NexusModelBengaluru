@@ -35,7 +35,7 @@ NEW_PARAMETERS = [
  P("max_solar_ground_mw", "clews", "Ground-mounted solar deployable by the target year", 25000, "MW", "placeholder", "", 15000, 40000),
  P("max_agrivoltaic_mw", "clews", "Agrivoltaic potential", 5000, "MW", "placeholder", "", 0, 15000),
  # flood
- P("design_intensity_mm_h", "flood", "Design storm intensity (1-hour)", 60, "mm/h", "placeholder", "IMD / KSNDMC IDF curves for Bengaluru", 40, 100),
+ P("design_intensity_mm_h", "flood", "Design storm intensity (1-hour)", 60, "mm/h", "placeholder", "IMD / KSNDMC IDF curves for Bengaluru", 20, 130),
  P("areal_reduction_factor", "flood", "Areal reduction and routing attenuation", 0.6, "fraction", "assumption", "", 0.4, 0.8),
  P("rwh_capture_share", "flood", "Share of storm captured by rainwater harvesting and sponge measures", 0.0, "fraction", "assumption", "", 0, 0.3),
  P("imperv_reduction", "flood", "Reduction in impervious share from permeable surfaces", 0.0, "fraction", "assumption", "", 0, 0.15),

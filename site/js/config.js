@@ -145,6 +145,13 @@ export const WARD_LAYERS = {
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
   "Aquifer": "Rock or soil underground that holds water and lets it move, so wells can draw from it.",
+  "Linear reservoir": "A simple way to model how runoff is slowed: water flows out at a rate proportional to how much is stored, like a leaky bucket.",
+  "Catchment": "All the land whose rain drains to one place, such as a lake or a valley's main drain.",
+  "Runoff": "Rain that flows off the ground instead of soaking in. Paved ground produces much more of it.",
+  "SWMM": "EPA's Storm Water Management Model: free software that simulates rain, runoff, drains and ponds over time.",
+  "Lake drawdown": "Lowering a lake's water level before the rains so it has room to hold storm water.",
+  "Million litres": "A million litres of water: about 0.4 of an Olympic swimming pool. MLD means million litres a day.",
+  "m³/s": "Cubic metres a second: how fast water flows in a drain or river. One m³/s is 1,000 litres every second.",
   "Transmissivity": "How easily water moves through an aquifer. In Bengaluru's hard rock it is low and patchy, so wells dry up locally.",
   "Specific yield": "The share of an aquifer's volume that is water a well can actually drain out; in hard rock only 1-3%.",
   "Water table": "The level below ground where the rock is full of water. It sinks when more is pumped than rain refills.",

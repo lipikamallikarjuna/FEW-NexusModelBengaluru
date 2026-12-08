@@ -20,6 +20,7 @@ export function pageTopic(app, id) {
     <div class="card" id="s-trend"><h2>What has been happening</h2><div class="trends g2"></div></div>
     <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
     ${id === "water" ? `<div class="card" id="s-gw"><h2>Groundwater under the city</h2><div class="gw"></div>${modelsStrip(["groundwater"], "How this works")}</div>` : ""}
+    ${id === "flooding" ? `<div class="card" id="s-kc"><h2>One valley, storm by storm: Koramangala–Challaghatta</h2><div class="kc"></div>${modelsStrip(["kc_valley"], "How this works")}</div>` : ""}
     ${id === "traffic" ? `<div class="card" id="s-commute"><h2>Your commute: why 5 km can take 45 minutes</h2><div class="commute"></div>${modelsStrip(["commute"], "How this works")}</div>` : ""}
     <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
@@ -42,6 +43,7 @@ export function pageTopic(app, id) {
   trs.forEach(([title, fn]) => { const d = node(`<div><h3>${esc(title)}</h3><div></div></div>`); th.appendChild(d); fn(d.lastElementChild); });
   const sim = topicSim($(".sc", app), id, { ...t, ink: "var(--ink)" });
   if (id === "water") groundwaterSim($(".gw", app), { ...t, ink: "var(--ink)" });
+  if (id === "flooding") kcValleySim($(".kc", app), { ...t, ink: "var(--ink)" });
   if (id === "traffic") commuteCalc($(".commute", app), { ...t, ink: "var(--ink)" });
   // options
   const oh = $(".opts", app); b.playbooks.map((p) => D.pb[p]).filter(Boolean).forEach((p) => oh.appendChild(optionCard(p, { topic: id })));
@@ -182,6 +184,37 @@ function groundwaterSim(host, t) {
       { label: "Water-bearing rock", value: st.aquifer_thickness_m, color: "var(--text-2)", note: "if the drop goes past this, the aquifer is used up" }], unit: "m" });
   };
   sliderBlock($(".sl", host), "groundwater", ["pumping_mld", "recharge_mld", "pipe_leak_recharge_mld", "transmissivity_m2_d", "aquifer_thickness_m", "specific_yield"], st, draw); draw();
+}
+
+// K&C valley: a storm routed through drains and lakes, five minutes at a time (twin of engine/adapters/flood.py kc_valley).
+const STORMS = [["Light shower", 30, 1], ["Old drain design", 75, 1], ["May 2022 (about 100 mm in 1½ h)", 67, 1.5], ["Recent peak", 125, 1]];
+function kcValleySim(host, t) {
+  const base = vals("flood"), st = { ...base }, K = D.model_fixtures.kc;
+  host.innerHTML = `<p>Rain on the paved centre runs into the <b>K-100</b> and <b>Challaghatta</b> drains, through <b>Madiwala</b> and <b>Agara</b> lakes into <b>Bellandur</b>, then <b>Varthur</b> and out of the city. This model follows a storm through that chain every five minutes.</p>
+    <ol class="flow"><li>Rain on roofs and roads</li><li>Main drains (K-100, Challaghatta, ORR, Whitefield)</li><li>Madiwala → Agara</li><li>Bellandur lake</li><li>Varthur lake</li><li>Out to the Dakshina Pinakini</li></ol>
+    <div class="row-btns storms">${STORMS.map(([l, i, h], n) => `<button type="button" class="chip" data-n="${n}">${esc(l)}: ${i} mm/h for ${h} h</button>`).join(" ")}</div>
+    <div class="grid-sim"><div class="sl"></div><div><div class="out"></div><h3>Water the drains could not carry, by part of the valley (million litres)</h3><div class="ch1"></div>
+      <h3>How high the lakes rise (metres; they spill onto land at ${fmt(base.lake_bank_m, 1)} m)</h3><div class="ch2"></div></div></div>
+    <h3>The storm over time: K-100 drain</h3><div class="ch3"></div>
+    <p class="small muted">Valley and lake sizes are from IISc, CSE and Citizen Matters (${srcLinks("iisc_etr116_bellandur; cse_bellandur_catchment; cm_k100_drain; iisc_madiwala_lake; wiki_lakes_blr")}). How much each drain and lake outlet can carry is a placeholder, sized from IISc's estimate for a restored Koramangala drain (${srcLinks("iisc_etr131_koramangala")}), because the city's drain survey is not published. Drains were built for about 75 mm an hour; recent storms have reached about 125 (${srcLinks("dh_drains_75mm")}). Water the drains cannot carry stands on streets or flows over land; the model does not say which street. Read it for which part floods first and what helps, not for exact volumes. 1 million litres fills about 0.4 of an Olympic pool.</p>`;
+  host.querySelectorAll(".storms button").forEach((b) => b.addEventListener("click", () => { const [, i, h] = STORMS[+b.dataset.n]; st.design_intensity_mm_h = i; st.storm_hours = h; ctl.design_intensity_mm_h?.(i); ctl.storm_hours?.(h); draw(); }));
+  const draw = () => {
+    const r = M.kcValley(st, K.parts, K.lakes), r0 = M.kcValley(base, K.parts, K.lakes), B = r.lakes.bellandur;
+    $(".out", host).innerHTML = `<div class="o"><span>Rain reaching the ground</span><b>${fmt(r.rain_ml, 0)} <small>million litres</small></b><em>over ${fmt(Object.values(K.parts).reduce((a, d) => a + d.area_ha, 0) / 100, 0)} sq km</em></div>
+      <div class="o ${r.street_ml > 0 ? "bad" : "good"}"><span>More than the drains could carry</span><b>${fmt(r.street_ml, 0)} <small>million litres</small></b><em>before your changes: ${fmt(r0.street_ml, 0)}</em></div>
+      <div class="o ${r.lake_spill_ml > 0 ? "bad" : "good"}"><span>Spilled from lakes onto land</span><b>${fmt(r.lake_spill_ml, 0)} <small>million litres</small></b><em>before your changes: ${fmt(r0.lake_spill_ml, 0)}</em></div>
+      <div class="o"><span>Bellandur rises by</span><b>${fmt(B.rise_m, 2)} <small>m</small></b><em>peak inflow ${fmt(B.peak_in_m3s, 0)} m³/s</em></div>`;
+    barChart($(".ch1", host), { bars: Object.values(r.parts).map((o) => ({ label: o.label, value: o.street_ml, color: o.floods ? "var(--s2)" : t.ink,
+      note: `peak ${fmt(o.peak_in_m3s, 0)} m³/s into a drain that carries ${fmt(o.capacity_m3s, 0)}; streets wet for ${fmt(o.hours_over, 1)} h` })), unit: "million litres", valueFmt: (x) => fmt(x, 0) });
+    barChart($(".ch2", host), { bars: Object.values(r.lakes).map((o) => ({ label: o.label, value: Math.max(0, o.rise_m), color: o.spills ? "var(--s2)" : t.ink,
+      note: o.spills ? `spills ${fmt(o.spill_ml, 0)} million litres` : `lets out up to ${fmt(o.peak_out_m3s, 0)} m³/s` })), unit: "m", refValue: st.lake_bank_m, refLabel: "spills", valueFmt: (x) => x.toFixed(2) });
+    const cap = K.parts.k100.cap * (1 + st.drain_capacity_gain);
+    lineChart($(".ch3", host), { series: [{ name: "Water arriving from the streets", points: r.series.map((x) => [x.h, x.k100_runoff]), color: "var(--s2)" },
+      { name: "What the drain carries", points: r.series.map((x) => [x.h, x.k100_drain]), color: t.ink },
+      { name: "Drain full", points: [[0, cap], [24, cap]], color: "var(--s3)" }], unit: "m³/s", yLabel: "m³/s (hours from the start of the storm →)", yMin: 0, decimals: 0 });
+  };
+  const ctl = sliderBlock($(".sl", host), "flood", ["design_intensity_mm_h", "storm_hours", "rwh_capture_share", "imperv_reduction", "drain_capacity_gain", "lake_drawdown_m"], st, draw) || {};
+  draw();
 }
 
 // Roads: potholes as reported (the city's own data is not published).

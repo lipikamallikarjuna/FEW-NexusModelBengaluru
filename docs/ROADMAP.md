@@ -51,7 +51,7 @@
 The site runs on the project's own small models. These open-source engines can add street- and pipe-level detail. They would run on GitHub's servers, with only their results published. Each result is labelled real data, partly real or illustrative.
 - **OSMnx (roads):** OpenStreetMap roads, junctions and footpaths. The data exists and is free.
 - **PyPSA (power grid):** substations and lines from OpenStreetMap, plus SLDC load data.
-- **SWMM (storm drains):** terrain from SRTM or Cartosat. The drain network would come from the city or KSNDMC via OpenCity or an RTI request.
+- **SWMM (storm drains):** a first step is done: the Koramangala–Challaghatta valley is modelled as four drains and four lakes, and the same network is written as a SWMM input (`engine/adapters/flood.py`, `write_kc_swmm_inp`; not yet run through SWMM). Next: drain sizes from the city's storm-water master plan (via OpenCity or an RTI request), terrain from SRTM or Cartosat, KSNDMC rain-gauge storms to check it, then the Hebbal and Vrishabhavathi valleys.
 - **WNTR (water pipes):** BWSSB's pipe map, via an RTI request or a research partnership.
 - **FloPy (groundwater):** Central Ground Water Board well levels, plus residents' borewell readings.
 - **Mesa (individual households or animals):** synthetic households built from Census and HCES figures.
