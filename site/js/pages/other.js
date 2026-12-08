@@ -4,6 +4,9 @@ import { D, $, $$, esc, node, fmt, vals, inr, rs, icon, tstyle, chip, srcLinks, 
 import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS, MODEL_LIST, METHOD_LIST } from "../config.js";
 import { sliderBlock, caseCard, traditionsList, calibrationBlock } from "../widgets.js";
 import { linked } from "../links.js";
+import { xbtn, PATHWAY_MODELS } from "../explain.js";
+const MODEL_OF = { water: ["water_balance"], waste: ["waste_fod"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr"], animals: ["dogs"], flooding: ["rational"], food: ["footprint"],
+  road_safety: ["nilsson"], power: ["dispatch"], buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit"], weather: ["alerts"] };
 import { tryPanel } from "../try.js";
 
 const SCALES = { household: "Home", building: "Building", apartment: "Apartment", campus: "Campus", ward: "Ward", city: "City", region: "Region", regional: "Region", state: "State" };
@@ -121,8 +124,9 @@ export function pageModels(app) {
   const ev = D.content.evidence, P = D.params;
   const all = Object.values(P).flatMap((m) => Object.values(m)), cnt = (s) => all.filter((x) => x.status === s).length;
   app.innerHTML = `${crumbs("Models and data")}<h1>Models and data</h1><p class="lead">Each topic uses the standard mathematical model that suits it. Every equation is open and short enough to check by hand; the website and the Python code use the same equations and are tested against each other.</p>
-    <div class="card"><h2>Models by topic</h2><div class="mlist">${MODEL_LIST.map(([t, m, d]) => `<div class="mrow" style="${tstyle(t)}">${icon(t, 20)}<div><b>${esc(m)}</b><span class="small">${esc(d)}</span></div>${chip(t)}</div>`).join("")}</div></div>
-    <div class="card"><h2>Methods used across topics</h2><ul>${METHOD_LIST.map(([m, d]) => `<li><b>${esc(m)}</b>: ${esc(d)}</li>`).join("")}</ul></div>
+    <div class="card"><h2>Models by topic</h2><p class="small muted">Click "How it works" for a plain-words explanation of any model: the question it answers, the steps, the sum, what it leaves out and where the method comes from.</p><div class="mlist">${MODEL_LIST.map(([t, m, d]) => `<div class="mrow" style="${tstyle(t)}">${icon(t, 20)}<div><b>${esc(m)}</b><span class="small">${esc(d)}</span><span>${(MODEL_OF[t] || []).map((id) => xbtn(id, MODEL_OF[t].length > 1 ? "How it works: " + id.replace("carbon_pathway", "carbon").replace("pm_rollback", "fine dust") : "How it works")).join(" ")}</span></div>${chip(t)}</div>`).join("")}</div></div>
+    <div class="card"><h2>Models behind the 2050 view</h2><p class="small muted">The <a href="#/2050">2026 → 2050 page</a> runs the topic models together and adds these.</p><div class="xlist">${PATHWAY_MODELS.map((id) => xbtn(id)).join("")}</div></div>
+    <div class="card"><h2>Methods used across topics</h2><div class="xlist">${["monte_carlo", "sensitivity", "hindcast", "linked_city", "case_fit"].map((id) => xbtn(id)).join("")}</div><ul>${METHOD_LIST.map(([m, d]) => `<li><b>${esc(m)}</b>: ${esc(d)}</li>`).join("")}</ul></div>
     <div class="card"><h2>Checked against the past</h2><p class="small muted">Each model run from an earlier year and compared with records. Water use by ward, pipe losses over time and bus ridership still need data before they can be checked.</p><div class="calh g2"></div></div>
     <div class="card"><h2>How fresh the sources are</h2>${(() => { const E = Object.values(ev), now = new Date().getFullYear(), yrs = E.map((e) => parseInt(e.year, 10)).filter(Boolean);
       const recent = yrs.filter((y) => now - y <= 2).length, mid = yrs.filter((y) => now - y > 2 && now - y <= 5).length, old = yrs.filter((y) => now - y > 5).length, L = D.linkcheck?.summary;

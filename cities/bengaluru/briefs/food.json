@@ -72,6 +72,11 @@
     "text": "Karnataka: of 31 districts, 14 large deficient, 11 deficient, 6 normal, none excess, in the 2026 post-monsoon season to 27 Nov.",
     "source": "imd_district_rain_2026_pm",
     "year": 2026
+   },
+   {
+    "text": "Karnataka 2023-24: milk production 13,463 thousand tonnes; 543 g per person a day available. India: 471 g. Yield per animal a day (secondary summary, to verify against BAHS tables): exotic and crossbred cows 8.43 kg, indigenous and non-descript 3.54 kg.",
+    "source": "bahs2024_milk",
+    "year": 2024
    }
   ]
  },
@@ -173,6 +178,20 @@
     "verification": "to_verify"
    },
    {
+    "case": "china_stb",
+    "title": "Science and Technology Backyards (China)",
+    "place": "Quzhou and nationwide, China",
+    "status": "worked",
+    "promise": 50.5,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "public_trust (partial)"
+    ],
+    "lesson": "Knowledge travels by living together",
+    "intervention": "programme",
+    "verification": "verified"
+   },
+   {
     "case": "odisha_millets",
     "title": "Odisha Millets Mission",
     "place": "Odisha, India",
@@ -220,20 +239,6 @@
     "missing_here": [],
     "lesson": "Peer videos in local language reach small farmers",
     "intervention": "data_platform",
-    "verification": "to_verify"
-   },
-   {
-    "case": "tn_universal_pds",
-    "title": "Tamil Nadu universal PDS",
-    "place": "Tamil Nadu, India",
-    "status": "worked",
-    "promise": 37.0,
-    "evidence": "descriptive",
-    "missing_here": [
-     "dedicated_agency (partial)"
-    ],
-    "lesson": "",
-    "intervention": "programme",
     "verification": "to_verify"
    }
   ],
@@ -269,6 +274,20 @@
     "verification": "to_verify"
    },
    {
+    "case": "china_stb",
+    "title": "Science and Technology Backyards (China)",
+    "place": "Quzhou and nationwide, China",
+    "status": "worked",
+    "promise": 50.5,
+    "evidence": "quasi_experimental",
+    "missing_here": [
+     "public_trust (partial)"
+    ],
+    "lesson": "Knowledge travels by living together",
+    "intervention": "programme",
+    "verification": "verified"
+   },
+   {
     "case": "odisha_millets",
     "title": "Odisha Millets Mission",
     "place": "Odisha, India",
@@ -316,20 +335,6 @@
     "missing_here": [],
     "lesson": "Peer videos in local language reach small farmers",
     "intervention": "data_platform",
-    "verification": "to_verify"
-   },
-   {
-    "case": "tn_universal_pds",
-    "title": "Tamil Nadu universal PDS",
-    "place": "Tamil Nadu, India",
-    "status": "worked",
-    "promise": 37.0,
-    "evidence": "descriptive",
-    "missing_here": [
-     "dedicated_agency (partial)"
-    ],
-    "lesson": "",
-    "intervention": "programme",
     "verification": "to_verify"
    }
   ],
@@ -527,6 +532,10 @@
    "status": "in_twin"
   },
   {
+   "name": "Diet water footprint (blue water per kg of food)",
+   "status": "in_twin"
+  },
+  {
    "name": "Generalized Global Sustainability Model (GGSM)",
    "status": "to_couple"
   },
@@ -548,10 +557,6 @@
   },
   {
    "name": "Food systems approach",
-   "status": "catalogued"
-  },
-  {
-   "name": "True cost accounting for food",
    "status": "catalogued"
   }
  ],

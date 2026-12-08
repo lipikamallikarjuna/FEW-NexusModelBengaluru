@@ -102,9 +102,9 @@
     "year": 2026
    },
    {
-    "text": "Approved project cost Rs 1,378 crore, awarded Rs 1,721 crore, spent Rs 1,489 crore by ESCOMs (60% GoI grant, 30% loans, 10% own funds).",
-    "source": "cag_ipds_karnataka",
-    "year": 2024
+    "text": "BESCOM's irrigation pump sets used 9,235 million units in 2024-25 against 7,815 approved; KERC put the overrun down to deficit rainfall and more groundwater pumping. Free power for pump sets up to 10 HP continues; the state's free farm power subsidy was Rs 16,021 crore for 2025-26.",
+    "source": "kerc_bescom_ip_2025",
+    "year": 2026
    }
   ]
  },
@@ -234,15 +234,19 @@
     "verification": "verified"
    },
    {
-    "case": "rajasthan_offgrid_pumps",
-    "title": "Off-grid solar pumps in Rajasthan",
-    "place": "Rajasthan, India",
-    "status": "mixed",
-    "promise": 27.5,
-    "evidence": "descriptive",
-    "missing_here": [],
-    "lesson": "Grid-connected buyback beats off-grid giveaways",
-    "intervention": "subsidy",
+    "case": "dhundi_solar_coop",
+    "title": "Dhundi solar pump cooperative: farmers paid to pump less",
+    "place": "Dhundi, India",
+    "status": "worked",
+    "promise": 28.3,
+    "evidence": "news",
+    "missing_here": [
+     "metering (partial)",
+     "cooperatives (partial)",
+     "tariff_reform_ability (partial)"
+    ],
+    "lesson": "Make saved water earn money",
+    "intervention": "market",
     "verification": "verified"
    }
   ],
@@ -316,15 +320,19 @@
     "verification": "verified"
    },
    {
-    "case": "rajasthan_offgrid_pumps",
-    "title": "Off-grid solar pumps in Rajasthan",
-    "place": "Rajasthan, India",
-    "status": "mixed",
-    "promise": 27.5,
-    "evidence": "descriptive",
-    "missing_here": [],
-    "lesson": "Grid-connected buyback beats off-grid giveaways",
-    "intervention": "subsidy",
+    "case": "dhundi_solar_coop",
+    "title": "Dhundi solar pump cooperative: farmers paid to pump less",
+    "place": "Dhundi, India",
+    "status": "worked",
+    "promise": 28.3,
+    "evidence": "news",
+    "missing_here": [
+     "metering (partial)",
+     "cooperatives (partial)",
+     "tariff_reform_ability (partial)"
+    ],
+    "lesson": "Make saved water earn money",
+    "intervention": "market",
     "verification": "verified"
    }
   ],
@@ -420,15 +428,15 @@
    "status": "in_twin"
   },
   {
+   "name": "Biogas and compost greenhouse gas balance",
+   "status": "in_twin"
+  },
+  {
    "name": "PyPSA",
    "status": "to_couple"
   },
   {
    "name": "OSeMOSYS",
-   "status": "to_couple"
-  },
-  {
-   "name": "Generalized Global Sustainability Model (GGSM)",
    "status": "to_couple"
   }
  ],

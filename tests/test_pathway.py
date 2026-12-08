@@ -46,10 +46,26 @@ def test_bands_contain_central_run():
         assert lo <= rows[-1]["ghg_mt"] <= hi and lo < hi
 
 
-def test_food_strategy_is_listed_but_not_counted():
-    food = next(s for s in PW.STRATEGIES if s["id"] == "food")
-    assert food["levers"] == [] and food["needs"]
+def test_food_carbon_agrees_with_household_model():
+    from engine import food
+    from engine.modules import household as H
+    F = H.factors(REG.factors)
+    per_month = food.person_day(P["food"], P["household"], F)["co2_kg"] * 365 / 12
+    hh = H.footprint(REG.params("household"), F)["by_domain"]["food"]   # household model also credits local buying (about 2%)
+    assert abs(per_month - hh) / hh < 0.03
 
+
+def test_food_strategy_cuts_water_carbon_and_waste():
+    b, f = PW.run(P)[-1], PW.run(P, {"food": 1.0})[-1]
+    assert f["food_blue_mld"] < b["food_blue_mld"] and f["food_ghg_mt"] < b["food_ghg_mt"] and f["food_waste_tpd"] < b["food_waste_tpd"]
+    assert f["waste_tpd"] < b["waste_tpd"] and f["ch4_kt"] < b["ch4_kt"]   # food not wasted is waste not made
+
+
+def test_food_is_reported_beside_city_carbon_not_inside_it():
+    b, f = PW.run(P)[-1], PW.run(P, {"food": 1.0})[-1]
+    # only less food waste reaches the city's own inventory: landfill and compost gas, and a little less bio-CNG made
+    assert abs((b["ghg_mt"] - f["ghg_mt"]) - (b["waste_mt"] - f["waste_mt"]) - (b["other_energy_mt"] - f["other_energy_mt"])) < 1e-9
+    assert b["electricity_mt"] == f["electricity_mt"] and b["transport_mt"] == f["transport_mt"]
 
 def test_trees_cool_the_ground_and_take_up_carbon():
     b, p = PW.run(P)[-1], PW.run(P, PW.FULL)[-1]
@@ -70,3 +86,52 @@ def test_trees_today_come_from_open_data():
     tr = PW.trees_now("site/data/open.json")
     assert 5 < tr["cover_2026_pct"] < 50 and 25 < tr["surface_c_2026"] < 50
     assert PW.trees_now("no/such/file.json") == PW.TREES
+
+
+# ---- the nexus beyond the city's pipes and bins (engine/nexus.py) ----
+from engine import nexus as NX
+
+
+def test_pump_energy_is_physics():
+    h = dict(P["hinterland"], pump_head_m=100, pump_eff=1.0)
+    assert abs(NX.kwh_per_m3(h) - 9.81 * 100 / 3600) < 1e-12   # 0.27 kWh lifts 1 m3 by 100 m at 100% efficiency
+
+
+def test_farms_strategy_cuts_farm_water_and_pump_carbon_but_sits_beside_city_carbon():
+    b, x = PW.run(P)[-1], PW.run(P, {"farms": 1.0})[-1]
+    assert x["food_blue_mld"] < b["food_blue_mld"] and x["farm_pump_co2_mt"] < b["farm_pump_co2_mt"] and x["agri_land_ha"] > 0
+    assert abs(x["ghg_mt"] - b["ghg_mt"]) < 1e-9
+
+
+def test_farm_reuse_never_exceeds_spare_treated_sewage():
+    Q = {m: dict(v) for m, v in P.items()}; Q["hinterland"]["farm_reuse_mld"] = 1e6
+    for r in PW.run(Q, PW.FULL):
+        assert r["farm_reuse_mld"] <= r["sewage_treated_mld"] - r["reuse_mld"] + 1e-9
+
+
+def test_bioenergy_cuts_city_carbon_and_digesters_leak_less_than_compost():
+    b, x = PW.run(P)[-1], PW.run(P, {"bioenergy": 1.0})[-1]
+    assert x["ghg_mt"] < b["ghg_mt"] and x["cbg_tpd"] > b["cbg_tpd"] and x["sludge_gwh"] > b["sludge_gwh"] and x["dung_biogas_m3pd"] > b["dung_biogas_m3pd"]
+    lo, hi = (NX.bioenergy(dict(P["bioenergy"], biogas_share_pct=s), 1000, 1000, 0.7)["wet_process_mt"] for s in (0, 100))
+    assert hi < lo
+
+
+def test_drought_makes_over_pumping_worse_and_strategies_still_help():
+    for full in (None, PW.FULL):
+        n, d = PW.run(P, full)[-1], PW.run(P, full, drought=True)[-1]
+        assert d["overdraft_mld"] > n["overdraft_mld"]
+    assert PW.run(P, PW.FULL, drought=True)[-1]["overdraft_mld"] < PW.run(P, None, drought=True)[-1]["overdraft_mld"]
+
+
+def test_adaptive_pathways_hold_longer_as_steps_are_added():
+    ad = PW.adaptive(P, PW.TREES)
+    for block in ad.values():
+        for run in block["runs"]:
+            years = [r["sell_by"] or 2051 for r in run["rows"]]
+            assert years == sorted(years)
+
+
+def test_tanker_water_costs_poor_households_far_more():
+    hh = REG.params("household")
+    n, d = NX.water_bill(P["stress"], hh), NX.water_bill(P["stress"], hh, True)
+    assert n["tanker_share"] > 10 * n["piped_share"] and d["tanker_share"] > n["tanker_share"]

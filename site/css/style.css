@@ -274,3 +274,28 @@ table.osm tr.weak td:nth-child(n+2) { color: var(--text-2); font-style: italic; 
 .strats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .strat { border: 1px solid var(--border); border-left: 4px solid var(--ink0); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
 .strat .sh { display: flex; flex-direction: column; gap: 6px; } .strat .slider input[type=range] { accent-color: var(--ink0); }
+/* 2050 page: scorecard and adaptive pathways */
+.scroll { overflow-x: auto; }
+.ptable.score td, .ptable.score th { font-size: 12.5px; padding: 4px 6px; }
+.ptable.score td.sgood { color: var(--good, #3d6b3d); font-weight: 600; } .ptable.score td.sbad { color: var(--critical, #a33); font-weight: 600; }
+.ptable.score tr.tot td { border-top: 2px solid var(--border, #ccc); font-weight: 600; }
+.adapt-svg { width: 100%; height: auto; max-width: 760px; display: block; margin: 4px 0 10px; }
+.adapt-svg .al { font-size: 12.5px; fill: var(--text, #222); } .adapt-svg .ah { font-size: 12.5px; font-weight: 600; fill: var(--text-2, #555); }
+.adapt-svg .av, .adapt-svg .at { font-size: 11px; fill: var(--text-2, #555); } .adapt-svg .at { text-anchor: middle; }
+.adapt-svg .agrid { stroke: var(--border, #ddd); stroke-width: 1; }
+.adapt-svg .abar { fill: var(--critical, #b55); opacity: .75; } .adapt-svg .ahold { fill: var(--good, #3d6b3d); opacity: .85; }
+.adapt-svg .av.in { fill: #fff; text-anchor: end; font-weight: 600; }
+/* "How this model works" buttons and pop-up (site/js/explain.js) */
+.xbtn { font: inherit; font-size: 12.5px; padding: 3px 10px; margin: 2px 4px 2px 0; border-radius: 999px; border: 1px solid var(--border, #ccc);
+  background: var(--surface-2, #f4f1ea); color: var(--text, #222); cursor: pointer; }
+.xbtn:hover, .xbtn:focus-visible { border-color: var(--ink0, #3d6b3d); color: var(--ink0, #3d6b3d); }
+.xstrip { margin: 8px 0 4px; line-height: 2; } .xlist { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.mrow .xbtn { margin-top: 4px; }
+dialog.xdlg { overflow: auto; max-width: 720px; width: calc(100% - 32px); max-height: 85vh; border: none; border-radius: 14px; padding: 0; background: var(--surface, #fffdf8); color: var(--text, #222);
+  box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+dialog.xdlg::backdrop { background: rgba(20, 20, 20, .45); }
+.xdlg .xin { padding: 18px 22px 20px; } .xdlg .xh { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.xdlg h2 { margin: 0 0 6px; font-size: 20px; } .xdlg h3 { font-size: 14px; margin: 14px 0 4px; }
+.xdlg .xq { font-weight: 600; color: var(--text-2, #555); margin: 0 0 8px; }
+.xdlg .xclose { font: inherit; font-size: 18px; border: none; background: none; cursor: pointer; color: var(--text-2, #555); padding: 2px 6px; }
+.xdlg pre.xf { background: var(--surface-2, #f4f1ea); padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }

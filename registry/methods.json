@@ -6272,5 +6272,116 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-11-30-air-carbon"
+ },
+ {
+  "id": "diet_water_footprint",
+  "name": "Diet water footprint (blue water per kg of food)",
+  "family": "systems",
+  "kind": "model",
+  "origin": "Hoekstra water footprint method; Harris et al. 2017",
+  "description": "Water used to grow what a population eats: intake by food group times water per kg",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-07-food-module"
+ },
+ {
+  "id": "adaptive_pathways",
+  "name": "Dynamic adaptive policy pathways (DAPP)",
+  "family": "systems",
+  "kind": "framework",
+  "origin": "Haasnoot et al. (2013), Global Environmental Change",
+  "description": "Find when each action stops meeting a goal (its tipping point) and which action to switch to, so a plan can adapt as the future unfolds",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes",
+   "climate_risk"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "clews",
+  "name": "CLEWs: climate, land, energy and water systems",
+  "family": "systems",
+  "kind": "framework",
+  "origin": "Howells et al. (2013), Nature Climate Change; UN DESA and KTH",
+  "description": "Links land, energy and water models (OSeMOSYS) for national planning; land is the fourth link, used here for agrivoltaics and the hinterland",
+  "topics": [
+   "energy_power",
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "open",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "musiasem",
+  "name": "MuSIASEM: multi-scale integrated analysis of societal and ecosystem metabolism",
+  "family": "systems",
+  "kind": "framework",
+  "origin": "Giampietro and Mayumi",
+  "description": "Accounts for flows of energy, water, food and land against human time and land use across scales; data-heavy",
+  "topics": [
+   "water_supply",
+   "energy_power",
+   "food_security"
+  ],
+  "maturity": "established",
+  "twin_status": "catalogued",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "drought_stress_test",
+  "name": "Drought-year stress test",
+  "family": "systems",
+  "kind": "method",
+  "origin": "Stress testing in water planning; Bengaluru 2024 drought",
+  "description": "Rerun the plan in a bad year (less groundwater and rain) to see which strategies still hold",
+  "topics": [
+   "water_supply",
+   "climate_risk"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "energy_balance_biogas",
+  "name": "Biogas and compost greenhouse gas balance",
+  "family": "accounting_standards",
+  "kind": "method",
+  "origin": "IPCC 2006 Vol. 5 Ch. 4",
+  "description": "Emissions from composting and digestion per tonne, plus fossil gas replaced",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-08-nexus-extensions"
  }
 ]

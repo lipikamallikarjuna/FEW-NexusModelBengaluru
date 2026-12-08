@@ -3631,5 +3631,484 @@
   ],
   "place": "Bengaluru",
   "batch": "2026-11-29d-pollution-carbon"
+ },
+ {
+  "id": "harris2017_diet_water",
+  "title": "The water use of Indian diets and socio-demographic factors related to dietary blue water footprint",
+  "authors": "Harris F, Green RF, Joy EJM, Kayatz B, Haines A, Dangour AD",
+  "year": 2017,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Indian diets (n = 6,775): mean blue water footprint 737 L per person a day (SD 263) and green 2,531 L. Blue water by food group: wheat 30.9%, rice 18.7%, dairy and eggs 17.3%, fruit and vegetables 9.6%, vegetable oils 8.8%. Mean intakes (g/day): rice 169, wheat 182, meat 21, dairy and eggs 354, fruit and vegetables 392, oils 53.",
+  "numbers": "737 L/person/day blue; shares 30.9, 18.7, 17.3, 9.6, 8.8%",
+  "use_note": "Blue water per kg of food, derived (see the food-module batch).",
+  "url": "https://doi.org/10.1016/j.scitotenv.2017.02.085",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "place": "India",
+  "batch": "2026-12-07-food-module"
+ },
+ {
+  "id": "davis2018_alt_cereals",
+  "title": "Alternative cereals can improve water use and nutrient supply in India",
+  "authors": "Davis KF, Chiarelli DD, Rulli MC, Chhatre A, Richter B, Singh D, DeFries R",
+  "year": 2018,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "National average crop water requirements, irrigated monsoon (kharif) season, blue water: rice 307 mm, maize 49, sorghum 44, finger millet 59, pearl millet 46 mm (Table 1). Replacing rice with other cereals could cut India's blue water demand by about 32% and green by 21%.",
+  "numbers": "Blue CWR kharif: rice 307, sorghum 44, finger millet 59, pearl millet 46 mm; -32% blue",
+  "use_note": "Millets instead of rice: water saving per hectare.",
+  "url": "https://doi.org/10.1126/sciadv.aao1108",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "place": "India",
+  "batch": "2026-12-07-food-module"
+ },
+ {
+  "id": "unep_fwi_2024",
+  "title": "Food Waste Index Report 2024. Think Eat Save: Tracking Progress to Halve Global Food Waste",
+  "authors": "UNEP",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "India household food waste 55 kg per person a year, 78.2 million tonnes, medium confidence (annex). Indian city studies range from 20 kg (Dehradun) to 88 kg (Mangalore, Karnataka); national estimates need representative studies. SDG 12.3: halve food waste per person by 2030.",
+  "numbers": "India 55 kg/capita/yr; city studies 20-88",
+  "use_note": "Household food waste and the halving target.",
+  "url": "https://www.unep.org/resources/publication/food-waste-index-report-2024",
+  "topics": [
+   "food_security",
+   "solid_waste"
+  ],
+  "place": "India",
+  "batch": "2026-12-07-food-module"
+ },
+ {
+  "id": "carrijo2017_awd",
+  "title": "Rice yields and water use under alternate wetting and drying irrigation: a meta-analysis",
+  "authors": "Carrijo DR, Lundy ME, Linquist BA",
+  "year": 2017,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "quasi_experimental",
+  "key_points": "Mild alternate wetting and drying (AWD) cut irrigation water use by 23.4% against continuous flooding; yields held under mild AWD but fell under severe drying, depending on soil.",
+  "numbers": "Water use -23.4% (mild AWD)",
+  "use_note": "Water saved by AWD on rice farms.",
+  "url": "https://pure.psu.edu/en/publications/rice-yields-and-water-use-under-alternate-wetting-and-drying-irri/",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "place": "Global",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "jiang2019_awd_ghg",
+  "title": "Water management to mitigate the global warming potential of rice systems: a global meta-analysis",
+  "authors": "Jiang Y, Carrijo D, Huang S, et al.",
+  "year": 2019,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "quasi_experimental",
+  "key_points": "Non-continuous flooding cut paddy methane by 53% but raised nitrous oxide by 105%; the methane cut grows with the number and severity of drying events. A 2025 review of 11 meta-analyses finds at least 50% less methane when done properly.",
+  "numbers": "CH4 -53%; N2O +105%",
+  "use_note": "Methane cut by AWD.",
+  "url": "https://pure.psu.edu/en/publications/water-management-to-mitigate-the-global-warming-potential-of-rice/",
+  "topics": [
+   "food_security",
+   "climate_risk"
+  ],
+  "place": "Global",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "dh_500mld_2024",
+  "title": "Bengaluru falling short by 500 MLD water: CM (Deccan Herald, March 2024)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "In the 2024 drought the city was short of about 500 MLD against a need of 2,600 MLD: 1,470 MLD came from the Cauvery and 650 MLD from borewells. About 6,900 of 14,000 borewells had dried up. Cauvery drinking water was held.",
+  "numbers": "Shortfall 500 MLD; 6,900 of 14,000 borewells dry; Cauvery 1,470 MLD",
+  "use_note": "Drought-year stress test.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-falling-short-by-500-mld-water-cm-2942294",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes",
+   "climate_risk"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "dh_tanker_cap_2024",
+  "title": "Bengaluru water crisis: government caps water tanker prices (Deccan Herald, March 2024)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "District administration capped a 6,000-litre tanker at Rs 600 within 5 km and Rs 750 within 5-10 km; a 12,000-litre tanker at Rs 1,000 and Rs 1,200.",
+  "numbers": "Rs 600 per 6,000 L (Rs 100/kL)",
+  "use_note": "Tanker price in a normal year (the cap).",
+  "url": "https://deccanherald.com/india/karnataka/bengaluru/bengaluru-water-crisis-government-caps-water-tanker-prices-in-the-city-2926362",
+  "topics": [
+   "water_supply",
+   "poverty_livelihoods"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "hindu_tanker_2024",
+  "title": "Despite price cap, water continues to cost over Rs 2,000 per tanker load in Bengaluru (The Hindu, 14 March 2024)",
+  "authors": "The Hindu",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "12,000-litre tanker loads kept costing over Rs 2,000 despite the cap; residents said the cap was not enforced. Deccan Herald reported prices up to Rs 2,850 at the peak.",
+  "numbers": "Over Rs 2,000 per 12,000 L (about Rs 167/kL); up to Rs 2,850",
+  "use_note": "Tanker price in a drought year.",
+  "url": "https://www.pressreader.com/india/the-hindu-international-9BN2/20240314/281676849885283",
+  "topics": [
+   "water_supply",
+   "poverty_livelihoods"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "cm_bwssb_tariff",
+  "title": "Should Bengalureans be grateful for BWSSB's water rates? (Citizen Matters)",
+  "authors": "Citizen Matters",
+  "year": 2014,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "BWSSB domestic tariff: Rs 7 per kL for the first 8 kL a month, Rs 11 for 8-25 kL, rising in higher slabs. Date and later revisions to verify.",
+  "numbers": "Rs 7/kL first slab",
+  "use_note": "Price of piped water for a small household (to verify against the current BWSSB tariff).",
+  "url": "https://citizenmatters.in/should-bengalureans-be-grateful-for-bwssb-s-water-rates/",
+  "topics": [
+   "water_supply",
+   "poverty_livelihoods"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "pmo_indore_biocng_2022",
+  "title": "PM inaugurates Gobar-Dhan bio-CNG plant in Indore (PIB, 19 February 2022)",
+  "authors": "Prime Minister's Office",
+  "year": 2022,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "550 tonnes a day of segregated wet waste; expected 17,000 kg a day of bio-CNG and 100 tonnes a day of compost. Other reports give 17,500-19,400 kg.",
+  "numbers": "550 t/day -> 17,000 kg bio-CNG + 100 t compost",
+  "use_note": "Bio-CNG yield from city wet waste.",
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1799603",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "place": "Indore",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "ipcc2006_v5_ch4",
+  "title": "2006 IPCC Guidelines, Volume 5 (Waste), Chapter 4: Biological treatment of solid waste",
+  "authors": "IPCC",
+  "year": 2006,
+  "type": "report",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Table 4.1 default factors, wet weight: composting 4 g CH4 and 0.3 g N2O per kg of waste treated; anaerobic digestion at biogas plants 0.8 g CH4 per kg, N2O negligible. Values read from a secondary copy; to verify against the PDF (a secondary table gives 0.24 g N2O).",
+  "numbers": "Compost 4 g CH4, 0.3 g N2O; AD 0.8 g CH4 per kg wet",
+  "use_note": "Emissions from composting and biogas plants.",
+  "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_4_Ch4_Bio_Treat.pdf",
+  "topics": [
+   "solid_waste",
+   "climate_risk"
+  ],
+  "place": "Global",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "ipcc2006_v2_ch1",
+  "title": "2006 IPCC Guidelines, Volume 2 (Energy), Chapter 1: Introduction (default fuel factors)",
+  "authors": "IPCC",
+  "year": 2006,
+  "type": "report",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Default net calorific values: natural gas 48.0 TJ per Gg, LPG 47.3 TJ per Gg. Default CO2 factors: natural gas 56,100 kg per TJ, LPG 63,100 kg per TJ.",
+  "numbers": "NG 48.0 GJ/t, 56.1 kg CO2/GJ; LPG 47.3 GJ/t, 63.1 kg CO2/GJ",
+  "use_note": "Fossil fuel replaced by biogas.",
+  "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf",
+  "topics": [
+   "energy_power",
+   "climate_risk"
+  ],
+  "place": "Global",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "dh_kc_hn_valley",
+  "title": "Govt working out treating Bengaluru wastewater for drinking, crops (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "BWSSB is required to supply 730 MLD of treated sewage for the KC Valley and HN Valley projects but supplies 420 MLD, a shortfall of 310 MLD. HN Valley has filled 65 lakes in Chikkaballapur; KC Valley was built for 440 MLD to Kolar tanks.",
+  "numbers": "Required 730 MLD; supplied 420 MLD",
+  "use_note": "Treated city sewage sent to farm tanks.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/govt-working-out-treating-bengaluru-wastewater-for-drinking-crops-2676023",
+  "topics": [
+   "wastewater_reuse",
+   "groundwater_lakes",
+   "farmer_welfare"
+  ],
+  "place": "Kolar and Chikkaballapur",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "mongabay_kc_2023",
+  "title": "Should rural India drink urban wastewater? (Mongabay India, August 2023)",
+  "authors": "Mongabay India",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "KC Valley refills Kolar's tanks with secondary-treated Bengaluru sewage; groundwater has risen, but experts warn of hasty roll-out without prior studies and doubts over water quality. Citizen Matters reports monitoring lapses and data gaps.",
+  "numbers": "",
+  "use_note": "Water quality risk of farm reuse.",
+  "url": "https://india.mongabay.com/2023/08/should-rural-india-drink-urban-wastewater/",
+  "topics": [
+   "wastewater_reuse",
+   "public_health"
+  ],
+  "place": "Kolar",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "dh_stp_2029",
+  "title": "BWSSB to nearly double treated water capacity by 2029 (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "34 sewage treatment plants with 1,348.5 MLD capacity treat 1,212.7 MLD today; 45 new plants of 1,163 MLD due by September 2029 would bring capacity to 2,511 MLD. Sewage generated is put at 2,000-2,600 MLD.",
+  "numbers": "1,348.5 MLD capacity; 1,212.7 MLD treated; 2,511 MLD by 2029",
+  "use_note": "Sewage treated each year.",
+  "url": "https://deccanherald.com/india/karnataka/bengaluru/bwssb-to-nearly-double-treated-water-capacity-by-2029-4099524",
+  "topics": [
+   "wastewater_reuse"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "rsc2023_delhi_stp",
+  "title": "Energy self-sufficiency of a 564 MLD sewage treatment plant in Delhi (Sustainable Energy & Fuels, RSC, 2023)",
+  "authors": "Sustainable Energy & Fuels",
+  "year": 2023,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Biogas from sludge digestion met about a third of the plant's electricity (energy self-sufficiency index 0.330). A common rule of thumb for large plants with digesters is a third to a half. The course lecture on safe drinking water notes over half a wastewater utility's power could come from the energy in sewage.",
+  "numbers": "Self-sufficiency 0.33",
+  "use_note": "Energy from sewage sludge.",
+  "url": "https://pubs.rsc.org/en/content/articlehtml/2023/se/d2se01028c",
+  "topics": [
+   "wastewater_reuse",
+   "energy_power"
+  ],
+  "place": "Delhi",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "wri_pavagada",
+  "title": "India: a large-scale solar park on drought-prone agricultural land (WRI)",
+  "authors": "World Resources Institute",
+  "year": 2021,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Pavagada solar park, Tumakuru, Karnataka: about 2,000-2,050 MW on about 13,000 acres leased from 1,800-3,000 farmers at Rs 21,000 per acre a year, rising 5% every two years. Farming earned Rs 15,000-25,000 an acre before. Critics note lost farm work and few local jobs.",
+  "numbers": "2,050 MW on 13,000 acres; Rs 21,000/acre/yr",
+  "use_note": "Land per MW of solar; rent to farmers.",
+  "url": "https://www.wri.org/update/india-large-scale-solar-park-drought-prone-agricultural-land",
+  "topics": [
+   "energy_power",
+   "farmer_welfare"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "barron_gafford2019",
+  "title": "Agrivoltaics provide mutual benefits across the food-energy-water nexus in drylands",
+  "authors": "Barron-Gafford GA, et al.",
+  "year": 2019,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "before_after",
+  "key_points": "Crops grown under solar panels in Arizona needed less irrigation and kept panels cooler, so the panels produced more; some crops yielded more under the panels. Exact figures differ between summaries and are to verify against the paper; not used in calculations.",
+  "numbers": "",
+  "use_note": "Why agrivoltaics: food, water and power from the same land.",
+  "url": "https://www.nature.com/articles/s41893-019-0364-5",
+  "topics": [
+   "energy_power",
+   "food_security"
+  ],
+  "place": "Arizona",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "iwmi_dhundi",
+  "title": "Making money while the sun shines: how farmers in this Gujarat village use and sell clean energy (Mongabay India, 2019)",
+  "authors": "Mongabay India",
+  "year": 2019,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Dhundi Solar Pump Irrigators' Cooperative: nine farmers sell surplus solar power to the utility under a 25-year agreement at Rs 4.63/kWh (plus an IWMI bonus of Rs 2.50); pumping less earns money, so the pump no longer rewards over-pumping. Scaled up through Gujarat's SKY scheme and PM-KUSUM. Mostly IWMI-reported; independent evaluation lacking.",
+  "numbers": "Rs 4.63/kWh buy-back; 56.4 kW",
+  "use_note": "Solar pumps that pay farmers to pump less.",
+  "url": "https://india.mongabay.com/2019/01/making-money-while-the-sun-shines-how-farmers-in-this-gujarat-village-use-and-sell-clean-energy/",
+  "topics": [
+   "energy_power",
+   "groundwater_lakes",
+   "farmer_welfare"
+  ],
+  "place": "Gujarat",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "bahs2024_milk",
+  "title": "Basic Animal Husbandry Statistics 2024 (Lok Sabha / Rajya Sabha reply and summaries)",
+  "authors": "Department of Animal Husbandry and Dairying",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Karnataka 2023-24: milk production 13,463 thousand tonnes; 543 g per person a day available. India: 471 g. Yield per animal a day (secondary summary, to verify against BAHS tables): exotic and crossbred cows 8.43 kg, indigenous and non-descript 3.54 kg.",
+  "numbers": "Karnataka 543 g/person/day; yields 8.43 and 3.54 kg/day",
+  "use_note": "Herd needed to supply the city's milk.",
+  "url": "https://dahd.gov.in/sites/default/files/2025-04/RS1503.pdf",
+  "topics": [
+   "food_security",
+   "stray_animals_onehealth"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "iitd_biogas",
+  "title": "Biogas technology (IIT Delhi course notes, V.K. Vijay)",
+  "authors": "Vijay VK",
+  "year": 2015,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Cattle dung: about 10 kg per animal a day, about 0.036 m3 of biogas per kg (0.36 m3 per animal a day). Other sources give 15-20 kg of dung and up to 0.04 m3 per kg.",
+  "numbers": "10 kg dung/day; 0.036 m3/kg",
+  "use_note": "Biogas from dung.",
+  "url": "https://web.iitd.ac.in/~vkvijay/files/Biogas%20technology.pdf",
+  "topics": [
+   "energy_power",
+   "stray_animals_onehealth"
+  ],
+  "place": "India",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "kerc_bescom_ip_2025",
+  "title": "KERC true-up for FY 2024-25: BESCOM irrigation pump set consumption",
+  "authors": "Karnataka Electricity Regulatory Commission (via Power Peak Digest)",
+  "year": 2026,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "BESCOM's irrigation pump sets used 9,235 million units in 2024-25 against 7,815 approved; KERC put the overrun down to deficit rainfall and more groundwater pumping. Free power for pump sets up to 10 HP continues; the state's free farm power subsidy was Rs 16,021 crore for 2025-26.",
+  "numbers": "9,235 MU (BESCOM pump sets, FY25)",
+  "use_note": "Context: farm pumping power around Bengaluru.",
+  "url": "https://powerpeakdigest.com/kerc-concludes-fy25-apr-cycle-with-mixed-true-up-outcomes-across-all-licensees/",
+  "topics": [
+   "energy_power",
+   "farmer_welfare",
+   "groundwater_lakes"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "cgwb_2024",
+  "title": "Dynamic Ground Water Resources of India 2024 (PIB release)",
+  "authors": "Central Ground Water Board",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "India pumped about 245.64 billion m3 of groundwater in 2024, 60.47% of the extractable resource; most of it for irrigation.",
+  "numbers": "245.64 bcm; stage 60.47%",
+  "use_note": "Context: groundwater and farms.",
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2206073",
+  "topics": [
+   "groundwater_lakes",
+   "food_security"
+  ],
+  "place": "India",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "fao_apfamgs",
+  "title": "Andhra Pradesh Farmer Managed Groundwater Systems (FAO evaluation 2008; World Bank note)",
+  "authors": "FAO; Reddy and Reddy (World Bank)",
+  "year": 2008,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "before_after",
+  "key_points": "638 farmer committees and about 4,300 volunteers measured rain and well levels and budgeted crop water each season; FAO reported less pumping through crop changes and water-saving irrigation. A World Bank note found limited effect on groundwater levels in hard-rock areas.",
+  "numbers": "",
+  "use_note": "Farmers measuring and budgeting their own groundwater.",
+  "url": "https://admin.indiawaterportal.org/sites/default/files/iwp2/FAO_Evaluation_Report_APFAMGS_Nov_2008.pdf",
+  "topics": [
+   "groundwater_lakes",
+   "farmer_welfare",
+   "governance_data"
+  ],
+  "place": "Andhra Pradesh",
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "cui2018_stb",
+  "title": "Pursuing sustainable productivity with millions of smallholder farmers (Nature 555, 2018); Closing yield gaps in China by empowering smallholder farmers (Nature 537, 2016)",
+  "authors": "Cui Z, Zhang H, Chen X, et al.; Zhang W, Cao G, Li X, et al.",
+  "year": 2018,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "quasi_experimental",
+  "key_points": "Science and Technology Backyards: scientists live in villages and work with farmers. Across China's national programme, maize, rice and wheat yields rose 10.8-11.5% while nitrogen use fell 14.7-18.1%.",
+  "numbers": "Yield +10.8-11.5%; N -14.7-18.1%",
+  "use_note": "Farmer co-learning: more food with less fertiliser.",
+  "url": "https://www.nature.com/articles/nature25785",
+  "topics": [
+   "food_security",
+   "farmer_welfare"
+  ],
+  "place": "China",
+  "batch": "2026-12-08-nexus-extensions"
  }
 ]

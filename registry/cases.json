@@ -10294,5 +10294,318 @@
    "lec_tester_hydro"
   ],
   "batch": "2026-11-29b-course-lectures"
+ },
+ {
+  "id": "dhundi_solar_coop",
+  "title": "Dhundi solar pump cooperative: farmers paid to pump less",
+  "place": {
+   "city": "Dhundi",
+   "country": "India",
+   "level": "community"
+  },
+  "period": "2016-",
+  "topics": [
+   "energy_power",
+   "groundwater_lakes",
+   "farmer_welfare"
+  ],
+  "intervention_type": "market",
+  "description": "Grid-connected solar pumps; surplus power sold to the utility under a 25-year contract",
+  "outcome": {
+   "status": "worked",
+   "summary": "Farmers earn from unused sunshine, so the pump no longer rewards over-pumping; scaled up through Gujarat SKY and PM-KUSUM",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 3,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 2,
+   "decentralisation": 2,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [
+   "metering",
+   "cooperatives",
+   "tariff_reform_ability"
+  ],
+  "mechanism": "",
+  "lessons": "Make saved water earn money",
+  "cost_class": "medium",
+  "levers": [
+   {
+    "module": "hinterland",
+    "parameter": "solar_pump_pct",
+    "value": 50
+   }
+  ],
+  "evidence_grade": "news",
+  "sources": [],
+  "verification": "verified",
+  "evidence_ids": [
+   "iwmi_dhundi"
+  ],
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "kc_valley_reuse",
+  "title": "KC Valley and HN Valley: Bengaluru's treated sewage refills rural tanks",
+  "place": {
+   "city": "Kolar",
+   "country": "India",
+   "level": "regional"
+  },
+  "period": "2018-",
+  "topics": [
+   "wastewater_reuse",
+   "groundwater_lakes",
+   "farmer_welfare"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "Secondary-treated sewage pumped to tanks in Kolar and Chikkaballapur to recharge groundwater for farms",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Tanks and wells refilled, but supply is short of the design and water quality is disputed",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 3,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 3,
+   "decentralisation": 3,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [
+   "stp_capacity",
+   "open_data",
+   "regulatory_capacity"
+  ],
+  "mechanism": "",
+  "lessons": "Treat to the use; monitor openly",
+  "cost_class": "high",
+  "levers": [
+   {
+    "module": "hinterland",
+    "parameter": "farm_reuse_mld",
+    "value": 730
+   }
+  ],
+  "evidence_grade": "news",
+  "sources": [],
+  "verification": "verified",
+  "evidence_ids": [
+   "dh_kc_hn_valley",
+   "mongabay_kc_2023"
+  ],
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "indore_biocng",
+  "title": "Indore bio-CNG plant: wet waste to vehicle gas",
+  "place": {
+   "city": "Indore",
+   "country": "India",
+   "level": "city"
+  },
+  "period": "2022-",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "550 t/day of segregated wet waste to bio-CNG and compost (public-private partnership)",
+  "outcome": {
+   "status": "worked",
+   "summary": "About 17,000 kg of bio-CNG a day for city buses, built on Indore's strict source segregation",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "large",
+   "density": 2,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 2,
+   "decentralisation": 3,
+   "water_stress": 3,
+   "civic_participation": 3
+  },
+  "preconditions": [
+   "segregation_at_source",
+   "land_availability"
+  ],
+  "mechanism": "",
+  "lessons": "Segregation first; then biogas pays",
+  "cost_class": "high",
+  "levers": [
+   {
+    "module": "bioenergy",
+    "parameter": "biogas_share_pct",
+    "value": 60
+   }
+  ],
+  "evidence_grade": "news",
+  "sources": [],
+  "verification": "verified",
+  "evidence_ids": [
+   "pmo_indore_biocng_2022"
+  ],
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "pavagada_solar_park",
+  "title": "Pavagada solar park: farmland leased for power",
+  "place": {
+   "city": "Pavagada",
+   "country": "India",
+   "level": "regional"
+  },
+  "period": "2016-2019",
+  "topics": [
+   "energy_power",
+   "farmer_welfare"
+  ],
+  "intervention_type": "infrastructure",
+  "description": "2,050 MW on 13,000 acres of drought-prone farmland leased from farmers",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Steady rent, but farm work and local jobs were lost; panels replaced crops rather than sharing land with them",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 3,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 3,
+   "decentralisation": 3,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [
+   "land_records",
+   "land_availability"
+  ],
+  "mechanism": "",
+  "lessons": "Agrivoltaics or rooftops keep the land farming",
+  "cost_class": "high",
+  "levers": [],
+  "evidence_grade": "news",
+  "sources": [],
+  "verification": "verified",
+  "evidence_ids": [
+   "wri_pavagada"
+  ],
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "apfamgs",
+  "title": "Farmer-managed groundwater in Andhra Pradesh (APFAMGS)",
+  "place": {
+   "city": "Andhra Pradesh",
+   "country": "India",
+   "level": "regional"
+  },
+  "period": "2003-2009",
+  "topics": [
+   "groundwater_lakes",
+   "farmer_welfare",
+   "governance_data"
+  ],
+  "intervention_type": "programme",
+  "description": "Farmers measure rain and well levels and budget crop water each season",
+  "outcome": {
+   "status": "mixed",
+   "summary": "Less pumping through crop choice in many villages; limited effect on water levels in hard rock",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "lower_middle",
+   "climate": "tropical_savanna",
+   "city_size": "mega",
+   "density": 3,
+   "governance_capacity": 3,
+   "informality": 4,
+   "fiscal_capacity": 2,
+   "decentralisation": 2,
+   "water_stress": 4,
+   "civic_participation": 3
+  },
+  "preconditions": [
+   "community_groups",
+   "ngo_partners",
+   "open_data"
+  ],
+  "mechanism": "",
+  "lessons": "People who pump must see the water budget",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "before_after",
+  "sources": [],
+  "verification": "verified",
+  "evidence_ids": [
+   "fao_apfamgs"
+  ],
+  "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "china_stb",
+  "title": "Science and Technology Backyards (China)",
+  "place": {
+   "city": "Quzhou and nationwide",
+   "country": "China",
+   "level": "national"
+  },
+  "period": "2009-",
+  "topics": [
+   "food_security",
+   "farmer_welfare"
+  ],
+  "intervention_type": "programme",
+  "description": "Scientists live in villages and co-design farm practice with smallholders",
+  "outcome": {
+   "status": "worked",
+   "summary": "Yields up 10.8-11.5% and nitrogen down 14.7-18.1% across the national programme",
+   "metrics": []
+  },
+  "context": {
+   "income_level": "upper_middle",
+   "climate": "humid_subtropical",
+   "city_size": "mega",
+   "density": 4,
+   "governance_capacity": 5,
+   "informality": 2,
+   "fiscal_capacity": 4,
+   "decentralisation": 2,
+   "water_stress": 4,
+   "civic_participation": 1
+  },
+  "preconditions": [
+   "research_institutions",
+   "public_trust"
+  ],
+  "mechanism": "",
+  "lessons": "Knowledge travels by living together",
+  "cost_class": "medium",
+  "levers": [],
+  "evidence_grade": "quasi_experimental",
+  "sources": [],
+  "verification": "verified",
+  "evidence_ids": [
+   "cui2018_stb"
+  ],
+  "batch": "2026-12-08-nexus-extensions"
  }
 ]

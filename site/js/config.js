@@ -4,12 +4,13 @@
 
 export const REPO = "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru";
 export const SITE_TITLE = "Bengaluru Nexus Model";
+// CARTO basemap key (free: carto.com/basemaps/apikey). Without it the map tiles carry an "API KEY REQUIRED" stamp.
+// It is sent with every tile request, so anyone can see it: in the CARTO dashboard, restrict it to this site's hosts.
+export const CARTO_KEY = "cb1_5n35_1_3aeabee653ca8e53a7f02656";
 // Optional: a free TomTom Maps API key (developer.tomtom.com) turns on the live-traffic layer. Restrict the key to this site's address.
 export const TRAFFIC_KEY = "HJPL8PWRhM6a3CvtgV8ffG8M5E2vZwZ1";
 // Colour palette: "garden" (sand and deep green), "monsoon" (cool grey-blue), "silk" (warm ivory and plum), "ink" (quiet off-white and charcoal).
 export const DEFAULT_PALETTE = "garden";
-
-export const CARTO_KEY = "cb1_5n35_1_3aeabee653ca8e53a7f02656"
 
 // Simple 24x24 line icons (stroke = currentColor).
 export const ICONS = {
@@ -145,6 +146,14 @@ export const WARD_LAYERS = {
 export const GLOSSARY = {
   "If nothing changes": "Business as usual: the city keeps growing and nothing new is done, so today's trends simply carry on.",
   "Over-pumped": "Groundwater taken out faster than rain refills it. The water table drops and borewells go dry.",
+  "Tipping point": "The year a plan stops meeting its goal, so the next step must already be in place. Used in adaptive pathways planning.",
+  "Adaptive pathways": "A way of planning that lists steps in order and says when each one stops being enough, so the plan can change as the future unfolds.",
+  "Agrivoltaics": "Solar panels raised over working farmland, so the same land grows food and makes power.",
+  "Alternate wetting and drying": "Letting rice paddies dry out between waterings instead of keeping them flooded. Saves water and cuts methane.",
+  "Bio-CNG": "Gas made from wet waste or dung in a sealed tank, cleaned to the quality of natural gas so buses and kitchens can use it.",
+  "Stress test": "Running a plan through a bad year (here a drought like 2024) to see whether it still holds.",
+  "One Health": "The idea that the health of people, animals and the environment are linked and have to be managed together.",
+  "Scorecard": "One table showing what each option does to water, energy, carbon, land and money together, so trade-offs are visible.",
   MLD: "Million litres a day. One MLD is enough for about 7,400 people at 135 litres each.",
   "t/day": "Tonnes a day. One tonne is 1,000 kg, about one small truck-load of household waste.",
   lakh: "1,00,000 (one hundred thousand).",
