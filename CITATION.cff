@@ -20,7 +20,7 @@ authors:
     orcid: "https://orcid.org/0009-0002-4468-6895"
 repository-code: "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru"
 url: "https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/"
-license: Apache-2.0
+license: AGPL-3.0-or-later
 version: "1.0.0"
 date-released: "2026-11-30"
 keywords:

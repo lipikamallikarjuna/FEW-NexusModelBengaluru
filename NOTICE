@@ -1,0 +1,32 @@
+Bengaluru Nexus Model (FEW-NexusModelBengaluru)
+Copyright (C) 2026 Lipika Mallikarjuna
+
+Code (everything that runs: engine/, site/js/, site/css/, tools/, tests/,
+citytwin.py, authoring/*.py and workflows) is licensed under the GNU Affero
+General Public License, version 3 or (at your option) any later version.
+See LICENSE.
+
+  This program is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version.
+
+  This program is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+  or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+  License for more details.
+
+If you run a changed version of this simulator for others over a network
+(for example as a website), you must offer them its source code (AGPL
+section 13).
+
+Written content (cases, guides, practices, project summaries, briefs, model
+explanations and the documentation) is licensed under Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). See LICENSE-CONTENT.md.
+Credit it as: "Lipika Mallikarjuna, Bengaluru Nexus Model".
+
+Third-party data keeps its own licence. See DATA_LICENSES.md.
+
+Earlier releases (up to and including v1.0.0, Zenodo DOI
+10.5281/zenodo.24698520) were published under Apache-2.0 (code) and
+CC BY 4.0 (content); copies obtained under those terms keep them.

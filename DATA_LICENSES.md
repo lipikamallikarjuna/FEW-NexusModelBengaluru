@@ -1,6 +1,6 @@
 # Licences of third-party data used by the website
 
-The code is licensed under Apache License 2.0 (see `LICENSE`). Written content (cases, guides, practices, project summaries and briefs) is licensed under Creative Commons Attribution 4.0 (CC BY 4.0), except where a source below requires share-alike. Data derived from third parties keeps its own terms:
+Copyright © 2026 Lipika Mallikarjuna. The code is licensed under the GNU Affero General Public License v3 or later (see `LICENSE` and `NOTICE`). Written content (cases, guides, practices, project summaries, briefs and model explanations) is licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0; see `LICENSE-CONTENT.md`), which is also compatible with the share-alike terms of the DataMeet ward maps. Data derived from third parties keeps its own terms:
 
 | Data | Source | Licence |
 |---|---|---|

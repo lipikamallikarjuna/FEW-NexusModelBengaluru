@@ -1,7 +1,7 @@
 {
   "title": "Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus",
   "upload_type": "software",
-  "description": "<p>An open simulator and public website for Bengaluru's food-energy-water nexus and related urban issues (flooding, waste, traffic, road safety, air and carbon, animals, safety, heat, budgets). Small, transparent models are linked to a sourced library of cases and step-by-step options costed in rupees, and to weekly open data, from the whole city down to wards, streets, homes and individuals.</p><p>Website: https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/</p><p>Code: Apache-2.0. Written content: CC BY 4.0. Third-party data keep their own licences (see DATA_LICENSES.md).</p>",
+  "description": "<p>An open simulator and public website for Bengaluru's food-energy-water nexus and related urban issues (flooding, waste, traffic, road safety, air and carbon, animals, safety, heat, budgets). Small, transparent models are linked to a sourced library of cases and step-by-step options costed in rupees, and to weekly open data, from the whole city down to wards, streets, homes and individuals.</p><p>Website: https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/</p><p>Copyright (C) 2026 Lipika Mallikarjuna. Code: AGPL-3.0-or-later. Written content: CC BY-SA 4.0. Third-party data keep their own licences (see DATA_LICENSES.md).</p>",
   "creators": [
     {
       "name": "Mallikarjuna, Lipika",
@@ -9,7 +9,7 @@
       "orcid": "0009-0002-4468-6895"
     }
   ],
-  "license": "Apache-2.0",
+  "license": "AGPL-3.0-or-later",
   "keywords": [
     "food-energy-water nexus",
     "Bengaluru",

@@ -35,5 +35,8 @@ python3 citytwin.py sensitivity && python3 citytwin.py briefs
 - **Schemas:** they live in `schema/`. Validation must show 0 problems.
 - **Pull requests:** fill in the checklist in the template.
 
+## Licence of contributions
+By contributing you agree that your contribution is released under the project's licences: code under AGPL-3.0-or-later and written content under CC BY-SA 4.0 (see `NOTICE`). You keep the copyright in your own contribution and are credited in the history.
+
 ## Review
 Maintainers check sources and the licence, then merge. Records that turn out wrong are corrected with a note in `CHANGELOG.jsonl`, not silently deleted.

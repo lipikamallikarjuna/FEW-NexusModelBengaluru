@@ -4,6 +4,9 @@ Every topic uses the type of mathematical model that suits it. The Python versio
 
 ## Models used on the website
 
+Every model on the website has a "How this model works" button that explains it in plain words (`site/js/explain.js`).
+
+
 | Topic | Model type | What it computes | Code |
 |---|---|---|---|
 | Water | Stock-and-flow **mass balance**: a deterministic difference equation, one step per year | Demand = people × litres per person × (1 − savings). Supply = Cauvery water × (1 − losses) + treated wastewater reused + rainwater harvested. The rest is pumped from the ground; pumping above the safe yield counts as overdraft. Pumping energy = volume × kWh/m³. | `engine/modules/water.py` |
@@ -16,6 +19,13 @@ Every topic uses the type of mathematical model that suits it. The Python versio
 | Road safety calculator | **Nilsson power model** | Deaths change with roughly the fourth power of average speed. | `site/js/pages/topic.js` |
 | Cases from elsewhere | **Weighted similarity (multi-criteria) score** | "Fit for Bengaluru" = similarity of 10 context variables × readiness × outcome weight × evidence weight. | `engine/transfer.py` |
 | How sure we are | **Variance-based global sensitivity analysis (Sobol indices)**: Saltelli sampling with Jansen estimators (SALib method) | The share of the spread in each result that each input explains. | `engine/adapters/uncertainty.py` |
+| 2050 pathway | **Linked scenario model** (yearly steps, strategies phased in linearly to 2040) with **Monte Carlo** likely ranges (300 runs, 10th–90th percentile) | Water gap, groundwater over-pumping, food water and land, electricity, carbon per person, under business as usual and eight strategies | `engine/pathway.py`, `site/js/pathway.js` |
+| Farms around the city | **Pump energy** kWh/m³ = 9.81 × head / (3600 × efficiency); **alternate wetting and drying** factors on rice water and methane; solar-pump and agrivoltaic output | Farm electricity and water, rice carbon, solar MW | `engine/nexus.py` |
+| Bioenergy | **Energy balance** of biogas against compost (IPCC 2006 compost and digester emission factors; GWP 27 for methane, 273 for nitrous oxide); sewage treated = min(0.8 × water used, plant capacity); dairy dung biogas | Bio-CNG, sludge electricity, avoided LPG and carbon | `engine/nexus.py` |
+| Drought stress test | **Stress test** (one bad year: groundwater recharge × 0.51, rainwater × 0.7, Cauvery held) | Over-pumping in a drought year, today and in 2050 | `engine/pathway.py` |
+| Who pays | **Affordability ratio** | Water bill as a share of spending, tanker against piped, low-income household | `engine/nexus.py` → `water_bill` |
+| Each strategy on its own | **One-at-a-time scorecard** | What each strategy changes alone by 2050 | `engine/pathway.py` → `scorecard()` |
+| How long each step holds | **Dynamic adaptive policy pathways (DAPP)**: the "sell-by" year when a step stops meeting its goal | Sell-by years for water and carbon, normal and drought years | `engine/pathway.py` → `adaptive()` |
 | Ward plans | **Unit-cost scaling** | Cost = unit cost × quantity in the ward (homes, km of road, roof area, tonnes of waste, dogs). | `site/js/plan.js` |
 
 | Uncertainty ranges on every simulator chart | **Monte Carlo simulation** (120 seeded draws; every uncertain input varied uniformly across its tested range; choices held fixed) | The shaded likely range (10th–90th percentile) around each line | `site/js/links.js` → `bands()` |

@@ -1,6 +1,6 @@
 # Handover: Bengaluru Nexus Model
 
-*Last updated 30 November 2026. Owner: Lipika Mallikarjuna (Cornell University), ORCID [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).*
+*Last updated 8 December 2026. Owner: Lipika Mallikarjuna (Cornell University), ORCID [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).*
 
 **Citation DOI (v1.0.0):** [10.5281/zenodo.24698520](https://doi.org/10.5281/zenodo.24698520). Each new GitHub release gets its own DOI from Zenodo automatically.
 
@@ -8,7 +8,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
 
 - **Website:** https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/
 - **Code:** https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru
-- **Licences:** code Apache-2.0; written content CC BY 4.0; third-party data keep their own licences (`DATA_LICENSES.md`).
+- **Licences:** © 2026 Lipika Mallikarjuna; code AGPL-3.0-or-later (`LICENSE`, `NOTICE`); written content CC BY-SA 4.0 (`LICENSE-CONTENT.md`); releases up to v1.0.0 were Apache-2.0 / CC BY 4.0; third-party data keep their own licences (`DATA_LICENSES.md`).
 
 ## 1. What it does
 
@@ -29,6 +29,13 @@ The project is an open simulator and public website for Bengaluru's food, energy
   - a costed plan with carbon saved, shareable by link;
   - OpenStreetMap counts;
   - satellite tree cover, heat and population.
+- **2050 pathway page:**
+  - business as usual against eight strategies (water, wet waste, rooftop solar and electric transport, shade trees, food, farms, bioenergy, household habits), phased in to 2040, with likely ranges (300 Monte Carlo runs);
+  - a drought-year stress test (groundwater recharge and rainwater cut, Cauvery held);
+  - who pays: tanker against piped water as a share of a low-income household's spending;
+  - each strategy on its own (scorecard) and adaptive-pathway "sell-by" years (DAPP);
+  - Python `engine/pathway.py`, `engine/food.py`, `engine/nexus.py`; browser twin `site/js/pathway.js`, kept equal by `tests/test_pathway.mjs`.
+- **How this model works:** a button beside each model opens a plain-language explanation (`site/js/explain.js`).
 - **Weekly open data:** OpenStreetMap, Open-Meteo air, NASA POWER, OpenAQ monitors, ESA WorldCover, Landsat heat, WorldPop.
 - **Weekly link check:** every source shows its year, a flag if more than five years old, and whether its link still opens.
 
@@ -37,7 +44,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
 | Layer | What | Where |
 |---|---|---|
 | 1. Data | City facts: wards, budgets, census, GTFS, flood list, layers; weekly open data | `cities/bengaluru/`, `cities/bengaluru/data/open/` |
-| 2. Library | Sources (204), cases (229), options (70), methods (282), practices, traditions, parameters (171). Written as Python "batches" and compiled into JSON | `authoring/` → `registry/` |
+| 2. Library | Sources (229), cases (235), options (70), methods (288), practices, traditions, parameters (171). Written as Python "batches" and compiled into JSON | `authoring/` → `registry/` |
 | 3. Models | Small transparent models in Python, each with a JavaScript twin for the website | `engine/modules/`, `engine/links.py`, `site/js/models.js`, `site/js/links.js` |
 | 4. Checks | Hindcasts against records, Monte Carlo bands, Sobol sensitivity, Python ↔ JS parity tests, unit tests | `engine/calibration.py`, `tests/` |
 | 5. Website | Plain ES modules, no build step, Leaflet maps, SVG charts | `site/` |
@@ -53,6 +60,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
 | Flooding | Rational method Q = CiA per valley against drain capacity |
 | Household | Emission-factor footprint (food, energy, transport, goods) |
 | Power | Nilsson-style supply mix; linear-programming dispatch adapter |
+| 2050 pathway | Linked water, food, energy, waste and carbon to 2050; farms around the city; biogas, sludge and dairy energy; drought stress test; who pays; scorecard; adaptive pathways |
 | Air & carbon | Greenhouse-gas pathway (2019 inventory by sector, phased cuts) and proportional rollback for PM2.5 |
 | Linked city | Population drives water, waste and traffic; EV charging and pumping add to the evening peak |
 

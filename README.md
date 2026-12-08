@@ -29,20 +29,23 @@ Started as a Cornell FEW Nexus course project.
 | Levels | City, 28 assembly constituencies, 198 wards (2012 map), 4,655 bus stops, households, individuals |
 | Map layers | Flood-prone spots (211 on the city's list), landfills and waste plants, busiest bus stops, accident black spots, ward shading |
 | Simulators | Water balance, waste and landfill methane, traffic speed, street-dog population, flood screening, household footprint, rooftop solar, rainwater harvesting, ward-level water, waste and dog estimates, and a combined scenario |
-| Cases | 229 from around the world (worked, failed, mixed, new, revived, abandoned), each with a transfer score for Bengaluru |
+| 2050 pathway | Business as usual against eight strategies (water, wet waste, rooftop solar and electric transport, shade trees, food, farms around the city, bioenergy, household habits) to 2050, with likely ranges, a drought-year stress test, who pays for water (tanker vs piped), each strategy scored on its own, and adaptive-pathway "sell-by" years for each step |
+| Food–energy–water links | Farms around the city (alternate wetting and drying of rice, solar pumps, treated-water reuse like KC Valley, agrivoltaics), bioenergy (biogas vs compost, sewage sludge, dairy dung) |
+| How the models work | A "How this model works" button beside every model: plain words, steps, formula, inputs, limits and the code |
+| Cases | 235 from around the world (worked, failed, mixed, new, revived, abandoned), each with a transfer score for Bengaluru |
 | Step-by-step guides | 67, each with the steps, who acts, indicative cost in rupees (scaled to each ward), upkeep, rules, downsides and money downsides |
 | Traditional practices | 27 (kere cascades, kalyanis, kattas, madakas, suranga, monsoon paddy storage, courtyards and more) |
 | Try it | Every guide with cost figures can be tried for a home, a street, a ward or the whole city, showing cost and effect |
 | Current projects | 24 Bengaluru projects with status, cost, concerns and sources |
 | Budgets | 2026-27 by function for all five city corporations; BBMP budget against actual spending |
-| Methods | 280 models and methods catalogued by topic |
+| Methods | 288 models and methods catalogued by topic, including ideas taken from CLEWs, the WEF Nexus Tool, MuSIASEM and DAPP (adaptive pathways) |
 
 ## Repository layout
 
 | Folder | What is in it |
 |---|---|
-| `site/` | The website: plain HTML, CSS and JavaScript, no build step. `site/js/config.js` holds topics, colours, map layers and other settings; `site/js/models.js` holds the simulators; `site/data/` is generated. See `docs/WEBSITE.md` to change it. |
-| `engine/` | Python models (water, waste, traffic, dogs, household, budget) and add-ons (power, flood, leakage, groundwater, bus access, adoption, uncertainty, weather), plus the issue briefs. |
+| `site/` | The website: plain HTML, CSS and JavaScript, no build step. `site/js/config.js` holds topics, colours, map layers and other settings; `site/js/models.js` holds the simulators; `site/js/pathway.js` is the browser twin of the 2050 model; `site/js/explain.js` holds the "How this model works" texts; `site/data/` is generated. See `docs/WEBSITE.md` to change it. |
+| `engine/` | Python models (water, waste, traffic, dogs, household, budget) and add-ons (power, flood, leakage, groundwater, bus access, adoption, uncertainty, weather), the 2050 pathway (`pathway.py`), food (`food.py`) and the nexus links (`nexus.py`), plus the issue briefs. |
 | `authoring/` | Schemas and dated batches of records; each batch is one reviewable change. |
 | `registry/`, `cities/bengaluru/` | The built library: cases, methods, sources, guides, practices, projects, parameters and budgets. |
 | `tools/build_site.py` | Turns the library and models into `site/data/*.json`. |
@@ -60,10 +63,17 @@ cd site && python3 -m http.server 8000        # open http://localhost:8000
 The website runs on the project's own small models. Larger open-source engines (for example PyPSA for the grid, SWMM for storm drains, OSMnx for roads) can be added later for street- and pipe-level detail; see `docs/ROADMAP.md`. Rebuilding the library from scratch (`python3 citytwin.py build`) needs the raw files in `data_raw/MANIFEST.md`; the committed library works without them.
 
 ## Publishing the website
-**Settings → Pages → Source: GitHub Actions.** The workflow in `.github/workflows/pages.yml` publishes the `site/` folder on every push to `main`.
+**Settings → Pages → Source: GitHub Actions.** The workflow in `.github/workflows/pages.yml` publishes the `site/` folder on every push to `main` that changes `site/`. If a publish fails, re-run it from the Actions tab ("Publish website" → Run workflow).
+
+Optional map keys go in `site/js/config.js`: `CARTO_KEY` removes the CARTO watermark on the basemap; `TRAFFIC_KEY` (TomTom) turns on live traffic. These keys are visible to visitors, so restrict them to the site's domain in the provider's dashboard.
 
 ## Licences and disclaimer
-Code: Apache License 2.0 (`LICENSE`), which includes a disclaimer of warranty and a limitation of liability. Written content: CC BY 4.0. Third-party data keeps its own licence (`DATA_LICENSES.md`). This is a research simulator, not advice; see `DISCLAIMER.md`. Ward maps © DataMeet (CC BY-SA); bus data from Vonter/bmtc-gtfs.
+Copyright © 2026 Lipika Mallikarjuna.
+
+- **Code:** GNU Affero General Public License v3 or later (`LICENSE`, `NOTICE`). Anyone may use, study, change and share it, but changed versions, including ones run as a website, must stay open under the same licence and keep the copyright notice. The licence includes a disclaimer of warranty and a limitation of liability.
+- **Written content:** CC BY-SA 4.0 (`LICENSE-CONTENT.md`): credit "Lipika Mallikarjuna, Bengaluru Nexus Model" and share adaptations alike.
+- Releases up to v1.0.0 were published under Apache-2.0 and CC BY 4.0.
+- Third-party data keeps its own licence (`DATA_LICENSES.md`). This is a research simulator, not advice; see `DISCLAIMER.md`. Ward maps © DataMeet (CC BY-SA); bus data from Vonter/bmtc-gtfs.
 
 
 ## How to cite

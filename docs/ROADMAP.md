@@ -22,7 +22,7 @@
 
 ## Next: going public
 - [ ] **Repository:** create it (owner decides the name and organisation), push, and turn on Issues and Discussions. The issue templates are in `.github/`.
-- [ ] **Licences:** done: Apache-2.0 for code, CC BY 4.0 for written content. DataMeet ward maps are CC BY-SA, which may require share-alike for derived ward data. OWID and Open-Meteo are CC BY.
+- [ ] **Licences:** done (8 Dec 2026): AGPL-3.0-or-later for code, CC BY-SA 4.0 for written content, © Lipika Mallikarjuna (v1.0.0 was Apache-2.0 / CC BY 4.0). DataMeet ward maps are CC BY-SA, which may require share-alike for derived ward data. OWID and Open-Meteo are CC BY.
 - [ ] **Frontend:** one codebase reading `dist/bundle.json`, with briefs, maps, the household calculator and live weather.
 
 ## Done (29 Nov 2026, later)
