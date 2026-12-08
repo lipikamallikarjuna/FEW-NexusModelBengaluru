@@ -9,6 +9,8 @@ export const TRAFFIC_KEY = "HJPL8PWRhM6a3CvtgV8ffG8M5E2vZwZ1";
 // Colour palette: "garden" (sand and deep green), "monsoon" (cool grey-blue), "silk" (warm ivory and plum), "ink" (quiet off-white and charcoal).
 export const DEFAULT_PALETTE = "garden";
 
+export const CARTO_KEY = "cb1_5n35_1_3aeabee653ca8e53a7f02656"
+
 // Simple 24x24 line icons (stroke = currentColor).
 export const ICONS = {
   air: "M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5M3 16h8a2.5 2.5 0 1 1-2.5 2.5",
