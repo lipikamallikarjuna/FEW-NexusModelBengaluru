@@ -74,6 +74,7 @@ Copyright © 2026 Lipika Mallikarjuna.
 - **Written content:** CC BY-SA 4.0 (`LICENSE-CONTENT.md`): credit "Lipika Mallikarjuna, Bengaluru Nexus Model" and share adaptations alike.
 - Releases up to v1.0.0 were published under Apache-2.0 and CC BY 4.0.
 - Third-party data keeps its own licence (`DATA_LICENSES.md`). This is a research simulator, not advice; see `DISCLAIMER.md`. Ward maps © DataMeet (CC BY-SA); bus data from Vonter/bmtc-gtfs.
+- **Safety, privacy and conduct:** not for emergencies or real-time decisions (`DISCLAIMER.md`); no cookies or trackers, and choices stay in your browser (`PRIVACY.md`); report security problems privately (`SECURITY.md`); contributors follow `CODE_OF_CONDUCT.md`.
 
 
 ## How to cite

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Ask a question
-    url: https://github.com/OWNER/REPO/discussions
-    about: Questions and ideas that are not yet a specific suggestion
+  - name: Read the project guide first
+    url: https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru/blob/main/docs/PROJECT_GUIDE.md
+    about: What the simulator is, how it works and what is planned
+  - name: Report a security or privacy problem privately
+    url: https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru/blob/main/SECURITY.md
+    about: Please do not report these in a public issue

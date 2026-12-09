@@ -40,3 +40,6 @@ By contributing you agree that your contribution is released under the project's
 
 ## Review
 Maintainers check sources and the licence, then merge. Records that turn out wrong are corrected with a note in `CHANGELOG.jsonl`, not silently deleted.
+
+## Conduct and privacy
+Please follow the [code of conduct](CODE_OF_CONDUCT.md). Issues are public: do not include personal information about yourself or others ([privacy](PRIVACY.md)). Report security problems privately ([security](SECURITY.md)).
