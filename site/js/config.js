@@ -144,6 +144,19 @@ export const WARD_LAYERS = {
 
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
+  "Cost overrun": "How much more a project ends up costing than its budget when it was approved, as a share of that budget. Rs 100 crore planned and Rs 150 crore spent is a 50% overrun. Part of it can be inflation over the years.",
+  "First deadline": "The finish date given when a project was announced or approved, before any extension.",
+  "Median delay": "The middle value when the late projects are lined up from least to most late: half are later than this, half less.",
+  "Shelved": "Dropped by the government, at least for now.",
+  "Stalled": "Stopped (by a court, money, land or a contractor) but not formally dropped.",
+  "DPR": "Detailed project report: the engineering plan, cost estimate and timetable a project is approved on.",
+  "CAG": "Comptroller and Auditor General of India, the national auditor. Its reports to the legislature check how public money was spent.",
+  "BDA": "Bangalore Development Authority: plans new layouts, big roads and the city master plan.",
+  "KPCL": "Karnataka Power Corporation Limited, the state's power-generating company.",
+  "JICA": "Japan International Cooperation Agency, which lends money for Bengaluru's water and metro projects.",
+  "HUDCO": "Housing and Urban Development Corporation, a central government lender for housing and city infrastructure.",
+  "K-RIDE": "Rail Infrastructure Development Company (Karnataka), the joint state-railways company building the suburban railway.",
+  "Master plan": "The legal land-use plan that says what may be built where in the city, normally renewed every ten years or so.",
   "PM POSHAN": "The national school-meal scheme (formerly the mid-day meal). Karnataka adds an egg, or a banana or chikki for children who do not eat eggs.",
   "Government and aided schools": "Schools run by the state, and private schools the state pays to run. Their children get free school meals.",
   "Uptake": "The share of the people offered something who actually take it.",

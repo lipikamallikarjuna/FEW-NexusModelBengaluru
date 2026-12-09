@@ -280,3 +280,27 @@ export function wardEggs(e, pf, F, pops) {
   const tot = Object.values(pops).reduce((a, b) => a + b, 0), c = schoolEggs(e, pf, F);
   return Object.fromEntries(Object.entries(pops).map(([k, p]) => [k, { share: p / tot, children: e.children_city * p / tot, eggs_yr: c.eggs_yr * p / tot, cost_cr: c.cost_cr * p / tot }]));
 }
+
+// Project timeline: how late each project is and how far its cost grew (twin of engine/timeline.py; same rules, checked by tests/test_site_models.mjs).
+// delay: finished -> year finished - first deadline; unfinished -> max(current deadline or first deadline, this year) - first deadline; never below 0;
+// none for shelved or failed projects or without a first deadline. overrun %: (cost now / budget then - 1) x 100 when both are known.
+export function timelineDerive(p, asOf) {
+  const fd = p.first_deadline, dropped = p.status === "shelved" || p.status === "failed";
+  let delay = null, basis = null;
+  if (fd != null && !dropped) {
+    if (p.completed_year != null) { delay = p.completed_year - fd; basis = "finished"; }
+    else { const cur = p.current_deadline; delay = Math.max(cur != null ? cur : fd, asOf) - fd; basis = cur != null && cur > asOf && cur !== fd ? "new deadline" : "still open"; }
+    delay = Math.max(0, delay);
+  }
+  const b = p.budget_cr_then, c = p.cost_cr_now;
+  const over = b && c != null ? Math.round((c / b - 1) * 1000) / 10 : null;
+  return { delay_years: delay, delay_basis: basis, overrun_pct: over, late: !!(delay && delay > 0) };
+}
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+export function timelineSummary(ps) {
+  const late = ps.filter((p) => p.late), both = ps.filter((p) => p.overrun_pct != null);
+  const then = both.reduce((s, p) => s + p.budget_cr_then, 0), now = both.reduce((s, p) => s + p.cost_cr_now, 0), r1 = (x) => Math.round(x * 10) / 10;
+  return { n: ps.length, n_with_deadline: ps.filter((p) => p.delay_years != null).length, n_late: late.length, median_delay_late: median(late.map((p) => p.delay_years)),
+    max_delay: late.length ? Math.max(...late.map((p) => p.delay_years)) : null, n_costed: both.length, budget_then_cr: r1(then), cost_now_cr: r1(now), overrun_cr: r1(now - then),
+    overrun_pct: then ? r1((now / then - 1) * 100) : null };
+}

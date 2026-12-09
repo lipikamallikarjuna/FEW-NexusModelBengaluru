@@ -600,11 +600,11 @@
    "status": "in_twin"
   },
   {
-   "name": "LandGEM",
-   "status": "catalogued"
+   "name": "Project timeline: planned against actual (delay and cost overrun)",
+   "status": "in_twin"
   },
   {
-   "name": "Vehicle routing optimisation for collection",
+   "name": "LandGEM",
    "status": "catalogued"
   }
  ],

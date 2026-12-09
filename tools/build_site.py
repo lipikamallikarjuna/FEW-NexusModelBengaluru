@@ -6,7 +6,7 @@ import csv, json, math, os, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from engine.registry import Registry
-from engine import briefs as BR, transfer, links, calibration, pathway, nexus as NX, food
+from engine import briefs as BR, transfer, links, calibration, pathway, nexus as NX, food, timeline
 from engine.modules import water, waste, traffic, dogs, air, household as H
 from engine.adapters import flood, groundwater
 
@@ -158,7 +158,19 @@ def fixtures(reg):
                 air=air.run(reg.params("air")), groundwater=_gw(reg.params("groundwater")),
                 water_bills=NX.water_bills_by_group(reg.params("stress"), reg.params("household"),
                                                     json.load(open(os.path.join(CITY, "data", "hces_2023_24_karnataka_urban.json")))["fractiles"]),
-                eggs=_eggs(reg, F))
+                eggs=_eggs(reg, F), timeline=_timeline())
+
+
+def _timeline():
+    """Project timeline fixtures: every real project plus edge cases (early finish, passed deadline, dropped, cost fell), with the summary."""
+    data = timeline.load(); y = int(data["as_of"][:4])
+    base = dict(status="delayed", first_deadline=2020, current_deadline=None, completed_year=None, budget_cr_then=100, cost_cr_now=150)
+    edge = [dict(base, id="early", status="done", completed_year=2019), dict(base, id="passed", current_deadline=y - 1), dict(base, id="later", current_deadline=y + 3),
+            dict(base, id="dropped", status="shelved"), dict(base, id="cheaper", cost_cr_now=80), dict(base, id="no_deadline", first_deadline=None, budget_cr_then=None)]
+    cases = [dict(p, **timeline.derive(p, y)) for p in data["projects"] + edge]
+    return dict(as_of_year=y, cases=[{k: c.get(k) for k in ("id", "status", "first_deadline", "current_deadline", "completed_year", "budget_cr_then", "cost_cr_now",
+                                                             "delay_years", "delay_basis", "overrun_pct", "late")} for c in cases],
+                summary=timeline.summary(cases[:len(data["projects"])]))
 
 
 def _eggs(reg, F):
@@ -199,6 +211,7 @@ def main():
                  content=dump("content.json", content(reg, sens)), params=dump("params.json", params(reg)), sensitivity=dump("sensitivity.json", sens),
                  trends=dump("trends.json", trends(reg)), calibration=dump("calibration.json", calibration.run(reg)), layers=dump("layers.json", json.load(open(os.path.join(HERE, "cities", "bengaluru", "layers.json")))), fixtures=dump("model_fixtures.json", fixtures(reg)),
                  pathway=dump("pathway.json", pathway.export(reg, BR.kind, open_path=OPEN_DATA, access=json.load(open(os.path.join(CITY, "data", "nss76_water_by_spending.json"))))))
+    sizes["timeline"] = dump("timeline.json", timeline.export())
     D = lambda f: json.load(open(os.path.join(CITY, "data", f)))
     budget = dict(lines=[l for l in reg.budget_lines if l["level"] in ("function", "total")], variance=reg.budget_function_variance)
     sizes["city"] = dump("city.json", dict(budget=budget, dog_zones=D("dog_census_2023_zones.json"), hces=D("hces_2023_24_karnataka_urban.json"), water_access=D("nss76_water_by_spending.json"),

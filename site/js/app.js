@@ -6,6 +6,7 @@ import { pageTopic } from "./pages/topic.js";
 import { pageWards, pageWard } from "./pages/ward.js";
 import { pageYou, pageHousehold } from "./pages/people.js";
 import { pagePathway } from "./pages/pathway.js";
+import { pageTimeline } from "./pages/timeline.js";
 import "./explain.js";   // "How this model works" pop-ups
 import { pageGuide, pageTrends, pageSearch, pageCombine, pageAbout, pageModels } from "./pages/other.js";
 
@@ -15,6 +16,7 @@ async function load() {
   files.forEach((f, i) => (D[f] = res[i]));
   D.linkcheck = await fetch("data/linkcheck.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // filled weekly by the link check
   D.pathway = await fetch("data/pathway.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);   // 2026 -> 2050 (engine/pathway.py)
+  D.timeline = await fetch("data/timeline.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);   // projects planned against actual (engine/timeline.py)
   D.open = await fetch("data/open.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // filled weekly by the open-data job; may be empty
   D.byIssue = Object.fromEntries(D.content.issues.map((b) => [b.id, b]));
   D.pb = Object.fromEntries(D.content.playbooks.map((p) => [p.id, p]));
@@ -27,7 +29,7 @@ async function load() {
 }
 
 const PAGES = { "": pageHome, city: pageCity, constituencies: pageConstituencies, wards: pageWards, streets: pageStreets, household: pageHousehold, you: pageYou,
-  combine: pageCombine, trends: pageTrends, about: pageAbout, models: pageModels, 2050: pagePathway,
+  combine: pageCombine, trends: pageTrends, about: pageAbout, models: pageModels, 2050: pagePathway, timeline: pageTimeline,
   topic: (x, b) => pageTopic(x, b === "poverty" ? "underserved" : b), ward: (x, b) => pageWard(x, b), constituency: (x, b) => pageConstituency(x, b),
   guide: (x, b) => pageGuide(x, b), search: (x, b) => pageSearch(x, b || "") };
 
@@ -51,7 +53,7 @@ function route() {
   const [a, b] = parts;
   (PAGES[a] || pageHome)(app, b);
   setTimeout(() => wordsBox(app), 400);   // after charts and tables have drawn
-  document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : "") + "Bengaluru Nexus Model";
+  document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : a === "timeline" ? "Promises · " : "") + "Bengaluru Nexus Model";
 }
 
 function header() {
