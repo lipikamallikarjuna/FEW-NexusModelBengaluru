@@ -1,5 +1,5 @@
 // Loads the data, draws the header and sends each address (#/…) to its page.
-import { D, $, esc, icon, tstyle } from "./util.js";
+import { D, $, esc, icon, tstyle, issueURL } from "./util.js";
 import { TOPICS, REPO, DEFAULT_PALETTE, GLOSSARY } from "./config.js";
 import { pageHome, pageCity, pageConstituencies, pageConstituency, pageStreets } from "./pages/levels.js";
 import { pageTopic } from "./pages/topic.js";
@@ -46,13 +46,24 @@ function wordsBox(app) {
   app.appendChild(box);
 }
 
+// On every page: the choice of what to suggest, each opening its own GitHub form with the page named.
+const SUGGEST = [["8_model_or_method.yml", "a model or method"], ["5_data_source.yml", "data"], ["1_solution_or_case.yml", "a plan, solution or case"],
+  ["3_traditional_practice.yml", "a practice or tradition"], ["4_project_update.yml", "a project update"], ["6_correction.yml", "a correction"]];
+function suggestBar(app, a, b) {
+  app.querySelector(".suggestbar")?.remove();
+  const where = [a || "home", b].filter(Boolean).join(" / "), box = document.createElement("div");
+  box.className = "card suggestbar";
+  box.innerHTML = `<p class="small"><b>Suggest for this page:</b> ${SUGGEST.map(([t, l]) => `<a href="${issueURL(t, `[${where}] `)}" target="_blank" rel="noopener">${l}</a>`).join(" · ")}</p>`;
+  app.appendChild(box);
+}
+
 let last = "";
 function route() {
   const app = $("#app"), path = location.hash.replace(/^#\/?/, "").split("?")[0], parts = path.split("/").map(decodeURIComponent);
   if (path !== last) window.scrollTo(0, 0); last = path;
   const [a, b] = parts;
   (PAGES[a] || pageHome)(app, b);
-  setTimeout(() => wordsBox(app), 400);   // after charts and tables have drawn
+  setTimeout(() => { wordsBox(app); suggestBar(app, a, b); }, 400);   // after charts and tables have drawn
   document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : a === "timeline" ? "Promises · " : "") + "Bengaluru Nexus Model";
 }
 

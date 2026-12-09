@@ -5581,5 +5581,265 @@
   ],
   "place": "Bengaluru",
   "batch": "2026-12-09b-population"
+ },
+ {
+  "id": "morth_sdb_2019",
+  "title": "Standard Data Book for Analysis of Rates, Second Revision (Ministry of Road Transport and Highways / IRC, 2019)",
+  "authors": "MoRTH; Indian Roads Congress",
+  "year": 2019,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The rate for a road item is built from the cost of materials, labour and machines, plus overheads of 10% (large projects), 12% (medium) or 15% (small) for road works and 25% for bridges, plus a contractor's profit of 10%. Some project analyses still use 8% overheads. Read from a search summary of the source; to verify against the original.",
+  "numbers": "Overheads 10-15% (roads), 25% (bridges); profit 10%",
+  "use_note": "Cost build-up of works in the 'What it takes' section.",
+  "url": "https://law.resource.org/pub/in/bis/irc/mort.sdb.02.2019.pdf",
+  "topics": [
+   "roads_infrastructure",
+   "municipal_finance"
+  ],
+  "place": "India",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "gst_works_2025",
+  "title": "GST on works contracts for government from 22 September 2025 (GST Council, 56th meeting, FAQ)",
+  "authors": "GST Council",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "From 22 September 2025 the concessional 12% rate for works contracts supplied to governments and local authorities was withdrawn, so most such contracts carry 18% GST with input tax credit (SAC 9954). Secondary summaries disagree on a few items. Read from a search summary of the source; to verify against the original.",
+  "numbers": "18% GST on most government works contracts (was 12%)",
+  "use_note": "Tax line in the cost build-up of works.",
+  "url": "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "India",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "kar_minwage_construction_2025",
+  "title": "Karnataka minimum wages, building and other construction work, 1 April 2025 to 31 March 2026 (WageIndicator summary of the state notification)",
+  "authors": "Government of Karnataka, Labour Department (via WageIndicator)",
+  "year": 2025,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Unskilled construction workers: Rs 692.51 a day in Zone 1 (Bengaluru), Rs 637.91 in Zone 2 and Rs 588.28 in Zone 3, total of basic and dearness allowance. A 2026 revision raised minimum wages across 81 employments; its construction rate was not found. To verify against the gazette.",
+  "numbers": "Rs 692.51 a day, unskilled, Bengaluru (2025-26)",
+  "use_note": "Labour cost per worker-day in 'What it takes'.",
+  "url": "https://wageindicator.org/en-in/work-in-india/minimum-wage31024-karnataka/32069-building-and-other-construction-works",
+  "topics": [
+   "municipal_finance"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "dh_whitetopping_vs_asphalt_2025",
+  "title": "Decoding Bengaluru's white-topping vs asphalt debate (Deccan Herald, 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "White-topping started at about Rs 9-10 crore per km and rose to Rs 12-16 crore per km; one package was Rs 11.59 crore per km including lane widening and footpaths; reports put it at about four times asphalt, which costs about Rs 0.75-1 crore per km. Read from a search summary of the source; to verify against the original.",
+  "numbers": "White-topping Rs 9-16 crore/km; asphalt Rs 0.75-1 crore/km",
+  "use_note": "Should cost against is costing, roads.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/decoding-bengaluru-s-white-topping-vs-asphalt-debate-3372145",
+  "topics": [
+   "roads_infrastructure",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "swarajya_whitetopping_2026",
+  "title": "Karnataka approves Rs 2,321 crore plan to white-top 88 Bengaluru roads (Swarajya, November 2026)",
+  "authors": "Swarajya",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "A Rs 2,321 crore plan to white-top 88 roads, to be run by Bengaluru Smart Infrastructure (B-SMILE), at an average of Rs 17.7 crore per km; tenders within three months. Read from a search summary of the source; to verify against the original.",
+  "numbers": "Rs 17.7 crore per km (average, 2026)",
+  "use_note": "Should cost against is costing, roads.",
+  "url": "https://swarajyamag.com/news-brief/karnataka-approves-rs-2321-crore-plan-to-white-top-88-bengaluru-roads-tenders-in-three-months",
+  "topics": [
+   "roads_infrastructure",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "dh_tendersure_cbd",
+  "title": "23 CBD roads to be spruced up under TenderSURE (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2018,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Smart City TenderSURE stretches of 20.19 km at an estimated Rs 255 crore (about Rs 12.6 crore per km, this project's division). Read from a search summary of the source; to verify against the original.",
+  "numbers": "20.19 km, Rs 255 crore",
+  "use_note": "Should cost against is costing, complete streets.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/23-cbd-roads-be-spruced-under-676626.html",
+  "topics": [
+   "roads_infrastructure",
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "mnre_rts_benchmark_2024",
+  "title": "MNRE benchmark cost for residential rooftop solar, from 13 February 2024 (pv magazine India)",
+  "authors": "Ministry of New and Renewable Energy (via pv magazine India)",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Benchmark cost Rs 50,000 per kW for the first 2 kW and Rs 45,000 per kW for each further kW (Rs 55,000 and Rs 49,500 in special-category states); a 3 kW system is about Rs 1.45 lakh. Vendor quotes are often higher. The central subsidy is separate. Read from a search summary of the source; to verify against the original.",
+  "numbers": "Rs 50,000/kW (first 2 kW), Rs 45,000/kW after",
+  "use_note": "Should cost against is costing, rooftop solar.",
+  "url": "https://www.pv-magazine.com/?p=252438",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "India",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "bwssb_nine_stps_2026",
+  "title": "BWSSB calls tenders for nine STPs in Bengaluru with 535 MLD treatment capacity (Bioenergy Times, July 2026)",
+  "authors": "Bioenergy Times",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Nine new sewage treatment plants totalling 535 MLD for Rs 2,071.21 crore (about Rs 3.9 crore per MLD, this project's division); the state and BWSSB each pay 25% and loans the rest. Read from a search summary of the source; to verify against the original.",
+  "numbers": "535 MLD for Rs 2,071.21 crore",
+  "use_note": "Should cost against is costing, sewage treatment.",
+  "url": "https://bioenergytimes.com/bwssb-calls-tenders-for-nine-stps-in-bengaluru-with-535-mld-treatment-capacity/",
+  "topics": [
+   "water_supply",
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "dh_swd_cost_triples",
+  "title": "Cost of remodelling Bengaluru's drains jumps three times (Deccan Herald, 2022)",
+  "authors": "Deccan Herald",
+  "year": 2022,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Remodelling the city's 842 km of storm-water drains was estimated at Rs 6,328 crore (about Rs 7.5 crore per km, this project's division). Read from a search summary of the source; to verify against the original.",
+  "numbers": "842 km for Rs 6,328 crore",
+  "use_note": "Should cost against is costing, drains.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/cost-of-remodelling-bengalurus-drains-jumps-three-times-1065065.html",
+  "topics": [
+   "flooding_drainage",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "dtnext_chennai_swd",
+  "title": "88% of storm-water drain works finished, claims Greater Chennai Corporation (DT Next)",
+  "authors": "DT Next",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Rs 6,475 crore spent across schemes since 2022 on 1,398 km of storm-water drains in Chennai, 1,235 km completed (a rough Rs 4.6 crore per km; scopes differ). Read from a search summary of the source; to verify against the original.",
+  "numbers": "1,398 km, Rs 6,475 crore",
+  "use_note": "Comparison for drain costs (rough).",
+  "url": "https://www.dtnext.in/amp/story/news/chennai/88-of-swd-works-finished-claims-gcc-denizens-flag-inconsistencies",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Chennai",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "nk_metro_cost_per_km_2026",
+  "title": "Bengaluru Pink Line underground cost tops Rs 1,000 crore per km (News Karnataka, October 2026)",
+  "authors": "News Karnataka",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Metro Phase 2 revised to about Rs 541 crore per km for 75.06 km; the Pink Line's underground section about Rs 1,008 crore per km; Phase 3A about Rs 776 crore per km; an elevated corridor elsewhere put at Rs 150-200 crore per km. Read from a search summary of the source; to verify against the original.",
+  "numbers": "Phase 2 Rs 541 crore/km; underground Rs 1,008 crore/km",
+  "use_note": "Metro cost per km.",
+  "url": "https://newskarnataka.com/bengaluru/bengaluru-pink-line-underground-cost-tops-rs-1000-crore-km/19102026/",
+  "topics": [
+   "transport_traffic",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "pib_chennai_metro_ph2",
+  "title": "Chennai Metro Rail Phase 2 approved: 118.9 km at Rs 63,246 crore (PIB, 2024)",
+  "authors": "Press Information Bureau",
+  "year": 2024,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The Union Cabinet approved Chennai Metro Phase 2, 118.9 km at an estimated Rs 63,246 crore (about Rs 532 crore per km, this project's division). Read from a search summary of the source; to verify against the original.",
+  "numbers": "118.9 km, Rs 63,246 crore",
+  "use_note": "Metro comparison.",
+  "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/dec/doc20241210468401.pdf",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Chennai",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "ppp_indore_biocng",
+  "title": "Gobardhan bio-CNG plant, Indore: PPP best practice (PPP in India, Ministry of Finance)",
+  "authors": "Department of Economic Affairs, Ministry of Finance",
+  "year": 2022,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "A 550 t/day bio-CNG plant built in 15 months for about Rs 150 crore under public-private partnership; the operator pays the city a premium of about Rs 2.5 crore a year and the city buys at least half of the gas. Read from a search summary of the source; to verify against the original.",
+  "numbers": "Rs 150 crore for 550 t/day (about Rs 27 lakh per t/day)",
+  "use_note": "Should cost against is costing, biogas; contract model.",
+  "url": "https://www.pppinindia.gov.in/bestpractices/best-practice-detail/gobardhan-bio-cng-plant",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "place": "Indore",
+  "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "awbi_abc_rate_2025",
+  "title": "AMC to pay Rs 1,650 per stray dog for sterilisation (Gujarat Samachar, July 2025)",
+  "authors": "Gujarat Samachar",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Animal Welfare Board of India approved Rs 1,650 per dog for recognised organisations under the Animal Birth Control Rules 2023 (Rs 976 in 2021, sterilisation and feeding). Central assistance is reported as up to Rs 800 per dog. Read from a search summary of the source; to verify against the original.",
+  "numbers": "Rs 1,650 per dog (2025); Rs 976 (2021)",
+  "use_note": "Should cost against is costing, dog birth control.",
+  "url": "https://english.gujaratsamachar.com/news/gujarat/amc-to-pay-rs-1650-per-stray-dog-for-sterilisation",
+  "topics": [
+   "animals_wildlife"
+  ],
+  "place": "Ahmedabad",
+  "batch": "2026-12-10-delivery"
  }
 ]

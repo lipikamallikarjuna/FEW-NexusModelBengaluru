@@ -365,6 +365,20 @@
     },
     "batch": {
       "type": "string"
+    },
+    "delivery": {
+      "type": "object",
+      "description": "What it takes: stages, cost build-up, contract, resources, comparisons (authoring/batches/b2026_12_10_delivery.py)",
+      "required": [
+        "kind",
+        "stages",
+        "build_up",
+        "contract",
+        "resources",
+        "labour",
+        "risks",
+        "watch"
+      ]
     }
   }
 }

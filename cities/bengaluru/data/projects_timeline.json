@@ -48,7 +48,25 @@
    "not_applicable": [],
    "notes": "Rs 5,550 crore is the figure most reports give (others: Rs 4,336 crore awarded, Rs 5,052 crore in the 2017 DPR). The 2022 target is the earliest found in news; check the JICA loan papers for the original date.",
    "delay_years": 2,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 775,
+    "unit": "MLD",
+    "basis": "budget then",
+    "per_unit_cr": 7.1613,
+    "text": "about Rs 7.2 crore per MLD",
+    "compare": [
+     {
+      "label": "Cauvery Stage VI (500 MLD)",
+      "value": "about Rs 13.9 crore per MLD (budget)",
+      "source": "dh_cauvery6_cabinet",
+      "status": "sourced",
+      "note": ""
+     }
+    ],
+    "note": "",
+    "status": "derived"
+   }
   },
   {
    "id": "cauvery_stage_6",
@@ -77,7 +95,25 @@
    "not_applicable": [],
    "notes": "",
    "delay_years": null,
-   "overrun_pct": 0.0
+   "overrun_pct": 0.0,
+   "unit_cost": {
+    "size": 500,
+    "unit": "MLD",
+    "basis": "cost now",
+    "per_unit_cr": 13.878,
+    "text": "about Rs 13.9 crore per MLD",
+    "compare": [
+     {
+      "label": "Cauvery Stage V (775 MLD)",
+      "value": "about Rs 7.2 crore per MLD (budget)",
+      "source": "cauvery5_reporting",
+      "status": "sourced",
+      "note": ""
+     }
+    ],
+    "note": "Includes pipelines and pumping from the river, not just treatment.",
+    "status": "derived"
+   }
   },
   {
    "id": "water_resilience_wb",
@@ -263,7 +299,32 @@
    "not_applicable": [],
    "notes": "First deadline = 2022 + the three years reported; to verify against the sanction order.",
    "delay_years": 1,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 158,
+    "unit": "km",
+    "basis": "budget then",
+    "per_unit_cr": 9.4937,
+    "text": "about Rs 9.5 crore per km",
+    "compare": [
+     {
+      "label": "City drain master plan, 842 km",
+      "value": "about Rs 7.5 crore per km",
+      "source": "dh_swd_cost_triples",
+      "status": "to verify",
+      "note": ""
+     },
+     {
+      "label": "Chennai drains since 2022",
+      "value": "about Rs 4.6 crore per km (rough)",
+      "source": "dtnext_chennai_swd",
+      "status": "to verify",
+      "note": ""
+     }
+    ],
+    "note": "",
+    "status": "derived"
+   }
   },
   {
    "id": "mandur_cleanup",
@@ -296,7 +357,25 @@
    "not_applicable": [],
    "notes": "Other reports give Rs 89 and Rs 90 crore.",
    "delay_years": null,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 2000000,
+    "unit": "tonne",
+    "basis": "cost now",
+    "per_unit_cr": 0.0,
+    "text": "about Rs 475 per tonne",
+    "compare": [
+     {
+      "label": "Kolkata biomining (NGT filing)",
+      "value": "Rs 660 per tonne",
+      "source": "ngt_kolkata_biomining",
+      "status": "to verify",
+      "note": ""
+     }
+    ],
+    "note": "Reports put Mandur at 10 to 20 lakh tonnes; at 10 lakh the cost per tonne doubles.",
+    "status": "derived"
+   }
   },
   {
    "id": "bidadi_wte",
@@ -326,7 +405,17 @@
    "not_applicable": [],
    "notes": "",
    "delay_years": 2,
-   "overrun_pct": 21.1
+   "overrun_pct": 21.1,
+   "unit_cost": {
+    "size": 11.5,
+    "unit": "MW",
+    "basis": "cost now",
+    "per_unit_cr": 27.3687,
+    "text": "about Rs 27.4 crore per MW",
+    "compare": [],
+    "note": "Waste-to-energy plants cost more per MW than solar or gas, because most of the cost is handling and cleaning the waste.",
+    "status": "derived"
+   }
   },
   {
    "id": "gba_biogas",
@@ -383,7 +472,17 @@
    "not_applicable": [],
    "notes": "The budget 'then' is the earliest figure found (a 2019 report), not the 2016 estimate, which is still to find. BHEL's EPC order alone was about Rs 1,202 crore.",
    "delay_years": 6,
-   "overrun_pct": 59.2
+   "overrun_pct": 59.2,
+   "unit_cost": {
+    "size": 370,
+    "unit": "MW",
+    "basis": "cost now",
+    "per_unit_cr": 6.7568,
+    "text": "about Rs 6.8 crore per MW",
+    "compare": [],
+    "note": "",
+    "status": "derived"
+   }
   },
   {
    "id": "rooftop_solar",
@@ -445,7 +544,32 @@
    "not_applicable": [],
    "notes": "First deadline = 2017 opening minus the six-year delay the report gives. To verify all figures against CAG Report 7 of 2026.",
    "delay_years": 6,
-   "overrun_pct": 121.0
+   "overrun_pct": 121.0,
+   "unit_cost": {
+    "size": 42,
+    "unit": "km",
+    "basis": "cost now",
+    "per_unit_cr": 336.5026,
+    "text": "about Rs 336.5 crore per km",
+    "compare": [
+     {
+      "label": "Phase 2 (revised)",
+      "value": "about Rs 541 crore per km",
+      "source": "nk_metro_cost_per_km_2026",
+      "status": "to verify",
+      "note": ""
+     },
+     {
+      "label": "Chennai Phase 2 (approved)",
+      "value": "about Rs 532 crore per km",
+      "source": "pib_chennai_metro_ph2",
+      "status": "to verify",
+      "note": ""
+     }
+    ],
+    "note": "Phase 1 includes 8.8 km underground.",
+    "status": "derived"
+   }
   },
   {
    "id": "metro_phase_2",
@@ -474,7 +598,32 @@
    "not_applicable": [],
    "notes": "Another revision gives Rs 40,614.27 crore. 2027 is when the last Phase 2 line (Pink) is expected.",
    "delay_years": 7,
-   "overrun_pct": 53.1
+   "overrun_pct": 53.1,
+   "unit_cost": {
+    "size": 75.06,
+    "unit": "km",
+    "basis": "cost now",
+    "per_unit_cr": 538.5691,
+    "text": "about Rs 538.6 crore per km",
+    "compare": [
+     {
+      "label": "Chennai Phase 2 (approved)",
+      "value": "about Rs 532 crore per km",
+      "source": "pib_chennai_metro_ph2",
+      "status": "to verify",
+      "note": ""
+     },
+     {
+      "label": "Pink Line underground section",
+      "value": "about Rs 1,008 crore per km",
+      "source": "nk_metro_cost_per_km_2026",
+      "status": "to verify",
+      "note": ""
+     }
+    ],
+    "note": "",
+    "status": "derived"
+   }
   },
   {
    "id": "metro_phase_2ab",
@@ -533,7 +682,25 @@
    "not_applicable": [],
    "notes": "",
    "delay_years": 2,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 44.65,
+    "unit": "km",
+    "basis": "budget then",
+    "per_unit_cr": 349.6305,
+    "text": "about Rs 349.6 crore per km",
+    "compare": [
+     {
+      "label": "Elevated corridors elsewhere",
+      "value": "about Rs 150-200 crore per km",
+      "source": "nk_metro_cost_per_km_2026",
+      "status": "to verify",
+      "note": ""
+     }
+    ],
+    "note": "Fully elevated.",
+    "status": "derived"
+   }
   },
   {
    "id": "metro_phase_3a",
@@ -589,7 +756,17 @@
    "not_applicable": [],
    "notes": "Some reports give December 2025 as the first deadline.",
    "delay_years": 4,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 148,
+    "unit": "km",
+    "basis": "budget then",
+    "per_unit_cr": 106.5338,
+    "text": "about Rs 106.5 crore per km",
+    "compare": [],
+    "note": "Mostly at grade and elevated on railway land.",
+    "status": "derived"
+   }
   },
   {
    "id": "prr_bbc",
@@ -649,7 +826,25 @@
    ],
    "notes": "Year of approval (2016, contract to L&T) to verify.",
    "delay_years": null,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 6.7,
+    "unit": "km",
+    "basis": "budget then",
+    "per_unit_cr": 267.3134,
+    "text": "about Rs 267.3 crore per km",
+    "compare": [
+     {
+      "label": "Ejipura elevated corridor",
+      "value": "about Rs 82 crore per km (budget)",
+      "source": "ejipura_flyover_reporting",
+      "status": "sourced",
+      "note": ""
+     }
+    ],
+    "note": "",
+    "status": "derived"
+   }
   },
   {
    "id": "tunnel_road",
@@ -704,7 +899,25 @@
    "not_applicable": [],
    "notes": "June 2026 was the latest promised date; it has passed, so the delay is counted to today. One report's Rs 252 crore total is not yet traced.",
    "delay_years": 7,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 2.5,
+    "unit": "km",
+    "basis": "budget then",
+    "per_unit_cr": 81.6,
+    "text": "about Rs 81.6 crore per km",
+    "compare": [
+     {
+      "label": "Steel flyover (shelved)",
+      "value": "about Rs 267 crore per km (budget)",
+      "source": "dh_steel_flyover_2017",
+      "status": "sourced",
+      "note": ""
+     }
+    ],
+    "note": "",
+    "status": "derived"
+   }
   },
   {
    "id": "white_topping",
@@ -734,7 +947,39 @@
    "not_applicable": [],
    "notes": "",
    "delay_years": null,
-   "overrun_pct": null
+   "overrun_pct": null,
+   "unit_cost": {
+    "size": 94.5,
+    "unit": "km",
+    "basis": "budget then",
+    "per_unit_cr": 10.4406,
+    "text": "about Rs 10.4 crore per km",
+    "compare": [
+     {
+      "label": "Later packages",
+      "value": "Rs 9-16 crore per km",
+      "source": "dh_whitetopping_vs_asphalt_2025",
+      "status": "to verify",
+      "note": ""
+     },
+     {
+      "label": "88 roads (2026)",
+      "value": "Rs 17.7 crore per km",
+      "source": "swarajya_whitetopping_2026",
+      "status": "to verify",
+      "note": ""
+     },
+     {
+      "label": "Asphalt road",
+      "value": "Rs 0.75-1 crore per km",
+      "source": "dh_whitetopping_vs_asphalt_2025",
+      "status": "to verify",
+      "note": ""
+     }
+    ],
+    "note": "",
+    "status": "derived"
+   }
   },
   {
    "id": "tendersure",

@@ -98,6 +98,11 @@
  "issue": {
   "facts": [
    {
+    "text": "A Rs 2,321 crore plan to white-top 88 roads, to be run by Bengaluru Smart Infrastructure (B-SMILE), at an average of Rs 17.7 crore per km; tenders within three months. Read from a search summary of the source; to verify against the original.",
+    "source": "swarajya_whitetopping_2026",
+    "year": 2026
+   },
+   {
     "text": "BBMP manages more than 5.3 lakh streetlights; South zone has the most; over 2 lakh vapour lamps to be replaced with LEDs.",
     "source": "nk_streetlights_2025",
     "year": 2025
@@ -120,11 +125,6 @@
    {
     "text": "The GBA Chief Commissioner said 22,539 potholes had been filled since April 2025 (7 December 2025), up from about 18,000 in early November; a new app will collect feedback after repairs. Earlier citizen reporting app: Raste Gundi Gamana. To verify.",
     "source": "dh_gba_potholes_2025",
-    "year": 2025
-   },
-   {
-    "text": "Bengaluru East City Corporation uses vehicle-mounted cameras and AI to find potholes and road damage. Year to verify.",
-    "source": "yourstory_ai_potholes_2025",
     "year": 2025
    }
   ]

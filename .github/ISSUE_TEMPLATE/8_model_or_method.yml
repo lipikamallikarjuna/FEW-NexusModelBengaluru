@@ -1,0 +1,30 @@
+name: "Suggest a model or method"
+description: "A model, calculation, indicator or analysis method the simulator could use"
+labels: ["method", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Everything is reviewed before it is added; new entries are marked 'to verify' until checked."
+  - type: input
+    id: name
+    attributes:
+      label: "Model or method"
+      placeholder: "e.g. SWMM for storm drains, a heat-island regression, a demand model"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What it does and which page or topic it would help"
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: "Paper, code or documentation (links), and the data it needs"
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: "Known limits or where it has been used (optional)"

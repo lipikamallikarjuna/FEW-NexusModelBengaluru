@@ -50,6 +50,7 @@ export function tryPanel(host, pb) {
     if (p.scope === "city" && level !== "city") { f = q.popShare; note = `City-wide item: this is the ${level}'s share by population.`; }
     if (p.scope !== "city" && p.rule === "fixed" && level === "city") { f = D.wards.length; note = `The same in all ${D.wards.length} wards.`; }
     const lo = p.low * n * f, hi = p.high * n * f, yr = p.recurring === "per year";
+    host.dispatchEvent(new CustomEvent("trycost", { bubbles: true, detail: { lo, hi, yr, level, label } }));   // "What it takes" scales to this
     const e = pb.effect, total = e ? e.value * n * f : null;
     let simOut = "";
     if (e?.sim && level === "city") {

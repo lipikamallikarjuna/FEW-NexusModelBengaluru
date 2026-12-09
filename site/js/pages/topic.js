@@ -26,7 +26,7 @@ export function pageTopic(app, id) {
     <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
     <div class="card" id="s-opt"><h2>Options to fix it</h2><p class="small muted">Step-by-step guides. Costs are indicative. Open a ward page to put options into a costed plan for that ward.</p><div class="opts"></div>
-      <p class="small"><a href="${issueURL("2_improve_playbook.yml", "New method for " + t.name + ": ")}" target="_blank">+ Suggest another method or model</a></p></div>
+      <p class="small"><a href="${issueURL("8_model_or_method.yml", "New method for " + t.name + ": ")}" target="_blank">+ Suggest another method or model</a></p></div>
     ${diag.map((d) => `<div class="card"><h2>How it works elsewhere: ${esc(d.title)}</h2>${tapsDiagram(d, t)}<p>${esc(d.lesson)}</p>${CASE_TRY[d.caseId] ? `<button class="try diag-try" data-case="${d.caseId}">See Bengaluru with this model ▸</button>` : ""}</div>`).join("")}
     <div class="card" id="s-else"><h2>What worked elsewhere</h2><p class="small muted">Ranked by how well they fit Bengaluru. "Try this here" puts the result into the simulator above.</p><div class="cases"></div>
       ${more("What failed, and why (to avoid)", `<div class="cases fail"></div>`)}<p class="small"><a href="${issueURL("1_solution_or_case.yml", "Case (" + t.name + "): ")}" target="_blank">+ Add a case</a></p></div>

@@ -21,13 +21,14 @@
   "2026-12-08d-documents",
   "2026-12-08e-school-eggs",
   "2026-12-09-project-timeline",
-  "2026-12-09b-population"
+  "2026-12-09b-population",
+  "2026-12-10-delivery"
  ],
  "counts": {
   "topics": 29,
   "methods": 290,
   "cases": 237,
-  "evidence": 308,
+  "evidence": 322,
   "factors": 44,
   "practices": 33,
   "projects": 24,

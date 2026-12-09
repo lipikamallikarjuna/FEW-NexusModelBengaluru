@@ -8,6 +8,7 @@ import { xbtn, PATHWAY_MODELS } from "../explain.js";
 const MODEL_OF = { water: ["water_balance"], waste: ["waste_fod"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr"], animals: ["dogs"], flooding: ["rational"], food: ["footprint"],
   road_safety: ["nilsson"], power: ["dispatch"], buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit"], weather: ["alerts"] };
 import { tryPanel } from "../try.js";
+import { deliveryCard, wireDelivery } from "../delivery.js";
 
 const SCALES = { household: "Home", building: "Building", apartment: "Apartment", campus: "Campus", ward: "Ward", city: "City", region: "Region", regional: "Region", state: "State" };
 const topicOfPb = (p) => TOPICS.find((t) => D.byIssue[t.id]?.playbooks.includes(p.id))?.id || TOPICS.find((t) => p.topics.some((x) => D.byIssue[t.id]?.config.topics.includes(x)))?.id || "budget";
@@ -23,12 +24,14 @@ export function pageGuide(app, id) {
       <div class="card"><h2>Good and bad</h2>${p.benefits.length ? `<h3 class="good-t">Benefits</h3><ul>${p.benefits.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}<h3 class="bad-t">Downsides and risks</h3><ul>${p.downsides.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>
         ${(p.economic || []).length ? `<h3 class="bad-t">Money downsides</h3><ul>${p.economic.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}</div></div>
     ${p.plan ? `<div class="card"><h2>What it costs</h2><p class="bigcost">${inr(p.plan.low)} – ${inr(p.plan.high)} <span>${esc(p.plan.unit)}${p.plan.recurring === "per year" ? ", every year" : ""}</span></p><p class="small">${rs(p.plan.basis)}. Open a <a href="#/wards">ward page</a> to see it scaled to that ward.</p></div>` : ""}
+    ${deliveryCard(p)}
     <div class="g2"><div class="card"><h2>Rules that apply</h2>${p.rules.length ? `<ul>${p.rules.map((r) => `<li>${rs(r)}</li>`).join("")}</ul>` : `<p class="muted">None listed yet.</p>`}${p.bengaluru_notes ? `<p><b>In Bengaluru:</b> ${rs(p.bengaluru_notes)}</p>` : ""}</div>
       <div class="card"><h2>Where it has been done</h2><div class="cases"></div></div></div>
     ${p.traditions.length ? `<div class="card">${more("Traditional practices behind it", traditionsList(p.traditions), true)}</div>` : ""}
     <p class="small muted">Draft guide (${esc(p.verification.replace("_", " "))}); costs are indicative. ${p.evidence_ids.length ? "Sources: " + srcLinks(p.evidence_ids.join(";")) : ""}</p>
     <p><a class="btn primary" href="${issueURL("2_improve_playbook.yml", "Improve guide: " + p.id)}" target="_blank">Improve this guide</a></p>`;
   statTiles($(".tl", app), [{ value: p.scale.map((s) => SCALES[s] || s).join(", "), label: "who it's for" }, { value: esc(p.actors.slice(0, 2).join(", ")), label: "who acts" }, { value: rs(p.cost || "–"), label: "cost (indicative)" }, { value: esc(p.time || "–"), label: "time" }]);
+  wireDelivery(app);
   tryPanel($(".tryh", app), p);
   const ch = $(".cases", app); const ex = p.examples.map((c) => D.cs[c]).filter(Boolean);
   ex.forEach((c) => ch.appendChild(caseCard(c))); if (!ex.length) ch.innerHTML = `<p class="muted">No examples linked yet.</p>`;

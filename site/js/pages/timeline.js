@@ -7,6 +7,12 @@ import { D, $, $$, esc, rs, srcLinks, setNav, crumbs, more } from "../util.js";
 import { statTiles } from "../charts.js";
 import { xbtn } from "../explain.js";
 
+// Cost per unit (per km, MLD, MW, tonne) against what others paid; written by authoring/batches/b2026_12_10_delivery.py.
+const unitCost = (p) => { const u = p.unit_cost; if (!u) return "";
+  return `<div class="tl-unit"><p class="small"><b>Per unit:</b> ${rs(u.text)} (${esc(u.basis)}, for ${u.size.toLocaleString("en-IN")} ${esc(u.unit)})</p>
+    ${u.compare.length ? `<ul class="small">${u.compare.map((c) => `<li>${esc(c.label)}: ${rs(c.value)}${D.content.evidence[c.source] ? ` <span class="muted">(${srcLinks(c.source)})</span>` : ""}</li>`).join("")}</ul>` : ""}
+    ${u.note ? `<p class="small muted">${rs(u.note)}</p>` : ""}</div>`; };
+
 const STATUS = {   // word shown, colour token, what it means
   done: ["Done", "var(--good)", "finished and in use"],
   ongoing: ["Ongoing", "var(--link)", "under way; no deadline missed yet, or none set"],
@@ -68,6 +74,7 @@ function row(p, asOf, sectors) {
   const det = `<p>${rs(p.what_happened)}</p>
     <p class="small"><b>Who:</b> ${esc(p.agency)} · <b>Sector:</b> ${esc(sectors[p.sector])}${p.announced_note ? ` · <b>Start year:</b> ${esc(p.announced_note)}` : ""}</p>
     ${p.notes ? `<p class="small muted">${rs(p.notes)}</p>` : ""}
+    ${unitCost(p)}
     ${tf.length ? `<p class="small"><b>Still to find:</b> ${esc(tf.join(", "))}</p>` : ""}
     <p class="small src">Sources: ${srcLinks(p.sources.join(";"))}${p.cases?.length ? ` · Case notes: ${p.cases.map((c) => esc(D.cs[c]?.title || c)).join("; ")}` : ""}</p>`;
   return `<li class="tl-row" data-sector="${esc(p.sector)}">
