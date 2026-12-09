@@ -1,6 +1,7 @@
 // Promises and delivery: Bengaluru's big projects and schemes on one timeline, planned against actual.
 // Data: site/data/timeline.json (engine/timeline.py export of cities/bengaluru/data/projects_timeline.json).
 // Delay and cost overrun are recomputed here with M.timelineDerive, the twin of the Python rules (tests/test_site_models.mjs).
+// Money bars: grey = budget then, red = extra cost on top, green = money saved; the "Where the extra money went" card puts all costed projects on one rupee scale.
 import * as M from "../models.js";
 import { D, $, $$, esc, rs, srcLinks, setNav, crumbs, more } from "../util.js";
 import { statTiles } from "../charts.js";
