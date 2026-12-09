@@ -29,6 +29,17 @@ function money(p) {
   return `<i>Budget to find</i>`;
 }
 
+// Money bar: grey = what was planned, red = the extra on top (green = money saved), scaled to the larger of the two.
+function moneyBar(p) {
+  const a = p.budget_cr_then, b = p.cost_cr_now;
+  if (a == null || b == null) return "";
+  const top = Math.max(a, b), up = b > a, plan = 100 * Math.min(a, b) / top, diff = 100 - plan, d = Math.abs(b - a);
+  const say = d === 0 ? `Same as planned so far` : up ? `<b class="ov up">${cr(d)} more than planned</b>: ₹${Math.round(100 * d / b)} of every ₹100 it costs now was not in the plan`
+    : `<b class="ov down">${cr(d)} less than planned</b>`;
+  return `<div class="tl-money" title="Planned ${cr(a)}; now ${cr(b)}"><span class="pl" style="width:${plan}%"></span><span class="${up ? "ex" : "sv"}" style="width:${diff}%"></span></div>
+    <div class="tl-msay small">${say}</div>`;
+}
+
 function timing(p, asOf) {
   const fd = p.first_deadline, cd = p.current_deadline;
   if (p.status === "shelved" || p.status === "failed") return `Announced ${p.announced_year}; ${STATUS[p.status][0].toLowerCase()}${p.stopped_year ? ` in ${p.stopped_year}` : ""}`;
@@ -62,6 +73,7 @@ function row(p, asOf, sectors) {
     <div class="tl-h"><span class="tl-name">${esc(p.name)}</span><span class="tl-st" style="--c:${S[1]}">${S[0]}</span></div>
     <div class="tl-sub small">${timing(p, asOf)}${money(p) ? `<br>${money(p)}` : ""}</div>
     <div class="tl-track" aria-hidden="true">${bar(p, asOf)}</div>
+    ${moneyBar(p)}
     ${more("What happened, and sources", det)}</li>`;
 }
 
@@ -92,8 +104,18 @@ export function pageTimeline(app) {
         <span><i class="first"></i>first deadline</span><span><i class="now"></i>deadline now</span></div>
       <div class="tl-wrap">${axis(asOf)}<ol class="tl-list"></ol></div>
       <p class="small muted">As of ${esc(T.as_of)}. Rupees of the day, not adjusted for inflation. Years only: a project due in March 2030 counts as 2030.</p></div>
-    <div class="g2"><div class="card"><h2>Budget then and cost now</h2><p class="small muted">The cost overrun of each project: only the ${costed.length} projects where both figures were found. Some of the rise is inflation over the years; the rest is changed plans, dearer land and delay.</p>
-      <ul class="tl-ov">${costed.map((p) => { const w = Math.min(100, Math.abs(p.overrun_pct) / 2); return `<li><span class="small">${esc(p.name)}</span><span class="tl-ovb"><i style="width:${w}%;background:${p.overrun_pct > 0 ? "var(--critical)" : "var(--good)"}"></i><b>${p.overrun_pct > 0 ? "+" : ""}${p.overrun_pct}%</b></span><span class="small muted">${cr(p.budget_cr_then)} → ${cr(p.cost_cr_now)}</span></li>`; }).join("")}</ul></div>
+    <div class="card"><h2>Where the extra money went</h2>
+      <p class="small muted">Grey is what each project was meant to cost; <b class="ov up">red</b> is what it costs on top of that; green is money saved. All on one rupee scale, for the ${costed.length} projects where both figures were found. Some of the rise is inflation over the years; the rest is changed plans, dearer land and delay.</p>
+      <div class="tl-key small"><span><i class="pl"></i>Planned</span><span><i class="ex"></i>Extra cost</span><span><i class="sv"></i>Saved</span></div>
+      <ul class="tl-ov">${[...costed].sort((p, q) => (q.cost_cr_now - q.budget_cr_then) - (p.cost_cr_now - p.budget_cr_then)).map((p) => {
+        const top = Math.max(...costed.map((c) => Math.max(c.budget_cr_then, c.cost_cr_now))), a = p.budget_cr_then, b = p.cost_cr_now, up = b > a;
+        return `<li><span class="small"><b>${esc(p.name)}</b></span>
+          <span class="tl-money big"><span class="pl" style="width:${100 * Math.min(a, b) / top}%"></span><span class="${up ? "ex" : "sv"}" style="width:${100 * Math.abs(b - a) / top}%"></span></span>
+          <span class="small">${cr(a)} planned → ${cr(b)} now · ${b === a ? "same as planned so far" : `<b class="ov ${up ? "up" : "down"}">${up ? "+" : "−"}${cr(Math.abs(b - a))} (${up ? "+" : ""}${p.overrun_pct}%)</b>`}</span></li>`; }).join("")}
+        <li class="tot"><span class="small"><b>All ${costed.length} together</b></span>
+          <span class="tl-money big"><span class="pl" style="width:${100 * S.budget_then_cr / S.cost_now_cr}%"></span><span class="ex" style="width:${100 * S.overrun_cr / S.cost_now_cr}%"></span></span>
+          <span class="small">${cr(S.budget_then_cr)} planned → ${cr(S.cost_now_cr)} now · <b class="ov up">+${cr(S.overrun_cr)}</b>: ₹${Math.round(100 * S.overrun_cr / S.cost_now_cr)} of every ₹100 they now cost was not in the plans</span></li></ul></div>
+    <div>
       <div class="card"><h2>What the record says</h2><ul>
         <li>Of the ${S.n_with_deadline} projects with a known deadline, <b>${S.n_late} are late</b> or finished late; the late ones are a median <b>${yrs(S.median_delay_late)}</b> behind, the worst ${yrs(S.max_delay)}.</li>
         <li>${done.length} of ${ps.length} are finished; ${doneLate.length} of those finished late.</li>
