@@ -262,3 +262,21 @@ export function wardLedger(r, hh, { popNow, homes, roofM2 }) {
     food_co2_tpd: r.food_ghg_mt * 1e6 / 365 * s, food_wasted_tpd: r.food_waste_tpd * s, waste_tpd: r.waste_tpd * s, wet_tpd: r.wet_returned_tpd * s,
     roof_rain_mld: roofM2 * RAIN_MM / 1000 * 0.8 / 365 / 1000 };
 }
+
+// Eggs in school meals (twin of engine/food.py school_eggs): e = school_eggs inputs, pf = food inputs, F = factors.
+// eggs a year = children x share who take the egg x egg days a week x school weeks; cost, feed, water, carbon and land follow per egg or kg.
+export function schoolEggs(e, pf, F, children, days) {
+  const n = children ?? e.children_city, d = days ?? e.egg_days_wk + e.donor_days_wk;
+  const eggs = n * e.uptake * d * e.weeks_yr, kg = eggs * e.egg_g / 1000;
+  return { eggs_yr: eggs, cost_cr: eggs * e.rs_per_egg / 1e7, full_cost_cr: eggs * (e.rs_per_egg + e.extra_rs_per_egg) / 1e7, egg_t: kg / 1000,
+    protein_t: kg * e.protein_share / 1000, feed_t: kg * e.feed_kg_per_kg / 1000, blue_ml: kg * pf.blue_wf_dairy_eggs / 1e6,
+    co2_t: kg * F.f_eggs * F.f_postfarm_uplift / 1000, land_ha: kg * e.protein_share * e.land_m2_per_kg_protein / 1e4,
+    protein_g_child_wk: d * e.egg_g * e.protein_share, cost_rs_child_yr: d * e.weeks_yr * e.rs_per_egg };
+}
+// Eggs eaten at home in the city, million a year.
+export const cityEggs = (e, popM) => popM * e.eggs_pp_month * 12;
+// The city's school eggs shared out by each ward's share of people (assumption). pops: {ward no: people}.
+export function wardEggs(e, pf, F, pops) {
+  const tot = Object.values(pops).reduce((a, b) => a + b, 0), c = schoolEggs(e, pf, F);
+  return Object.fromEntries(Object.entries(pops).map(([k, p]) => [k, { share: p / tot, children: e.children_city * p / tot, eggs_yr: c.eggs_yr * p / tot, cost_cr: c.cost_cr * p / tot }]));
+}

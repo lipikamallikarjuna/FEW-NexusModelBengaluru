@@ -152,6 +152,13 @@ export const MODELS = {
     inputs: "Diet survey, water per kg (Harris et al. 2017), farm carbon (Vetter et al. 2017), food waste (UNEP 2024)", outputs: "Irrigation water, food carbon, food wasted",
     limits: "National averages for water per kg; where Bengaluru's food is actually grown is not traced. Millet water per kg is an assumption until yields are added.",
     origin: "Water footprint method (Hoekstra); diet footprint studies", code: "engine/food.py · site/js/pathway.js" },
+  school_eggs: { name: "Eggs in school meals", topic: "food", q: "How many eggs would Bengaluru's school meals need, what would they cost, and what does it take to make them?",
+    plain: "Children in government and aided schools in Karnataka are offered an egg (or a banana if they do not eat eggs) with their school meal. The count is simple: children × the share who take the egg × egg days a week × school weeks. Multiply by the price of an egg for the cost, and by the egg's weight for the feed, irrigation water, greenhouse gas and land behind it. The city's eggs are shared out to wards by their share of people.",
+    steps: ["Children in government and aided schools in Bengaluru (a placeholder until a city count is found)", "× share who take the egg (others get a banana or chikki)", "× egg days a week: today 6, of which the state pays 2 and a donor 4", "× school weeks with eggs (about 38, worked out from the donor's grant)", "× ₹6 an egg = the state's cost; schools add about ₹1.50–2 more", "× 50 g an egg → feed, irrigation water, carbon (as for eggs eaten at home) and land", "Each ward gets the city's total × its share of people"],
+    formula: "eggs a year = children × share × days a week × weeks\ncost (₹ crore) = eggs × ₹ per egg ÷ 10⁷\nwater, carbon, feed, land = eggs × 50 g × amount per kg",
+    inputs: "State scheme: 55 lakh children, 6 days a week, ₹6 an egg (news reports, to verify); water per kg (Harris et al. 2017); farm carbon (Vetter et al. 2017); land per kg of poultry protein (course lecture)", outputs: "Eggs a year, cost to the state, protein per child, feed, irrigation water, carbon, land; city and ward",
+    limits: "How many children attend government and aided schools in Bengaluru, and how many take the egg, are placeholders: no city or ward count was found. Wards are shared out by people, but poorer wards likely have more children in government schools. Whether a school egg replaces one eaten at home is not known, so egg water and carbon are shown beside the food totals. In the 2050 run the donor's days end after 2027 if nothing changes; children are held at today's number.",
+    origin: "Programme costing (PM POSHAN norms) and life-cycle factors per kg", code: "engine/food.py school_eggs · site/js/models.js schoolEggs()" },
   farms: { name: "Farms that feed the city", topic: "food", q: "What does the city's food cost in groundwater and farm power, and what can farms do?",
     plain: "Much of the irrigation water for the city's food is groundwater lifted by electric pumps, often on free power. The model works out the pumping energy from physics (lifting water takes energy), then shows what alternate wetting and drying of rice, solar pumps, treated sewage for farm tanks and solar over farmland change.",
     steps: ["Farm groundwater = food irrigation water × groundwater share", "Energy to lift 1 m³ = 9.81 × depth ÷ 3,600 ÷ pump efficiency (kWh)", "Rice under alternate wetting and drying uses less water and gives off less methane", "Solar pumps remove grid carbon from that share of pumping", "Treated sewage sent to farm tanks (KC and HN Valley), never more than the sewage the city does not reuse", "Agrivoltaics: power from panels over crops, and the land keeps farming"],
@@ -226,11 +233,11 @@ export const MODELS = {
 // Which explainers belong to which topic page.
 export const TOPIC_MODELS = {
   water: ["water_balance", "groundwater", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
-  animals: ["dogs"], flooding: ["rational", "kc_valley"], food: ["footprint", "diet_water", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
+  animals: ["dogs"], flooding: ["rational", "kc_valley"], food: ["footprint", "diet_water", "school_eggs", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
   buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit", "who_pays", "who_gains"], weather: ["alerts"], greening: ["trees_heat"],
 };
 export const COMMON = ["sensitivity", "hindcast", "case_fit"];
-export const PATHWAY_MODELS = ["pathway", "water_balance", "waste_fod", "diet_water", "farms", "bioenergy", "trees_heat", "carbon_pathway", "linked_city", "drought", "clean_grid", "who_pays", "who_gains", "scorecard", "adaptive", "monte_carlo"];
+export const PATHWAY_MODELS = ["pathway", "water_balance", "waste_fod", "diet_water", "school_eggs", "farms", "bioenergy", "trees_heat", "carbon_pathway", "linked_city", "drought", "clean_grid", "who_pays", "who_gains", "scorecard", "adaptive", "monte_carlo"];
 
 export const xbtn = (id, label) => MODELS[id] ? `<button type="button" class="xbtn" data-explain="${id}" aria-haspopup="dialog">ⓘ ${esc(label || MODELS[id].name)}</button>` : "";
 export const modelsStrip = (ids, title = "The models behind this page") =>

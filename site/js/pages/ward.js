@@ -16,11 +16,13 @@ function ledgerBlock(host, w, q) {
   const r = D.pathway?.bau?.[0]; if (!r) { host.innerHTML = `<p class="muted">The 2050 data did not load.</p>`; return; }
   const hh = Object.fromEntries(Object.entries(D.params.household).map(([k, v]) => [k, v.value]));
   const L = M.wardLedger(r, hh, { popNow: q.pop, homes: q.homes, roofM2: q.roofM2 }), kl = (mld) => fmt(mld * 1000);
+  const v = (m) => Object.fromEntries(Object.entries(D.params[m]).map(([k, x]) => [k, x.value]));
+  const egg = M.wardEggs(v("school_eggs"), v("food"), D.model_fixtures.factors, Object.fromEntries(D.wards.map((x) => [x.no, x.pop])))[w.no];
   const col = (title, rows) => `<div><h3>${title}</h3><table class="ptable">${rows.map(([a, b]) => `<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join("")}</table></div>`;
   host.innerHTML = `<p class="small">One day in ${esc(w.name)}, about ${fmt(q.pop)} people (${fmt(L.share * 100, 2)}% of the city).</p>
     <div class="g3">${col("Water", [["Water used", `${kl(L.water_mld)} m³`], ["Over-pumped from the ground (city share)", `${kl(L.overdraft_mld)} m³`], ["Rain on its roofs, if caught", `${kl(L.roof_rain_mld)} m³`]])}
       ${col("Energy", [["Power to pump and treat its water", `${fmt(L.pump_kwh_day)} kWh`], ["Power used at home", `${fmt(L.home_kwh_day)} kWh`], ["Cooking gas (LPG)", `${fmt(L.lpg_kg_day)} kg`]])}
-      ${col("Food and waste", [["Food bought", `${fmt(L.food_tpd, 1)} t`], ["Farm water to grow it", `${kl(L.food_water_mld)} m³`], ["Food wasted at home", `${fmt(L.food_wasted_tpd, 1)} t`], ["Waste collected", `${fmt(L.waste_tpd, 1)} t`], ["Wet waste composted or digested", `${fmt(L.wet_tpd, 1)} t`]])}</div>
+      ${col("Food and waste", [["Food bought", `${fmt(L.food_tpd, 1)} t`], ["Farm water to grow it", `${kl(L.food_water_mld)} m³`], ["Food wasted at home", `${fmt(L.food_wasted_tpd, 1)} t`], ["Waste collected", `${fmt(L.waste_tpd, 1)} t`], ["Wet waste composted or digested", `${fmt(L.wet_tpd, 1)} t`], [`School eggs, 6 days a week (<a href="#/topic/food">how</a>)`, `${fmt(egg.eggs_yr)} a year, ${inr(egg.cost_cr * 1e7)}`]])}</div>
     <p class="small"><b>How they are tied together:</b> the farm water behind this ward's food is about ${fmt(L.food_water_mld / L.water_mld, 1)} times the water it uses from taps and borewells. Pumping and treating its water takes about ${fmt(100 * L.pump_kwh_day / L.home_kwh_day)}% as much power as all its homes use. Every tonne of food not wasted saves farm water and power, and is waste that never has to be collected.</p>
     <p class="small muted">Estimate: the city's 2026 figures from the 2050 model, shared out by the ward's share of people; home power and gas use per-household averages (${fmt(hh.electricity_kwh)} kWh and ${fmt(hh.lpg_kg)} kg a month, placeholders). Only rain on roofs uses the ward's own area. Real ward data (BWSSB bills, BESCOM feeders, waste weighbridges) would replace the shares when published.</p>`;
 }

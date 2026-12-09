@@ -21,6 +21,7 @@ export function pageTopic(app, id) {
     <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
     ${id === "water" ? `<div class="card" id="s-gw"><h2>Groundwater under the city</h2><div class="gw"></div>${modelsStrip(["groundwater"], "How this works")}</div>` : ""}
     ${id === "flooding" ? `<div class="card" id="s-kc"><h2>One valley, storm by storm: Koramangala–Challaghatta</h2><div class="kc"></div>${modelsStrip(["kc_valley"], "How this works")}</div>` : ""}
+    ${id === "food" ? `<div class="card" id="s-eggs"><h2>An egg with every school meal: Bengaluru, ward by ward</h2><div class="eggs"></div>${modelsStrip(["school_eggs"], "How this works")}</div>` : ""}
     ${id === "traffic" ? `<div class="card" id="s-commute"><h2>Your commute: why 5 km can take 45 minutes</h2><div class="commute"></div>${modelsStrip(["commute"], "How this works")}</div>` : ""}
     <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
@@ -45,6 +46,7 @@ export function pageTopic(app, id) {
   if (id === "water") groundwaterSim($(".gw", app), { ...t, ink: "var(--ink)" });
   if (id === "flooding") kcValleySim($(".kc", app), { ...t, ink: "var(--ink)" });
   if (id === "traffic") commuteCalc($(".commute", app), { ...t, ink: "var(--ink)" });
+  if (id === "food") schoolEggsCard($(".eggs", app), { ...t, ink: "var(--ink)" });
   // options
   const oh = $(".opts", app); b.playbooks.map((p) => D.pb[p]).filter(Boolean).forEach((p) => oh.appendChild(optionCard(p, { topic: id })));
   if (!b.playbooks.length) oh.innerHTML = `<p class="muted">No guides yet.</p>`;
@@ -169,6 +171,39 @@ function commuteCalc(host, t) {
       .map(([label, v, me]) => ({ label, value: km / v * 60, color: me ? "var(--s2)" : t.ink, note: `${fmt(v, 1)} km/h` })), unit: "minutes" });
   };
   a.oninput = b.oninput = c.oninput = m.onchange = go; go();
+}
+
+// Eggs in school meals (models.js schoolEggs / wardEggs, twins of engine/food.py): the city, the state and each ward.
+function schoolEggsCard(host, t) {
+  const base = vals("school_eggs"), st = { ...base }, pf = vals("food"), F = D.model_fixtures.factors;
+  const pop = D.pathway?.bau?.[0]?.population_m ?? 14, pops = Object.fromEntries(D.wards.map((w) => [w.no, w.pop]));
+  const big = (n) => n >= 1e7 ? `${fmt(n / 1e7, 1)} <small>crore</small>` : `${fmt(n / 1e5, 1)} <small>lakh</small>`;
+  host.innerHTML = `<p class="small">Since 2024, children in Classes 1–10 of Karnataka's government and aided schools are offered an egg with their school meal six days a week (a banana or chikki if they do not eat eggs). The state pays for two days and the Azim Premji Foundation for four, for about three years. In seven northern districts, where eggs began in 2021, a state study reported Class 8 girls gaining up to 71% more weight. What would it take to keep this going in Bengaluru, and where would the eggs go?</p>
+    <div class="grid-sim"><div><div class="sl"></div><p class="small muted">Children in the city and the share who take the egg are <b>placeholders</b>: no count for Bengaluru or its wards was found. Move them to see how much they matter.</p></div>
+    <div><div class="out"></div><div class="state small"></div></div></div>
+    <h3>Ward by ward</h3><p class="small">Each ward's share of the city's eggs and egg budget, by its share of people (an assumption: poorer wards likely have more children in government schools). Click a ward on the map, or pick one.</p>
+    <div class="row-f"><input type="search" class="ew" placeholder="Find a ward…" list="ewl"><datalist id="ewl">${D.wards.map((w) => `<option value="${esc(w.name)}">`).join("")}</datalist></div>
+    <div class="wone small"></div><div class="g2"><div class="emap"></div><div><h3>The ten wards that would need the most</h3><div class="ech"></div></div></div>
+    <p class="small muted">Price of an egg: ₹${fmt(base.rs_per_egg)}, what the state pays (news reports, 2024; to verify). Schools say they add ₹${fmt(base.extra_rs_per_egg, 2)} more to buy at market prices. Water and carbon per egg use the same figures as eggs eaten at home (Harris et al. 2017; Vetter et al. 2017), for a ${fmt(base.egg_g)} g egg (assumption). Feed per kg of eggs is an assumption for commercial hens; backyard hens eat about twice as much.</p>${srcNote("deb6_fortification; udayavani_eggs_2024; dh_preprimary_eggs_2025; dh_egg_headmasters_2024; bahs2025")}`;
+  let pick = null;
+  const wardText = (W) => { if (!pick) { $(".wone", host).innerHTML = ""; return; } const w = D.wards.find((x) => x.no === pick), r = W[pick];
+    $(".wone", host).innerHTML = `<p><b>${esc(w.name)}</b> (ward ${w.no}): about <b>${fmt(r.children)}</b> children in government and aided schools, <b>${big(r.eggs_yr)}</b> eggs a year, <b>${inr(r.cost_cr * 1e7)}</b> a year: <b>${fmt(r.share * 100, 2)}%</b> of the city's egg budget. <a href="#/ward/${w.no}">Open the ward</a></p>`; };
+  const draw = () => {
+    const c = M.schoolEggs(st, pf, F), s = M.schoolEggs(st, pf, F, st.children_state), home = M.cityEggs(st, pop) * 1e6, days = st.egg_days_wk + st.donor_days_wk;
+    const two = M.schoolEggs(st, pf, F, undefined, st.egg_days_wk);
+    $(".out", host).innerHTML = `<div class="o"><span>Eggs a year in Bengaluru's schools</span><b>${big(c.eggs_yr)}</b><em>${fmt(days)} days a week × ${fmt(st.weeks_yr)} weeks; ${fmt(100 * c.eggs_yr / home, 1)}% of the eggs the city eats at home (${big(home)}, placeholder)</em></div>
+      <div class="o"><span>Cost a year</span><b>${inr(c.cost_cr * 1e7)}</b><em>${inr(c.full_cost_cr * 1e7)} at market prices; ₹${fmt(c.cost_rs_child_yr)} per child a year. If only the state's ${fmt(st.egg_days_wk)} days are kept: ${inr(two.cost_cr * 1e7)}</em></div>
+      <div class="o good"><span>Protein per child a week</span><b>${fmt(c.protein_g_child_wk, 0)} <small>g</small></b><em>from eggs alone</em></div>
+      <div class="o"><span>Behind those eggs, on farms</span><b>${fmt(c.feed_t)} <small>t feed</small></b><em>${fmt(c.blue_ml)} million litres of irrigation water, ${fmt(c.co2_t)} t CO₂e, ${fmt(c.land_ha)} ha of land a year</em></div>`;
+    $(".state", host).innerHTML = `<p><b>Across Karnataka</b> (${fmt(st.children_state / 1e5)} lakh children, same settings): ${big(s.eggs_yr)} eggs and ${inr(s.cost_cr * 1e7)} a year; ${fmt(s.feed_t / 1000)} thousand t of feed, ${fmt(s.blue_ml / 1000, 1)} billion litres of irrigation water, ${fmt(s.co2_t / 1000)} thousand t CO₂e. Karnataka lays 6.67% of India's eggs.</p>`;
+    const W = M.wardEggs(st, pf, F, pops);
+    wardMap($(".emap", host), D.wards, { value: (w) => W[w.no].cost_cr * 1e7, fmt: (v) => inr(v), label: "School eggs, ₹ a year", note: "Shared out by people (estimate)", onClick: (w) => { pick = w.no; wardText(W); } });
+    const top = D.wards.map((w) => [w, W[w.no]]).sort((a, b) => b[1].cost_cr - a[1].cost_cr).slice(0, 10);
+    barChart($(".ech", host), { bars: top.map(([w, r]) => ({ label: w.name, value: r.cost_cr * 100, color: t.ink, note: `${fmt(r.share * 100, 2)}% of the budget, ${big(r.eggs_yr).replace(/<\/?small>/g, "")} eggs` })), unit: "₹ lakh a year", decimals: 1 });
+    wardText(W);
+  };
+  $(".ew", host).onchange = (e) => { const w = D.wards.find((x) => x.name.toLowerCase() === e.target.value.toLowerCase()); if (w) { pick = w.no; draw(); } };
+  sliderBlock($(".sl", host), "school_eggs", ["children_city", "uptake", "egg_days_wk", "donor_days_wk", "weeks_yr", "rs_per_egg"], st, draw); draw();
 }
 
 // Groundwater: steady 2D aquifer under the city (models.js groundwater, the twin of engine/adapters/groundwater.py).

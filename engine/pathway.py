@@ -34,6 +34,13 @@ inside the city (composting and digester gas, gas and power they replace) change
     other fuel   -= fossil gas replaced by bio-CNG (with - without)
     electricity  -= power from sewage sludge (with - without) x grid factor
 Farm pumping, agrivoltaics and dung biogas happen outside the city, so they are reported beside it.
+Eggs in school meals (engine/food.py school_eggs): six egg days a week today, two paid by the state and four by a donor
+(Azim Premji Foundation) until DONOR_END_YEAR. If nothing changes, the donor's days end and two remain; the food strategy has
+the state pay for all six. Egg days do not phase in (the state takes over the days when the donor stops), and never exceed six:
+    egg days(y) = min(6, state days + donor days if y <= DONOR_END_YEAR)
+Children in the scheme are held at today's number (assumption: government-school enrolment is flat or falling). Eggs, cost,
+feed, irrigation water and carbon are reported beside the food totals, not added: whether a school egg replaces one eaten at
+home is not known.
 Drought year (stress test): safe groundwater yield, harvested rain and Cauvery supply are cut by the stress inputs, in
 both runs, after the strategies are applied."""
 import math
@@ -55,6 +62,8 @@ TREES = dict(cover_2026_pct=19.8, cover_source="ESA WorldCover 2021, city share 
              cooling_source="ward regression, docs/paper/results.json heat.full_tree_per10pp (90% interval 0.75-1.18 C per 10 points)",
              surface_c_2026=39.0, surface_source="Landsat 8/9 surface temperature, city median, March-May 2026 (site/data/open.json)",
              sink_mt_2026=0.20, sink_source="bcap_summary_2023")
+DONOR_END_YEAR = 2027    # derived: the Azim Premji Foundation's three years from August 2024 (batch 2026-12-08e)
+EGG_DAYS_MAX = 6         # the scheme's six school days a week
 DOCF, F_CH4, OX, MCF = 0.5, 0.5, 0.1, 0.8  # same IPCC defaults as engine/modules/waste.py
 
 # Each lever: (module, input, change from today). Status of every change: assumption (a choice for the pathway).
@@ -72,8 +81,8 @@ STRATEGIES = [
          what="Native trees, cool roofs and shaded footpaths, starting with the hottest, least-shaded, most crowded wards.",
          levers=[("trees", "cover_2050", None)]),
     dict(id="food", topic="food", name="Waste less food, eat more millets",
-         what="Half the food wasted at home (SDG 12.3), and a fifth of rice swapped for millets, through vendors, canteens and school meals.",
-         levers=[("food", "food_waste_cut_pct", 50), ("food", "rice_to_millet_pct", 20)]),
+         what="Half the food wasted at home (SDG 12.3), a fifth of rice swapped for millets, through vendors, canteens and school meals, and an egg every school day paid by the state once the donor's grant ends.",
+         levers=[("food", "food_waste_cut_pct", 50), ("food", "rice_to_millet_pct", 20), ("school_eggs", "egg_days_wk", 4)]),
     dict(id="farms", topic="food", name="Farms that feed the city",
          what="Rice grown with alternate wetting and drying, solar farm pumps that pay farmers to pump less, the city's treated sewage sent to farm tanks as designed, and solar panels over working farmland.",
          levers=[("hinterland", "awd_share_pct", 30), ("hinterland", "solar_pump_pct", 45), ("hinterland", "farm_reuse_mld", 310), ("hinterland", "agrivoltaic_mw", 1000)]),
@@ -99,7 +108,7 @@ def _set(P, strength, y, drought=False, only=None):
         for mod, pid, d in s["levers"]:
             if mod in ("solar", "trees") or d is None: continue
             if only is not None and (mod, pid) not in only: continue
-            f = 1.0 if mod == "links" else phase(y)
+            f = 1.0 if mod in ("links", "school_eggs") else phase(y)
             out[mod][pid] = P[mod][pid] + d * k * f
     if "food" in P:   # food not wasted at home is waste not made
         cut = (out["food"]["food_waste_cut_pct"] - P["food"]["food_waste_cut_pct"]) / 100
@@ -171,6 +180,16 @@ def _physical(P, strength, years, sol, drought=False, only=None):
     return wrows, arows, lk, solar, yearly
 
 
+def egg_days(e, y):
+    return min(EGG_DAYS_MAX, e["egg_days_wk"] + (e["donor_days_wk"] if y <= DONOR_END_YEAR else 0))
+
+
+def _eggs(e, pf, F, pop, y):
+    s = FD.school_eggs(e, pf, F, days=egg_days(e, y))
+    return dict(school_egg_days=egg_days(e, y), school_eggs_m=s["eggs_yr"] / 1e6, school_egg_cost_cr=s["cost_cr"], school_egg_feed_t=s["feed_t"],
+                school_egg_blue_ml=s["blue_ml"], school_egg_co2_t=s["co2_t"], home_eggs_m=FD.city_eggs(e, pop))
+
+
 def grid_at(L, y, clean=False):
     """Cleaner grid (CEA plan): today's factor in 2026 to the 2029-30 factor in 2030, then held (no source for later years)."""
     if not clean: return L["grid_kg_per_kwh"]
@@ -219,6 +238,7 @@ def run(P, strength=None, years=YEARS, sol=SOLAR, tr=None, drought=False, only=N
                          waste_tpd=a["waste_tpd"], wet_returned_tpd=a["wet_returned_tpd"], landfilled_tpd=a["landfilled_tpd"], legacy_mt=a["legacy_mt"], ch4_kt=a["ch4_kt"],
                          solar_mw=s1[i], solar_gwh=s1[i] * SOLAR_KWH_PER_KW_YR / 1000, ev_evening_mw=l1[i]["ev_evening_mw"], pumping_mw=w["energy_gwh"] * 1000 / 8760,
                          grid_kg_per_kwh=grid, ghg_mt=ghg, ghg_bau_mt=sum(base.values()), ghg_t_per_person=ghg / pop, **{f"{k}_mt": v for k, v in parts.items()}, **t1[i], **fd, **hl, **b1, **dy,
+                         **_eggs(yearly[i]["school_eggs"], yearly[i]["food"], P["factors"], pop, y),
                          tanker_value_cr=NX.tanker_value_cr(P["stress"], w["supply_gap_mld"], drought)))
     return rows
 
@@ -227,7 +247,7 @@ KEYS = ["population_m", "water_demand_mld", "piped_mld", "reuse_mld", "groundwat
         "landfilled_tpd", "legacy_mt", "ch4_kt", "solar_mw", "ev_evening_mw", "pumping_mw", "ghg_mt", "ghg_t_per_person",
         "tree_cover_pct", "surface_c", "tree_sink_mt", "food_blue_mld", "food_ghg_mt", "food_waste_tpd", "food_bought_tpd",
         "farm_gw_mld", "farm_pump_gwh", "farm_pump_co2_mt", "farm_reuse_mld", "agri_gwh", "agri_land_ha", "cbg_tpd", "sewage_treated_mld", "sludge_gwh",
-        "milk_tpd", "dairy_herd_k", "dung_biogas_m3pd", "tanker_value_cr"]
+        "milk_tpd", "dairy_herd_k", "dung_biogas_m3pd", "tanker_value_cr", "school_eggs_m", "school_egg_cost_cr"]
 NEXUS = ("hinterland", "bioenergy", "dairy", "stress")
 FULL = {s: 1.0 for s in IDS}
 
@@ -322,7 +342,7 @@ def equity(reg, P, access=None):
 
 
 def inputs(reg):
-    P = {m: reg.params(m) for m in ("links", "water", "waste", "air", "traffic", "food") + NEXUS}
+    P = {m: reg.params(m) for m in ("links", "water", "waste", "air", "traffic", "food", "school_eggs") + NEXUS}
     hh = reg.params("household")
     F = H.factors(reg.factors)
     P["household"] = {k: hh[k] for k in FD.FOODS}
@@ -333,7 +353,7 @@ def inputs(reg):
 def uncertain(reg, kind):
     """Inputs to vary for the likely ranges: those with a tested range that are not choices (levers)."""
     return {(p["module"], p["id"]): (p["low"], p["high"]) for p in reg.parameters
-            if p["module"] in ("links", "water", "waste", "air", "food") + NEXUS and p.get("low") is not None and p.get("high") is not None
+            if p["module"] in ("links", "water", "waste", "air", "food", "school_eggs") + NEXUS and p.get("low") is not None and p.get("high") is not None
             and p["high"] > p["low"] and kind(p["id"]) == "unknown"}
 
 
@@ -372,7 +392,7 @@ def export(reg, kind, n=300, open_path=None, access=None):
         strat.append(dict({k: v for k, v in s.items() if k != "levers"}, levers=lv))
     return dict(years=YEARS, full_year=FULL_YEAR, runs=n, solar=SOLAR, trees=tr, strategies=strat, bau=bau, pathway=path,
                 bands=bands(P, uncertain(reg, kind), n=n, tr=tr), fixture_half=half,
-                food_inputs={k: P[k] for k in ("food", "household", "factors")}, nexus_inputs={k: P[k] for k in NEXUS},
+                food_inputs={k: P[k] for k in ("food", "household", "factors", "school_eggs")}, donor_end_year=DONOR_END_YEAR, egg_days_max=EGG_DAYS_MAX, nexus_inputs={k: P[k] for k in NEXUS},
                 drought=dict(bau=run(P, None, YEARS, SOLAR, tr, drought=True), pathway=run(P, FULL, YEARS, SOLAR, tr, drought=True)),
                 clean_grid=dict(bau=run(P, None, YEARS, SOLAR, tr, clean_grid=True), pathway=run(P, FULL, YEARS, SOLAR, tr, clean_grid=True)),
                 scorecard=scorecard(P, tr), adaptive=adaptive(P, tr), equity=equity(reg, P, access))

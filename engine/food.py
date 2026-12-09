@@ -40,3 +40,42 @@ def city(pf, hh, F, pop_m, rw=1.0, rc=1.0):
     p = person_day(pf, hh, F, rw, rc)
     return dict(food_bought_tpd=p["bought_kg"] * pop_m * 1000, food_blue_mld=p["blue_l"] * pop_m, food_ghg_mt=p["co2_kg"] * pop_m * 365 / 1000,
                 food_waste_tpd=p["waste_kg"] * pop_m * 1000, food_blue_lpcd=p["blue_l"])
+
+
+# ---- Eggs, and eggs in school meals (inputs: registry module school_eggs, batch 2026-12-08e). Same equations in
+# site/js/models.js schoolEggs(), tested by tests/test_site_models.mjs.
+#   eggs a year      = children x share who take the egg x egg days a week x school weeks
+#   cost (Rs crore)  = eggs x price per egg / 1e7;   full cost adds what schools pay on top
+#   kg of eggs       = eggs x egg weight;   protein = kg x protein share
+#   feed (t)         = kg x feed per kg / 1000
+#   irrigation water = kg x blue water per kg (food module, milk and eggs group)   -> million litres a year
+#   carbon (t CO2e)  = kg x farm-gate factor x post-farm uplift / 1000                (same factors as the household diet)
+#   land (ha)        = protein kg x land per kg of poultry protein / 10,000
+# Eggs eaten at home (city demand) = people x eggs per person a month x 12. School eggs are reported beside it: whether
+# a school egg replaces one eaten at home is not known.
+def school_eggs(e, pf, F, children=None, days=None):
+    """e: school_eggs inputs; pf: food inputs (blue_wf_dairy_eggs); F: factors (f_eggs, f_postfarm_uplift).
+    children: defaults to the city's; days: egg days a week, defaults to state + donor days."""
+    n = e["children_city"] if children is None else children
+    d = e["egg_days_wk"] + e["donor_days_wk"] if days is None else days
+    eggs = n * e["uptake"] * d * e["weeks_yr"]
+    kg = eggs * e["egg_g"] / 1000
+    return dict(eggs_yr=eggs, cost_cr=eggs * e["rs_per_egg"] / 1e7, full_cost_cr=eggs * (e["rs_per_egg"] + e["extra_rs_per_egg"]) / 1e7,
+                egg_t=kg / 1000, protein_t=kg * e["protein_share"] / 1000, feed_t=kg * e["feed_kg_per_kg"] / 1000,
+                blue_ml=kg * pf["blue_wf_dairy_eggs"] / 1e6, co2_t=kg * F["f_eggs"] * F["f_postfarm_uplift"] / 1000,
+                land_ha=kg * e["protein_share"] * e["land_m2_per_kg_protein"] / 1e4,
+                protein_g_child_wk=d * e["egg_g"] * e["protein_share"], cost_rs_child_yr=d * e["weeks_yr"] * e["rs_per_egg"])
+
+
+def city_eggs(e, pop_m):
+    """Eggs eaten at home in the city, million a year."""
+    return pop_m * e["eggs_pp_month"] * 12
+
+
+def ward_eggs(e, pf, F, ward_pops):
+    """Share the city's school eggs out by each ward's share of people (assumption: children in government and aided
+    schools live like everyone else). ward_pops: {ward no: people}. Returns {ward no: dict(share, children, eggs_yr, cost_cr)}."""
+    tot = sum(ward_pops.values())
+    c = school_eggs(e, pf, F)
+    return {k: dict(share=p / tot, children=e["children_city"] * p / tot, eggs_yr=c["eggs_yr"] * p / tot, cost_cr=c["cost_cr"] * p / tot)
+            for k, p in ward_pops.items()}

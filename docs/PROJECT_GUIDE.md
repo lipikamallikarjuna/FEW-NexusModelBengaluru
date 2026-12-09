@@ -61,6 +61,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
 | Household | Emission-factor footprint (food, energy, transport, goods) |
 | Power | Nilsson-style supply mix; linear-programming dispatch adapter |
 | 2050 pathway | Linked water, food, energy, waste and carbon to 2050; farms around the city; biogas, sludge and dairy energy; drought stress test; who pays; scorecard; adaptive pathways |
+| School eggs | Children × uptake × egg days × school weeks → eggs, ₹ cost, feed, irrigation water, carbon and land; city, state and ward (`engine/food.py` `school_eggs`; inputs in batch `b2026_12_08e_school_eggs.py`, Bengaluru children and uptake still placeholders) |
 | Air & carbon | Greenhouse-gas pathway (2019 inventory by sector, phased cuts) and proportional rollback for PM2.5 |
 | Linked city | Population drives water, waste and traffic; EV charging and pumping add to the evening peak |
 

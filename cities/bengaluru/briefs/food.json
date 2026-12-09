@@ -64,8 +64,13 @@
     "source": "hces_2023_24_report"
    },
    {
-    "text": "From the Integrated Sample Survey, March 2024 to February 2025. Karnataka 2024-25: 2.30 million crossbred cows in milk at 10.71 kg a day; 0.98 million indigenous at 3.45 kg and 0.55 million non-descript at 3.82 kg; 1.03 million indigenous buffaloes at 4.95 kg and 0.65 million non-descript at 4.16 kg. Milk production 13.90 million tonnes (India 247.87 million tonnes). Karnataka produced 6.67% of India's eggs.",
-    "source": "bahs2025",
+    "text": "In 2024-25 Akshaya Patra's central kitchens serve over 1,20,000 children in 1,272 government and aided schools in Bengaluru. This is one kitchen provider, so it is a lower bound for the city's children in the scheme.",
+    "source": "akshayapatra_blr_2024",
+    "year": 2024
+   },
+   {
+    "text": "The Azim Premji Foundation pays for eggs on four days a week and the education department for the other two. Pre-primary children in government schools are to get eggs and bananas too. Year of the article to verify.",
+    "source": "dh_preprimary_eggs_2025",
     "year": 2025
    },
    {
@@ -74,14 +79,19 @@
     "year": 2026
    },
    {
-    "text": "PDS serves 5.26 crore beneficiaries under 1.53 crore ration cards with 26.04 lakh MT of grain a year.",
-    "source": "cag_pds_2024",
-    "year": 2024
+    "text": "From the Integrated Sample Survey, March 2024 to February 2025. Karnataka 2024-25: 2.30 million crossbred cows in milk at 10.71 kg a day; 0.98 million indigenous at 3.45 kg and 0.55 million non-descript at 3.82 kg; 1.03 million indigenous buffaloes at 4.95 kg and 0.65 million non-descript at 4.16 kg. Milk production 13.90 million tonnes (India 247.87 million tonnes). Karnataka produced 6.67% of India's eggs.",
+    "source": "bahs2025",
+    "year": 2025
    },
    {
-    "text": "Karnataka 2023-24: milk production 13,463 thousand tonnes; 543 g per person a day available. India: 471 g. Yield per animal a day (secondary summary, to verify against BAHS tables): exotic and crossbred cows 8.43 kg, indigenous and non-descript 3.54 kg.",
-    "source": "bahs2024_milk",
-    "year": 2024
+    "text": "Eggs go to Classes 1 to 10 in government and aided schools. The Rs 6 an egg is not enough: teachers pay about Rs 1.50 to Rs 2 more per egg, and gas for cooking six days a week is also a strain. Year of the article to verify.",
+    "source": "federal_egg_prices",
+    "year": 2025
+   },
+   {
+    "text": "The Foundation visited 762 schools and found 568 not serving eggs as the scheme lays down; some school committees gave bananas instead. Separately, show-cause notices went to 98 officials (Udayavani). To verify.",
+    "source": "apf_egg_audit_2025",
+    "year": 2025
    }
   ]
  },
@@ -541,6 +551,10 @@
    "status": "in_twin"
   },
   {
+   "name": "School-meal egg scheme (eggs, cost, feed, water and carbon)",
+   "status": "in_twin"
+  },
+  {
    "name": "Generalized Global Sustainability Model (GGSM)",
    "status": "to_couple"
   },
@@ -558,10 +572,6 @@
   },
   {
    "name": "Composting process design (C:N, moisture)",
-   "status": "catalogued"
-  },
-  {
-   "name": "Food systems approach",
    "status": "catalogued"
   }
  ],

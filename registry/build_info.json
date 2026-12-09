@@ -18,13 +18,14 @@
   "2026-12-08-nexus-extensions",
   "2026-12-08b-roads-commute-links",
   "2026-12-08c-kc-valley-flood",
-  "2026-12-08d-documents"
+  "2026-12-08d-documents",
+  "2026-12-08e-school-eggs"
  ],
  "counts": {
   "topics": 29,
-  "methods": 288,
+  "methods": 289,
   "cases": 237,
-  "evidence": 259,
+  "evidence": 266,
   "factors": 44,
   "practices": 33,
   "projects": 24,
@@ -32,7 +33,7 @@
   "traditions": 27,
   "capabilities": 29,
   "city": 1,
-  "parameters": 232,
+  "parameters": 245,
   "budget_lines": 163,
   "budget_variance": 5,
   "cities/bengaluru/budget_function_variance.json": 13,

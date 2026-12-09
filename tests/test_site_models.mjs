@@ -60,5 +60,12 @@ for (const c of fx.groundwater.cases) {
   near(g.net_overdraft_mld, o.net_overdraft_mld, 0.51, `${tag} net`); checks++; if (g.steady_state_feasible !== o.steady_state_feasible) { fails++; console.log("MISMATCH", tag, "feasible"); }
   if (o.implied_decline_m_per_yr != null) near(g.implied_decline_m_per_yr, o.implied_decline_m_per_yr, 0.0051, `${tag} decline`);
 }
+// eggs in school meals: city, state, state-paid days only, other inputs; ward share-out; eggs eaten at home
+{ const e = vals("school_eggs"), pf = vals("food"), E = fx.eggs;
+  for (const c of E.cases) { const js = M.schoolEggs({ ...e, ...c.change }, pf, fx.factors, c.children ?? undefined, c.days ?? undefined);
+    Object.entries(c.out).forEach(([k, v]) => close(js[k], v, `eggs ${JSON.stringify(c.change)} ${c.children ?? ""} ${c.days ?? ""} ${k}`)); }
+  const w = M.wardEggs(e, pf, fx.factors, E.pops);
+  Object.entries(E.wards).forEach(([no, r]) => Object.entries(r).forEach(([k, v]) => close(w[no][k], v, `eggs ward ${no} ${k}`)));
+  close(M.cityEggs(e, 14.0), E.city_eggs_m, "eggs at home"); }
 console.log(`${checks - fails}/${checks} checks match the Python models`);
 process.exit(fails ? 1 : 0);

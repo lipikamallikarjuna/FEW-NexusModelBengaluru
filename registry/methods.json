@@ -6383,5 +6383,23 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-12-08-nexus-extensions"
+ },
+ {
+  "id": "school_egg_scheme",
+  "name": "School-meal egg scheme (eggs, cost, feed, water and carbon)",
+  "family": "systems",
+  "kind": "model",
+  "origin": "This project; PM POSHAN egg norms",
+  "description": "Children x share taking eggs x egg days x school weeks = eggs a year; x price = cost; x weight x per-kg water, carbon, feed and land",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-08e-school-eggs"
  }
 ]

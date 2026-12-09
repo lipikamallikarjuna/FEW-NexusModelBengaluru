@@ -144,6 +144,10 @@ export const WARD_LAYERS = {
 
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
+  "PM POSHAN": "The national school-meal scheme (formerly the mid-day meal). Karnataka adds an egg, or a banana or chikki for children who do not eat eggs.",
+  "Government and aided schools": "Schools run by the state, and private schools the state pays to run. Their children get free school meals.",
+  "Uptake": "The share of the people offered something who actually take it.",
+  "Feed conversion": "How many kg of feed a hen eats to lay 1 kg of eggs. Most of an egg's water, land and carbon comes from growing that feed.",
   "Aquifer": "Rock or soil underground that holds water and lets it move, so wells can draw from it.",
   "Spending fifth": "One of five equal groups of people, ranked from the lowest to the highest household spending per person. The poorest fifth is the lowest-spending 20%.",
   "NSS": "National Sample Survey: India's official household surveys. The 76th round (2018) asked about water, sanitation and housing.",

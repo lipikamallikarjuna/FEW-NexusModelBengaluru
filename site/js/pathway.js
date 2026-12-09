@@ -1,6 +1,6 @@
 // Bengaluru 2026 -> 2050: the same equations as engine/pathway.py (checked by tests/test_pathway.mjs).
 // Two runs of the same models: business as usual, and with six strategies phased in by the full year.
-import { water } from "./models.js";
+import { water, schoolEggs, cityEggs } from "./models.js";
 import { linked } from "./links.js";
 
 const DOCF = 0.5, F_CH4 = 0.5, OX = 0.1, MCF = 0.8, KWH_PER_KW_YR = 1533;
@@ -14,7 +14,7 @@ function setYear(P, strategies, strength, y, full, drought = false) {
     const k = strength[s.id] ?? 0;
     for (const lv of s.levers) {
       if (lv.module === "solar" || lv.module === "trees" || lv.change == null) continue;
-      const f = lv.module === "links" ? 1 : phase(y, full);
+      const f = lv.module === "links" || lv.module === "school_eggs" ? 1 : phase(y, full);
       out[lv.module][lv.input] = P[lv.module][lv.input] + lv.change * k * f;
     }
   }
@@ -92,6 +92,14 @@ export function dairy(d, milkPpd, popM) {
   return { milk_tpd: milk, dairy_herd_k: herd / 1000, dung_biogas_m3pd: m3, dung_co2_mt: m3 * d.biogas_mj_m3 * 365 / 1000 * d.lpg_kg_co2_per_gj / 1e9 };
 }
 
+// Eggs in school meals, as engine/pathway.py: the donor's days end after its last year; never more than six days a week.
+export const eggDays = (e, y, endYear, max) => Math.min(max, e.egg_days_wk + (y <= endYear ? e.donor_days_wk : 0));
+function eggRow(e, pf, F, pop, y, pw) {
+  const d = eggDays(e, y, pw.donor_end_year, pw.egg_days_max), s = schoolEggs(e, pf, F, undefined, d);
+  return { school_egg_days: d, school_eggs_m: s.eggs_yr / 1e6, school_egg_cost_cr: s.cost_cr, school_egg_feed_t: s.feed_t, school_egg_blue_ml: s.blue_ml,
+    school_egg_co2_t: s.co2_t, home_eggs_m: cityEggs(e, pop) };
+}
+
 function solarPath(sol, k, years) {
   const g = sol.bau_growth_pct / 100, extra = Math.max(0, sol.mw_2050_target - sol.mw_2026 * (1 + g) ** 24) * k;
   return years.map((y) => sol.mw_2026 * (1 + g) ** (y - 2026) + extra * (y - 2026) / 24);
@@ -145,6 +153,7 @@ export function pathway(P, pw, strength = {}, years = YRS, drought = false, clea
       waste_tpd: a.waste_tpd, wet_returned_tpd: a.wet_returned_tpd, landfilled_tpd: a.landfilled_tpd, legacy_mt: a.legacy_mt, ch4_kt: a.ch4_kt,
       solar_mw: x.s[i], solar_gwh: x.s[i] * KWH_PER_KW_YR / 1000, ev_evening_mw: x.lk[i].ev_evening_mw, pumping_mw: w.energy_gwh * 1000 / 8760,
       ghg_mt: ghg, ghg_bau_mt: base.electricity + base.other_energy + base.transport + base.waste, ghg_t_per_person: ghg / pop,
-      grid_kg_per_kwh: grid, electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste, ...t1[i], ...fd, ...hl, ...b1, ...dy, tanker_value_cr: tanker };
+      grid_kg_per_kwh: grid, electricity_mt: parts.electricity, other_energy_mt: parts.other_energy, transport_mt: parts.transport, waste_mt: parts.waste, ...t1[i], ...fd, ...hl, ...b1, ...dy,
+      ...(P.school_eggs ? eggRow(x.yearly[i].school_eggs, x.yearly[i].food, P.factors, pop, y, pw) : {}), tanker_value_cr: tanker };
   });
 }

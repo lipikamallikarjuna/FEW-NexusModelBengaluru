@@ -4675,5 +4675,138 @@
   ],
   "place": "Global",
   "batch": "2026-12-08d-documents"
+ },
+ {
+  "id": "udayavani_eggs_2024",
+  "title": "Mid-day meals: school teachers face financial burden in egg procurement (Udayavani, November 2024)",
+  "authors": "Udayavani",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The government fixed the cost at Rs 5 an egg plus about Rs 1 for fuel, peeling and transport (Rs 6 in all). With the Azim Premji Foundation's support eggs went from two to six days a week, about Rs 1,500 crore for 55 lakh students in 53,080 schools. Read from a search summary; to verify against the PM POSHAN orders.",
+  "numbers": "Rs 5 + Rs 1 an egg; 55 lakh students; 53,080 schools; Rs 1,500 crore",
+  "use_note": "Food: size and price of the school egg scheme.",
+  "url": "https://english.udayavani.com/article/mid-day-meals-school-teachers-face-financial-burden-in-egg-procurement/1739987",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "dh_egg_headmasters_2024",
+  "title": "Free egg scheme pinches headmasters' pockets (Deccan Herald, December 2024)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The state pays a fixed Rs 6 an egg while the market price is near Rs 6.50, so headmasters make up the gap. Read from a search summary; to verify.",
+  "numbers": "Rs 6 an egg paid; market about Rs 6.50",
+  "use_note": "Food: what the state pays per egg.",
+  "url": "https://www.deccanherald.com/india/karnataka/free-egg-scheme-pinches-headmasters-pockets-3331310",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "dh_preprimary_eggs_2025",
+  "title": "Karnataka: pre-primary kids at government schools to get eggs, bananas (Deccan Herald)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Azim Premji Foundation pays for eggs on four days a week and the education department for the other two. Pre-primary children in government schools are to get eggs and bananas too. Year of the article to verify.",
+  "numbers": "Donor 4 days, state 2 days a week",
+  "use_note": "Food: who pays for which egg days.",
+  "url": "https://www.deccanherald.com/india/karnataka/karnataka-pre-primary-kids-at-govt-schools-to-get-eggs-bananas-3816500",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "federal_egg_prices",
+  "title": "Rising egg prices strain Karnataka's mid-day meal scheme, teachers bear the brunt (The Federal)",
+  "authors": "The Federal",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Eggs go to Classes 1 to 10 in government and aided schools. The Rs 6 an egg is not enough: teachers pay about Rs 1.50 to Rs 2 more per egg, and gas for cooking six days a week is also a strain. Year of the article to verify.",
+  "numbers": "Teachers add Rs 1.50-2 an egg",
+  "use_note": "Food: the real cost of an egg at school.",
+  "url": "https://thefederal.com/category/states/south/karnataka/karnataka-mid-day-meal-scheme-egg-prices-strain-teachers-suffer-222083",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "apf_egg_audit_2025",
+  "title": "Azim Premji Foundation flags lapses in Karnataka school egg distribution scheme (Asianet Newsable, July 2025)",
+  "authors": "Asianet Newsable",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Foundation visited 762 schools and found 568 not serving eggs as the scheme lays down; some school committees gave bananas instead. Separately, show-cause notices went to 98 officials (Udayavani). To verify.",
+  "numbers": "568 of 762 schools visited not following the egg guidelines",
+  "use_note": "Food: how many children actually get the egg.",
+  "url": "https://newsable.asianetnews.com/karnataka-news/azim-premji-foundation-flags-lapses-in-karnataka-school-egg-distribution-scheme-articleshow-gczsfgk",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "akshayapatra_blr_2024",
+  "title": "Back to school, back to meals: Akshaya Patra resumes mid-day meals (India Education Diary, 2024)",
+  "authors": "India Education Diary",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "In 2024-25 Akshaya Patra's central kitchens serve over 1,20,000 children in 1,272 government and aided schools in Bengaluru. This is one kitchen provider, so it is a lower bound for the city's children in the scheme.",
+  "numbers": "1.2 lakh children, 1,272 schools in Bengaluru (one provider)",
+  "use_note": "Food: a floor for the number of school children in Bengaluru.",
+  "url": "https://indiaeducationdiary.in/?p=528196",
+  "topics": [
+   "food_security",
+   "nutrition_health"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "mekonnen2012_animal_wf",
+  "title": "A global assessment of the water footprint of farm animal products",
+  "authors": "Mekonnen MM, Hoekstra AY",
+  "year": 2012,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "Water footprints of animal products, 1996-2005, by country and system (grazing, mixed, industrial). Chicken eggs: about 3,300 L per kg globally, green, blue and grey together (from a summary; the blue part is much smaller). Feed is most of the footprint.",
+  "numbers": "Eggs about 3,300 L/kg (all water, global)",
+  "use_note": "Food: how egg water compares with other foods; the model uses blue (irrigation) water only.",
+  "url": "https://doi.org/10.1007/s10021-011-9517-8",
+  "topics": [
+   "food_security",
+   "groundwater_lakes"
+  ],
+  "place": "Global",
+  "batch": "2026-12-08e-school-eggs"
  }
 ]

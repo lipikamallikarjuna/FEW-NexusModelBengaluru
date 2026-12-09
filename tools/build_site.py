@@ -6,7 +6,7 @@ import csv, json, math, os, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from engine.registry import Registry
-from engine import briefs as BR, transfer, links, calibration, pathway, nexus as NX
+from engine import briefs as BR, transfer, links, calibration, pathway, nexus as NX, food
 from engine.modules import water, waste, traffic, dogs, air, household as H
 from engine.adapters import flood, groundwater
 
@@ -157,7 +157,18 @@ def fixtures(reg):
                 links=links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), yrs),
                 air=air.run(reg.params("air")), groundwater=_gw(reg.params("groundwater")),
                 water_bills=NX.water_bills_by_group(reg.params("stress"), reg.params("household"),
-                                                    json.load(open(os.path.join(CITY, "data", "hces_2023_24_karnataka_urban.json")))["fractiles"]))
+                                                    json.load(open(os.path.join(CITY, "data", "hces_2023_24_karnataka_urban.json")))["fractiles"]),
+                eggs=_eggs(reg, F))
+
+
+def _eggs(reg, F):
+    """School-meal egg fixtures: the city today, the whole state, state-paid days only, low uptake; and a ward share-out."""
+    e, pf = reg.params("school_eggs"), reg.params("food")
+    cases = [dict(change={}), dict(change={}, children=e["children_state"]), dict(change={}, days=e["egg_days_wk"]),
+             dict(change=dict(uptake=0.5, rs_per_egg=6.5, weeks_yr=42))]
+    for c in cases: c["out"] = food.school_eggs(dict(e, **c["change"]), pf, F, c.get("children"), c.get("days"))
+    pops = {"1": 1000, "2": 3000, "3": 6000}   # test populations, not ward data
+    return dict(cases=cases, pops=pops, wards=food.ward_eggs(e, pf, F, pops), city_eggs_m=food.city_eggs(e, 14.0))
 
 
 def _kc(p):
