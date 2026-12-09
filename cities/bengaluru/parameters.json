@@ -169,11 +169,20 @@
   "label": "Population",
   "value": 14.0,
   "unit": "million",
-  "status": "placeholder",
-  "source": "Census projection to be sourced",
+  "status": "derived",
+  "source": "un_wup2018_blr: 10 million (2015) to 16 million (2030), about 3.2% a year, gives about 14.1 million in 2026 (urban agglomeration); macrotrends_blr_2026: 14.77 million in 2026 (metro area); census_bbmp_2001_2011: 84.4 lakh in the BBMP area in 2011",
   "notes": "",
   "low": 12,
-  "high": 15
+  "high": 15,
+  "history": [
+   {
+    "value": 14.0,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "Census projection to be sourced"
+   }
+  ],
+  "last_updated": "2026-12-09b-population"
  },
  {
   "id": "generation_kg_pc",
@@ -1730,7 +1739,7 @@
   "value": 0.914,
   "unit": "fraction",
   "status": "derived",
-  "source": "engine.adapters.access.ward_coverage on vonter_bmtc_gtfs stops and datameet_wards (Census 2011 population)"
+  "source": "engine.adapters.access.ward_coverage on vonter_bmtc_gtfs stops and datameet_wards (ward populations from the 2001 Census, used as shares)"
  },
  {
   "id": "pop_within_500m_frequent_stop",

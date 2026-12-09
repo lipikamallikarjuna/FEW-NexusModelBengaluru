@@ -1,7 +1,7 @@
 import { lineChart, barChart, statTiles } from "../charts.js";
 import { wardMap } from "../map.js";
 import { cityMap } from "../citymap.js";
-import { D, $, esc, node, fmt, pct, vals, inr, icon, tstyle, setNav, crumbs, issueURL } from "../util.js";
+import { D, $, esc, node, fmt, pct, vals, inr, icon, tstyle, setNav, crumbs, issueURL, srcLinks } from "../util.js";
 import { TOPICS, SIMS, REPO, SITE_TITLE } from "../config.js";
 import { MODELS } from "../widgets.js";
 
@@ -10,6 +10,9 @@ export function pageHome(app) {
   app.innerHTML = `<section class="home-h"><div><h1>${SITE_TITLE}</h1><p class="lead">See Bengaluru's problems in numbers and pictures, test what could fix them, and build a plan for your ward. Open to everyone; anyone can suggest changes.</p>
       <div class="levels">${[["city", "City", "All topics"], ["constituencies", "Constituency", "28 MLA areas"], ["wards", "Ward", "198 wards and plans"], ["streets", "Street", "4,655 bus stops"], ["household", "Home", "Your household"], ["you", "You", "What you can do"]]
         .map(([h, n, s], i) => `<a href="#/${h}"><span class="lv">${i + 1}</span><b>${n}</b><small>${s}</small></a>`).join("")}</div></div></section>
+    <div class="card pop-s"><div class="pop-t"><b>About 14 to 15 million people</b><span>live in Bengaluru today. The UN counts it among the world's 33 cities of over 10 million, and among the ten most crowded, at over 20,000 people per km².</span></div>
+      <div class="pop-n">${[["58.4 lakh", "2001 Census"], ["84.4 lakh", "2011 Census"], ["1.4–1.5 crore", "2026 estimates"], ["about 2.25 crore", "2050 in this model (growth of 2% a year)"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
+      <p class="small muted">Census figures are for the old city corporation area; the estimates are for the wider metro area and come from UN projections (10 million in 2015, 16 million in 2030). India's 2021 census has not been published, so nobody has an official count for today. If the city keeps growing at about 3% a year, as the UN expects, 2050 will be more crowded than this model assumes. Sources: ${srcLinks("census_bbmp_2001_2011;un_wup2018_blr;macrotrends_blr_2026;un_wup2025_dh")}.</p></div>
     <div class="card"><h2>The city at a glance</h2><p class="small muted">Switch layers on and off. Click a ward to open its page.</p><div class="cmh"></div></div>
     <h2>Pick a topic</h2><div class="topics-g">${TOPICS.map((t) => `<a class="tcard" href="#/topic/${t.id}" style="${tstyle(t.id)}">${icon(t.id, 26)}<b>${esc(t.name)}</b><span>${esc(t.blurb)}</span>${t.key?.[0] ? `<em><strong>${esc(t.key[0].v)}</strong> ${esc(t.key[0].l)}</em>` : ""}</a>`).join("")}</div>
     <div class="g2" style="margin-top:16px;margin-bottom:0"><a class="card cta" href="#/trends"><b>Compare trends</b><span>Put any two or more past series on one chart</span></a><a class="card cta" href="#/combine"><b>Combine choices</b><span>See how water, waste, traffic and dogs affect each other</span></a></div>

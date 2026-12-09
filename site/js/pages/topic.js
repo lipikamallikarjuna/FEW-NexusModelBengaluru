@@ -346,7 +346,7 @@ function topicMap(host, id, card) {
   const L = MAPLAYER[id]; if (!L) return; card.hidden = false;
   wardMap(host, D.wards, { value: L.v, fmt: L.f, label: L.label, points: id === "flooding" ? D.layers.flood_points.rows.map(([lon, lat, sev, name]) => [lon, lat, sev === "severe" ? 3 : 1, 0, name]) : null,
     pointValue: (p) => p[2], pointLabel: (p) => `${esc(p[4])}: ${p[2] === 3 ? "severely" : "moderately"} flood-prone`, onClick: (w) => (location.hash = `#/ward/${w.no}`) });
-  host.insertAdjacentHTML("beforeend", `<p class="small muted">Click a ward to open its page and build a plan. Ward map: 2012 boundaries (198 wards), Census 2011 people; the 2025 map (369 wards) will replace it.</p>`);
+  host.insertAdjacentHTML("beforeend", `<p class="small muted">Click a ward to open its page and build a plan. Ward map: 2012 boundaries (198 wards), with ward populations from the 2001 Census; the 2025 map (369 wards) will replace it.</p>`);
 }
 
 // Two-column flow picture: sources → city, for a model from elsewhere and for Bengaluru today.

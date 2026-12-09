@@ -367,3 +367,10 @@ select { max-width: 100%; }
 .fut-s b { font-size: 1.05rem; } .fut-s span:last-child { color: var(--text-2); font-size: 14px; }
 .fut-n { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--accent, var(--ink)); text-transform: uppercase; }
 .tl-legend i.mpl { background: color-mix(in oklab, var(--text-2) 45%, transparent); } .tl-legend i.mex { background: var(--critical); } .tl-legend i.msv { background: var(--good); }
+
+/* Home page: population strip */
+.pop-s .pop-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; } .pop-s .pop-t b { font-size: 1.35rem; } .pop-s .pop-t span { color: var(--text-2); }
+.pop-n { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0 6px; }
+.pop-n div { padding: 8px 10px; border-radius: 8px; background: color-mix(in oklab, var(--accent, var(--ink)) 6%, var(--surface)); border: 1px solid var(--border); }
+.pop-n b { display: block; font-size: 1.1rem; } .pop-n small { color: var(--text-2); }
+@media (max-width: 600px) { .pop-n { grid-template-columns: 1fr 1fr; } }

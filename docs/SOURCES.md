@@ -60,7 +60,7 @@ FAO, IWMI, Future Earth, the EU WEFE pages, Cornell WRI, the Webber group, UMD a
 
    Welfare allocations are announced but mostly not spent, while works spending holds up.
 2. **Public works dominates** every 2026-27 corporation budget: 50% (East) to 61% (Central) of function-wise payments. Urban forestry gets 0.1-0.6%.
-3. **Transit access** (2026 stops; Census 2011 population; straight-line distance):
+3. **Transit access** (2026 stops; ward populations from the 2001 Census, used as shares; straight-line distance):
 
    | Within 500 m of | Share of residents |
    |---|---|

@@ -50,8 +50,9 @@ EVIDENCE = [
  EV("vonter_bmtc_gtfs", "bmtc-gtfs: unofficial GTFS of BMTC services (from the Namma BMTC 2.0 app)", "Vonter (GitHub)", 2026, "dataset", "descriptive",
     "Routes, stops, timetables and fares; 4,655 aggregated stops; the source app has known timetable errors.", "Used for ward-level stop access; treat frequencies as indicative.",
     url="https://github.com/Vonter/bmtc-gtfs", topics=["transport_traffic"], place="Bengaluru"),
- EV("datameet_wards", "Municipal Spatial Data: Bangalore ward maps (2012 wards with Census 2011 population; 2022 delimitation)", "DataMeet", 2022, "dataset", "descriptive",
-    "198 wards (2012) with Census 2011 population, SC/ST counts and area; 243 wards (2022) from KGIS.", "Population base for access analysis (2011 counts; update with current estimates).",
+ EV("datameet_wards", "Municipal Spatial Data: Bangalore ward maps (198 wards of 2010-2020, with ward populations; 2022 delimitation)", "DataMeet", 2022, "dataset", "descriptive",
+    "198 wards (2010-2020) with population, SC/ST counts and area; 243 wards (2022) from KGIS. The ward populations (POP_TOTAL) add up to 58,40,155, the 2001 Census total for the BBMP area (census_bbmp_2001_2011), not the 2011 total (84,43,675); the file name says census2011.",
+    "Population base for access analysis: 2001 counts, used for shares between wards; scale to today's population for absolute numbers.",
     url="https://github.com/datameet/Municipal_Spatial_Data", topics=["governance_data"], place="Bengaluru"),
  EV("dult_cmp_2020_final", "Comprehensive Mobility Plan for Bengaluru, Final Report 2020", "DULT, Government of Karnataka", 2020, "report", "descriptive",
     "Base year 2015: public transport 48% of motorised peak-hour trips, two-wheelers 24%, car/taxi 21%, auto 8%; trip rate 1.24 (incl. walk); average trip length 2W 9.8 km, car 10.2 km, bus 12 km; BAU 2031 public transport falls to 36%.",
@@ -203,7 +204,7 @@ PARAM_UPDATES = {
 }
 NEW_PARAMETERS = [
  dict(id="pop_within_500m_any_stop", module="access", label="Population within 500 m of any bus stop", value=ACCESS.get("all_500m", {}).get("population_weighted_share", 0.914),
-      unit="fraction", status="derived", source="engine.adapters.access.ward_coverage on vonter_bmtc_gtfs stops and datameet_wards (Census 2011 population)"),
+      unit="fraction", status="derived", source="engine.adapters.access.ward_coverage on vonter_bmtc_gtfs stops and datameet_wards (ward populations from the 2001 Census, used as shares)"),
  dict(id="pop_within_500m_frequent_stop", module="access", label="Population within 500 m of a stop with 100+ trips a day", value=ACCESS.get("frequent100_500m", {}).get("population_weighted_share", 0.732),
       unit="fraction", status="derived", source="as above, stops filtered by daily trip count"),
 ]
