@@ -2,7 +2,7 @@
 
 *What the simulator is, how it works, how to run it and what comes next. Last updated 8 December 2026. Author: Lipika Mallikarjuna (Cornell University), ORCID [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).*
 
-**Citation DOI (v1.0.0):** [10.5281/zenodo.24698520](https://doi.org/10.5281/zenodo.24698520). Each new GitHub release gets its own DOI from Zenodo automatically.
+**Citation DOI (all versions, opens the latest):** [10.5281/zenodo.24698519](https://doi.org/10.5281/zenodo.24698519). Each GitHub release gets its own version DOI from Zenodo automatically (v1.0.0: [10.5281/zenodo.24698520](https://doi.org/10.5281/zenodo.24698520)). To publish a new version: on GitHub, Releases → Draft a new release → new tag (e.g. v1.1.0) → Publish; Zenodo archives it within minutes using `.zenodo.json`.
 
 The project is an open simulator and public website for Bengaluru's food, energy and water nexus and the problems around it, from the whole city down to one person.
 

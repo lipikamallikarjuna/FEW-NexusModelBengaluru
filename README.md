@@ -1,6 +1,6 @@
 # Bengaluru Nexus Model
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698520.svg)](https://doi.org/10.5281/zenodo.24698520)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698519.svg)](https://doi.org/10.5281/zenodo.24698519)
 
 
 *Repository: FEW-NexusSimulatorModelBengaluru*
@@ -79,7 +79,9 @@ Copyright © 2026 Lipika Mallikarjuna.
 
 ## How to cite
 
-Mallikarjuna, L. (2026). *Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24698520
+Mallikarjuna, L. (2026). *Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus* [Software]. Zenodo. https://doi.org/10.5281/zenodo.24698519
+
+This DOI covers all versions and always opens the latest; each release also has its own DOI on Zenodo (v1.0.0: 10.5281/zenodo.24698520), for citing the exact version used.
 
 See also [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Author ORCID: [0009-0002-4468-6895](https://orcid.org/0009-0002-4468-6895).
 

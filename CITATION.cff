@@ -8,8 +8,11 @@ abstract: >-
   rational-method flooding, emission-factor footprints) to a sourced library of cases, step-by-step options
   costed in rupees, and weekly open data, from the whole city down to wards, streets, homes and individuals.
 type: software
-doi: 10.5281/zenodo.24698520
+doi: 10.5281/zenodo.24698519
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24698519
+    description: "Zenodo, all versions (resolves to the latest)"
   - type: doi
     value: 10.5281/zenodo.24698520
     description: "Zenodo archive of release v1.0.0"
@@ -21,8 +24,8 @@ authors:
 repository-code: "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru"
 url: "https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/"
 license: AGPL-3.0-or-later
-version: "1.0.0"
-date-released: "2026-11-30"
+version: "1.1.0"
+date-released: "2026-12-09"
 keywords:
   - food-energy-water nexus
   - Bengaluru

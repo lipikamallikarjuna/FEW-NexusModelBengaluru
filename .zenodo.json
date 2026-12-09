@@ -1,7 +1,7 @@
 {
   "title": "Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus",
   "upload_type": "software",
-  "description": "<p>An open simulator and public website for Bengaluru's food-energy-water nexus and related urban issues (flooding, waste, traffic, road safety, air and carbon, animals, safety, heat, budgets). Small, transparent models are linked to a sourced library of cases and step-by-step options costed in rupees, and to weekly open data, from the whole city down to wards, streets, homes and individuals.</p><p>Website: https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/</p><p>Copyright (C) 2026 Lipika Mallikarjuna. Code: AGPL-3.0-or-later. Written content: CC BY-SA 4.0. Third-party data keep their own licences (see DATA_LICENSES.md).</p>",
+  "description": "<p>An open simulator and public website for Bengaluru's food-energy-water nexus and related urban issues (flooding, waste, traffic, road safety, air and carbon, animals, safety, heat, budgets). Small, transparent models are linked to a sourced library of cases and step-by-step options costed in rupees, and to weekly open data, from the whole city down to wards, streets, homes and individuals.</p><p>New since v1.0.0: a 2050 pathway with 300-run uncertainty ranges and the cost of delay; a public timeline of 36 big projects (planned against delivered, budget then and cost now); who pays and who each strategy reaches, by spending group; school-meal eggs; population sources; and privacy, security and conduct pages.</p><p>Website: https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/</p><p>Copyright (C) 2026 Lipika Mallikarjuna. Code: AGPL-3.0-or-later (releases up to v1.0.0 were Apache-2.0). Written content: CC BY-SA 4.0 (up to v1.0.0, CC BY 4.0). Third-party data keep their own licences (see DATA_LICENSES.md). Not advice and not for emergencies (see DISCLAIMER.md).</p>",
   "creators": [
     {
       "name": "Mallikarjuna, Lipika",
@@ -23,6 +23,11 @@
       "identifier": "https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/",
       "relation": "isDocumentedBy",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
     }
   ]
 }
