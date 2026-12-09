@@ -6401,5 +6401,25 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "project_timeline",
+  "name": "Project timeline: planned against actual (delay and cost overrun)",
+  "family": "systems",
+  "kind": "model",
+  "origin": "This project; reference-class view of project delivery",
+  "description": "Delay = finish (or current deadline, or today) - first deadline; overrun = cost now / budget then - 1; median delay of late projects",
+  "topics": [
+   "governance_data",
+   "municipal_finance",
+   "transport_traffic",
+   "water_supply"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "",
+  "scale": "",
+  "verification": "to_verify",
+  "batch": "2026-12-09-project-timeline"
  }
 ]

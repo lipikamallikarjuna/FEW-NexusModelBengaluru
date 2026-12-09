@@ -35,6 +35,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
   - who pays: tanker against piped water as a share of a low-income household's spending;
   - each strategy on its own (scorecard) and adaptive-pathway "sell-by" years (DAPP);
   - Python `engine/pathway.py`, `engine/food.py`, `engine/nexus.py`; browser twin `site/js/pathway.js`, kept equal by `tests/test_pathway.mjs`.
+- **Promises page (#/timeline):** the city's big projects and schemes in eight sectors on one timeline, planned against actual: year announced, budget then, first deadline, status, deadline and cost now, with years late and cost overrun (`cities/bengaluru/data/projects_timeline.json` from batch `b2026_12_09_project_timeline.py`; rules in `engine/timeline.py`, browser twin `timelineDerive` in `site/js/models.js`). Values not yet found are marked "to find".
 - **How this model works:** a button beside each model opens a plain-language explanation (`site/js/explain.js`).
 - **Weekly open data:** OpenStreetMap, Open-Meteo air, NASA POWER, OpenAQ monitors, ESA WorldCover, Landsat heat, WorldPop.
 - **Weekly link check:** every source shows its year, a flag if more than five years old, and whether its link still opens.
@@ -62,6 +63,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
 | Power | Nilsson-style supply mix; linear-programming dispatch adapter |
 | 2050 pathway | Linked water, food, energy, waste and carbon to 2050; farms around the city; biogas, sludge and dairy energy; drought stress test; who pays; scorecard; adaptive pathways |
 | School eggs | Children × uptake × egg days × school weeks → eggs, ₹ cost, feed, irrigation water, carbon and land; city, state and ward (`engine/food.py` `school_eggs`; inputs in batch `b2026_12_08e_school_eggs.py`, Bengaluru children and uptake still placeholders) |
+| Project timeline | Delay = year finished (or later of deadline now and this year) − first deadline; overrun = cost now ÷ budget then − 1; median delay of late projects (`engine/timeline.py`) |
 | Air & carbon | Greenhouse-gas pathway (2019 inventory by sector, phased cuts) and proportional rollback for PM2.5 |
 | Linked city | Population drives water, waste and traffic; EV charging and pumping add to the evening peak |
 

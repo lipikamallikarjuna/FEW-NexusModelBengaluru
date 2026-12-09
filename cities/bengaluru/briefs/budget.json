@@ -25,9 +25,9 @@
     "year": 2026
    },
    {
-    "text": "198 wards (2012) with Census 2011 population, SC/ST counts and area; 243 wards (2022) from KGIS.",
-    "source": "datameet_wards",
-    "year": 2022
+    "text": "The BBMP council's term ended on 10 September 2020 and no election has been held since. The city was split into five corporations (369 wards) under the Greater Bengaluru Authority in September 2025. The Supreme Court set 30 June 2026 for the polls, then extended it to December 2026 (31 December). Read from a search summary of the article; to verify against the original.",
+    "source": "gba_polls_reporting",
+    "year": 2026
    },
    {
     "text": "Budget books for Bengaluru Central, North, South, East and West City Corporations, published 28 March 2026.",
@@ -392,16 +392,16 @@
    "status": "in_twin"
   },
   {
+   "name": "Project timeline: planned against actual (delay and cost overrun)",
+   "status": "in_twin"
+  },
+  {
    "name": "Generalized Global Sustainability Model (GGSM)",
    "status": "to_couple"
   },
   {
    "name": "Optimal control for policy design",
    "status": "to_couple"
-  },
-  {
-   "name": "Pay-as-you-throw pricing",
-   "status": "catalogued"
   }
  ],
  "trust": {

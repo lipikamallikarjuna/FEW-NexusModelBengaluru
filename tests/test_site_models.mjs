@@ -67,5 +67,12 @@ for (const c of fx.groundwater.cases) {
   const w = M.wardEggs(e, pf, fx.factors, E.pops);
   Object.entries(E.wards).forEach(([no, r]) => Object.entries(r).forEach(([k, v]) => close(w[no][k], v, `eggs ward ${no} ${k}`)));
   close(M.cityEggs(e, 14.0), E.city_eggs_m, "eggs at home"); }
+// project timeline: delay and cost overrun for every project and the edge cases, plus the headline summary
+{ const T = fx.timeline;
+  for (const c of T.cases) { const js = M.timelineDerive(c, T.as_of_year);
+    for (const k of ["delay_years", "delay_basis", "overrun_pct", "late"]) { checks++; if (js[k] !== c[k]) { fails++; console.log("MISMATCH timeline", c.id, k, js[k], c[k]); } } }
+  const real = T.cases.slice(0, T.summary.n).map((c) => ({ ...c, ...M.timelineDerive(c, T.as_of_year) })), sj = M.timelineSummary(real);
+  for (const k of ["n", "n_with_deadline", "n_late", "median_delay_late", "max_delay", "n_costed", "budget_then_cr", "cost_now_cr", "overrun_cr", "overrun_pct"]) {
+    checks++; if (sj[k] !== T.summary[k]) { fails++; console.log("MISMATCH timeline summary", k, sj[k], T.summary[k]); } } }
 console.log(`${checks - fails}/${checks} checks match the Python models`);
 process.exit(fails ? 1 : 0);

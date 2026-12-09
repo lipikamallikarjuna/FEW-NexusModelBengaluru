@@ -4808,5 +4808,702 @@
   ],
   "place": "Global",
   "batch": "2026-12-08e-school-eggs"
+ },
+ {
+  "id": "mrt_suburban_2030",
+  "title": "Bengaluru Suburban Rail Project completion deadline extended to March 2030 (Metro Rail Today, 2026)",
+  "authors": "Metro Rail Today",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Sanctioned in October 2020 at an estimated Rs 15,767 crore (K-RIDE) with an October 2026 deadline (some reports say December 2025); the target is now March 2030. Corridor 2 by December 2028, Corridor 4 by June 2029, Corridors 1 and 3 by March 2030. Causes: land, slow works, trains. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 15,767 crore; due Oct 2026, now Mar 2030",
+  "use_note": "Timeline: suburban rail.",
+  "url": "https://metrorailtoday.com/news/bengaluru-suburban-rail-project-completion-deadline-extended-to-march-2030",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_suburban_long_halt",
+  "title": "Bengaluru suburban rail: the long halt before flag-off (Deccan Herald, 2022)",
+  "authors": "Deccan Herald",
+  "year": 2022,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The 148-km suburban rail was first proposed in the early 1980s and approved only in 2020; it sat on discussion tables for about 40 years. Read from a search summary of the article; to verify against the original.",
+  "numbers": "First proposed early 1980s; approved 2020",
+  "use_note": "Timeline: how long suburban rail was talked about.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-suburban-rail-the-long-halt-before-flag-off-1148045.html",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_metro_ph1_2017",
+  "title": "Metro phase 1 comes on track, at a huge cost (Deccan Herald, 2017)",
+  "authors": "Deccan Herald",
+  "year": 2017,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Phase 1 was approved by the Union Cabinet on 25 April 2006 at Rs 6,395 crore; extended to 42.2 km and revised to Rs 8,158 crore, then Rs 11,609 crore (January 2011 prices), with two more revisions; it opened in full in 2017 after a six-year delay. The Rs 6,395 crore and the approval date were read from an encyclopaedia summary; Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 6,395 crore (2006); six years late",
+  "use_note": "Timeline: metro phase 1.",
+  "url": "https://www.deccanherald.com/content/606783/metro-phase-come-track-huge.html",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_metro_ph2_delays_2024",
+  "title": "Bengaluru Metro Phase 2 delays push up cost by Rs 10,000 crore (Deccan Herald, 2024)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Phase 2 cost revised from Rs 30,695 crore to about Rs 40,614 crore after delays. The same reporting lists Phase 1 (42.3 km) at Rs 14,133.11 crore. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Phase 2 Rs 30,695 -> 40,614 crore; Phase 1 Rs 14,133 crore",
+  "use_note": "Timeline: metro costs.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-metro-phase-2-delays-push-up-cost-by-rs-10000-cr-3307265",
+  "topics": [
+   "transport_traffic",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_metro_ph2_cabinet_2025",
+  "title": "Karnataka cabinet okays Rs 9,729.90 crore cost hike for Namma Metro's Phase 2 (Deccan Herald, 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Phase 2 was approved in 2014 at Rs 26,405.14 crore (72 km); the cabinet approved a revised cost of Rs 40,425 crore against Rs 30,695.12 crore estimated earlier. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 26,405 crore (2014) -> Rs 40,425 crore",
+  "use_note": "Timeline: metro phase 2 budget then and now.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/karnataka-cabinet-okays-rs-972990-crore-cost-hike-for-namma-metros-phase-2-3553615",
+  "topics": [
+   "transport_traffic",
+   "municipal_finance"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_metro_mess_2025",
+  "title": "Bengaluru's metro mess: deadlines and delays (Deccan Herald, 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Phase 2 was promised for 2020, ahead of the 2018 assembly election; the Pink Line, due in 2020, slipped to 2026 and its estimate rose from Rs 8,730 crore (DPR) to Rs 17,346 crore. Phase 2 as a whole is now expected by mid-2027. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Phase 2 due 2020; Pink Line Rs 8,730 -> 17,346 crore",
+  "use_note": "Timeline: metro phase 2 deadline.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-s-metro-mess-deadlines-and-delays-3500512",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "swarajya_ph2ab_2021",
+  "title": "Modi cabinet approves much-awaited Bengaluru Metro Phase 2A and 2B (Swarajya, 2021)",
+  "authors": "Swarajya",
+  "year": 2021,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Union Cabinet approved Phase 2A (Silk Board-KR Puram) and 2B (to the airport), together about Rs 14,788 crore (another report says Rs 15,131 crore). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 14,788 crore",
+  "use_note": "Timeline: Blue Line budget.",
+  "url": "https://swarajyamag.com/insta/bengaluru-metro-modi-cabinet-approves-much-awaited-phase-2a-2b-connecting-silk-board-k-r-puram-airport",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "tnm_airport_metro_2025",
+  "title": "Karnataka government sets 2025 deadline for Bengaluru airport metro line (The News Minute, 2021)",
+  "authors": "The News Minute",
+  "year": 2021,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The state set 2025 as the deadline for the airport metro line (Phase 2A and 2B). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Due 2025",
+  "use_note": "Timeline: Blue Line first deadline.",
+  "url": "https://www.thenewsminute.com/article/karnataka-government-sets-2025-deadline-bengaluru-airport-metro-line-148635",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "oneindia_blue_2027",
+  "title": "Namma Metro Blue Line: Silk Board to airport route to open by December 2027 (OneIndia, 2025)",
+  "authors": "OneIndia",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Blue Line to the airport now has a December 2027 deadline; Phase 2A passenger service is expected in early to mid 2027. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Now due December 2027",
+  "use_note": "Timeline: Blue Line current deadline.",
+  "url": "https://www.oneindia.com/bengaluru/namma-metro-blue-line-bengaluru-s-silk-board-to-airport-route-to-open-by-december-2027-7854863.html",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "pib_metro_ph3_2024",
+  "title": "Cabinet approves two corridors of Bangalore Metro Phase 3, 44.65 km with 31 stations (PIB, August 2024)",
+  "authors": "Government of India (PIB)",
+  "year": 2024,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Total completion cost Rs 15,611 crore; to be operational by 2029.",
+  "numbers": "Rs 15,611 crore; due 2029",
+  "use_note": "Timeline: metro phase 3 budget and first deadline.",
+  "url": "https://pmindia.gov.in/en/news_updates/cabinet-approves-two-corridors-of-bangalore-metro-rail-project-phase-3-project-for-44-65-km-with-31stations",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_metro_ph3_2031",
+  "title": "Namma Metro Phase 3 deadline pushed to May 2031, cost up 5% (Deccan Herald, 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Phase 3 is now expected by May 2031 (earlier 2029, then late 2030); the cost is about 5% above Rs 15,611 crore (exact figure not in the summary). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Due May 2031; cost about +5%",
+  "use_note": "Timeline: metro phase 3 current deadline.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/namma-metro-phase-3-deadline-pushed-to-may-2031-cost-up-5-3691780",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_metro_ph3a_2024",
+  "title": "Metro Phase 3A to cost Rs 28,405 crore, 35% funded by loans (Deccan Herald, 2024)",
+  "authors": "Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The state cabinet cleared the 36.59-km Hebbal-Sarjapur line at Rs 28,405 crore; tentative deadline 2031 (five and a half years from approval). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 28,405 crore; due 2031",
+  "use_note": "Timeline: metro phase 3A budget and first deadline.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/metro-ph-3a-to-cost-rs-28-405-cr-35-funded-by-loans-3080860",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "oneindia_ph3a_2033",
+  "title": "Hebbal-Sarjapur Red metro line may not be ready before 2033 as Centre's approval remains pending (OneIndia, 2026)",
+  "authors": "OneIndia",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "A revised DPR (January 2026) cut the estimate from Rs 28,405 crore to Rs 25,999 crore; the line now waits for central approval and may open by 2033 (Deccan Herald: April 2033). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 25,999 crore; due 2033",
+  "use_note": "Timeline: metro phase 3A now.",
+  "url": "https://www.oneindia.com/bengaluru/hebbal-sarjapur-red-metro-line-may-not-be-ready-before-2033-as-centres-approval-remains-pending-8267363.html",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "prr_bbc_reporting",
+  "title": "Peripheral Ring Road / Bengaluru Business Corridor: notifications, failed tenders and the HUDCO loan (Deccan Herald; Construction World; Business Today)",
+  "authors": "Deccan Herald; Construction World; Business Today",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "BDA issued a preliminary notification for 1,810 acres in 67 villages in April 2007 (another stretch was first notified in 2005) and had acquired about 3 acres by 2021. HUDCO agreed to lend Rs 27,000 crore (Rs 21,000 crore for land, Rs 6,000 crore for the road) for the then 73-km road; the cabinet approved a 117-km Bengaluru Business Corridor in October 2025. Lengths differ between reports. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Notified 2007; Rs 27,000 crore HUDCO loan",
+  "use_note": "Timeline: peripheral ring road.",
+  "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/hudco-approves-rs-270-bn-loan-for-peripheral-road-project/66984",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_steel_flyover_2017",
+  "title": "Government formally scraps steel flyover (Deccan Herald, 2017)",
+  "authors": "Deccan Herald",
+  "year": 2017,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Rs 1,791 crore, 6.7-km steel flyover (Basaveshwara Circle-Hebbal), which needed about 800 trees cut, was dropped in March 2017 after citizen protests and formally scrapped by the cabinet; the contract had gone to L&T in 2016. Some reports give Rs 1,800 crore and 6.2 km. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 1,791 crore; dropped March 2017",
+  "use_note": "Timeline: steel flyover.",
+  "url": "https://www.deccanherald.com/content/607176/government-formally-scraps-steel-flyover.html",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "tunnel_cabinet_reporting",
+  "title": "Tunnel road approvals: Rs 12,690 crore in principle (August 2024) and Rs 17,780 crore (May 2025) (Indian Infrastructure; The News Minute)",
+  "authors": "Indian Infrastructure; The News Minute",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The cabinet approved the 18-km Hebbal-Silk Board twin tunnel in principle in August 2024 at Rs 12,690 crore and approved Rs 17,780 crore on 22 May 2025 (16.75 km); the tender estimate was Rs 17,698 crore and the lowest bids were 24-28% above it. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 12,690 crore (2024) -> Rs 17,780 crore (2025)",
+  "use_note": "Timeline: tunnel road budget then and now.",
+  "url": "https://www.thenewsminute.com/karnataka/karnataka-cabinet-approves-rs-17780-cr-tunnel-project-in-bengaluru",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "ejipura_flyover_reporting",
+  "title": "The Ejipura (Koramangala) flyover: delays, debts and disputes (The News Minute; Deccan Herald; OneIndia)",
+  "authors": "The News Minute; Deccan Herald; OneIndia",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "A 2.5-km elevated corridor awarded to Simplex for Rs 204 crore; work order 4 May 2017, deadline November 2019. The contract was ended and BSCPL appointed in November 2023, quoting about 44% above the estimate for the remaining work; about 60% was done by July 2025; the Deputy CM promised completion by June 2026. One report gives Rs 252 crore as the new total, not traced to its source. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 204 crore; due Nov 2019; about 60% done Jul 2025",
+  "use_note": "Timeline: Ejipura flyover.",
+  "url": "https://www.thenewsminute.com/karnataka/delays-debt-disputes-inside-the-saga-of-bengalurus-ejipura-flyover",
+  "topics": [
+   "transport_traffic",
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "whitetopping_reporting",
+  "title": "White-topping of Bengaluru roads (The News Minute explainer; Deccan Herald 2025)",
+  "authors": "The News Minute; Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "In 2016 the city chose to white-top 94.5 km at Rs 986.64 crore; phase 1 missed its deadline with about 15% done. In 2025 only 21.6 km (about 30%) of 143.68 km under white-topping was complete, and the government announced 500 km more at Rs 4,000 crore. Read from a search summary of the article; to verify against the original.",
+  "numbers": "94.5 km for Rs 986.64 crore (2016); 21.6 of 143.68 km done (2025)",
+  "use_note": "Timeline: white-topping.",
+  "url": "https://www.thenewsminute.com/karnataka/why-white-topping-roads-bengaluru-riddled-problems-93374",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_tendersure_2018",
+  "title": "Rejigging TenderSURE project (Deccan Herald, 2018)",
+  "authors": "Deccan Herald",
+  "year": 2018,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The first 25 TenderSURE roads (35 km) cost about Rs 10 crore a km, against Rs 2.5 crore for a normal city road; about 60% of the money goes to new underground utility lines. Later, 32 roads (about 59 km) were built under the Smart City mission for Rs 435 crore. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 10 crore/km vs Rs 2.5 crore/km",
+  "use_note": "Timeline: TenderSURE.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/rejigging-tendersure-project-711592.html",
+  "topics": [
+   "roads_infrastructure"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "orr_bus_lane_reporting",
+  "title": "Outer Ring Road bus priority lane: launched 2019, lost to metro works, being brought back (Deccan Herald; The Hans India)",
+  "authors": "Deccan Herald; The Hans India",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Silk Board-KR Puram bus lane opened in 2019 and cut bus travel time by about 15 minutes; it disappeared when metro construction took the road, and a redesigned lane is to return. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Bus trips about 15 minutes faster (2019)",
+  "use_note": "Timeline: ORR bus lane.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bus-priority-lanes-to-return-to-orr-tech-corridor-3625047",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "ebus_pm_edrive_2026",
+  "title": "Centre flags delay in Bengaluru's 4,500 electric bus procurement; Rs 1,505 crore PM e-Drive incentives on hold (Swarajya, 2026)",
+  "authors": "Swarajya",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The tender for 4,500 electric buses was completed in 2025 but BMTC had not issued work orders; the Ministry of Heavy Industries warned the buses could go to other states. Earlier, BMTC cancelled its FAME-II e-bus tender four times and lost FAME-I subsidy. Read from a search summary of the article; to verify against the original.",
+  "numbers": "4,500 buses; Rs 1,505 crore incentives on hold",
+  "use_note": "Timeline: electric buses.",
+  "url": "https://swarajyamag.com/news-brief/centre-flags-delay-in-bengalurus-4500-electric-bus-procurement-rs-1505-crore-pm-e-drive-incentives-remain-on-hold",
+  "topics": [
+   "transport_traffic",
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "cauvery5_reporting",
+  "title": "Cauvery Stage V: approved 2014, commissioned 2024 (ThePrint; Deccan Herald)",
+  "authors": "ThePrint; Deccan Herald",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Approved in 2014 for 775 MLD to the 110 villages; most reports put the cost at about Rs 5,550 crore (others Rs 4,336 crore awarded, Rs 5,052 crore in the 2017 DPR). Earlier targets were 2022, then March 2023 and May 2024; it was launched in October 2024. Covid labour shortages and the 2021-22 rains were blamed. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 5,550 crore; due 2022; done Oct 2024",
+  "use_note": "Timeline: Cauvery Stage V.",
+  "url": "https://theprint.in/india/project-to-provide-cauvery-water-to-bengalurus-peripheral-areas-launched/2314754",
+  "topics": [
+   "water_supply"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "cag_yettinahole_2025",
+  "title": "Performance audit of the Yettinahole integrated drinking water project, chapter II (CAG of India, 2025)",
+  "authors": "Comptroller and Auditor General of India",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The approved estimate was revised from Rs 8,323.50 crore (July 2012) to Rs 12,912.36 crore (February 2014) and Rs 23,251.66 crore (January 2023), mostly from changes in scope, design and alignment and dearer land. The first DPRs set no completion date; the project was still in progress in December 2024. Read from a search summary of the audit.",
+  "numbers": "Rs 8,323.50 -> 23,251.66 crore",
+  "use_note": "Timeline: Yettinahole.",
+  "url": "https://cag.gov.in/uploads/download_audit_report/2025/6.-Chapter-II---Planning-and-Financial-Management-069c3d2da1892f3.81971865.pdf",
+  "topics": [
+   "water_supply",
+   "municipal_finance"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "yettinahole_deadlines",
+  "title": "Yettinahole deadlines: December 2023 (Lok Sabha reply) and end of 2027 (Legislative Council, The News Minute 2026)",
+  "authors": "The News Minute; Lok Sabha",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "An earlier official target was December 2023; in 2026 the government told the Legislative Council the project would be finished by the end of 2027. About Rs 17,147 crore of Rs 23,251.66 crore had been spent (Deccan Herald). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Due 2023; now end-2027",
+  "use_note": "Timeline: Yettinahole deadlines.",
+  "url": "https://www.thenewsminute.com/karnataka/yettinahole-project-delay-draws-sharp-criticism-in-karnataka-legislative-council",
+  "topics": [
+   "water_supply"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "kc_valley_reporting",
+  "title": "KC Valley: started 2016, inaugurated June 2018, still short of 440 MLD (The South First; Deccan Herald)",
+  "authors": "The South First; Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The Rs 1,280 crore project began in 2016 and should have been finished by 15 August 2017; it was dedicated on 7 June 2018. It was built for 440 MLD, but in 2025 the Chief Minister said only 290 MLD is supplied. Costs of Rs 1,270 and 1,342 crore also appear. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 1,280 crore; due Aug 2017; done Jun 2018; 290 of 440 MLD",
+  "use_note": "Timeline: KC Valley.",
+  "url": "https://thesouthfirst.com/karnataka/ground-report-ambitious-irrigation-project-turns-fountain-of-woes-for-kolar-farmers/",
+  "topics": [
+   "water_supply",
+   "wastewater_reuse"
+  ],
+  "place": "Kolar",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "mekedatu_status",
+  "title": "Mekedatu balancing reservoir and drinking water project: status (Ministry of Jal Shakti, PIB 2021; Deccan Herald 2026)",
+  "authors": "Ministry of Jal Shakti; Deccan Herald",
+  "year": 2026,
+  "type": "policy_document",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The Central Water Commission gave in-principle clearance to prepare a DPR in October 2018; Karnataka sent the DPR in January 2019; it has not been cleared, Tamil Nadu objects, and the CWC returned it for revision. Cost not found in the summaries. Read from a search summary of the article; to verify against the original.",
+  "numbers": "DPR sent Jan 2019; returned",
+  "use_note": "Timeline: Mekedatu.",
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1736883",
+  "topics": [
+   "water_supply"
+  ],
+  "place": "Karnataka",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "bellandur_reporting",
+  "title": "Bellandur lake rejuvenation: deadlines from 2022 to March 2026 (Deccan Herald; Swarajya; The South First)",
+  "authors": "Deccan Herald; Swarajya; The South First",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Work started in December 2020 with an August 2022 deadline; moved to December 2024, then March 2026. Desilting stopped for months over money; the government promised Rs 80 crore. Cost figures differ (Rs 100.3 crore for the project; about Rs 665 crore for Bellandur and Varthur together). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Due Aug 2022; then Dec 2024; then Mar 2026",
+  "use_note": "Timeline: Bellandur lake.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-new-deadline-for-bellandur-lake-rejuvenation-set-to-march-2026-3800294",
+  "topics": [
+   "groundwater_lakes",
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "swd_remodelling_reporting",
+  "title": "Storm-water drain remodelling: Rs 1,500 crore for 158 km (Deccan Herald, 2022-23)",
+  "authors": "Deccan Herald",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "In 2022 the Chief Minister promised Rs 1,500 crore to remodel 158 km of drains, mostly on the edge of the city, out of Rs 4,670 crore needed; the estimated cost of remodelling had tripled. A later report says 39% of the wall work was done and the three-year deadline was missed; encroachments slow the work. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 1,500 crore for 158 km; Rs 4,670 crore needed",
+  "use_note": "Timeline: storm drains.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/cost-of-remodelling-bengalurus-drains-jumps-three-times-1065065.html",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "bs_bidadi_2020",
+  "title": "KPCL to set up waste-to-energy plant at Rs 260 crore in Bengaluru (Business Standard, October 2020)",
+  "authors": "Business Standard",
+  "year": 2020,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "KPCL and the city were to share the Rs 260 crore cost equally; the foundation was laid in December 2020 and the plant was to come up within two years. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 260 crore; due in about two years",
+  "use_note": "Timeline: Bidadi waste-to-energy plant.",
+  "url": "https://business-standard.com/article/current-affairs/kpcl-to-set-up-waste-to-energy-plant-at-rs-260-crore-in-bengaluru-120100901511_1.html",
+  "topics": [
+   "solid_waste",
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_mandur_saga_2025",
+  "title": "The saga of clearing legacy waste (Deccan Herald, 2025)",
+  "authors": "Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Biomining of the Mandur landfill was first announced in 2016 (the city then wanted a golf course on the land); the work began only in 2022, and a second phase is under way. Cost figures of Rs 89, 90 and 95 crore appear in different reports. Read from a search summary of the article; to verify against the original.",
+  "numbers": "First announced 2016; began 2022",
+  "use_note": "Timeline: Mandur clean-up.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/the-saga-of-clearing-legacy-waste-3427081",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "yelahanka_ccpp_reporting",
+  "title": "Yelahanka 370 MW gas power plant: foundation 2016, due 2018, opened 2024 (Deccan Herald; BusinessWorld)",
+  "authors": "Deccan Herald; BusinessWorld",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Foundation stone laid in 2016 with completion due in May 2018; it missed several deadlines (April 2019, September 2023), partly over gas prices with GAIL, and was commissioned on 24 September 2024. A 2019 report put the cost at Rs 1,570 crore, the latest at Rs 2,500 crore (BHEL's EPC order alone was about Rs 1,202 crore). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Due 2018; done 2024; Rs 1,570 (2019) -> 2,500 crore",
+  "use_note": "Timeline: Yelahanka gas plant.",
+  "url": "https://businessworld.in/article/karnataka%E2%80%99s-first-gas-based-power-plant-yelahanka-ccpp-to-be-commissioned-on-24-september-534064",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "mercom_surya_ghar_2026",
+  "title": "PM Surya Ghar rooftop solar reaches 2.4 million homes, 24% of target (Mercom, 2026)",
+  "authors": "Mercom India",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The national scheme, launched in February 2024, aims at one crore rooftop systems by 2026-27; about 24% of the target was installed by early 2026. Read from a search summary of the article; to verify against the original.",
+  "numbers": "1 crore homes by 2026-27; 24% done",
+  "use_note": "Timeline: rooftop solar target.",
+  "url": "https://mercomindia.com/pm-surya-ghar-rooftop-solar-reaches-2-4-million-homes-hits-24-of-target",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "India",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "tnm_indira_300_2023",
+  "title": "BBMP seeks Rs 300 crore for revival of Indira Canteens in Bengaluru (The News Minute, 2023)",
+  "authors": "The News Minute",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The first canteen opened in Jayanagar on 16 August 2017; the network grew to 198. The government gave Rs 100 crore in 2017-18 and Rs 145 crore in 2018-19, but only Rs 60 crore of city money in 2022-23; mobile canteens shut. In 2023 the city sought Rs 300 crore to revive them. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Rs 100 crore (2017-18); Rs 300 crore sought (2023)",
+  "use_note": "Timeline: Indira canteens.",
+  "url": "https://www.thenewsminute.com/karnataka/bbmp-seeks-rs-300-crore-revival-indira-canteens-bengaluru-177860",
+  "topics": [
+   "food_security"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "one_lakh_housing_reporting",
+  "title": "Chief Minister's one lakh housing scheme for Bengaluru (Deccan Herald 2018; LiveLaw 2026)",
+  "authors": "Deccan Herald; LiveLaw",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Announced in the 2017-18 budget (some reports say 2016) to build one lakh flats for the urban poor in Bengaluru Urban; land shortage forced a redesign into G+14 towers; the High Court criticised the state for not finishing and ordered a refund to a buyer. Read from a search summary of the article; to verify against the original.",
+  "numbers": "One lakh flats promised (2017)",
+  "use_note": "Timeline: one lakh housing.",
+  "url": "https://www.livelaw.in/high-court/karnataka-high-court/karnataka-high-court-raps-state-delayed-1lakh-bengaluru-housing-project-orders-refund-545483",
+  "topics": [
+   "housing_informal"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "cm_ejipura_ews",
+  "title": "Ejipura EWS quarters: two decades on, still waiting for a home (Citizen Matters)",
+  "authors": "Citizen Matters",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "BBMP signed with Maverick Holdings in 2012: 1,512 homes for the poor on 8 of 15.64 acres, the rest commercial. Over 900 families were evicted in January 2013; building began in 2017 and stopped in March 2020; only 141 flats exist. Year of the article to verify. Read from a search summary of the article; to verify against the original.",
+  "numbers": "141 of 1,512 flats",
+  "use_note": "Timeline: Ejipura housing.",
+  "url": "https://citizenmatters.in/status-of-ews-ejipura-quarters-construction-bbmp-maverick-ppp/",
+  "topics": [
+   "housing_informal"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dh_akrama_sakrama_2017",
+  "title": "Apex court stays Akrama-Sakrama (Deccan Herald, January 2017)",
+  "authors": "Deccan Herald",
+  "year": 2017,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The scheme to regularise building violations for a fee, made law in 2013, was stayed by the Supreme Court in January 2017; no applications may be processed until the appeal is heard. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Law 2013; stayed 2017",
+  "use_note": "Timeline: Akrama-Sakrama.",
+  "url": "https://www.deccanherald.com/india/apex-court-stays-akrama-sakrama-1986171",
+  "topics": [
+   "housing_informal",
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "gba_polls_reporting",
+  "title": "Bengaluru civic polls: council lapsed September 2020; Supreme Court deadlines June 2026, then 31 December 2026 (Deccan Herald; Free Press Journal)",
+  "authors": "Deccan Herald; Free Press Journal",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The BBMP council's term ended on 10 September 2020 and no election has been held since. The city was split into five corporations (369 wards) under the Greater Bengaluru Authority in September 2025. The Supreme Court set 30 June 2026 for the polls, then extended it to December 2026 (31 December). Read from a search summary of the article; to verify against the original.",
+  "numbers": "Due Sep 2020; now by 31 Dec 2026",
+  "use_note": "Timeline: civic elections.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/supreme-court-tells-karnataka-govt-to-complete-civic-polls-in-greater-bengaluru-authority-area-by-june-30-3859306",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "rmp_reporting",
+  "title": "Bengaluru's master plan: RMP 2031 draft (2017) withdrawn in 2020; RMP 2041 tenders from 2025 (The News Minute; Deccan Herald)",
+  "authors": "The News Minute; Deccan Herald",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The BDA published the draft Revised Master Plan 2031 in November 2017; the state withdrew it in July 2020, so plans are still approved under the 2015 plan. Tenders for RMP 2041 drew no bidders at first; the BDA is selecting an agency again, with less area after the GBA took planning powers. Read from a search summary of the article; to verify against the original.",
+  "numbers": "Draft 2017; withdrawn 2020",
+  "use_note": "Timeline: master plan.",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/after-decades-delay-bengalurus-bda-floats-tender-for-new-city-master-plan-3691783",
+  "topics": [
+   "governance_data",
+   "built_environment"
+  ],
+  "place": "Bengaluru",
+  "batch": "2026-12-09-project-timeline"
  }
 ]

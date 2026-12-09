@@ -214,6 +214,13 @@ export const MODELS = {
     steps: ["Pick a goal (over-pumping no worse than today; carbon per person no more than today)", "Add steps in order", "Find the first year the goal is missed", "Repeat in a drought year"],
     formula: "", inputs: "The 2050 pathway", outputs: "Tipping-point year for each set of steps",
     limits: "The order of steps is a choice; other orders give other pathways.", origin: "Dynamic adaptive policy pathways (Haasnoot et al. 2013)", code: "engine/pathway.py (adaptive)" },
+  project_timeline: { name: "Project timeline: planned against actual", topic: "budget", q: "How late are the city's big projects, and how much more do they cost?",
+    plain: "For each big project or scheme we record five things from news reports, audits and government papers: the year it was announced, its budget then, its first deadline, its deadline now and its cost now. Two simple sums follow. How late it is: the year it was finished (or the deadline now, or this year if that has passed) minus the first deadline. How much more it costs: the cost now against the budget then. Nothing is guessed: a missing value stays empty and is marked 'to find'.",
+    steps: ["Collect each project's dates and costs, with a source for every number", "Delay = year finished − first deadline (finished projects)", "Delay = later of (deadline now, this year) − first deadline (unfinished ones); it grows every year a project stays open", "No delay is worked out for dropped projects or those without a first deadline; finishing early counts as 0", "Cost overrun = cost now ÷ budget then − 1, only when both are known", "Headline: how many are late, the median delay of the late ones, and the total extra cost where both costs are known"],
+    formula: "delay = (finished, or max(deadline now, this year)) − first deadline\noverrun = cost now ÷ budget then − 1",
+    inputs: "Year announced, budget then, first deadline, deadline now, year finished, cost now (rupees crore of the day)", outputs: "Years late, % cost rise, the summary numbers at the top of the page",
+    limits: "Whole years only, so a few months either way can shift a project by a year. Costs are not adjusted for inflation, so part of every rise is just prices going up. News reports often disagree on figures and dates; the notes say where, and many are still to verify against the official papers. 'Budget then' sometimes means a later estimate when the first one was not found (the notes say so). Only projects found so far are counted, so the totals are a floor, not a census.",
+    origin: "Planned-against-actual comparison, as in reference-class studies of big projects (Flyvbjerg) and CAG audits", code: "engine/timeline.py · site/js/models.js (timelineDerive)" },
   monte_carlo: { name: "Likely ranges (Monte Carlo)", topic: "air", q: "How sure are these numbers?",
     plain: "Many inputs are not known exactly, so each has a tested range. The models are run 300 times, each time picking every uncertain input at random from its range. The middle 80% of the results is shown as the likely range.",
     steps: ["Each uncertain input has a low and a high value", "300 runs with random picks", "Sort the results; keep the 10th to 90th percentile"],
@@ -234,7 +241,7 @@ export const MODELS = {
 export const TOPIC_MODELS = {
   water: ["water_balance", "groundwater", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
   animals: ["dogs"], flooding: ["rational", "kc_valley"], food: ["footprint", "diet_water", "school_eggs", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
-  buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit", "who_pays", "who_gains"], weather: ["alerts"], greening: ["trees_heat"],
+  buildings: ["rules_solar"], budget: ["unit_cost", "project_timeline"], underserved: ["case_fit", "who_pays", "who_gains"], weather: ["alerts"], greening: ["trees_heat"],
 };
 export const COMMON = ["sensitivity", "hindcast", "case_fit"];
 export const PATHWAY_MODELS = ["pathway", "water_balance", "waste_fod", "diet_water", "school_eggs", "farms", "bioenergy", "trees_heat", "carbon_pathway", "linked_city", "drought", "clean_grid", "who_pays", "who_gains", "scorecard", "adaptive", "monte_carlo"];

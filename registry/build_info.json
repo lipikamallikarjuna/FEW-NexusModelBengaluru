@@ -19,13 +19,14 @@
   "2026-12-08b-roads-commute-links",
   "2026-12-08c-kc-valley-flood",
   "2026-12-08d-documents",
-  "2026-12-08e-school-eggs"
+  "2026-12-08e-school-eggs",
+  "2026-12-09-project-timeline"
  ],
  "counts": {
   "topics": 29,
-  "methods": 289,
+  "methods": 290,
   "cases": 237,
-  "evidence": 266,
+  "evidence": 304,
   "factors": 44,
   "practices": 33,
   "projects": 24,
@@ -42,6 +43,7 @@
   "cities/bengaluru/data/hces_2023_24_karnataka_urban.json": 1,
   "cities/bengaluru/data/sldc_snapshot_20261128.json": 1,
   "cities/bengaluru/data/imd_district_rain_2026_postmonsoon.json": 1,
-  "cities/bengaluru/layers.json": 1
+  "cities/bengaluru/layers.json": 1,
+  "cities/bengaluru/data/projects_timeline.json": 1
  }
 }
