@@ -113,9 +113,25 @@ export function pageAbout(app) {
       <p>It started as a Cornell FEW Nexus course project. Numbers carry their source; anything marked <b>to verify</b> is still being checked. Suggestions come in through GitHub and are added in regular updates.</p></div>
     <div class="g2"><div class="card"><h2>In numbers</h2><div class="tl"></div></div>
       <div class="card"><h2>Limits</h2><ul><li>Ward map: 2012 boundaries (198 wards) with Census 2011 people; the 2025 map is next.</li><li>Many simulator inputs are assumptions; each topic shows which ones matter most.</li><li>Distances to bus stops are straight-line.</li><li>The flood simulator is a quick screening method, not a drain-network model.</li><li>Costs are indicative and need local quotes.</li><li>Map locations marked approximate are village or junction centres.</li></ul></div></div>
+    <div class="card" id="future"><h2>Where this could go</h2>
+      <p>This started as a class project built from public data alone. It could become a platform the city's people and government use together, in three steps:</p>
+      <div class="g3 fut">
+        <div class="fut-s"><span class="fut-n">1 · now</span><b>Open</b><span>Public data only. Every number links to its source, and anyone can test a change or suggest a correction.</span></div>
+        <div class="fut-s"><span class="fut-n">2 · next</span><b>Connected</b><span>The city shares the data still missing here (tanker trips, water and borewell meters, the drain survey, project spending), and ward committees use it to choose and track their own priorities.</span></div>
+        <div class="fut-s"><span class="fut-n">3 · later</span><b>Shared</b><span>Run together with the Greater Bengaluru Authority and the utilities: residents confirm what was built, and each budget line is linked to its result.</span></div></div>
+      <div class="g2" style="margin-top:14px"><div><h3>Next areas to add</h3><ul>
+        <li><b>Single projects</b>, such as one lake or one bus corridor, followed from promise to result (see <a href="#/timeline">Promises</a>).</li>
+        <li><b>Farmers who feed the city</b>: their water, power and income, and the right crop in the right place.</li>
+        <li><b>Local businesses</b>: street vendors, small eateries and repair shops, as part of reuse and recycling.</li>
+        <li><b>Safety street by street</b>: lighting, footpaths and help points, for women and men.</li>
+        <li><b>Animals</b>: keeping up the humane street-dog programme that is already working.</li>
+        <li><b>A warmer climate</b>: heavier storms and longer droughts, planned for before they arrive.</li></ul></div>
+        <div><h3>What more data would unlock</h3><p><b class="fut-ph"></b> of the simulator's inputs are still placeholders waiting for real data (<a href="#/models">see which</a>). Each one replaced makes the results firmer. The biggest gains would come from tanker trips, meter readings, the storm-drain survey and project spending.</p>
+        <h3>Help build it</h3><p>Share data, fix a number, add a case or write code: <a href="${REPO}/issues/new/choose" target="_blank" rel="noopener">open a suggestion</a>.</p></div></div></div>
     <div class="card"><h2>How to cite</h2><p>Mallikarjuna, L. (2026). <i>Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus</i> (v1.0.0) [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24698520" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24698520</a></p>
       <p class="small muted">Author: Lipika Mallikarjuna, Cornell University · ORCID <a href="https://orcid.org/0009-0002-4468-6895" target="_blank" rel="noopener">0009-0002-4468-6895</a>. Each new release is archived on Zenodo with its own DOI.</p></div>
     <div class="card"><h2>Contribute</h2><p>Anyone can suggest a case, improve a guide, add a traditional practice, update a project, share data or report an error: <a href="${REPO}/issues/new/choose" target="_blank">open a suggestion on GitHub</a>. Code: <a href="${REPO}" target="_blank">${REPO.replace("https://", "")}</a> (© 2026 Lipika Mallikarjuna; code AGPL-3.0, written content CC BY-SA 4.0). See the <a href="${REPO}/blob/main/DISCLAIMER.md" target="_blank">disclaimer</a>.</p></div>`;
+  { const all = Object.values(D.params || {}).flatMap((m) => Object.values(m)); $(".fut-ph", app).textContent = `${all.filter((x) => x.status === "placeholder").length} of ${all.length}`; }
   statTiles($(".tl", app), [{ value: D.content.cases.length, label: "cases from around the world" }, { value: D.content.playbooks.length, label: "step-by-step guides" }, { value: D.content.projects.length, label: "current Bengaluru projects" }, { value: D.content.traditions.length, label: "traditional practices" }, { value: Object.keys(D.content.evidence).length, label: "sources" }]);
 }
 

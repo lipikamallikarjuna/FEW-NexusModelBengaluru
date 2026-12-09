@@ -13,7 +13,8 @@ export function pageHome(app) {
     <div class="card"><h2>The city at a glance</h2><p class="small muted">Switch layers on and off. Click a ward to open its page.</p><div class="cmh"></div></div>
     <h2>Pick a topic</h2><div class="topics-g">${TOPICS.map((t) => `<a class="tcard" href="#/topic/${t.id}" style="${tstyle(t.id)}">${icon(t.id, 26)}<b>${esc(t.name)}</b><span>${esc(t.blurb)}</span>${t.key?.[0] ? `<em><strong>${esc(t.key[0].v)}</strong> ${esc(t.key[0].l)}</em>` : ""}</a>`).join("")}</div>
     <div class="g2" style="margin-top:16px;margin-bottom:0"><a class="card cta" href="#/trends"><b>Compare trends</b><span>Put any two or more past series on one chart</span></a><a class="card cta" href="#/combine"><b>Combine choices</b><span>See how water, waste, traffic and dogs affect each other</span></a></div>
-    <div class="g2" style="margin-top:16px;margin-bottom:0"><a class="card cta" href="#/timeline"><b>Promised, and delivered?</b><span>The city's big projects on one timeline: planned against actual, with budgets then and now</span></a><a class="card cta" href="#/models"><b>Models and data</b><span>The mathematical model behind each topic and every data source</span></a></div>`;
+    <div class="g2" style="margin-top:16px;margin-bottom:0"><a class="card cta" href="#/timeline"><b>Promised, and delivered?</b><span>The city's big projects on one timeline: planned against actual, with budgets then and now</span></a><a class="card cta" href="#/models"><b>Models and data</b><span>The mathematical model behind each topic and every data source</span></a></div>
+    <p class="small muted" style="margin-top:10px">Built as a class project from public data alone. <a href="#/about">Where this could go next</a>.</p>`;
   cityMap($(".cmh", app), { height: "clamp(380px, min(75vh, 130vw), 780px)" });
 }
 
