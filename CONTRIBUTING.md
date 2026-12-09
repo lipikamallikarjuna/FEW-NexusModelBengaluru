@@ -10,6 +10,7 @@ Open an issue and pick a template:
 - **Update a current Bengaluru project:** status, cost, dates or concerns, with a source.
 - **Share a data source:** budgets, censuses, maps or reports.
 - **Report an error.**
+- **Tell us you used it:** in a class, project, report, article or decision (the "I used this" form).
 
 A maintainer turns accepted suggestions into records. Each record says who suggested it, unless you ask to stay anonymous.
 

@@ -1,0 +1,46 @@
+name: "I used this"
+description: "Tell us how you used the simulator, its data or its text (a class, project, report, article or decision)"
+title: "[Used it] "
+labels: ["used-it"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for letting us know. It helps show the project is useful and guides what to improve. This issue is public: please do not include personal details such as phone numbers or addresses. A link or a sentence is enough."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "How did you use it?"
+      options:
+        - "In a class or for teaching"
+        - "In a student or research project"
+        - "In a paper, thesis or report"
+        - "In a news article or blog"
+        - "In a community, ward or civic group"
+        - "In government or public-sector work"
+        - "In a company or startup"
+        - "Built on the code (a fork or new tool)"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What did you use, and for what?"
+      description: "For example: the water model for a ward report; the project timeline in an article; the code for another city."
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: "Link, if there is one (paper, article, repository, slides)"
+  - type: textarea
+    id: wish
+    attributes:
+      label: "What would have made it more useful? (optional)"
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: "Listing"
+      options:
+        - label: "You may list this use on the website (without my name)"
+        - label: "You may list it with my name or organisation"

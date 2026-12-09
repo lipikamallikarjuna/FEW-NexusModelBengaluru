@@ -77,6 +77,10 @@ Copyright © 2026 Lipika Mallikarjuna.
 - **Safety, privacy and conduct:** not for emergencies or real-time decisions (`DISCLAIMER.md`); no cookies or trackers, and choices stay in your browser (`PRIVACY.md`); report security problems privately (`SECURITY.md`); contributors follow `CODE_OF_CONDUCT.md`.
 
 
+## Used it? Please let me know
+
+Using this in a class, project, report, article or decision? Please [tell me how](https://github.com/lipikamallikarjuna/FEW-NexusModelBengaluru/issues/new?template=7_i_used_this.yml). It takes a minute, helps show the project is useful, and guides what to improve. If you publish something that uses it, please cite it as below.
+
 ## How to cite
 
 Mallikarjuna, L. (2026). *Bengaluru Nexus Model: an open, multi-scale simulator of Bengaluru's food, energy and water nexus* [Software]. Zenodo. https://doi.org/10.5281/zenodo.24698519
