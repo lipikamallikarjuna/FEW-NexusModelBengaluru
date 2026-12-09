@@ -14,7 +14,7 @@ export function pageHome(app) {
     <h2>Pick a topic</h2><div class="topics-g">${TOPICS.map((t) => `<a class="tcard" href="#/topic/${t.id}" style="${tstyle(t.id)}">${icon(t.id, 26)}<b>${esc(t.name)}</b><span>${esc(t.blurb)}</span>${t.key?.[0] ? `<em><strong>${esc(t.key[0].v)}</strong> ${esc(t.key[0].l)}</em>` : ""}</a>`).join("")}</div>
     <div class="g2" style="margin-top:16px;margin-bottom:0"><a class="card cta" href="#/trends"><b>Compare trends</b><span>Put any two or more past series on one chart</span></a><a class="card cta" href="#/combine"><b>Combine choices</b><span>See how water, waste, traffic and dogs affect each other</span></a></div>
     <a class="card cta" href="#/models" style="display:block"><b>Models and data</b><span>The mathematical model behind each topic and every data source</span></a>`;
-  cityMap($(".cmh", app), { height: 480 });
+  cityMap($(".cmh", app), { height: "clamp(380px, min(75vh, 130vw), 780px)" });
 }
 
 export function pageCity(app) {

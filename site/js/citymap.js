@@ -83,16 +83,17 @@ export const LAYERS = {
 };
 
 export function cityMap(host, { height = 460, onWard } = {}) {
-  host.innerHTML = `<div class="cm"><div class="cm-map" style="height:${height}px"></div><div class="cm-side">
+  // height: pixels, or any CSS length (e.g. "clamp(460px, 75vh, 780px)") so the map grows with the screen
+  host.innerHTML = `<div class="cm"><div class="cm-map" style="height:${typeof height === "number" ? height + "px" : height}"></div><div class="cm-side">
     <h3>Show on the map</h3><div class="cm-layers"></div>
     <h3>Shade wards by topic</h3><select class="cm-ch"><option value="none">No shading</option>${TOPICS.map((t) => Object.entries(CHORO).filter(([k, c]) => c.topic === t.id && !(c.needs && Object.values(CHORO).some((o) => (o.osm || o.open) && o.topic === t.id))).map(([k, c]) => { const thin = c.tooThin?.(), off = c.needs || (c.osm && !D.open?.osm) || (c.open && !D.open?.[c.open]) || thin; return `<option value="${k}" ${off ? "disabled" : ""}>${esc(t.name)}: ${esc(c.label)}${c.needs ? " (data needed)" : thin ? ` (only ${pct(osmCoverage().streetlights)} mapped so far)` : c.osm ? (off ? " (OpenStreetMap, loading next refresh)" : " (OpenStreetMap)") : c.open ? (off ? ` (${c.tag}, loading next refresh)` : ` (${c.tag})`) : ""}</option>`; }).join("")).join("")}</select>
     <div class="cm-leg"></div><p class="small muted">Click a ward to open its page.</p></div></div>`;
   if (!L) { host.querySelector(".cm-map").innerHTML = `<p class="muted" style="padding:20px">The map library did not load.</p>`; return; }
-  const map = L.map(host.querySelector(".cm-map"), { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([12.97, 77.59], 11);
+  const map = L.map(host.querySelector(".cm-map"), { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25 }).setView([12.97, 77.59], 11);
   const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
   L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png${CARTO_KEY ? `?key=${encodeURIComponent(CARTO_KEY)}` : ""}`, { maxZoom: 18, subdomains: "abcd",
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
-  let mode = "none", wl;
+  let mode = "none", wl, fitted = false;
   const shade = () => {
     if (wl) wl.remove();
     const c = CHORO[mode], vs = c.v ? D.wards.map(c.v).filter((v) => v != null).sort((a, b) => a - b) : [];
@@ -104,6 +105,7 @@ export function cityMap(host, { height = 460, onWard } = {}) {
         ly.on("mouseover", () => ly.setStyle({ weight: 2 })); ly.on("mouseout", () => ly.setStyle({ weight: 0.6 }));
         ly.on("click", () => (onWard ? onWard(w) : (location.hash = `#/ward/${w.no}`))); } }).addTo(map);
     wl.bringToBack();
+    if (!fitted) { const b = wl.getBounds(); if (b.isValid()) { map.fitBounds(b, { padding: [8, 8] }); fitted = true; } }   // show the whole city at any width
     host.querySelector(".cm-leg").innerHTML = c.v ? `<div class="ramp">${RAMP.map((x) => `<span style="background:${x}"></span>`).join("")}</div><div class="ramp-l"><span>low</span><span>high</span></div>` : "";
   };
   host.querySelector(".cm-ch").onchange = (e) => { mode = e.target.value; shade(); };
@@ -116,6 +118,6 @@ export function cityMap(host, { height = 460, onWard } = {}) {
     const set = () => { if (cb.checked) { live[k] = live[k] || Ly.draw(); live[k].addTo(map); } else if (live[k]) live[k].remove(); };
     cb.onchange = set; if (cb.checked) set(); box.appendChild(row);
   });
-  setTimeout(() => map.invalidateSize(), 50);
+  setTimeout(() => { map.invalidateSize(); if (wl) { const b = wl.getBounds(); if (b.isValid()) map.fitBounds(b, { padding: [8, 8] }); } }, 50);
   return map;
 }
