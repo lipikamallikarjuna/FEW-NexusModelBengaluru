@@ -6,13 +6,18 @@
 //     and keys with {slots} match the same sentence with any number or word in the slot. A MutationObserver keeps this up
 //     as pages draw. Missing translations stay in English, so a page is never broken or half-empty.
 // The ಕನ್ನಡ / English button is in the header for everyone (KN_PUBLIC); ?lang=kn or ?lang=en in a link also picks the language.
-// The choice is remembered in this browser, and Kannada pages say the translation is still being reviewed.
+// The choice lasts for the browser tab, and Kannada pages say the translation is still being reviewed.
 const KEY = "bnm-lang";
 export const KN_PUBLIC = true;
 let LANG = "en", DICT = {}, PATTERNS = [];
 
+// The site opens in English; a choice made with the button lasts for this browser tab (sessionStorage), not for ever.
 const q = new URLSearchParams(location.search).get("lang");
-try { LANG = q === "kn" || q === "en" ? q : localStorage.getItem(KEY) || "en"; if (q) localStorage.setItem(KEY, q); } catch { LANG = q === "kn" ? "kn" : "en"; }
+try {
+  localStorage.removeItem(KEY);   // an older version kept the choice permanently; forget it
+  LANG = q === "kn" || q === "en" ? q : sessionStorage.getItem(KEY) || "en";
+  if (q) sessionStorage.setItem(KEY, q);
+} catch { LANG = q === "kn" ? "kn" : "en"; }
 
 export const lang = () => LANG;
 export const showSwitch = () => KN_PUBLIC || LANG === "kn" || q === "kn";
@@ -63,7 +68,7 @@ export function watch() {
 }
 
 export function setLang(l) {
-  try { localStorage.setItem(KEY, l); } catch { /* ignore */ }
-  const u = new URL(location.href); u.searchParams.delete("lang");   // keep the address clean; the choice is remembered
+  try { sessionStorage.setItem(KEY, l); } catch { /* ignore */ }
+  const u = new URL(location.href); u.searchParams.delete("lang");   // keep the address clean; the choice is kept for this tab
   if (u.toString() === location.href) location.reload(); else location.href = u.toString();
 }

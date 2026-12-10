@@ -12,7 +12,7 @@ The site is written in English and can show Kannada. Untranslated text stays in 
 
 ## The language button
 
-The ಕನ್ನಡ / English button is in the header for everyone (`KN_PUBLIC = true` in `site/js/i18n.js`), and the choice is remembered in the reader's browser. A link can also pick the language with `?lang=kn` or `?lang=en`. Until a fluent reader has reviewed the glossary and the phase 1 sheet, Kannada pages carry a notice that the translation was drafted with AI assistance and is being reviewed, with a link to the "Kannada correction" form.
+The ಕನ್ನಡ / English button is in the header for everyone (`KN_PUBLIC = true` in `site/js/i18n.js`), and the site always opens in English; a reader's choice lasts while their browser tab is open. A link can also pick the language with `?lang=kn` or `?lang=en`. Until a fluent reader has reviewed the glossary and the phase 1 sheet, Kannada pages carry a notice that the translation was drafted with AI assistance and is being reviewed, with a link to the "Kannada correction" form.
 
 ## How we make sure it is right
 

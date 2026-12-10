@@ -1,7 +1,7 @@
 // Loads the data, draws the header and sends each address (#/…) to its page.
 import { D, $, esc, icon, tstyle, issueURL } from "./util.js";
 import { TOPICS, REPO, DEFAULT_PALETTE, GLOSSARY } from "./config.js";
-import { t, lang, loadLang, watch, setLang, showSwitch } from "./i18n.js";
+import { t, lang, loadLang, watch, setLang, showSwitch } from "./i18n.js?v=2";
 import { pageHome, pageCity, pageConstituencies, pageConstituency, pageStreets } from "./pages/levels.js";
 import { pageTopic } from "./pages/topic.js";
 import { pageWards, pageWard } from "./pages/ward.js";

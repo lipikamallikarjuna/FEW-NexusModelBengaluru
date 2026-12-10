@@ -1,5 +1,5 @@
 // Small shared helpers and the loaded data (D).
-import { t } from "./i18n.js";
+import { t } from "./i18n.js?v=2";
 import { REPO, GLOSSARY, T, ICONS } from "./config.js";
 export { fmt } from "./charts.js";
 import { fmt } from "./charts.js";
