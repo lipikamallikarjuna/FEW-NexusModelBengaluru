@@ -162,7 +162,7 @@ The `OPENAQ_KEY` secret is set: 4 government monitors have at least 120 days of 
 4. ~~Update the grid carbon factor to CEA v22.~~ Done 7 Dec 2026: 0.675 kg/kWh (FY 2025-26, checked against the v22 User Guide, August 2026). It lives in `authoring/grid_factor.py`; the JS default in `site/js/models.js` (`rooftopSolar`) and `engine/adapters/power.py` must match it.
 5. A Hugging Face chat assistant or semantic search (`HF_TOKEN`).
 6. Animal-law enforcement and a representatives layer (MLAs, ward officers).
-7. Kannada translation: phase 1 (interface) built and awaiting review; see `translation/README.md`. The switch shows only with `?lang=kn` until `KN_PUBLIC` is set in `site/js/i18n.js`.
+7. Kannada translation: phase 1 (interface) built and awaiting review; see `translation/README.md`. The ಕನ್ನಡ / English button is public; Kannada pages say the translation is still being reviewed.
 
 **Known limits:**
 - OpenStreetMap streetlights are only about 1% mapped; toilets and footpaths are under-mapped.

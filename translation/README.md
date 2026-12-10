@@ -10,11 +10,9 @@ The site is written in English and can show Kannada. Untranslated text stays in 
 - Source titles, citations, links, agency names and official ward names are not translated.
 - No web font is loaded: phones and computers already have Kannada fonts, so the site still fetches nothing from a font service.
 
-## Until it is reviewed
+## The language button
 
-`KN_PUBLIC` in `site/js/i18n.js` is `false`, so the language button only appears for people who open the site with `?lang=kn`, for example
-https://lipikamallikarjuna.github.io/FEW-NexusModelBengaluru/?lang=kn
-Kannada pages carry a notice that the translation was drafted with AI assistance and is being reviewed, with a link to the "Kannada correction" form. Set `KN_PUBLIC = true` once a fluent reader has reviewed the glossary and the phase 1 sheet.
+The ಕನ್ನಡ / English button is in the header for everyone (`KN_PUBLIC = true` in `site/js/i18n.js`), and the choice is remembered in the reader's browser. A link can also pick the language with `?lang=kn` or `?lang=en`. Until a fluent reader has reviewed the glossary and the phase 1 sheet, Kannada pages carry a notice that the translation was drafted with AI assistance and is being reviewed, with a link to the "Kannada correction" form.
 
 ## How we make sure it is right
 

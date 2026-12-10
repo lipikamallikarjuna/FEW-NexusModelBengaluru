@@ -5,9 +5,10 @@
 //  3. Everything else on the page: any text node or placeholder/title/label that exactly matches an English key is swapped,
 //     and keys with {slots} match the same sentence with any number or word in the slot. A MutationObserver keeps this up
 //     as pages draw. Missing translations stay in English, so a page is never broken or half-empty.
-// Until the Kannada has been reviewed, the switch only shows for people who open the site with ?lang=kn (or have chosen it before).
+// The ಕನ್ನಡ / English button is in the header for everyone (KN_PUBLIC); ?lang=kn or ?lang=en in a link also picks the language.
+// The choice is remembered in this browser, and Kannada pages say the translation is still being reviewed.
 const KEY = "bnm-lang";
-export const KN_PUBLIC = false;
+export const KN_PUBLIC = true;
 let LANG = "en", DICT = {}, PATTERNS = [];
 
 const q = new URLSearchParams(location.search).get("lang");
@@ -61,4 +62,8 @@ export function watch() {
     .observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 
-export function setLang(l) { try { localStorage.setItem(KEY, l); } catch { /* ignore */ } const u = new URL(location.href); u.searchParams.set("lang", l); location.href = u.toString(); }
+export function setLang(l) {
+  try { localStorage.setItem(KEY, l); } catch { /* ignore */ }
+  const u = new URL(location.href); u.searchParams.delete("lang");   // keep the address clean; the choice is remembered
+  if (u.toString() === location.href) location.reload(); else location.href = u.toString();
+}
