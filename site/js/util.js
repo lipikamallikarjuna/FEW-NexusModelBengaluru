@@ -1,4 +1,5 @@
 // Small shared helpers and the loaded data (D).
+import { t } from "./i18n.js";
 import { REPO, GLOSSARY, T, ICONS } from "./config.js";
 export { fmt } from "./charts.js";
 import { fmt } from "./charts.js";
@@ -51,7 +52,7 @@ export const srcLinks = (s) => String(s || "").split(";").map((x) => x.trim()).f
 export const srcNote = (s) => s ? `<p class="src">Source: ${srcLinks(s)}</p>` : "";
 
 export function setNav(key) { $$("nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === key)); }
-export const crumbs = (...parts) => `<div class="crumbs"><a href="#/">Home</a>${parts.map((p) => ` › ${p}`).join("")}</div>`;
+export const crumbs = (...parts) => `<div class="crumbs"><a href="#/">${t("Home", "crumb")}</a>${parts.map((p) => ` › <span>${p}</span>`).join("")}</div>`;
 export const more = (title, html, open = false) => `<details class="more"${open ? " open" : ""}><summary>${title}</summary><div class="more-b">${html}</div></details>`;
 
 // Flood-prone spots inside a ward (point-in-polygon on the ward's rings).

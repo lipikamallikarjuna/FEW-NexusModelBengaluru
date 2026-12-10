@@ -1,6 +1,7 @@
 // Loads the data, draws the header and sends each address (#/…) to its page.
 import { D, $, esc, icon, tstyle, issueURL } from "./util.js";
 import { TOPICS, REPO, DEFAULT_PALETTE, GLOSSARY } from "./config.js";
+import { t, lang, loadLang, watch, setLang, showSwitch } from "./i18n.js";
 import { pageHome, pageCity, pageConstituencies, pageConstituency, pageStreets } from "./pages/levels.js";
 import { pageTopic } from "./pages/topic.js";
 import { pageWards, pageWard } from "./pages/ward.js";
@@ -42,7 +43,7 @@ function wordsBox(app) {
   const text = app.innerText || "", found = TERMS.filter(([k, re]) => re.test(text)).map(([k]) => k);
   if (!found.length) return;
   const box = document.createElement("details"); box.className = "card words"; box.open = true;
-  box.innerHTML = `<summary><h2>Words on this page</h2><span class="small muted">${found.length} short forms and technical terms explained</span></summary><dl>${found.sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).map((k) => `<div><dt>${esc(k)}</dt><dd>${esc(GLOSSARY[k])}</dd></div>`).join("")}</dl>`;
+  box.innerHTML = `<summary><h2>Words on this page</h2><span class="small muted">${esc(t("{n} short forms and technical terms explained", { n: found.length }))}</span></summary><dl>${found.sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).map((k) => `<div><dt>${esc(k)}</dt><dd>${esc(GLOSSARY[k])}</dd></div>`).join("")}</dl>`;
   app.appendChild(box);
 }
 
@@ -64,7 +65,7 @@ function route() {
   const [a, b] = parts;
   (PAGES[a] || pageHome)(app, b);
   setTimeout(() => { wordsBox(app); suggestBar(app, a, b); }, 400);   // after charts and tables have drawn
-  document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : a === "timeline" ? "Promises · " : "") + "Bengaluru Nexus Model";
+  document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : a === "timeline" ? t("Promises") + " · " : "") + "Bengaluru Nexus Model";
 }
 
 function header() {
@@ -72,9 +73,17 @@ function header() {
   $("#suggest").href = `${REPO}/issues/new/choose`;
   $("#theme").onclick = () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     r.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("bnm-theme", r.dataset.theme); } catch { /* ignore */ } route(); };
+  if (showSwitch()) {
+    const b = $("#lang"); b.hidden = false; b.textContent = lang() === "kn" ? "English" : "ಕನ್ನಡ";
+    b.setAttribute("aria-label", lang() === "kn" ? "Read in English" : "ಕನ್ನಡದಲ್ಲಿ ಓದಿ"); b.onclick = () => setLang(lang() === "kn" ? "en" : "kn");
+  }
+  if (lang() === "kn") $("#kn-note").hidden = false;
   $("#q").onkeydown = (e) => { if (e.key === "Enter") location.hash = "#/search/" + encodeURIComponent(e.target.value); };
 }
 try { const th = localStorage.getItem("bnm-theme"); if (th) document.documentElement.dataset.theme = th; } catch { /* ignore */ }
 { const q = new URLSearchParams(location.search).get("palette"); document.documentElement.dataset.palette = q || DEFAULT_PALETTE; }
+await loadLang();
+if (lang() !== "en") TOPICS.forEach((x) => { x.name = t(x.name); x.blurb = t(x.blurb); });   // topic names and one-line descriptions
 header();
+watch();
 load().then(() => { window.addEventListener("hashchange", route); route(); }).catch((e) => { $("#app").innerHTML = `<p>Could not load the simulator's data (${esc(e.message)}).</p>`; });

@@ -1,0 +1,38 @@
+name: "ಕನ್ನಡ ತಿದ್ದುಪಡಿ / Kannada correction"
+description: "ಅನುವಾದದಲ್ಲಿ ತಪ್ಪು ಅಥವಾ ಅಸಹಜ ಪದ ಕಂಡರೆ ತಿಳಿಸಿ. Report a wrong or unnatural Kannada translation."
+labels: ["translation", "kannada", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "ಧನ್ಯವಾದಗಳು. Thank you. The Kannada was drafted with AI assistance and is being reviewed; corrections from people who read Kannada are the most useful help. Please copy the exact Kannada text you saw."
+  - type: input
+    id: where
+    attributes:
+      label: "Page / ಪುಟ (address or name)"
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: "Kannada shown now / ಈಗ ಇರುವ ಕನ್ನಡ"
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: "Better Kannada / ಸರಿಯಾದ ಕನ್ನಡ"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What kind of problem? / ಯಾವ ರೀತಿಯ ತಪ್ಪು?"
+      options:
+        - "Wrong meaning / ಅರ್ಥ ತಪ್ಪು"
+        - "Unnatural or bookish / ಅಸಹಜ ಅಥವಾ ಪುಸ್ತಕದ ಭಾಷೆ"
+        - "Spelling or grammar / ಕಾಗುಣಿತ ಅಥವಾ ವ್ಯಾಕರಣ"
+        - "A word people in Bengaluru say differently / ಬೆಂಗಳೂರಿನಲ್ಲಿ ಬೇರೆ ಪದ ಬಳಸುತ್ತಾರೆ"
+        - "Number or name changed / ಸಂಖ್ಯೆ ಅಥವಾ ಹೆಸರು ಬದಲಾಗಿದೆ"
+        - "Other / ಇತರೆ"
+    validations:
+      required: true

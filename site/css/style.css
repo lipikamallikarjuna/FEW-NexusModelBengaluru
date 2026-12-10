@@ -63,7 +63,7 @@ nav.levels a:hover { background: var(--head-2); text-decoration: none; opacity: 
 .spacer { flex: 1; }
 #q { width: 220px; background: var(--head-2); border: 1px solid transparent; color: var(--head-text); }
 #q::placeholder { color: var(--head-text); opacity: .6; }
-#suggest, #theme { background: transparent; color: var(--head-text); border: 1px solid rgba(243,237,225,.35); padding: 4px 10px; font-size: 13px; }
+#suggest, #theme, #lang { background: transparent; color: var(--head-text); border: 1px solid rgba(243,237,225,.35); padding: 4px 10px; font-size: 13px; }
 .subbar { background: var(--surface); border-bottom: 1px solid var(--border); }
 nav.topics { margin: 0 auto; display: flex; gap: 6px; padding: 7px var(--gutter); overflow-x: auto; scrollbar-width: thin; }
 nav.topics a { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 3px 10px; border-radius: 999px; font-size: 13px; color: var(--ink); background: var(--tint); border: 1px solid transparent; }
@@ -392,3 +392,8 @@ select { max-width: 100%; }
 .dv-src { font-size: 12px; } .dv-res li { margin: 7px 0; } .dv-how { display: block; margin-top: 2px; }
 .suggestbar { font-size: 13px; }
 @media (max-width: 640px) { .dv-tl { flex-direction: column; } .dv-seg { flex: none !important; } .dv-t td:nth-child(4) { display: none; } }
+
+/* Kannada: system Kannada fonts first (no web font is loaded, so nothing is fetched from a font service) */
+:lang(kn) body { font-family: "Noto Sans Kannada", "Kannada Sangam MN", "Kannada MN", "Tunga", "Nirmala UI", system-ui, sans-serif; line-height: 1.7; }
+#lang { cursor: pointer; border-radius: 999px; }
+.kn-note { margin: 10px auto 0; max-width: 1180px; padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px dashed var(--border); font-size: 14px; }
