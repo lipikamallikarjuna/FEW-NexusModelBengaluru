@@ -9,7 +9,7 @@
   "india_24h_pm25": 60
  },
  "last_year": {
-  "pm25_mean": 22.9,
+  "pm25_mean": 22.7,
   "days_over_who_24h": 225,
   "days_over_india_24h": 2,
   "days": 365
@@ -328,5 +328,5 @@
    "nitrogen_dioxide": 23.2
   }
  ],
- "fetched": "2026-12-07"
+ "fetched": "2026-12-14"
 }
