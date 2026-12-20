@@ -15,33 +15,33 @@ export function pageTopic(app, id) {
   setNav("topic-" + id);
   const diag = Object.values(DIAGRAMS).filter((d) => d.topic === id);
   app.innerHTML = `<div style="${tstyle(id)}">${crumbs("Topics", esc(t.name))}
-    <section class="hero" style="${tstyle(id)}"><div class="hero-t">${icon(id, 40)}<div><h1>${esc(t.name)}</h1><p>${esc(t.blurb)}</p></div></div><div class="tl"></div></section>
-    <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Try it</a><a href="#s-opt">Options</a><a href="#s-else">Worked elsewhere</a><a href="#s-now">Bengaluru now</a><a href="#s-money">Money</a><a href="#s-tech">Tech &amp; tools</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Facts &amp; sources</a></nav>
-    <div class="card" id="s-trend"><h2>What has been happening</h2><div class="trends g2"></div></div>
-    <div class="card" id="s-try"><h2>Try it: what if…</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
-    ${id === "water" ? `<div class="card" id="s-gw"><h2>Groundwater under the city</h2><div class="gw"></div>${modelsStrip(["groundwater"], "How this works")}</div>` : ""}
-    ${id === "flooding" ? `<div class="card" id="s-kc"><h2>One valley, storm by storm: Koramangala–Challaghatta</h2><div class="kc"></div>${modelsStrip(["kc_valley"], "How this works")}</div>` : ""}
-    ${id === "food" ? `<div class="card" id="s-eggs"><h2>An egg with every school meal: Bengaluru, ward by ward</h2><div class="eggs"></div>${modelsStrip(["school_eggs"], "How this works")}</div>` : ""}
-    ${id === "traffic" ? `<div class="card" id="s-commute"><h2>Your commute: why 5 km can take 45 minutes</h2><div class="commute"></div>${modelsStrip(["commute"], "How this works")}</div>` : ""}
-    <div class="card"><h2>Checked against the past</h2><p class="small muted">The simulator run from an earlier year with what was known then, compared with what was recorded.</p><div class="calh"></div></div>
-    <div class="card mapc" hidden><h2>Ward by ward</h2><div class="mc"></div></div>
-    <div class="card" id="s-opt"><h2>Options to fix it</h2><p class="small muted">Step-by-step guides. Costs are indicative. Open a ward page to put options into a costed plan for that ward.</p><div class="opts"></div>
-      <p class="small"><a href="${issueURL("8_model_or_method.yml", "New method for " + t.name + ": ")}" target="_blank">+ Suggest another method or model</a></p></div>
-    ${diag.map((d) => `<div class="card"><h2>How it works elsewhere: ${esc(d.title)}</h2>${tapsDiagram(d, t)}<p>${esc(d.lesson)}</p>${CASE_TRY[d.caseId] ? `<button class="try diag-try" data-case="${d.caseId}">See Bengaluru with this model ▸</button>` : ""}</div>`).join("")}
-    <div class="card" id="s-else"><h2>What worked elsewhere</h2><p class="small muted">Ranked by how well they fit Bengaluru. "Try this here" puts the result into the simulator above.</p><div class="cases"></div>
-      ${more("What failed, and why (to avoid)", `<div class="cases fail"></div>`)}<p class="small"><a href="${issueURL("1_solution_or_case.yml", "Case (" + t.name + "): ")}" target="_blank">+ Add a case</a></p></div>
-    <div class="g2"><div class="card" id="s-now"><h2>What Bengaluru is doing now</h2>${projectsList(b)}</div><div class="card" id="s-money"><h2>Money</h2><div class="sp"></div></div></div>
-    <div class="card" id="s-tech"><h2>Tech, apps and tools</h2><div class="tech">${(TECH[id] || []).map(([n, k, d]) => `<div class="techi"><span class="tk">${KIND_ICON[k] || "•"} ${esc(k)}</span><b>${esc(n)}</b><span class="small">${esc(d)}</span></div>`).join("") || `<p class="muted">None listed yet.</p>`}</div>
-      <p class="small muted">Listed to help people find them, not as endorsements. <a href="${issueURL("1_solution_or_case.yml", "Tech or app for " + t.name + ": ")}" target="_blank">Suggest one</a>.</p></div>
-    ${LAWS[id] ? `<div class="card" id="s-law"><h2>Laws and rules</h2><div class="laws">${LAWS[id].map(([n, d, s, u]) => `<div class="law"><b>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>` : esc(n)}</b><p class="small">${esc(d)}</p>${s ? srcNote(s) : ""}</div>`).join("")}</div><p class="small muted">Plain summaries, not legal advice.</p></div>` : ""}
-    <div class="card">${more("Traditional practices to learn from", traditionsList(b.traditions))}${more(`<span id="s-facts">Key facts and sources</span>`, factsList(b))}${more("How sure we are", `<div class="sens"></div>${b.trust.parameters ? `<p class="small muted">${b.trust.sourced_or_derived} of ${b.trust.parameters} simulator inputs come from data; the rest are assumptions to replace.</p>` : ""}`)}</div></div>`;
+    <section class="hero" style="${tstyle(id)}"><div class="hero-t">${icon(id, 40)}<div><h1>${esc(t.name)}</h1><p>${esc(t.intro || t.blurb)}</p></div></div><div class="tl"></div></section>
+    <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Simulator</a><a href="#s-opt">Interventions</a><a href="#s-else">Other cities</a><a href="#s-now">Current projects</a><a href="#s-money">Budget</a><a href="#s-tech">Tools and services</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Sources</a></nav>
+    <div class="card" id="s-trend"><h2>Recent trends</h2><div class="trends g2"></div></div>
+    <div class="card" id="s-try"><h2>Simulator</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
+    ${id === "water" ? `<div class="card" id="s-gw"><h2>Groundwater beneath the city</h2><div class="gw"></div>${modelsStrip(["groundwater"], "How this works")}</div>` : ""}
+    ${id === "flooding" ? `<div class="card" id="s-kc"><h2>A storm routed through one valley: Koramangala–Challaghatta</h2><div class="kc"></div>${modelsStrip(["kc_valley"], "How this works")}</div>` : ""}
+    ${id === "food" ? `<div class="card" id="s-eggs"><h2>Eggs in school meals: cost and supply for Bengaluru and its wards</h2><div class="eggs"></div>${modelsStrip(["school_eggs"], "How this works")}</div>` : ""}
+    ${id === "traffic" ? `<div class="card" id="s-commute"><h2>Commuting time: why a 5 km trip can take 45 minutes</h2><div class="commute"></div>${modelsStrip(["commute"], "How this works")}</div>` : ""}
+    <div class="card"><h2>Validation against past records</h2><p class="small muted">The simulator was run from an earlier year using only the information available at that time, and its results are compared here with what was later recorded.</p><div class="calh"></div></div>
+    <div class="card mapc" hidden><h2>Variation across wards</h2><div class="mc"></div></div>
+    <div class="card" id="s-opt"><h2>Interventions</h2><p class="small muted">Each intervention links to a guide that sets out the steps, the agencies responsible and an indicative cost. On a ward page, several interventions can be combined into a costed plan for that ward.</p><div class="opts"></div>
+      <p class="small"><a href="${issueURL("8_model_or_method.yml", "New method for " + t.name + ": ")}" target="_blank">+ Suggest another intervention or model</a></p></div>
+    ${diag.map((d) => `<div class="card"><h2>A comparison with another city: ${esc(d.title)}</h2>${tapsDiagram(d, t)}<p>${esc(d.lesson)}</p>${CASE_TRY[d.caseId] ? `<button class="try diag-try" data-case="${d.caseId}">Apply this model to Bengaluru ▸</button>` : ""}</div>`).join("")}
+    <div class="card" id="s-else"><h2>Evidence from other cities</h2><p class="small muted">Cases are ranked by how closely their conditions match Bengaluru's. “Apply here” enters the reported effect into the simulator above, scaled down according to the degree of fit.</p><div class="cases"></div>
+      ${more("Interventions that failed elsewhere, and why", `<div class="cases fail"></div>`)}<p class="small"><a href="${issueURL("1_solution_or_case.yml", "Case (" + t.name + "): ")}" target="_blank">+ Add a case</a></p></div>
+    <div class="g2"><div class="card" id="s-now"><h2>Current projects in Bengaluru</h2>${projectsList(b)}</div><div class="card" id="s-money"><h2>Budget</h2><div class="sp"></div></div></div>
+    <div class="card" id="s-tech"><h2>Tools and services</h2><div class="tech">${(TECH[id] || []).map(([n, k, d]) => `<div class="techi"><span class="tk">${KIND_ICON[k] || "•"} ${esc(k)}</span><b>${esc(n)}</b><span class="small">${esc(d)}</span></div>`).join("") || `<p class="muted">None has been listed yet.</p>`}</div>
+      <p class="small muted">These are listed for information and are not endorsements. <a href="${issueURL("1_solution_or_case.yml", "Tech or app for " + t.name + ": ")}" target="_blank">Suggest one</a>.</p></div>
+    ${LAWS[id] ? `<div class="card" id="s-law"><h2>Laws and rules</h2><div class="laws">${LAWS[id].map(([n, d, s, u]) => `<div class="law"><b>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>` : esc(n)}</b><p class="small">${esc(d)}</p>${s ? srcNote(s) : ""}</div>`).join("")}</div><p class="small muted">These are plain-language summaries and not legal advice.</p></div>` : ""}
+    <div class="card">${more("Traditional practices", traditionsList(b.traditions))}${more(`<span id="s-facts">Key facts and sources</span>`, factsList(b))}${more("Sensitivity and confidence", `<div class="sens"></div>${b.trust.parameters ? `<p class="small muted">${b.trust.sourced_or_derived} of ${b.trust.parameters} simulator inputs are drawn from data, and the remainder are assumptions that should be replaced as data become available.</p>` : ""}`)}</div></div>`;
   app.querySelectorAll(".jump a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); const el = app.querySelector(a.getAttribute("href")); if (!el) return;
     const d = el.closest("details"); if (d) d.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
   keyTiles($(".tl", app), t);
   spendBlock($(".sp", app), b, "var(--ink)");
   const trs = topicTrends(id), th = $(".trends", app);
-  if (!trs.length) th.innerHTML = `<p class="muted">No past series yet for this topic. <a href="${issueURL("5_data_source.yml", "Data for " + t.name + ": ")}" target="_blank">Share data</a>.</p>`;
-  trs.forEach(([title, fn]) => { const d = node(`<div><h3>${esc(title)}</h3><div></div></div>`); th.appendChild(d); fn(d.lastElementChild); });
+  if (!trs.length) th.innerHTML = `<p class="muted">No historical series is available for this topic yet. <a href="${issueURL("5_data_source.yml", "Data for " + t.name + ": ")}" target="_blank">Share data</a>.</p>`;
+  trs.forEach(([title, fn]) => { const d = node(`<figure class="fig"><h3>${esc(title)}</h3><div></div></figure>`); th.appendChild(d); fn(d.lastElementChild); });
   const sim = topicSim($(".sc", app), id, { ...t, ink: "var(--ink)" });
   if (id === "water") groundwaterSim($(".gw", app), { ...t, ink: "var(--ink)" });
   if (id === "flooding") kcValleySim($(".kc", app), { ...t, ink: "var(--ink)" });
@@ -49,13 +49,13 @@ export function pageTopic(app, id) {
   if (id === "food") schoolEggsCard($(".eggs", app), { ...t, ink: "var(--ink)" });
   // options
   const oh = $(".opts", app); b.playbooks.map((p) => D.pb[p]).filter(Boolean).forEach((p) => oh.appendChild(optionCard(p, { topic: id })));
-  if (!b.playbooks.length) oh.innerHTML = `<p class="muted">No guides yet.</p>`;
+  if (!b.playbooks.length) oh.innerHTML = `<p class="muted">No guides have been written yet.</p>`;
   // cases
   const onTry = sim && sim.apply ? (c, tr) => tryCase(sim, c, tr) : null;
   const ch = $(".cases", app); b.elsewhere.transferable.slice(0, 8).forEach((c) => ch.appendChild(caseCard({ ...c, id: c.case }, { onTry: tr0(onTry, id) })));
-  if (!b.elsewhere.transferable.length) ch.innerHTML = `<p class="muted">No cases yet.</p>`;
+  if (!b.elsewhere.transferable.length) ch.innerHTML = `<p class="muted">No cases have been recorded yet.</p>`;
   const fh = $(".cases.fail", app); b.elsewhere.failures.forEach((c) => fh.appendChild(caseCard({ ...c, id: c.case })));
-  if (!b.elsewhere.failures.length) fh.innerHTML = `<p class="muted">No failed cases recorded yet — worth adding.</p>`;
+  if (!b.elsewhere.failures.length) fh.innerHTML = `<p class="muted">No failed cases have been recorded yet, and contributions are welcome.</p>`;
   app.querySelectorAll(".diag-try").forEach((bt) => (bt.onclick = () => { const c = D.cs[bt.dataset.case]; tryCase(sim, { ...c, promise: 50 }, CASE_TRY[bt.dataset.case]); }));
   sensitivityChart($(".sens", app), MOD[id]);
   calibrationBlock($(".calh", app), id);
@@ -80,7 +80,7 @@ function topicSim(host, id, t) {
   const f = { air: airSim, flooding: floodSim, food: foodSim, power: buildingSim, buildings: buildingSim, weather: weatherLive, budget: budgetCompare, underserved: segmentView,
     road_safety: roadSafetyCalc, roads: potholesView, womens_safety: lightingCalc, crime: lightingCalc }[id];
   if (f) return f(host, t);
-  host.innerHTML = `<p class="muted">No simulator for this topic yet. The options below give the steps.</p>`;
+  host.innerHTML = `<p class="muted">No simulator has been built for this topic yet; the interventions below set out the steps.</p>`;
 }
 
 // Air and carbon: carbon pathway to 2035 and fine dust by proportional rollback (models.js airPathway / airRollback).
@@ -90,9 +90,9 @@ function airSim(host, t) {
   if (measured) base.pm25_now = measured;
   const st = { ...base };
   const src = O.openaq?.last_year?.pm25_mean ? "the city's monitors over the last year" : O.air?.last_year?.pm25_mean ? "the satellite-and-model estimate for the last year" : "an assumed yearly average";
-  host.innerHTML = `<div class="grid-sim"><div><h3>Carbon: cuts by 2035</h3><div class="sl1"></div><h3>Fine dust: cut each source</h3><div class="sl2"></div></div>
-    <div><div class="out"></div><h3>The city's greenhouse gas, million tonnes CO₂e a year</h3><div class="ch1"></div><h3>Fine dust (PM2.5) by source, µg/m³</h3><div class="ch2"></div>
-    <p class="small muted">Carbon starts from the 2019 city inventory (18.7 million t) and grows ${fmt(st.bau_growth_pct, 1)}% a year if nothing changes; your cuts phase in from 2026 to 2035. Fine dust starts from ${src} (${fmt(base.pm25_now, 0)} µg/m³) and falls in proportion to the cut in each source's share. Both are screening estimates.</p></div></div>`;
+  host.innerHTML = `<div class="grid-sim"><div><h3>Emission reductions by 2035</h3><div class="sl1"></div><h3>Reductions in PM2.5 by source</h3><div class="sl2"></div></div>
+    <div><div class="out"></div><h3>Greenhouse-gas emissions of the city (million tonnes CO₂e per year)</h3><div class="ch1"></div><h3>PM2.5 concentration by source (µg/m³)</h3><div class="ch2"></div>
+    <p class="small muted">Emissions start from the 2019 city inventory (18.7 million t) and grow by ${fmt(st.bau_growth_pct, 1)}% per year in the absence of action; the reductions selected here are phased in between 2026 and 2035. PM2.5 starts from ${src} (${fmt(base.pm25_now, 0)} µg/m³) and falls in proportion to the reduction in each source's share. Both results are screening estimates.</p></div></div>`;
   const draw = () => {
     const P0 = M.airPathway(base), P1 = M.airPathway(st), R = M.airRollback(st), e = P1.at(-1), e0 = P0.at(-1);
     $(".out", host).innerHTML = `<div class="o ${e.total_mt < e0.total_mt ? "good" : ""}"><span>Greenhouse gas in 2035</span><b>${fmt(e.total_mt, 1)} <small>million t</small></b><em>${e.total_mt < e0.total_mt ? fmt(e0.total_mt - e.total_mt, 1) + " million t less than doing nothing; " : ""}${e.total_mt >= P1[0].total_mt ? "+" : ""}${fmt(100 * (e.total_mt / P1[0].total_mt - 1), 0)}% vs 2019</em></div>
@@ -108,7 +108,7 @@ function airSim(host, t) {
 
 function floodSim(host, t) {
   const base = vals("flood"), st = { ...base }, V = D.model_fixtures.flood_valleys;
-  host.innerHTML = `<div class="grid-sim"><div class="sl"></div><div><div class="ch"></div><p class="small muted">Each bar: how much storm water reaches the main drain of a valley, compared with what the drain can carry. Above 100% it overflows. Valley sizes are rough until drain maps are available.</p></div></div>`;
+  host.innerHTML = `<div class="grid-sim"><div class="sl"></div><div><div class="ch"></div><p class="small muted">Each bar shows the storm water reaching the main drain of a valley as a percentage of the drain's capacity, so a value above 100% indicates overflow. Valley areas are approximate until drain maps are published.</p></div></div>`;
   const draw = () => { const r = M.flood(st, V), r0 = M.flood(base, V);
     barChart($(".ch", host), { bars: Object.entries(r).map(([v, o]) => ({ label: v.replace(/_/g, " "), value: o.overflow_ratio * 100, color: o.floods ? "var(--s2)" : t.ink, note: `before your changes: ${fmt(r0[v].overflow_ratio * 100)}%` })), unit: "% of drain capacity", refValue: 100, refLabel: "drain full", valueFmt: (x) => x.toFixed(0) + "%" }); };
   sliderBlock($(".sl", host), "flood", ["design_intensity_mm_h", "rwh_capture_share", "imperv_reduction", "drain_capacity_gain"], st, draw); draw();
@@ -116,7 +116,7 @@ function floodSim(host, t) {
 
 function foodSim(host, t) {
   const base = vals("household"), st = { ...base }, F = D.model_fixtures.factors;
-  host.innerHTML = `<div class="grid-sim"><div><h3>One person's food in a month</h3><div class="sl"></div></div><div><div class="out"></div><div class="ch"></div><p class="small muted">Climate impact of food only. It does not measure nutrition or cost. Rice and other cereals start from survey averages for urban Karnataka; the rest are estimates.</p></div></div>`;
+  host.innerHTML = `<div class="grid-sim"><div><h3>One person's diet over a month</h3><div class="sl"></div></div><div><div class="out"></div><div class="ch"></div><p class="small muted">The estimate covers only the climate impact of food and does not measure nutrition or cost. Quantities of rice and other cereals start from survey averages for urban Karnataka, and the remaining quantities are estimates.</p></div></div>`;
   const items = { rice_kg: "f_rice", wheat_kg: "f_wheat", other_cereals_kg: "f_other_cereals", pulses_kg: "f_pulses", vegetables_kg: "f_vegetables", fruit_kg: "f_fruit", milk_kg: "f_milk", chicken_kg: "f_chicken", mutton_kg: "f_mutton", eggs_kg: "f_eggs", oil_kg: "f_oil" };
   const draw = () => { const a = M.footprint(base, F).by_domain.food, b = M.footprint(st, F).by_domain.food;
     $(".out", host).innerHTML = `<div class="o ${b < a ? "good" : b > a ? "bad" : ""}"><span>Food footprint</span><b>${fmt(b)} <small>kg ${g("CO₂e")} a month</small></b><em>${fmt(b - a)} vs the average</em></div>`;
@@ -126,23 +126,23 @@ function foodSim(host, t) {
 }
 
 function buildingSim(host) {
-  host.innerHTML = `<div class="g2"><div><h3>Solar on your roof</h3><div class="slider"><label><span>System size</span><b><span class="kw">3</span> kW</b></label><input type="range" min="0.5" max="10" step="0.5" value="3"></div><div class="o1 out"></div><p class="small muted">About 8–10 m² of shade-free roof per kW. Output 4.2 kWh per kW a day (estimate). Subsidy as published under PM Surya Ghar.</p></div>
-    <div><h3>Rain from your roof</h3><div class="slider"><label><span>Roof area</span><b><span class="ra">100</span> m²</b></label><input type="range" min="20" max="2000" step="10" value="100"></div><div class="o2 out"></div><p class="small muted">Roof area × ${M.RAIN_MM} mm of rain a year × 0.8 (share that runs off a concrete roof).</p></div></div>`;
+  host.innerHTML = `<div class="g2"><div><h3>Rooftop solar</h3><div class="slider"><label><span>System size</span><b><span class="kw">3</span> kW</b></label><input type="range" min="0.5" max="10" step="0.5" value="3"></div><div class="o1 out"></div><p class="small muted">Note: each kW requires about 8–10 m² of unshaded roof and is assumed to generate 4.2 kWh per day. The subsidy is the amount published under PM Surya Ghar.</p></div>
+    <div><h3>Rooftop rainwater harvesting</h3><div class="slider"><label><span>Roof area</span><b><span class="ra">100</span> m²</b></label><input type="range" min="20" max="2000" step="10" value="100"></div><div class="o2 out"></div><p class="small muted">Note: the volume collected is the roof area multiplied by ${M.RAIN_MM} mm of annual rainfall and by 0.8, the share that runs off a concrete roof.</p></div></div>`;
   const [s1, s2] = host.querySelectorAll("input[type=range]");
-  const d1 = () => { const kw = +s1.value, r = M.rooftopSolar(kw); $(".kw", host).textContent = kw; $(".o1", host).innerHTML = `<div class="o"><span>Electricity</span><b>${fmt(r.kwhMonth)} <small>units a month</small></b></div><div class="o"><span>CO₂ avoided</span><b>${fmt(r.co2Month)} <small>kg a month</small></b></div><div class="o"><span>Subsidy</span><b>${inr(r.subsidy)}</b></div>`; };
-  const d2 = () => { const a = +s2.value, l = a * M.RAIN_MM * 0.8; $(".ra", host).textContent = a; $(".o2", host).innerHTML = `<div class="o"><span>Rain collected</span><b>${fmt(l / 1000)} <small>m³ a year</small></b></div><div class="o"><span>Tanker loads saved</span><b>${fmt(l / 6000)}</b><em>6,000 L each</em></div><div class="o"><span>Days of water for 4 people</span><b>${fmt(l / 540)}</b></div>`; };
+  const d1 = () => { const kw = +s1.value, r = M.rooftopSolar(kw); $(".kw", host).textContent = kw; $(".o1", host).innerHTML = `<div class="o"><span>Electricity generated</span><b>${fmt(r.kwhMonth)} <small>kWh per month</small></b></div><div class="o"><span>CO₂ avoided</span><b>${fmt(r.co2Month)} <small>kg per month</small></b></div><div class="o"><span>Subsidy</span><b>${inr(r.subsidy)}</b></div>`; };
+  const d2 = () => { const a = +s2.value, l = a * M.RAIN_MM * 0.8; $(".ra", host).textContent = a; $(".o2", host).innerHTML = `<div class="o"><span>Rainwater collected</span><b>${fmt(l / 1000)} <small>m³ per year</small></b></div><div class="o"><span>Tanker loads replaced</span><b>${fmt(l / 6000)}</b><em>of 6,000 L each</em></div><div class="o"><span>Days of supply for a household of four</span><b>${fmt(l / 540)}</b></div>`; };
   s1.oninput = d1; s2.oninput = d2; d1(); d2();
 }
 
 function roadSafetyCalc(host, t) {
   // Deaths fall roughly with the 4th power of speed (Nilsson's power model).
-  host.innerHTML = `<div class="grid-sim"><div><div class="slider"><label><span>Cut average speeds by</span><b><span class="v">10</span>%</b></label><input type="range" min="0" max="30" step="1" value="10"></div>
-    <div class="slider"><label><span>Black spots fixed (of 64)</span><b><span class="v2">10</span></b></label><input type="range" min="0" max="64" step="1" value="10"></div></div><div class="out"></div></div>
-    <p class="small muted">Rule of thumb from road-safety research (Nilsson's power model): deaths change with roughly the fourth power of average speed. Black-spot fixes assume each spot had 1 death a year and fixes halve it. Base: about 900 deaths a year.</p>`;
+  host.innerHTML = `<div class="grid-sim"><div><div class="slider"><label><span>Reduction in average speed</span><b><span class="v">10</span>%</b></label><input type="range" min="0" max="30" step="1" value="10"></div>
+    <div class="slider"><label><span>Black spots remedied (of 64)</span><b><span class="v2">10</span></b></label><input type="range" min="0" max="64" step="1" value="10"></div></div><div class="out"></div></div>
+    <p class="small muted">Note: the estimate applies Nilsson's power model, under which deaths vary with roughly the fourth power of average speed. Each black spot is assumed to cause one death per year, and remedial work is assumed to halve that figure. The baseline is about 900 deaths per year.</p>`;
   const [a, b] = host.querySelectorAll("input");
   const go = () => { const s = +a.value / 100, n = +b.value; $(".v", host).textContent = a.value; $(".v2", host).textContent = n;
     const base = 900, afterSpeed = base * (1 - s) ** 4, saved = base - afterSpeed + n * 0.5;
-    $(".out", host).innerHTML = `<div class="o good"><span>Lives saved a year (estimate)</span><b>${fmt(saved, 0)}</b><em>from ${base} deaths</em></div><div class="o"><span>From slower speeds</span><b>${fmt(base - afterSpeed, 0)}</b></div><div class="o"><span>From black-spot fixes</span><b>${fmt(n * 0.5, 0)}</b></div>`; };
+    $(".out", host).innerHTML = `<div class="o good"><span>Deaths avoided per year (estimate)</span><b>${fmt(saved, 0)}</b><em>from a baseline of ${base}</em></div><div class="o"><span>Attributable to lower speeds</span><b>${fmt(base - afterSpeed, 0)}</b></div><div class="o"><span>Attributable to black-spot work</span><b>${fmt(n * 0.5, 0)}</b></div>`; };
   a.oninput = b.oninput = go; go();
 }
 
@@ -254,24 +254,24 @@ function kcValleySim(host, t) {
 
 // Roads: potholes as reported (the city's own data is not published).
 function potholesView(host, t) {
-  host.innerHTML = `<div class="g2"><div><h3>The backlog</h3><div class="out"></div></div><div><h3>Where they are (one dataset, 2025)</h3><div class="ch"></div>
-    <p class="small">North Corporation fixed 3,057 of 4,870 (63%); West had the most (3,639) and the lowest repair rate. The other corporations' figures were not reported.</p></div></div>
-    <p class="small">Why they come back: water standing on a road and badly restored trenches break patches within weeks. See the guide <a href="#/guide/potholes_start_with_water">Stop potholes coming back</a>; to find them before complaints, see <a href="#/guide/dashcam_road_condition">Map road damage from dashcams</a>. Report one on Sahaaya or Raste Gundi Gamana.</p>
-    <p class="small muted">The city does not publish pothole data by ward, so there is no map yet. These figures come from news reports on different dates and are to verify: ${srcLinks("theweek_potholes_2025; dh_gba_potholes_2025; dh_potholes_rise_2025; dh_potholes_dataset_2025; swarajya_ai_potholes_north")}.</p>`;
-  $(".out", host).innerHTML = `<div class="o bad"><span>Identified by Sept 2025</span><b>14,795</b><em>8,046 still open then</em></div>
-    <div class="o good"><span>Filled, April to Dec 2025</span><b>22,539</b><em>as claimed by the GBA</em></div>
-    <div class="o bad"><span>After a ₹12 crore round</span><b>+63%</b><em>more potholes, not fewer</em></div>
-    <div class="o"><span>One AI survey, North only</span><b>14,000+</b><em>about as many as the whole city's list</em></div>`;
-  barChart($(".ch", host), { bars: [{ label: "Ward roads", value: 9973, color: t.ink }, { label: "Main (arterial) roads", value: 4400, color: t.ink }], unit: "potholes" });
+  host.innerHTML = `<div class="g2"><div><h3>The backlog of potholes</h3><div class="out"></div></div><div><h3>Potholes by road type, 2025 (one dataset)</h3><div class="ch"></div>
+    <p class="small">The North Corporation repaired 3,057 of its 4,870 potholes (63%), while the West Corporation had the most (3,639) and the lowest repair rate. The other corporations did not report figures.</p></div></div>
+    <p class="small">Potholes recur because standing water and poorly restored utility trenches break new patches within weeks. The guide <a href="#/guide/potholes_start_with_water">Stop potholes coming back</a> addresses the causes, and the guide <a href="#/guide/dashcam_road_condition">Map road damage from dashcams</a> describes how to find damage before residents complain. Individual potholes can be reported through Sahaaya or Raste Gundi Gamana.</p>
+    <p class="small muted">The city does not publish pothole data by ward, so no map can be drawn yet. These figures come from news reports published on different dates and are still to be verified: ${srcLinks("theweek_potholes_2025; dh_gba_potholes_2025; dh_potholes_rise_2025; dh_potholes_dataset_2025; swarajya_ai_potholes_north")}.</p>`;
+  $(".out", host).innerHTML = `<div class="o bad"><span>Identified by September 2025</span><b>14,795</b><em>8,046 of them still unrepaired at that date</em></div>
+    <div class="o good"><span>Reported as filled, April–December 2025</span><b>22,539</b><em>according to the GBA</em></div>
+    <div class="o bad"><span>Change after a ₹12 crore repair round</span><b>+63%</b><em>the number of potholes rose rather than fell</em></div>
+    <div class="o"><span>Found by one automated survey of the North Corporation</span><b>14,000+</b><em>roughly as many as the official list for the whole city</em></div>`;
+  barChart($(".ch", host), { bars: [{ label: "Ward roads", value: 9973, color: t.ink }, { label: "Arterial roads", value: 4400, color: t.ink }], unit: "potholes" });
 }
 
 function lightingCalc(host, t) {
-  host.innerHTML = `<div class="grid-sim"><div><div class="slider"><label><span>Kilometres of dark streets to light</span><b><span class="v">50</span> km</b></label><input type="range" min="5" max="500" step="5" value="50"></div>
-    <div class="slider"><label><span>Bus stops to make safe</span><b><span class="v2">100</span></b></label><input type="range" min="0" max="1000" step="10" value="100"></div></div><div class="out"></div></div>
-    <p class="small muted">Costs: one LED pole every 30 m at ₹25,000–40,000 including cabling; ₹2–5 lakh per bus stop for light, shelter, help point and cleaning (indicative). Running cost about ₹3,000 per pole a year.</p>`;
+  host.innerHTML = `<div class="grid-sim"><div><div class="slider"><label><span>Length of unlit street to be lit</span><b><span class="v">50</span> km</b></label><input type="range" min="5" max="500" step="5" value="50"></div>
+    <div class="slider"><label><span>Bus stops to be upgraded</span><b><span class="v2">100</span></b></label><input type="range" min="0" max="1000" step="10" value="100"></div></div><div class="out"></div></div>
+    <p class="small muted">Note: costs assume one LED pole every 30 m at ₹25,000–40,000 including cabling, and ₹2–5 lakh per bus stop for lighting, a shelter, a help point and cleaning; running costs are about ₹3,000 per pole per year. All costs are indicative.</p>`;
   const [a, b] = host.querySelectorAll("input");
   const go = () => { const km = +a.value, n = +b.value; $(".v", host).textContent = km; $(".v2", host).textContent = n; const poles = km * 1000 / 30;
-    $(".out", host).innerHTML = `<div class="o"><span>New poles</span><b>${fmt(poles, 0)}</b></div><div class="o"><span>One-time cost</span><b>${inr(poles * 25000 + n * 2e5, true)} – ${inr(poles * 40000 + n * 5e5, true)}</b></div><div class="o"><span>Running cost</span><b>${inr(poles * 3000, true)}</b><em>a year</em></div>`; };
+    $(".out", host).innerHTML = `<div class="o"><span>New lamp posts</span><b>${fmt(poles, 0)}</b></div><div class="o"><span>Capital cost</span><b>${inr(poles * 25000 + n * 2e5, true)} – ${inr(poles * 40000 + n * 5e5, true)}</b></div><div class="o"><span>Running cost</span><b>${inr(poles * 3000, true)}</b><em>per year</em></div>`; };
   a.oninput = b.oninput = go; go();
 }
 
@@ -292,7 +292,7 @@ async function weatherLive(host, t) {
 function budgetCompare(host, t) {
   const L = D.city.budget.lines.filter((l) => l.year === "2026-27" && l.level === "function" && l.body.endsWith("Corporation"));
   const fns = [...new Set(L.map((l) => l.head))];
-  host.innerHTML = `<p class="small">Pick a spending area to compare the five corporations (2026-27 plans).</p><select>${fns.map((f) => `<option ${f === "Public Works" ? "selected" : ""}>${esc(f)}</option>`).join("")}</select><div class="ch" style="margin-top:8px"></div>`;
+  host.innerHTML = `<p class="small">Select a spending head to compare the five corporations' budgets for 2026–27.</p><select>${fns.map((f) => `<option ${f === "Public Works" ? "selected" : ""}>${esc(f)}</option>`).join("")}</select><div class="ch" style="margin-top:8px"></div>`;
   const draw = () => { const f = $("select", host).value, rows = L.filter((l) => l.head === f), tot = (b) => L.filter((l) => l.body === b).reduce((s, l) => s + l.amount_crore, 0);
     barChart($(".ch", host), { bars: rows.map((l) => ({ label: l.body.replace(" City Corporation", ""), value: l.amount_crore, color: t.ink, note: `${(100 * l.amount_crore / tot(l.body)).toFixed(1)}% of its budget` })), valueFmt: (v) => inr(v * 1e7, true) }); };
   $("select", host).onchange = draw; draw();
@@ -302,51 +302,51 @@ function segmentView(host, t) {
   const p = vals("household"), F = D.model_fixtures.factors, base = M.footprint(p, F).kgco2e_month, S = vals("stress");
   const rows = M.waterBillsByGroup(S, p, D.city.hces.fractiles), pc = (x) => `${fmt(x * 100, x < 0.01 ? 2 : 1)}%`;
   const kl = p.water_lpcd * p.household_size * 365 / 12 / 1000;
-  host.innerHTML = `<div class="g2"><div><h3>The same water, by spending group</h3>
-      <label class="small">Water bought <select class="wsrc"><option value="tanker_share">from tankers (normal year)</option><option value="drought_share">from tankers in a drought</option><option value="piped_share">piped from BWSSB</option></select></label>
+  host.innerHTML = `<div class="g2"><div><h3>Cost of the same volume of water as a share of household expenditure, by consumption fractile</h3>
+      <label class="small">Source of water <select class="wsrc"><option value="tanker_share">Private tanker, normal year</option><option value="drought_share">Private tanker, drought year</option><option value="piped_share">BWSSB piped supply</option></select></label>
       <div class="ch1"></div></div>
-    <div><h3>Carbon footprint by spending group</h3><div class="ch2"></div><p class="small muted">Footprint scaled by each group's spending compared with the average (approximate).</p></div></div>
-    <p class="small">Every group here uses the same ${fmt(p.water_lpcd)} litres a person a day (${fmt(kl, 1)} kL a month for ${fmt(p.household_size, 1)} people), so the differences come from what each group spends. Piped water, with sewerage and meter charges, costs the poorest 5% ${pc(rows[0].piped_share)} of their spending and the richest ${pc(rows.at(-1).piped_share)}. Bought from tankers, the same water takes ${pc(rows[0].tanker_share)} of the poorest 5%'s spending (${pc(rows[0].drought_share)} in a drought) against ${pc(rows.at(-1).tanker_share)} for the richest 5%. Homes without a piped connection carry that gap; richer households have much bigger carbon footprints.</p>
-    <p class="small muted">Spending per person a month by group: household consumption survey 2023-24, urban Karnataka (${srcLinks("hces_2023_24_report")}). Water prices: ${srcLinks(D.params.stress.piped_rs_kl.source)} (piped, ₹${fmt(S.piped_rs_kl, 1)}/kL all in: 2025 domestic tariff with sewerage and meter charges; apartments pay ₹25–55 per kL, ${srcLinks("bwssb_apartments_2025")}), ${srcLinks(D.params.stress.tanker_rs_kl.source)} (tanker, ₹${fmt(S.tanker_rs_kl)}/kL), ${srcLinks(D.params.stress.tanker_drought_rs_kl.source)} (drought, ₹${fmt(S.tanker_drought_rs_kl)}/kL). Household size and litres a day are the same for every group (a simplification: poorer households often use less water and have more members).</p>`;
+    <div><h3>Estimated carbon footprint per person, by consumption group</h3><div class="ch2"></div><p class="small muted">Footprints are scaled by each group's expenditure relative to the average and are therefore approximate.</p></div></div>
+    <p class="small">In this comparison every group uses the same ${fmt(p.water_lpcd)} litres per person per day (${fmt(kl, 1)} kL per month for a household of ${fmt(p.household_size, 1)}), so the differences arise only from differences in expenditure. Piped water, including sewerage and meter charges, costs the poorest 5% of residents ${pc(rows[0].piped_share)} of their expenditure and the richest 5% ${pc(rows.at(-1).piped_share)}. The same volume bought from private tankers absorbs ${pc(rows[0].tanker_share)} of the poorest group's expenditure (${pc(rows[0].drought_share)} in a drought year), compared with ${pc(rows.at(-1).tanker_share)} for the richest. The burden therefore falls most heavily on lower-income households without a piped connection, whereas carbon footprints rise steeply with income.</p>
+    <p class="small muted">Source: monthly consumption expenditure per person by fractile from the Household Consumption Expenditure Survey 2023–24, urban Karnataka (${srcLinks("hces_2023_24_report")}). Water prices: ${srcLinks(D.params.stress.piped_rs_kl.source)} (piped, ₹${fmt(S.piped_rs_kl, 1)}/kL all in: 2025 domestic tariff with sewerage and meter charges; apartments pay ₹25–55 per kL, ${srcLinks("bwssb_apartments_2025")}), ${srcLinks(D.params.stress.tanker_rs_kl.source)} (tanker, ₹${fmt(S.tanker_rs_kl)}/kL), ${srcLinks(D.params.stress.tanker_drought_rs_kl.source)} (drought, ₹${fmt(S.tanker_drought_rs_kl)}/kL). Note: household size and daily use are held constant across groups for simplicity, although lower-income households often use less water and have more members.</p>`;
   const draw = () => { const k = $(".wsrc", host).value;
-    barChart($(".ch1", host), { bars: rows.map((r, i) => ({ label: `${r.group.replace("-", "–")}%${i === 0 ? " (poorest)" : i === rows.length - 1 ? " (richest)" : ""}`, value: r[k] * 100, color: k === "piped_share" ? t.ink : "var(--s2)", note: `spends ₹${fmt(r.mpce)} a person a month` })), unit: "% of household spending", decimals: 1 }); };
+    barChart($(".ch1", host), { bars: rows.map((r, i) => ({ label: `${r.group.replace("-", "–")}%${i === 0 ? " (poorest)" : i === rows.length - 1 ? " (richest)" : ""}`, value: r[k] * 100, color: k === "piped_share" ? t.ink : "var(--s2)", note: `₹${fmt(r.mpce)} per person per month` })), unit: "% of household expenditure", decimals: 1 }); };
   $(".wsrc", host).onchange = draw; draw();
-  barChart($(".ch2", host), { bars: [["Lowest-spending 30%", "low"], ["Middle 50%", "mid"], ["Highest-spending 20%", "high"]].map(([l, s]) => ({ label: l, value: base * p[`seg_${s}_mult`], color: t.ink, note: `${Math.round(p[`seg_${s}_share`] * 100)}% of people; spends ${p[`seg_${s}_mult`]}× the average` })), unit: "kg CO₂e per person a month" });
+  barChart($(".ch2", host), { bars: [["Lowest-spending 30%", "low"], ["Middle 50%", "mid"], ["Highest-spending 20%", "high"]].map(([l, s]) => ({ label: l, value: base * p[`seg_${s}_mult`], color: t.ink, note: `${Math.round(p[`seg_${s}_share`] * 100)}% of residents; expenditure ${p[`seg_${s}_mult`]} times the average` })), unit: "kg CO₂e per person per month" });
   waterAccess(host.appendChild(document.createElement("div")), t);
 }
 
-// Where homes got their water in 2018, by spending fifth (NSS 76th round unit data, tabulated by tools/nss76_water.py).
-const WA = [["piped_home_use", "Piped to the home (water for cooking, washing, bathing)"], ["borewell_home_use", "Borewell or well as the main source"],
-  ["public_source", "Relies on a public tap or source"], ["bottled_drinking", "Drinks bottled or can water"], ["not_enough", "Not enough water all year"]];
+// Household water sources in 2018 by consumption quintile (NSS 76th round unit data, tabulated by tools/nss76_water.py).
+const WA = [["piped_home_use", "Piped supply as the main source for cooking, washing and bathing"], ["borewell_home_use", "Borewell or well as the main source"],
+  ["public_source", "Dependence on a public tap or other public source"], ["bottled_drinking", "Bottled or canned water as the main drinking source"], ["not_enough", "Water not sufficient throughout the year"]];
 function waterAccess(host, t) {
   const W = D.city.water_access; if (!W) return;
-  host.innerHTML = `<h3>Where homes got their water in 2018, by spending fifth</h3>
+  host.innerHTML = `<h3>Household water sources by consumption quintile, 2018 (% of residents)</h3>
     <div class="row-f"><select class="wa-k">${WA.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select>
-      <select class="wa-a"><option value="bengaluru_urban">Bengaluru Urban district</option><option value="urban_karnataka">All towns and cities of Karnataka</option></select></div>
+      <select class="wa-a"><option value="bengaluru_urban">Bengaluru Urban district</option><option value="urban_karnataka">Urban Karnataka</option></select></div>
     <div class="ch3"></div>
-    <p class="small">Piped water reached about four in five people in every spending fifth, so a piped connection was not mainly a privilege of the rich. What differs is the fallback: the richest fifth in Bengaluru leaned on borewells, while one in ten of the poorest fifth depended on a public tap. Strategies that fix leaks and supply reach nearly everyone; those that protect groundwater matter most to richer homes on the edge of the city; public taps and a free first tier matter most to the poorest.</p>
-    <p class="small muted">Our tabulation of the NSS 76th round household data, July–December 2018 (${srcLinks("nss76_dwsh_2018")}). Shares of people; spending fifths ranked within each area. Bengaluru's fifths have 99–292 sampled households each, so gaps under about 8 points are not reliable. This is before the Cauvery Stage V extension to the 110 villages (2024).</p>`;
+    <p class="small">Roughly four in five residents in every quintile received piped water, so a piped connection was not primarily a privilege of higher-income households. The quintiles differ instead in their alternative source. The richest quintile in Bengaluru relied more on borewells, while about one in ten residents of the poorest quintile depended on a public tap. Measures that reduce leakage and improve supply therefore benefit almost every household, measures that protect groundwater matter most to higher-income households on the urban periphery, and public taps and a free first block of consumption matter most to the poorest.</p>
+    <p class="small muted">Source: authors' tabulation of NSS 76th round unit-level data, July–December 2018 (${srcLinks("nss76_dwsh_2018")}). Note: figures are shares of residents, with quintiles ranked separately within each area. Each Bengaluru quintile contains between 99 and 292 sampled households, so differences of less than about eight percentage points are not statistically reliable. The data predate the extension of Cauvery Stage V supply to the 110 villages in 2024.</p>`;
   const draw = () => { const k = $(".wa-k", host).value, A = W[$(".wa-a", host).value];
-    barChart($(".ch3", host), { bars: [...A.fifths.map((f, i) => ({ label: `${f.group}${i === 0 ? " (poorest)" : i === 4 ? " (richest)" : ""}`, value: f[k] * 100, color: t.ink,
-      note: `spends about ₹${fmt(f.mpce)} a person a month (2018); ${f.n} households sampled` })), { label: "Everyone", value: A.all[k] * 100, color: "var(--text-2)" }], unit: "% of people", decimals: 0 }); };
+    barChart($(".ch3", host), { bars: [...A.fifths.map((f, i) => ({ label: `${f.group.replace("Fifth", "Quintile")}${i === 0 ? " (poorest)" : i === 4 ? " (richest)" : ""}`, value: f[k] * 100, color: t.ink,
+      note: `about ₹${fmt(f.mpce)} per person per month (2018); ${f.n} households sampled` })), { label: "All residents", value: A.all[k] * 100, color: "var(--text-2)" }], unit: "% of residents", decimals: 0 }); };
   host.querySelectorAll("select").forEach((x) => (x.onchange = draw)); draw();
 }
 
 const MAPLAYER = {
-  traffic: { label: "Live near a frequent bus stop", v: (w) => w.covf100, f: pct },
-  roads: { label: "Live near any bus stop", v: (w) => w.cov500, f: pct },
-  underserved: { label: "SC/ST share of residents", v: (w) => w.scst, f: pct },
-  water: { label: "Water needed (MLD, estimate)", v: (w) => M.wardWater(w, { growth: D.growth }).demandMld, f: (x) => fmt(x, 1) },
-  waste: { label: "Waste made (tonnes a day, estimate)", v: (w) => M.wardWaste(w, { growth: D.growth, kgpc: D.params.waste.generation_kg_pc.value }).tpd, f: (x) => fmt(x, 1) },
-  flooding: { label: "Flood-prone spots in the ward", v: (w) => floodCount(w), f: (x) => fmt(x, 0) },
-  greening: { label: "Crowding (people per km²)", v: (w) => w.density, f: (x) => fmt(x) },
-  animals: { label: "Street dogs (estimate)", v: (w) => M.wardDogs(w).dogs, f: (x) => fmt(x, 0) },
+  traffic: { label: "Share of residents within 500 m of a frequent bus stop", v: (w) => w.covf100, f: pct },
+  roads: { label: "Share of residents within 500 m of any bus stop", v: (w) => w.cov500, f: pct },
+  underserved: { label: "Share of residents belonging to Scheduled Castes or Scheduled Tribes (Census)", v: (w) => w.scst, f: pct },
+  water: { label: "Estimated water demand (MLD)", v: (w) => M.wardWater(w, { growth: D.growth }).demandMld, f: (x) => fmt(x, 1) },
+  waste: { label: "Estimated waste generated (tonnes per day)", v: (w) => M.wardWaste(w, { growth: D.growth, kgpc: D.params.waste.generation_kg_pc.value }).tpd, f: (x) => fmt(x, 1) },
+  flooding: { label: "Flood-prone locations in the ward", v: (w) => floodCount(w), f: (x) => fmt(x, 0) },
+  greening: { label: "Population density (people per km²)", v: (w) => w.density, f: (x) => fmt(x) },
+  animals: { label: "Estimated number of street dogs", v: (w) => M.wardDogs(w).dogs, f: (x) => fmt(x, 0) },
 };
 function topicMap(host, id, card) {
   const L = MAPLAYER[id]; if (!L) return; card.hidden = false;
   wardMap(host, D.wards, { value: L.v, fmt: L.f, label: L.label, points: id === "flooding" ? D.layers.flood_points.rows.map(([lon, lat, sev, name]) => [lon, lat, sev === "severe" ? 3 : 1, 0, name]) : null,
     pointValue: (p) => p[2], pointLabel: (p) => `${esc(p[4])}: ${p[2] === 3 ? "severely" : "moderately"} flood-prone`, onClick: (w) => (location.hash = `#/ward/${w.no}`) });
-  host.insertAdjacentHTML("beforeend", `<p class="small muted">Click a ward to open its page and build a plan. Ward map: 2012 boundaries (198 wards), with ward populations from the 2001 Census; the 2025 map (369 wards) will replace it.</p>`);
+  host.insertAdjacentHTML("beforeend", `<p class="small muted">Select a ward to open its page and build a plan. The map uses the 2012 boundaries of 198 wards and ward populations from the 2001 Census, and it will be replaced by the 2025 map of 369 wards.</p>`);
 }
 
 // Two-column flow picture: sources → city, for a model from elsewhere and for Bengaluru today.

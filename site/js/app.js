@@ -83,7 +83,7 @@ function header() {
 try { const th = localStorage.getItem("bnm-theme"); if (th) document.documentElement.dataset.theme = th; } catch { /* ignore */ }
 { const q = new URLSearchParams(location.search).get("palette"); document.documentElement.dataset.palette = q || DEFAULT_PALETTE; }
 await loadLang();
-if (lang() !== "en") TOPICS.forEach((x) => { x.name = t(x.name); x.blurb = t(x.blurb); });   // topic names and one-line descriptions
+if (lang() !== "en") TOPICS.forEach((x) => { x.name = t(x.name); x.blurb = t(x.blurb); if (x.intro) x.intro = t(x.intro); });   // topic names and one-line descriptions
 header();
 watch();
 load().then(() => { window.addEventListener("hashchange", route); route(); }).catch((e) => { $("#app").innerHTML = `<p>Could not load the simulator's data (${esc(e.message)}).</p>`; });

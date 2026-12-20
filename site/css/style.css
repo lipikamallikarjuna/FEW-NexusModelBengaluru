@@ -120,6 +120,10 @@ select, input[type=number], input[type=search] { font: inherit; font-size: 14px;
 .hero .tiles { margin: 16px 0 10px; } .hero .tile { background: var(--surface); border: none; }
 .jump { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; } .jump a { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
 .trends.g2 > div h3 { font-size: 14.5px; }
+figure.fig { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); min-width: 0; }
+figure.fig > h3 { font-size: 14.5px; font-weight: 650; line-height: 1.35; margin-bottom: 10px; }
+.trends.g2 { row-gap: 22px; }
+.tile-l { line-height: 1.4; }
 .bigstat { display: flex; gap: 14px; align-items: center; } .bigstat b { font-size: 44px; color: var(--ink); } .bigstat span { color: var(--text); }
 .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .opt { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--ink); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -253,6 +257,11 @@ table.osm td:nth-child(n+2) { text-align: right; white-space: nowrap; }
 
 /* Health and environment tiles */
 .harm { margin: 4px 0 18px; padding: 12px 14px 4px; border-radius: var(--radius, 12px); background: color-mix(in srgb, var(--serious, #b4532a) 7%, transparent); border-left: 3px solid var(--serious, #b4532a); }
+.harm .tiles { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.harm .tile { display: grid; grid-template-columns: 7.5em 1fr; column-gap: 14px; align-items: start; }
+.harm .tile-v { font-size: 19px; line-height: 1.25; grid-row: span 2; overflow-wrap: anywhere; }
+.harm .tile-l { font-size: 13.5px; } .harm .tile-n { grid-column: 2; }
+@media (max-width: 520px) { .harm .tiles { grid-template-columns: 1fr; } .harm .tile { grid-template-columns: 1fr; } .harm .tile-v { grid-row: auto; } .harm .tile-n { grid-column: 1; } }
 .harm h3 { margin: 0 0 6px; font-size: 14px; display: flex; gap: 6px; align-items: center; color: var(--serious, #b4532a); }
 .tcard em.hm { border-left: 2px solid var(--serious, #b4532a); padding-left: 6px; }
 

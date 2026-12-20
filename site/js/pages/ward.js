@@ -70,17 +70,17 @@ export function pageWard(app, no) {
   app.innerHTML = `${crumbs(`<a href="#/wards">Wards</a>`, `<a href="#/constituency/${encodeURIComponent(w.ac)}">${esc(w.ac)}</a>`, esc(w.name))}
     <div class="ward-h"><div><h1>${esc(w.name)}</h1><p class="lead">Ward ${w.no} · ${esc(w.ac)} constituency · about ${fmt(q.pop)} people today</p></div></div><div class="tl"></div>
     <div class="ward-g"><div class="ward-main">
-      <div class="card"><h2>What this ward needs most</h2><div class="sig"></div><p class="small muted">From the ward's data: bus access, flood-prone spots, crowding, SC/ST share and black spots. Rules are simple on purpose so they can be questioned.</p></div>
+      <div class="card"><h2>Priorities for this ward</h2><div class="sig"></div><p class="small muted">From the ward's data: bus access, flood-prone spots, crowding, SC/ST share and black spots. Rules are simple on purpose so they can be questioned.</p></div>
       <div class="card"><h2>Food, energy and water in this ward (estimate)</h2><div class="ledger"></div>${modelsStrip(["ward_ledger"], "How this works")}</div>
-      <div class="card"><h2>Combine issues</h2><p class="small">Some problems are best solved together. Pick a pair to see options that help both.</p><div class="combos"></div>
+      <div class="card"><h2>Related issues</h2><p class="small">Some problems are best solved together. Pick a pair to see options that help both.</p><div class="combos"></div>
         <div class="row-f"><select class="ca">${TOPICS.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select> + <select class="cb">${TOPICS.map((t, i) => `<option value="${t.id}" ${i === 1 ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select><button class="cgo">Combine</button></div>
         <div class="cout"></div></div>
-      <div class="card"><h2>Options for this ward, by topic</h2><p class="small muted">Costs are scaled to this ward (hover a price to see how). Add options to the plan on the right.</p><div class="tchips"></div><div class="topts"></div></div>
-      <div class="card"><h2>Streets, lights, toilets and parks (mapped)</h2><div class="osmw"></div></div>
-      <div class="card"><h2>From satellites: trees, heat and people</h2><div class="satw"></div></div>
+      <div class="card"><h2>Interventions for this ward, by topic</h2><p class="small muted">Costs are scaled to this ward (hover a price to see how). Add options to the plan on the right.</p><div class="tchips"></div><div class="topts"></div></div>
+      <div class="card"><h2>Streets, lighting, toilets and parks (OpenStreetMap)</h2><div class="osmw"></div></div>
+      <div class="card"><h2>Tree cover, surface heat and population from satellite data</h2><div class="satw"></div></div>
       <div class="card">${more("Try numbers for this ward: water, waste and dogs", `<div class="g3"><div><h3>Water</h3><div class="w1"></div></div><div><h3>Waste</h3><div class="w2"></div></div><div><h3>Street dogs</h3><div class="w3"></div></div></div><p class="small muted">Today's people = 2011 Census × ${fmt(D.growth, 2)} (city-wide growth). Roads assumed at ${ROAD_KM_PER_KM2} km per km².</p>`)}
         ${more("Compared with the city", `<div class="cmp"></div>`)}${more("Map", `<div class="mc"></div>`)}</div>
-    </div><aside class="plan card"><h2>This ward's plan</h2><div class="pl"></div></aside></div>`;
+    </div><aside class="plan card"><h2>Plan for this ward</h2><div class="pl"></div></aside></div>`;
   statTiles($(".tl", app), [{ value: fmt(w.pop), label: "people in 2011", note: `about ${fmt(q.pop)} today (estimate)` }, { value: fmt(w.area, 2) + " km²", label: "area" },
     { value: fmt(w.density), label: "people per km² (2011)" }, { value: pct(w.covf100), label: "live near a frequent bus stop", note: `city ${pct(D.city.covf100)}` },
     { value: fmt(floodCount(w)), label: "flood-prone spots" }, { value: inr(wardBudget(w), true), label: "ward's share of the city budget", note: "by population, 2026-27" }]);
@@ -101,7 +101,7 @@ export function pageWard(app, no) {
     const h = $(".topts", app); h.innerHTML = ""; const ps = optionsFor(id);
     const ward = ps.filter((p) => p.plan.scope !== "city"), city = ps.filter((p) => p.plan.scope === "city");
     const grid = node(`<div class="opts"></div>`); ward.forEach((p) => grid.appendChild(card(p, id))); h.appendChild(grid);
-    if (city.length) { h.insertAdjacentHTML("beforeend", `<h3 style="margin-top:14px">City-level options (this ward's share)</h3>`); const g2 = node(`<div class="opts"></div>`); city.forEach((p) => g2.appendChild(card(p, id))); h.appendChild(g2); }
+    if (city.length) { h.insertAdjacentHTML("beforeend", `<h3 style="margin-top:14px">City-wide interventions (this ward's share)</h3>`); const g2 = node(`<div class="opts"></div>`); city.forEach((p) => g2.appendChild(card(p, id))); h.appendChild(g2); }
     h.insertAdjacentHTML("beforeend", `<p class="small"><a href="#/topic/${id}">All about ${esc(T[id].name)} →</a> · <a href="${issueURL("1_solution_or_case.yml", `Ward ${w.no} ${w.name}, ${T[id].name}: `)}" target="_blank">Suggest something for this ward</a></p>`);
   }
   showTopic(signals(w)[0].t);
@@ -112,7 +112,7 @@ export function pageWard(app, no) {
     const shared = D.content.playbooks.filter((p) => p.plan && helps(p, a) && helps(p, b)), sIds = new Set(shared.map((p) => p.id));
     const combo = COMBOS.find((c) => c.ids.includes(a) && c.ids.includes(b));
     const h = $(".cout", app); h.innerHTML = `<div class="combo-h">${chip(a)} + ${chip(b)}</div>${combo ? `<p>${esc(combo.why)}</p>` : ""}`;
-    if (shared.length) { h.insertAdjacentHTML("beforeend", `<h3>Helps both</h3>`); const g = node(`<div class="opts"></div>`); shared.forEach((p) => { const el = card(p, a); el.classList.add("both"); g.appendChild(el); }); h.appendChild(g); }
+    if (shared.length) { h.insertAdjacentHTML("beforeend", `<h3>Interventions that address both</h3>`); const g = node(`<div class="opts"></div>`); shared.forEach((p) => { const el = card(p, a); el.classList.add("both"); g.appendChild(el); }); h.appendChild(g); }
     const rest = [...A, ...B].filter((p, i, arr) => !sIds.has(p.id) && arr.indexOf(p) === i);
     h.insertAdjacentHTML("beforeend", `<h3>${shared.length ? "Also for these issues" : "Options for these issues"}</h3>`); const g = node(`<div class="opts"></div>`); rest.forEach((p) => g.appendChild(card(p, A.includes(p) ? a : b))); h.appendChild(g);
     const addAll = node(`<button class="btn primary">+ Add all "helps both" options to the plan</button>`); if (shared.length) { addAll.onclick = () => { shared.forEach((p) => { if (!plan.has(p.id)) toggle(p); }); }; h.appendChild(addAll); }

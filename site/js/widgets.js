@@ -6,8 +6,8 @@ import { T, CASE_TRY, MODEL_EXPLAIN } from "./config.js";
 import { bands } from "./links.js";
 
 export const MODELS = { water: M.water, waste: M.waste, traffic: M.traffic, dogs: M.dogs };
-const KIND = { lever: ["choice", "Something people or agencies can decide"], both: ["choice + uncertain", "A choice, and today's value is not known well"],
-  unknown: ["uncertain", "A fact about today or the future that we are not sure of"] };
+const KIND = { lever: ["decision", "Something that residents or agencies can decide"], both: ["decision, uncertain", "A decision whose present value is not known precisely"],
+  unknown: ["uncertain", "A fact about the present or the future that is not known precisely"] };
 
 export function sliderBlock(host, module, ids, state, onChange, warn = {}) {
   const inputs = {};
@@ -37,8 +37,8 @@ export function sliderBlock(host, module, ids, state, onChange, warn = {}) {
 // A topic simulator. Returns {apply(values, note)} so cases can set it.
 export function simulator(host, cfg, { past, ink } = {}) {
   const base = vals(cfg.module), state = { ...base };
-  host.innerHTML = `<div class="grid-sim"><div class="sim-in"><p class="small muted">Move the sliders. <span class="kind lever">choice</span> = something we can decide; <span class="kind unknown">uncertain</span> = a fact we are not sure of.</p><div class="note-case" hidden></div><div class="sl"></div><button class="reset">Back to today</button></div>
-    <div><div class="out"></div><div class="tabs"></div><div class="ch"></div><p class="small muted">Dashed line: if nothing changes. Solid line: your choices. Shaded areas: the likely range (10th to 90th percentile) when every uncertain input varies across its tested range.</p></div></div>`;
+  host.innerHTML = `<div class="grid-sim"><div class="sim-in"><p class="small muted">Inputs marked <span class="kind lever">decision</span> can be changed by residents or agencies, while those marked <span class="kind unknown">uncertain</span> are facts that are not known precisely.</p><div class="note-case" hidden></div><div class="sl"></div><button class="reset">Reset to present values</button></div>
+    <div><div class="out"></div><div class="tabs"></div><div class="ch"></div><p class="small muted">The dashed line shows the projection if present conditions continue, and the solid line shows the projection under the selected values. The shaded bands give the range between the 10th and 90th percentiles when every uncertain input varies across its tested range.</p></div></div>`;
   let current = cfg.outputs[0].k;
   const tabs = $(".tabs", host);
   cfg.outputs.forEach((o) => { const b = node(`<button>${esc(o.l)}</button>`); b.onclick = () => { current = o.k; draw(); }; tabs.appendChild(b); });
@@ -49,13 +49,13 @@ export function simulator(host, cfg, { past, ink } = {}) {
     const o = cfg.outputs.find((x) => x.k === current);
     const P = D.params[cfg.module], run = (q) => MODELS[cfg.module](q);
     const bA = bands(run, P, base, o.k), bB = bands(run, P, state, o.k);
-    const series = [{ name: "If nothing changes", points: A.map((r) => [r.year, r[o.k]]), band: A.map((r, j) => [r.year, bA.lo[j], bA.hi[j]]), dashed: true, color: "var(--text-2)" },
-      { name: "Your choices", points: B.map((r) => [r.year, r[o.k]]), band: B.map((r, j) => [r.year, bB.lo[j], bB.hi[j]]), color }];
+    const series = [{ name: "Present conditions continue", points: A.map((r) => [r.year, r[o.k]]), band: A.map((r, j) => [r.year, bA.lo[j], bA.hi[j]]), dashed: true, color: "var(--text-2)" },
+      { name: "Selected values", points: B.map((r) => [r.year, r[o.k]]), band: B.map((r, j) => [r.year, bB.lo[j], bB.hi[j]]), color }];
     const ps = past && past(o.k); if (ps) series.push({ name: ps.name, points: ps.points, dots: true, dotsOnly: true, color: "var(--s2)" });
     lineChart($(".ch", host), { series, unit: o.u, yLabel: `${o.l} (${o.u})`, markerX: 2026, markerLabel: "today" });
     $(".out", host).innerHTML = cfg.outputs.map((x) => { const a = A.find((r) => r.year === 2035)[x.k], b = B.find((r) => r.year === 2035)[x.k];
       const d = b - a, good = x.better === "low" ? d < -1e-9 : d > 1e-9, bad = x.better === "low" ? d > 1e-9 : d < -1e-9;
-      return `<div class="o ${good ? "good" : bad ? "bad" : ""}"><span>${esc(x.l)} in 2035</span><b>${fmt(b)} <small>${gl(x.u)}</small></b><em>${Math.abs(d) < 1e-9 ? "same as no change" : (good ? "better by " : "worse by ") + fmt(Math.abs(d)) + " " + esc(x.u)}</em></div>`; }).join("");
+      return `<div class="o ${good ? "good" : bad ? "bad" : ""}"><span>${esc(x.l)} in 2035</span><b>${fmt(b)} <small>${gl(x.u)}</small></b><em>${Math.abs(d) < 1e-9 ? "unchanged from the baseline" : (good ? "an improvement of " : "a deterioration of ") + fmt(Math.abs(d)) + " " + esc(x.u)}</em></div>`; }).join("");
   }
   const inputs = sliderBlock($(".sl", host), cfg.module, cfg.sliders, state, draw, cfg.warn);
   $(".reset", host).onclick = () => { Object.assign(state, base); Object.entries(inputs).forEach(([k, f]) => f(base[k])); $(".note-case", host).hidden = true; draw(); };
@@ -70,14 +70,14 @@ export function simulator(host, cfg, { past, ink } = {}) {
 
 export function explainModel(module) {
   const e = MODEL_EXPLAIN[module]; if (!e) return "";
-  return `<ol class="flow">${e.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="small muted"><b>Limits:</b> ${esc(e.limits)}</p>`;
+  return `<ol class="flow">${e.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="small muted"><b>Limitations.</b> ${esc(e.limits)}</p>`;
 }
 
 export function sensitivityChart(host, module) {
-  const s = D.sensitivity[module]; if (!s) { host.innerHTML = `<p class="muted">No simulator for this topic yet.</p>`; return; }
+  const s = D.sensitivity[module]; if (!s) { host.innerHTML = `<p class="muted">No simulator has been built for this topic yet.</p>`; return; }
   const top = s.ranking.slice(0, 7);
-  host.innerHTML = `<p class="small">Which inputs change the result most (${g("sensitivity", "sensitivity")}). Long green bars are choices that matter; long purple bars are facts we most need better data on.</p><div class="c"></div>`;
-  barChart($(".c", host), { bars: top.map((r) => ({ label: r.label, value: r.ST, color: r.kind === "lever" ? "var(--s3)" : r.kind === "both" ? "var(--s1)" : "var(--s4)", note: `${KIND[r.kind]?.[0] || r.kind}; today ${fmt(r.value)}; tested ${fmt(r.low)}–${fmt(r.high)}` })), max: 1, valueFmt: (v) => Math.round(v * 100) + "%" });
+  host.innerHTML = `<p class="small">The chart ranks the inputs by how much they change the result (${g("sensitivity", "sensitivity")}). A long green bar marks a decision with a large effect, and a long purple bar marks an uncertain fact for which better data are most needed.</p><div class="c"></div>`;
+  barChart($(".c", host), { bars: top.map((r) => ({ label: r.label, value: r.ST, color: r.kind === "lever" ? "var(--s3)" : r.kind === "both" ? "var(--s1)" : "var(--s4)", note: `${KIND[r.kind]?.[0] || r.kind}; present value ${fmt(r.value)}; tested from ${fmt(r.low)} to ${fmt(r.high)}` })), max: 1, valueFmt: (v) => Math.round(v * 100) + "%" });
 }
 
 // ---------------------------------------------------------------- cards
@@ -89,8 +89,8 @@ export function optionCard(p, { topic, cost, inPlan, onToggle } = {}) {
     <p class="small">${rs(p.problem)}</p>
     <div class="facts">${cost ? `<span class="money" title="${esc(cost.qtyLabel)}. ${esc(cost.basis)}">${inr(cost.lo, true)} – ${inr(cost.hi, true)}${cost.recurring ? " a year" : ""}</span>` : p.cost ? `<span class="money">${rs(p.cost.replace(/\s*\(indicative\)/, ""))}</span>` : ""}
       ${p.time ? `<span>⏱ ${esc(p.time)}</span>` : ""}<span>👥 ${esc(p.actors.slice(0, 2).join(", "))}</span></div>
-    ${econ || down ? `<p class="watch"><b>Watch out:</b> ${rs(econ || down)}</p>` : ""}
-    <div class="opt-a"><a class="small" href="#/guide/${p.id}">Try it, steps and costs →</a>${onToggle ? `<button class="add ${inPlan ? "on" : ""}">${inPlan ? "✓ In plan" : "+ Add to plan"}</button>` : ""}</div></div>`);
+    ${econ || down ? `<p class="watch"><b>Main risk.</b> ${rs(econ || down)}</p>` : ""}
+    <div class="opt-a"><a class="small" href="#/guide/${p.id}">Steps, costs and simulator →</a>${onToggle ? `<button class="add ${inPlan ? "on" : ""}">${inPlan ? "✓ In plan" : "+ Add to plan"}</button>` : ""}</div></div>`);
   if (onToggle) el.querySelector(".add").onclick = () => onToggle(p);
   return el;
 }
@@ -102,24 +102,24 @@ export function caseCard(c, { onTry } = {}) {
     <div class="case-h"><b>${esc(c.title)}</b>${statusChip(c.status)}</div>
     <div class="small muted">${esc(c.place?.city ? `${c.place.city}, ${c.place.country}` : c.place)}</div>
     ${c.lesson || c.lessons ? `<p>${esc(c.lesson || c.lessons)}</p>` : c.summary ? `<p>${esc(c.summary)}</p>` : ""}
-    ${score != null ? `<div class="fit" title="${esc("Transfer score: how well this fits Bengaluru, 0-100")}"><span>Fit for Bengaluru</span><div><i style="width:${Math.min(100, score)}%"></i></div><b>${Math.round(score)}</b></div>` : ""}
-    ${c.missing_here?.length ? `<p class="small muted">Bengaluru would still need: ${esc(c.missing_here.map((m) => m.replace(/_/g, " ").replace(/ \((partial|absent)\)/, "")).join(", "))}</p>` : ""}
-    ${tr && onTry ? `<button class="try">Try this here ▸</button>` : ""}</div>`);
+    ${score != null ? `<div class="fit" title="${esc("Transfer score from 0 to 100, measuring how closely the conditions of this case match Bengaluru")}"><span>Fit with Bengaluru</span><div><i style="width:${Math.min(100, score)}%"></i></div><b>${Math.round(score)}</b></div>` : ""}
+    ${c.missing_here?.length ? `<p class="small muted">Conditions that Bengaluru still lacks: ${esc(c.missing_here.map((m) => m.replace(/_/g, " ").replace(/ \((partial|absent)\)/, "")).join(", "))}</p>` : ""}
+    ${tr && onTry ? `<button class="try">Apply here ▸</button>` : ""}</div>`);
   if (tr && onTry) el.querySelector(".try").onclick = () => onTry(c, tr);
   return el;
 }
 
 export function projectsList(b) {
-  if (!b.projects_now.length) return `<p class="muted">No current projects recorded yet. <a href="${issueURL("4_project_update.yml", "Project: ")}" target="_blank">Add one</a>.</p>`;
+  if (!b.projects_now.length) return `<p class="muted">No current projects have been recorded yet. <a href="${issueURL("4_project_update.yml", "Project: ")}" target="_blank">Add one</a>.</p>`;
   return `<div class="plist">${b.projects_now.map((p) => `<div class="proj"><div class="case-h"><b>${esc(p.name)}</b>${statusChip(p.status)}</div>
-    <div class="small muted">${esc(p.agency)}${p.cost_crore ? ` · ${inr(p.cost_crore * 1e7)}` : ""}${p.end_year ? ` · due ${p.end_year}` : ""}</div>
+    <div class="small muted">${esc(p.agency)}${p.cost_crore ? ` · ${inr(p.cost_crore * 1e7)}` : ""}${p.end_year ? ` · due for completion in ${p.end_year}` : ""}</div>
     <p class="small">${rs(p.progress)}</p>${p.concerns.length ? `<p class="small watch"><b>Concerns:</b> ${esc(p.concerns.join("; "))}</p>` : ""}
     <p class="src">${p.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">source ${i + 1}</a>`).join(" · ")} · as of ${esc(p.as_of)} · <a href="${issueURL("4_project_update.yml", "Update: " + p.name)}" target="_blank">update</a></p></div>`).join("")}</div>`;
 }
 
 export function traditionsList(ids) {
   const ts = ids.map((i) => D.tr[i]).filter(Boolean);
-  if (!ts.length) return `<p class="muted">None recorded yet. <a href="${issueURL("3_traditional_practice.yml", "Practice: ")}" target="_blank">Add a practice</a>.</p>`;
+  if (!ts.length) return `<p class="muted">No practices have been recorded yet. <a href="${issueURL("3_traditional_practice.yml", "Practice: ")}" target="_blank">Add a practice</a>.</p>`;
   return `<div class="tlist">${ts.map((t) => `<details class="trad"><summary><b>${esc(t.name)}</b> <span class="small muted">${esc(t.region)}</span> ${statusChip(t.status)}</summary>
     <p>${esc(t.how_it_works)}</p>${t.why_declined ? `<p class="small"><b>Why it declined:</b> ${esc(t.why_declined)}</p>` : ""}${t.modern_adaptation ? `<p class="small"><b>Today:</b> ${esc(t.modern_adaptation)}</p>` : ""}
     ${t.bengaluru_relevance ? `<p class="small"><b>For Bengaluru:</b> ${esc(t.bengaluru_relevance)}</p>` : ""}${t.cautions ? `<p class="small watch"><b>Caution:</b> ${esc(t.cautions)}</p>` : ""}
@@ -132,56 +132,56 @@ export function factsList(b) {
 
 export function spendBlock(host, b, ink) {
   const rows = b.now.spend_2026_27.filter((r) => r.body.endsWith("Corporation") && r.crore);
-  host.innerHTML = `${rows.length ? `<h3>Planned spending, 2026-27</h3><div class="c1"></div>` : ""}<p class="small muted">${rs(b.now.budget_note || "")}${rows.some((r) => r.shared?.length) ? ` Includes ${esc([...new Set(rows.flatMap((r) => r.shared))].join(", "))}, which is shared with other topics.` : ""}</p><div class="c2"></div>`;
+  host.innerHTML = `${rows.length ? `<h3>Budgeted expenditure by corporation, 2026–27</h3><div class="c1"></div>` : ""}<p class="small muted">${rs(b.now.budget_note || "")}${rows.some((r) => r.shared?.length) ? ` Includes ${esc([...new Set(rows.flatMap((r) => r.shared))].join(", "))}, which are shared with other topics.` : ""}</p><div class="c2"></div>`;
   if (rows.length) barChart($(".c1", host), { bars: rows.map((r) => ({ label: r.body.replace(" City Corporation", ""), value: r.crore, color: ink, note: `${r.share_pct}% of its budget` })), valueFmt: (v) => inr(v * 1e7, true), unit: "" });
   const v = b.now.budget_vs_actual_2023_24;
-  if (v.length) { $(".c2", host).innerHTML = `<h3>Planned vs actually spent (2023-24)</h3><div></div>`;
-    barChart($(".c2 div", host), { bars: v.map((x) => ({ label: x.function, value: x.variance_pct, color: x.variance_pct < 0 ? "var(--s2)" : "var(--s1)", note: `planned ${inr(x.budget_crore * 1e7)}, spent ${inr(x.actual_crore * 1e7)}` })), unit: "% difference", valueFmt: (x) => (x > 0 ? "+" : "") + x.toFixed(0) + "%" }); }
+  if (v.length) { $(".c2", host).innerHTML = `<h3>Actual expenditure compared with the budget, 2023–24 (% difference)</h3><div></div>`;
+    barChart($(".c2 div", host), { bars: v.map((x) => ({ label: x.function, value: x.variance_pct, color: x.variance_pct < 0 ? "var(--s2)" : "var(--s1)", note: `budgeted ${inr(x.budget_crore * 1e7)}, spent ${inr(x.actual_crore * 1e7)}` })), unit: "% difference from budget", valueFmt: (x) => (x > 0 ? "+" : "") + x.toFixed(0) + "%" }); }
 }
 
 // Past-trend charts for each topic. Each entry: [title, draw(host)].
 export function topicTrends(id) {
   const Tr = D.trends, C = D.city, out = [];
   const line = (key, ink, extra = {}) => (h) => { const t = Tr[key]; lineChart(h, { series: [{ name: t.title, points: t.points.map((p) => [p.year, p.value]), dots: true, color: ink }], unit: t.unit, yLabel: t.unit, ...extra });
-    h.insertAdjacentHTML("beforeend", (t.note ? `<p class="small muted">${esc(t.note)}</p>` : "") + srcNote(t.source)); };
+    h.insertAdjacentHTML("beforeend", srcNote(t.source) + (t.note ? `<p class="src">Note: ${esc(t.note)}</p>` : "")); };
   const ink = "var(--ink)";
-  if (id === "animals") { out.push(["Street dogs counted", (h) => { barChart(h, { bars: Tr.dogs.points.map((p) => ({ label: `${p.year} count`, value: p.value, color: ink, note: `${p.neutered}% neutered` })), unit: "dogs" }); h.insertAdjacentHTML("beforeend", srcNote(Tr.dogs.source)); }]);
-    out.push(["Share neutered by zone (2023). Rabies control needs 70% everywhere", (h) => { barChart(h, { bars: C.dog_zones.filter((z) => z.zone !== "TOTAL").sort((a, b) => a.neutered_pct - b.neutered_pct).map((z) => ({ label: z.zone, value: z.neutered_pct, color: z.neutered_pct < 70 ? "var(--s2)" : ink, note: `${fmt(z.dogs)} dogs, ${fmt(z.dogs_per_km2)} per km²` })), unit: "%", max: 100, refValue: 70, refLabel: "70% target" }); h.insertAdjacentHTML("beforeend", srcNote("bbmp_dog_survey_report_2023")); }]); }
-  if (id === "traffic") { out.push(["Bus passengers per day (lakh)", line("bmtc", ink)]);
-    out.push(["Share of rush-hour trips by bus and metro vs car", (h) => { lineChart(h, { series: Object.entries(Tr.mode_share.series).map(([k, v], i) => ({ name: k, points: v, dots: true, color: i ? "var(--s2)" : ink })), unit: "%", yLabel: "% of trips", markerX: 2026, markerLabel: "today" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(Tr.mode_share.note)}</p>` + srcNote(Tr.mode_share.source)); }]); }
-  if (id === "water") out.push(["Water from the Cauvery (million litres a day)", line("water_supply", ink)]);
-  if (id === "budget") out.push(["What the old BBMP paid out, by year", (h) => { barChart(h, { bars: Tr.bbmp_budget.points.map((p) => ({ label: p.label, value: p.value, color: ink })), valueFmt: (v) => inr(v * 1e7, true) }); h.insertAdjacentHTML("beforeend", `<p class="small muted">BE = budget estimate (planned); others are actual accounts.</p>` + srcNote(Tr.bbmp_budget.source)); }]);
+  if (id === "animals") { out.push(["Street dogs counted in city surveys", (h) => { barChart(h, { bars: Tr.dogs.points.map((p) => ({ label: `${p.year} survey`, value: p.value, color: ink, note: `${p.neutered}% sterilised` })), unit: "dogs" }); h.insertAdjacentHTML("beforeend", srcNote(Tr.dogs.source)); }]);
+    out.push(["Share of street dogs sterilised, by zone, 2023 (rabies control requires about 70% in every zone)", (h) => { barChart(h, { bars: C.dog_zones.filter((z) => z.zone !== "TOTAL").sort((a, b) => a.neutered_pct - b.neutered_pct).map((z) => ({ label: z.zone, value: z.neutered_pct, color: z.neutered_pct < 70 ? "var(--s2)" : ink, note: `${fmt(z.dogs)} dogs, ${fmt(z.dogs_per_km2)} per km²` })), unit: "%", max: 100, refValue: 70, refLabel: "70% threshold" }); h.insertAdjacentHTML("beforeend", srcNote("bbmp_dog_survey_report_2023")); }]); }
+  if (id === "traffic") { out.push(["BMTC bus passenger trips per day (lakh)", line("bmtc", ink)]);
+    out.push(["Share of motorised peak-hour trips by public transport and by car, 2015 and projected 2031 (%)", (h) => { lineChart(h, { series: Object.entries(Tr.mode_share.series).map(([k, v], i) => ({ name: k, points: v, dots: true, color: i ? "var(--s2)" : ink })), unit: "%", yLabel: "% of trips", markerX: 2026, markerLabel: "today" }); h.insertAdjacentHTML("beforeend", srcNote(Tr.mode_share.source) + `<p class="src">Note: ${esc(Tr.mode_share.note)}</p>`); }]); }
+  if (id === "water") out.push(["Supply from the Cauvery (million litres per day)", line("water_supply", ink)]);
+  if (id === "budget") out.push(["Annual payments by the former BBMP", (h) => { barChart(h, { bars: Tr.bbmp_budget.points.map((p) => ({ label: p.label, value: p.value, color: ink })), valueFmt: (v) => inr(v * 1e7, true) }); h.insertAdjacentHTML("beforeend", `<p class="small muted">Note: BE denotes a budget estimate; all other years are actual accounts.</p>` + srcNote(Tr.bbmp_budget.source)); }]);
   if (id === "underserved" || id === "food") { const hc = C.hces;
-    out.push(["Monthly spending per person, urban Karnataka (2023-24), poorest to richest", (h) => { barChart(h, { bars: hc.fractiles.map((f) => ({ label: `${f.range}% of people`, value: f.mpce, color: ink })), valueFmt: (v) => inr(v), refValue: hc.mpce.without_imputation, refLabel: "average" }); h.insertAdjacentHTML("beforeend", srcNote("hces_2023_24_report")); }]);
-    if (id === "food") out.push(["What a person spends on food each month", (h) => { const cats = Object.entries(hc.categories_rs_per_person_month).slice(0, 13); barChart(h, { bars: cats.sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: ink })), valueFmt: (v) => inr(v) }); h.insertAdjacentHTML("beforeend", srcNote("hces_2023_24_report")); }]); }
-  if (id === "power") { const s = C.sldc; out.push([`Where Karnataka's power came from at ${s.time.slice(11, 16)} on ${s.time.slice(0, 10)}`, (h) => { barChart(h, { bars: Object.entries(s.supply_mw).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k.replace(/_/g, " "), value: v, color: ink })), unit: "MW" }); h.insertAdjacentHTML("beforeend", srcNote(s.source)); }]); }
-  if (id === "weather") { const r = C.rain; out.push([`Karnataka districts by rainfall, ${r.period}`, (h) => { barChart(h, { bars: [["Far too little", r.large_deficient], ["Too little", r.deficient], ["Normal", r.normal], ["Too much", r.excess + r.large_excess]].map(([k, v]) => ({ label: k, value: v, color: k.includes("little") ? "var(--s2)" : ink })), unit: "districts" }); h.insertAdjacentHTML("beforeend", srcNote(r.source)); }]); }
-  if (id === "womens_safety") { out.push(["Crimes against women recorded by the police", line("women_crime", ink)]); out.push(["Molestation and sexual harassment cases", line("harassment", ink)]); }
-  if (id === "crime") { out.push(["Property crime and cybercrime", (h) => { lineChart(h, { series: [{ name: "Property offences", points: Tr.property_crime.points.map((p) => [p.year, p.value]), dots: true, color: ink }, { name: "Cybercrime", points: Tr.cybercrime.points.map((p) => [p.year, p.value]), dots: true, color: "var(--s2)" }], unit: "cases", yLabel: "cases a year" }); h.insertAdjacentHTML("beforeend", srcNote("dh_property_crime_2024; tnm_cyber_2024")); }]);
-    out.push(["All crime cases recorded", line("total_crime", ink)]); }
-  if (id === "road_safety") { out.push(["Road accidents per year", line("road_accidents", ink)]); out.push(["Road-rage cases", line("road_rage", ink)]); }
+    out.push(["Monthly consumption expenditure per person by fractile, urban Karnataka, 2023–24", (h) => { barChart(h, { bars: hc.fractiles.map((f, i, a) => ({ label: `${f.range.replace("-", "–")}%${i === 0 ? " (poorest)" : i === a.length - 1 ? " (richest)" : ""}`, value: f.mpce, color: ink })), valueFmt: (v) => inr(v), refValue: hc.mpce.without_imputation, refLabel: "mean" }); h.insertAdjacentHTML("beforeend", srcNote("hces_2023_24_report")); }]);
+    if (id === "food") out.push(["Monthly expenditure per person on food, by item, urban Karnataka, 2023–24", (h) => { const cats = Object.entries(hc.categories_rs_per_person_month).slice(0, 13); barChart(h, { bars: cats.sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: ink })), valueFmt: (v) => inr(v) }); h.insertAdjacentHTML("beforeend", srcNote("hces_2023_24_report")); }]); }
+  if (id === "power") { const s = C.sldc; out.push([`Sources of Karnataka's electricity supply at ${s.time.slice(11, 16)} on ${s.time.slice(0, 10)} (MW)`, (h) => { barChart(h, { bars: Object.entries(s.supply_mw).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k.replace(/_/g, " "), value: v, color: ink })), unit: "MW" }); h.insertAdjacentHTML("beforeend", srcNote(s.source)); }]); }
+  if (id === "weather") { const r = C.rain; out.push([`Karnataka districts by rainfall category, ${r.period}`, (h) => { barChart(h, { bars: [["Large deficit", r.large_deficient], ["Deficient", r.deficient], ["Normal", r.normal], ["Excess", r.excess + r.large_excess]].map(([k, v]) => ({ label: k, value: v, color: k === "Normal" || k === "Excess" ? ink : "var(--s2)" })), unit: "districts" }); h.insertAdjacentHTML("beforeend", srcNote(r.source)); }]); }
+  if (id === "womens_safety") { out.push(["Crimes against women registered by the police", line("women_crime", ink)]); out.push(["Sexual assault and harassment cases registered by the police", line("harassment", ink)]); }
+  if (id === "crime") { out.push(["Property offences and cybercrime cases registered", (h) => { lineChart(h, { series: [{ name: "Property offences", points: Tr.property_crime.points.map((p) => [p.year, p.value]), dots: true, color: ink }, { name: "Cybercrime", points: Tr.cybercrime.points.map((p) => [p.year, p.value]), dots: true, color: "var(--s2)" }], unit: "cases", yLabel: "cases per year" }); h.insertAdjacentHTML("beforeend", srcNote("dh_property_crime_2024; tnm_cyber_2024")); }]);
+    out.push(["All criminal cases registered", line("total_crime", ink)]); }
+  if (id === "road_safety") { out.push(["Road accidents recorded per year", line("road_accidents", ink)]); out.push(["Road-rage cases registered per year", line("road_rage", ink)]); }
   const O = D.open || {};
   const ym = (m) => +m.slice(0, 4) + (+m.slice(5, 7) - 1) / 12;
   if (id === "air") {
-    out.push(["Where the city's greenhouse gas comes from (2019)", (h) => { const P = vals("air"); barChart(h, { bars: [["Electricity", P.share_electricity_pct], ["Transport", P.share_transport_pct], ["Waste", P.share_waste_pct], ["Other fuel in buildings and industry", P.share_other_energy_pct]].map(([l, v]) => ({ label: l, value: P.ghg_2019_mt * v / 100, color: ink, note: v + "%" })), unit: "million t CO₂e", decimals: 1 });
-      h.insertAdjacentHTML("beforeend", `<p class="small muted">BCAP 2023 city inventory. ${srcShort("bcap_summary_2023")}</p>`); }]);
-    out.push(["Where the fine dust comes from", (h) => { const P = vals("air"); barChart(h, { bars: [["Vehicle exhaust", P.src_vehicle_pct], ["Road and building dust", P.src_dust_pct], ["Burning waste in the open", P.src_burning_pct], ["Everything else", 100 - P.src_vehicle_pct - P.src_dust_pct - P.src_burning_pct]].map(([l, v]) => ({ label: l, value: v, color: l === "Everything else" ? "var(--s2)" : ink })), unit: "% of PM2.5", decimals: 0 });
-      h.insertAdjacentHTML("beforeend", `<p class="small muted">Modelled shares for Greater Bengaluru. ${srcShort("guttikunda_2019_blr_air")}</p>`); }]);
-    if (O.openaq?.stations?.length) out.push(["Measured at the city's monitors, last 12 months", (h) => { const A = O.openaq, st = A.stations.filter((x) => x.monitor && x.pm25 != null && x.days >= 120);
-      barChart(h, { bars: st.map((x) => ({ label: x.name.replace(/,?\s*(Bengaluru|Bangalore).*$/, "").replace(/_/g, " "), value: x.pm25, color: x.pm25 > 40 ? "var(--s2)" : ink, note: `${x.days} days measured, ${fmt(x.over_india)} over India's daily limit` })), unit: "µg/m³", decimals: 0, refValue: 40, refLabel: "India yearly limit 40" });
+    out.push(["Greenhouse-gas emissions by sector, 2019 (million tonnes CO₂e)", (h) => { const P = vals("air"); barChart(h, { bars: [["Electricity", P.share_electricity_pct], ["Transport", P.share_transport_pct], ["Waste", P.share_waste_pct], ["Other fuel in buildings and industry", P.share_other_energy_pct]].map(([l, v]) => ({ label: l, value: P.ghg_2019_mt * v / 100, color: ink, note: v + "%" })), unit: "million t CO₂e", decimals: 1 });
+      h.insertAdjacentHTML("beforeend", `<p class="small muted">Source: city emissions inventory in the Bengaluru Climate Action Plan, 2023. ${srcShort("bcap_summary_2023")}</p>`); }]);
+    out.push(["Sources of PM2.5 (% of concentration)", (h) => { const P = vals("air"); barChart(h, { bars: [["Vehicle exhaust", P.src_vehicle_pct], ["Road and building dust", P.src_dust_pct], ["Burning waste in the open", P.src_burning_pct], ["Everything else", 100 - P.src_vehicle_pct - P.src_dust_pct - P.src_burning_pct]].map(([l, v]) => ({ label: l, value: v, color: l === "Everything else" ? "var(--s2)" : ink })), unit: "% of PM2.5", decimals: 0 });
+      h.insertAdjacentHTML("beforeend", `<p class="small muted">Source: modelled source shares for Greater Bengaluru. ${srcShort("guttikunda_2019_blr_air")}</p>`); }]);
+    if (O.openaq?.stations?.length) out.push(["Average PM2.5 at the city's monitoring stations over the past 12 months (µg/m³)", (h) => { const A = O.openaq, st = A.stations.filter((x) => x.monitor && x.pm25 != null && x.days >= 120);
+      barChart(h, { bars: st.map((x) => ({ label: x.name.replace(/,?\s*(Bengaluru|Bangalore).*$/, "").replace(/_/g, " "), value: x.pm25, color: x.pm25 > 40 ? "var(--s2)" : ink, note: `${x.days} days measured; ${fmt(x.over_india)} days above India's daily limit` })), unit: "µg/m³", decimals: 0, refValue: 40, refLabel: "India yearly limit 40" });
       h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(A.source)}. ${esc(A.note)} Refreshed ${esc(A.fetched)}.</p>`); }]);
-    if (O.openaq?.monthly?.length > 3) out.push(["Monitors: monthly average", (h) => { const ms = O.openaq.monthly, x0 = ym(ms[0].month), x1 = ym(ms.at(-1).month);
+    if (O.openaq?.monthly?.length > 3) out.push(["Monthly average PM2.5 across monitoring stations (µg/m³)", (h) => { const ms = O.openaq.monthly, x0 = ym(ms[0].month), x1 = ym(ms.at(-1).month);
       lineChart(h, { series: [{ name: "PM2.5, average of monitors", points: ms.map((m) => [ym(m.month), m.pm2_5]), color: ink }, { name: "India yearly limit (40)", points: [[x0, 40], [x1, 40]], color: "var(--s2)" }], unit: "µg/m³", yMin: 0, decimals: 0 }); }]);
   }
-  if (O.air && ["air", "traffic", "greening", "weather", "underserved"].includes(id)) out.push(["Fine dust in the air (PM2.5), monthly average", (h) => { const a = O.air, ms = a.monthly, x0 = ym(ms[0].month), x1 = ym(ms[ms.length - 1].month);
+  if (O.air && ["air", "traffic", "greening", "weather", "underserved"].includes(id)) out.push(["Monthly average PM2.5 concentration, modelled (µg/m³)", (h) => { const a = O.air, ms = a.monthly, x0 = ym(ms[0].month), x1 = ym(ms[ms.length - 1].month);
     lineChart(h, { series: [{ name: "PM2.5 (model estimate)", points: ms.map((m) => [ym(m.month), m.pm2_5]), color: ink }, { name: "WHO daily guideline (15)", points: [[x0, 15], [x1, 15]], color: "var(--s2)" }], unit: "µg/m³", yLabel: "µg/m³", decimals: 0 });
-    const L = a.last_year; h.insertAdjacentHTML("beforeend", `<p class="small">Last ${fmt(L.days)} days: average <b>${fmt(L.pm25_mean, 0)} µg/m³</b>, ${fmt(L.pm25_mean / a.guides.who_annual_pm25, 0)}× the WHO yearly guideline (5). Days above the WHO daily guideline: <b>${fmt(L.days_over_who_24h)}</b>; above India's daily limit (60): <b>${fmt(L.days_over_india_24h)}</b>.</p><p class="small muted">${esc(a.source)} Refreshed ${esc(a.fetched)}. Ground monitors (CPCB) can read higher near busy roads.</p>`); }]);
+    const L = a.last_year; h.insertAdjacentHTML("beforeend", `<p class="small">Over the past ${fmt(L.days)} days the average concentration was <b>${fmt(L.pm25_mean, 0)} µg/m³</b>, ${fmt(L.pm25_mean / a.guides.who_annual_pm25, 0)} times the WHO annual guideline of 5 µg/m³. The WHO daily guideline was exceeded on <b>${fmt(L.days_over_who_24h)}</b> days and India's daily limit of 60 µg/m³ on <b>${fmt(L.days_over_india_24h)}</b>.</p><p class="small muted">Source: ${esc(a.source)} Refreshed ${esc(a.fetched)}. Note: ground monitors operated by the CPCB can record higher values near busy roads.</p>`); }]);
   if (O.power && id === "weather") { const rows = O.power.annual;
-    out.push(["Average temperature each year", (h) => { lineChart(h, { series: [{ name: "Yearly average (°C)", points: rows.filter((r) => r.temp_c != null).map((r) => [r.year, r.temp_c]), dots: true, color: ink }], unit: "°C", yLabel: "°C", yMin: Math.floor(Math.min(...rows.map((r) => r.temp_c ?? 99))) - 1, decimals: 1 }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(O.power.source)}. Refreshed ${esc(O.power.fetched)}.</p>`); }]);
-    out.push(["Rain each year", (h) => { lineChart(h, { series: [{ name: "Rain (mm)", points: rows.filter((r) => r.rain_mm != null).map((r) => [r.year, r.rain_mm]), dots: true, color: ink }], unit: "mm", yLabel: "mm a year" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(O.power.source)}.</p>`); }]); }
-  if (O.power?.solar?.sun_kwh_m2_day_10y && (id === "power" || id === "buildings")) out.push(["How much sun Bengaluru gets", (h) => { const k = O.power.solar.sun_kwh_m2_day_10y;
-    h.innerHTML = `<div class="bigstat"><b>${fmt(k, 1)} kWh</b><span>of sunshine falls on each square metre a day (10-year average). A 1 kW rooftop panel makes about <b>${fmt(k * 0.75, 1)} units a day</b>, about <b>${fmt(Math.round(k * 0.75 * 365 / 10) * 10, 0)} a year</b>.</span></div><p class="small muted">${esc(O.power.source)}. Refreshed ${esc(O.power.fetched)}.</p>`; }]);
-  if (id === "greening") out.push(["Tree cover", (h) => { h.innerHTML = `<div class="bigstat"><b>14.7%</b><span>of the city has tree cover, mostly in a few parks and reserves. About <b>19,000</b> trees were felled in 2023-26.</span></div>` + srcNote("dh_biodiversity_tree_cover; dh_trees_axed_2026"); }]);
+    out.push(["Annual mean temperature (°C)", (h) => { lineChart(h, { series: [{ name: "Yearly average (°C)", points: rows.filter((r) => r.temp_c != null).map((r) => [r.year, r.temp_c]), dots: true, color: ink }], unit: "°C", yLabel: "°C", yMin: Math.floor(Math.min(...rows.map((r) => r.temp_c ?? 99))) - 1, decimals: 1 }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(O.power.source)}. Refreshed ${esc(O.power.fetched)}.</p>`); }]);
+    out.push(["Annual rainfall (mm)", (h) => { lineChart(h, { series: [{ name: "Rain (mm)", points: rows.filter((r) => r.rain_mm != null).map((r) => [r.year, r.rain_mm]), dots: true, color: ink }], unit: "mm", yLabel: "mm a year" }); h.insertAdjacentHTML("beforeend", `<p class="small muted">${esc(O.power.source)}.</p>`); }]); }
+  if (O.power?.solar?.sun_kwh_m2_day_10y && (id === "power" || id === "buildings")) out.push(["Solar resource", (h) => { const k = O.power.solar.sun_kwh_m2_day_10y;
+    h.innerHTML = `<div class="bigstat"><b>${fmt(k, 1)} kWh</b><span>of solar energy falls on each square metre per day on average over ten years. A 1 kW rooftop system therefore generates about <b>${fmt(k * 0.75, 1)} kWh per day</b>, or about <b>${fmt(Math.round(k * 0.75 * 365 / 10) * 10, 0)} kWh per year</b>.</span></div><p class="small muted">${esc(O.power.source)}. Refreshed ${esc(O.power.fetched)}.</p>`; }]);
+  if (id === "greening") out.push(["Tree cover", (h) => { h.innerHTML = `<div class="bigstat"><b>14.7%</b><span>of the city's area is under tree cover, much of it concentrated in a few parks and reserves. About <b>19,000</b> trees were felled between 2023 and 2026.</span></div>` + srcNote("dh_biodiversity_tree_cover; dh_trees_axed_2026"); }]);
   return out;
 }
 
@@ -190,16 +190,16 @@ const tiles = (ks) => ks.map((k) => ({ value: k.v, label: k.l, note: k.s ? `<spa
 export function keyTiles(host, t) {
   statTiles(host, tiles(t.key || []));
   const extra = [...(t.harm || [])], O = D.open || {};
-  if (O.air?.last_year?.pm25_mean && ["air", "traffic", "roads", "waste", "greening"].includes(t.id)) extra.push({ v: `${fmt(O.air.last_year.pm25_mean, 0)} µg/m³`, l: `average fine dust (PM2.5) over the last year: ${fmt(O.air.last_year.pm25_mean / 5, 0)}× the WHO guideline`, s: "" , note: "model estimate, Open-Meteo" });
+  if (O.air?.last_year?.pm25_mean && ["air", "traffic", "roads", "waste", "greening"].includes(t.id)) extra.push({ v: `${fmt(O.air.last_year.pm25_mean, 0)} µg/m³`, l: `The average PM2.5 concentration over the past year was ${fmt(O.air.last_year.pm25_mean / 5, 0)} times the WHO annual guideline.`, s: "" , note: "model estimate, Open-Meteo" });
   if (!extra.length) return;
   const h = document.createElement("div"); h.className = "harm";
-  h.innerHTML = `<h3>${icon("greening", 16)} Health and the environment</h3><div></div>`; host.after(h);
+  h.innerHTML = `<h3>${icon("greening", 16)} Effects on health and the environment</h3><div></div>`; host.after(h);
   statTiles(h.lastElementChild, extra.map((k) => ({ value: k.v, label: k.l, note: k.s ? `<span class="src">${srcShort(k.s)}</span>` : esc(k.note || "") })));
 }
 export { more };
 
 // "Checked against the past": the model run from an earlier year, compared with what was recorded.
-const VERD = { matches: ["✓ matches", "good"], close: ["≈ close", "warn"], off: ["✗ off", "bad"] };
+const VERD = { matches: ["✓ agrees", "good"], close: ["≈ close", "warn"], off: ["✗ does not agree", "bad"] };
 export function calibrationBlock(host, topic) {
   const cs = (D.calibration || []).filter((c) => !topic || c.topic === topic); if (!cs.length) { host.closest(".card")?.remove(); return; }
   host.innerHTML = cs.map((c) => `<div class="calib"><div class="calib-h"><b>${esc(c.what)}</b><span class="verd ${VERD[c.verdict][1]}">${VERD[c.verdict][0]}</span></div>

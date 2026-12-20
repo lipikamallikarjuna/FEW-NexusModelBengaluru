@@ -18,15 +18,15 @@ export function pageGuide(app, id) {
   const tp = topicOfPb(p);
   app.innerHTML = `${crumbs(`<a href="#/topic/${tp}">${esc(T[tp].name)}</a>`, "Guide")}
     <section class="hero" style="${tstyle(tp)}"><div class="hero-t">${icon(tp, 36)}<div><h1>${esc(p.title)}</h1><p>${rs(p.problem)}</p></div></div><div class="tl"></div></section>
-    <div class="card tryc"><h2>Try it: your home, a street, a ward or the whole city</h2><div class="tryh"></div></div>
-    <div class="card"><h2>Steps</h2><ol class="steps2">${p.steps.map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${esc(s.step)}</b><p>${rs(s.detail)}</p>${s.who ? `<span class="who">👥 ${esc(s.who)}</span>` : ""}</div></li>`).join("")}</ol></div>
-    <div class="g2"><div class="card"><h2>What you need</h2><ul class="need">${p.components.map((c) => `<li><b>${esc(c.item)}</b> ${rs(c.what)}${c.spec ? ` <span class="muted small">(${rs(c.spec)})</span>` : ""}</li>`).join("")}</ul></div>
-      <div class="card"><h2>Good and bad</h2>${p.benefits.length ? `<h3 class="good-t">Benefits</h3><ul>${p.benefits.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}<h3 class="bad-t">Downsides and risks</h3><ul>${p.downsides.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>
-        ${(p.economic || []).length ? `<h3 class="bad-t">Money downsides</h3><ul>${p.economic.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}</div></div>
-    ${p.plan ? `<div class="card"><h2>What it costs</h2><p class="bigcost">${inr(p.plan.low)} – ${inr(p.plan.high)} <span>${esc(p.plan.unit)}${p.plan.recurring === "per year" ? ", every year" : ""}</span></p><p class="small">${rs(p.plan.basis)}. Open a <a href="#/wards">ward page</a> to see it scaled to that ward.</p></div>` : ""}
+    <div class="card tryc"><h2>Simulator: a household, a street, a ward or the whole city</h2><div class="tryh"></div></div>
+    <div class="card"><h2>Implementation steps</h2><ol class="steps2">${p.steps.map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${esc(s.step)}</b><p>${rs(s.detail)}</p>${s.who ? `<span class="who">👥 ${esc(s.who)}</span>` : ""}</div></li>`).join("")}</ol></div>
+    <div class="g2"><div class="card"><h2>Requirements</h2><ul class="need">${p.components.map((c) => `<li><b>${esc(c.item)}</b> ${rs(c.what)}${c.spec ? ` <span class="muted small">(${rs(c.spec)})</span>` : ""}</li>`).join("")}</ul></div>
+      <div class="card"><h2>Benefits and risks</h2>${p.benefits.length ? `<h3 class="good-t">Benefits</h3><ul>${p.benefits.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}<h3 class="bad-t">Risks and drawbacks</h3><ul>${p.downsides.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>
+        ${(p.economic || []).length ? `<h3 class="bad-t">Financial risks</h3><ul>${p.economic.map((d) => `<li>${rs(d)}</li>`).join("")}</ul>` : ""}</div></div>
+    ${p.plan ? `<div class="card"><h2>Costs</h2><p class="bigcost">${inr(p.plan.low)} – ${inr(p.plan.high)} <span>${esc(p.plan.unit)}${p.plan.recurring === "per year" ? ", every year" : ""}</span></p><p class="small">${rs(p.plan.basis)}. Open a <a href="#/wards">ward page</a> to see it scaled to that ward.</p></div>` : ""}
     ${deliveryCard(p)}
-    <div class="g2"><div class="card"><h2>Rules that apply</h2>${p.rules.length ? `<ul>${p.rules.map((r) => `<li>${rs(r)}</li>`).join("")}</ul>` : `<p class="muted">None listed yet.</p>`}${p.bengaluru_notes ? `<p><b>In Bengaluru:</b> ${rs(p.bengaluru_notes)}</p>` : ""}</div>
-      <div class="card"><h2>Where it has been done</h2><div class="cases"></div></div></div>
+    <div class="g2"><div class="card"><h2>Applicable rules and regulations</h2>${p.rules.length ? `<ul>${p.rules.map((r) => `<li>${rs(r)}</li>`).join("")}</ul>` : `<p class="muted">None listed yet.</p>`}${p.bengaluru_notes ? `<p><b>In Bengaluru:</b> ${rs(p.bengaluru_notes)}</p>` : ""}</div>
+      <div class="card"><h2>Where it has been implemented</h2><div class="cases"></div></div></div>
     ${p.traditions.length ? `<div class="card">${more("Traditional practices behind it", traditionsList(p.traditions), true)}</div>` : ""}
     <p class="small muted">Draft guide (${esc(p.verification.replace("_", " "))}); costs are indicative. ${p.evidence_ids.length ? "Sources: " + srcLinks(p.evidence_ids.join(";")) : ""}</p>
     <p><a class="btn primary" href="${issueURL("2_improve_playbook.yml", "Improve guide: " + p.id)}" target="_blank">Improve this guide</a></p>`;
@@ -84,7 +84,7 @@ export function pageCombine(app) {
   app.innerHTML = `${crumbs("Combine")}<h1>Combine choices across the city</h1>
     <div class="card"><h2>Everything linked: people, water, waste, traffic and power</h2><p class="small">One population path drives water, waste and traffic together. Electric two-wheelers and buses add to the evening power peak, and pumping water uses power all day.</p>
       <div class="grid-sim"><div class="lsl"></div><div><div class="out lout"></div><div class="g2"><div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="l4"></div></div></div></div></div>
-    <h2 style="margin-top:20px">Choices that help several problems</h2><p class="lead">Here, processing more waste also cuts the street food that feeds dogs.</p>
+    <h2 style="margin-top:20px">Interventions that address several problems</h2><p class="lead">Here, processing more waste also cuts the street food that feeds dogs.</p>
     <div class="grid-sim"><div class="card"><div class="sl"></div><div class="slider"><label><span>Share of dogs' food that comes from waste (assumption)</span><b><span class="fl">50</span>%</b></label><input class="link" type="range" min="0" max="100" step="5" value="50"></div></div>
       <div><div class="out cout2"></div><div class="g2"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div></div></div></div>`;
   const pick = (m, ids, tp) => { const h = node(`<div><h3>${chip(tp)}</h3></div>`); $(".sl", app).appendChild(h); sliderBlock(h, m, ids, st, draw); };
