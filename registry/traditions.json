@@ -840,5 +840,39 @@
   "sources": [],
   "verification": "to_verify",
   "batch": "2026-11-28d-traditions"
+ },
+ {
+  "id": "male_nakshatra_calendar",
+  "name": "The rain-star calendar (male nakshatra)",
+  "local_names": [
+   "male nakshatra",
+   "male panchanga"
+  ],
+  "region": "Karnataka, especially the Malnad and Western Ghats",
+  "country": "India",
+  "topics": [
+   "weather_climate",
+   "farmer_welfare",
+   "traditional_knowledge"
+  ],
+  "functions": [
+   "seasonal planning"
+  ],
+  "how_it_works": "Farmers divide the monsoon into periods of about fifteen days, each named after a nakshatra (lunar mansion), and time sowing and field work by the rain expected in each period; the almanac (panchanga) gives the expected rain for the year.",
+  "what_it_achieved": "Gave farmers a shared calendar for planning sowing, transplanting and harvest around the monsoon.",
+  "status": "declining",
+  "why_declined": "Weather forecasts on mobile phones and a monsoon that has become less regular.",
+  "modern_adaptation": "A university study tested the almanac's rules against 28 years of Karnataka rainfall and found agreement for some periods only.",
+  "bengaluru_relevance": "Useful as a way of communicating seasonal expectations to peri-urban farmers, alongside rather than instead of IMD and KSNDMC forecasts.",
+  "cautions": "The calendar does not predict individual storms and has not been shown to forecast rain reliably.",
+  "related_cases": [],
+  "evidence_ids": [
+   "uas_almanac_rain"
+  ],
+  "sources": [
+   "https://krishikosh.egranth.ac.in/handle/1/5810151360"
+  ],
+  "verification": "to_verify",
+  "batch": "2026-12-19-sweep"
  }
 ]

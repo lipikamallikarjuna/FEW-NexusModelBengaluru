@@ -132,6 +132,18 @@
  "elsewhere": {
   "transferable": [
    {
+    "case": "tamil_nadu_road_deaths",
+    "title": "Halving road deaths through data, black spots and trauma care",
+    "place": "Tamil Nadu, India",
+    "status": "worked",
+    "promise": 49.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "A clear target, a single crash database and fixes at the worst locations produced quick results; trauma care converted crashes into survivable injuries.",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
     "case": "wales_20mph",
     "title": "Default 20 mph (30 km/h) limit on urban roads",
     "place": "Wales, UK",
@@ -148,6 +160,18 @@
  },
  "solutions": {
   "city_and_state": [
+   {
+    "case": "tamil_nadu_road_deaths",
+    "title": "Halving road deaths through data, black spots and trauma care",
+    "place": "Tamil Nadu, India",
+    "status": "worked",
+    "promise": 49.4,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "A clear target, a single crash database and fixes at the worst locations produced quick results; trauma care converted crashes into survivable injuries.",
+    "intervention": "programme",
+    "verification": "to_verify"
+   },
    {
     "case": "wales_20mph",
     "title": "Default 20 mph (30 km/h) limit on urban roads",

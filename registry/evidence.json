@@ -5841,5 +5841,234 @@
   ],
   "place": "Ahmedabad",
   "batch": "2026-12-10-delivery"
+ },
+ {
+  "id": "apu_shakti_2025",
+  "title": "Gender, Welfare, and Mobility: the Shakti scheme and women's bus travel in Bengaluru (Azim Premji University study, reported by PTI and The News Minute, 2025)",
+  "authors": "Halder T, Jayadev A",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "quasi_experimental",
+  "key_points": "An analysis of about 2.7 to 2.9 crore BMTC trip records from January 2023 to January 2025 found that women's average daily ridership rose by about 150% (2.5 times) after free travel for women began in June 2023, with an initial surge followed by a stable higher level. Reports of women's share of passengers differ (from 40% to 62% in one report, about 60% in another). Eastern and peri-urban neighbourhoods with many migrant women lagged behind. Read from a search summary; to verify against the original.",
+  "use_note": "Shakti scheme: effect on women's bus travel.",
+  "topics": [
+   "womens_safety",
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.thenewsminute.com/karnataka/karnataka-shakti-scheme-led-to-sustained-rise-in-women-taking-bus-rides-study",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "dh_shakti_day1_2023",
+  "title": "RTCs' ridership sees 28% jump a day after Shakti scheme (Deccan Herald, 2023)",
+  "authors": "DHNS",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "On the first day of the Shakti scheme BMTC carried almost 35 lakh passengers, about 25% more than its average daily ridership of 27.34 lakh. Read from a search summary; to verify against the original.",
+  "use_note": "Shakti scheme: first-day ridership.",
+  "topics": [
+   "transport_traffic",
+   "womens_safety"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.deccanherald.com/india/karnataka/rtcs-ridership-sees-28-jump-a-day-after-shakti-scheme-1227589.html",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "wri_delhi_pink_2025",
+  "title": "Fare-free bus travel scheme for women: lessons from Delhi (WRI India working paper, 2025)",
+  "authors": "WRI India",
+  "year": 2025,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Women's share of daily bus ridership in Delhi rose from 33% in 2019-20 to about 42% by 2022-23 after fares were waived for women in 2019; overcrowding, unreserved seats and hostile remarks from crew and male passengers persisted. Read from a search summary; to verify against the original.",
+  "use_note": "Comparison case for the Shakti scheme.",
+  "topics": [
+   "womens_safety",
+   "transport_traffic"
+  ],
+  "place": "Delhi",
+  "url": "https://india.wri.org/research/fare-free-bus-travel-scheme-women-lessons-delhi",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "chalfin_lights_2022",
+  "title": "Reducing crime through environmental design: evidence from a randomized experiment of street lighting in New York City (Journal of Quantitative Criminology, 2022)",
+  "authors": "Chalfin A, Hansen B, Lerner J, Parker L",
+  "year": 2022,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "quasi_experimental",
+  "key_points": "Temporary light towers were randomly allocated to New York public housing developments in 2016. After allowing for spillovers, the lights reduced night-time outdoor serious (index) crimes by at least 36%; the benefits were estimated at about four times the costs. The lights were brighter than permanent street lighting would be. Read from a search summary; to verify against the original.",
+  "use_note": "Effect size for street lighting and crime.",
+  "topics": [
+   "public_safety",
+   "womens_safety"
+  ],
+  "place": "New York",
+  "url": "https://www.nber.org/papers/w25798",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "braga_hotspots_2019",
+  "title": "Hot spots policing of small geographic areas effects on crime (Campbell Systematic Review, 2019)",
+  "authors": "Braga AA, Turchan BS, Papachristos AV, Hureau DM",
+  "year": 2019,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "quasi_experimental",
+  "key_points": "Sixty-two of 78 tests of hot spots policing reported noteworthy reductions in crime and disorder. Effects are small to modest (about 8% to 16% depending on the measure), crime was not displaced to nearby streets on average, and problem-solving approaches worked better than simply adding patrols. Read from a search summary; to verify against the original.",
+  "use_note": "Evidence base for focusing patrols and fixes on crime hot spots.",
+  "topics": [
+   "public_safety"
+  ],
+  "place": "International",
+  "url": "https://doi.org/10.1002/cl2.1046",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "cerda_medellin_2012",
+  "title": "Reducing violence by transforming neighborhoods: a natural experiment in Medellín, Colombia (American Journal of Epidemiology, 2012)",
+  "authors": "Cerdá M, Morenoff JD, Hansen BB et al.",
+  "year": 2012,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "quasi_experimental",
+  "key_points": "Comparing 25 neighbourhoods served by the 2004 Metrocable and related public works with 23 similar neighbourhoods, the homicide rate fell 66% more in the intervention areas between 2003 and 2008, and resident-reported violence fell 75% more. Read from a search summary; to verify against the original.",
+  "use_note": "Evidence for neighbourhood upgrading and violence.",
+  "topics": [
+   "public_safety",
+   "transport_traffic"
+  ],
+  "place": "Medellín",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3353133",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "bogota_homicide_review",
+  "title": "Politics and security in three Colombian cities (LSE Crisis States Research Centre working paper 44.2)",
+  "authors": "Gutiérrez F, Pinto ME, Arenas JC, Guzmán T, Gutiérrez MT",
+  "year": 2009,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Bogotá's homicide rate fell from about 80 per 100,000 in 1993-94 to about 23 by 2003 under the mayors Mockus and Peñalosa, alongside civic-culture campaigns, restrictions on alcohol sales and guns, and recovery of public space. How much of the fall these policies caused is disputed, because homicides also fell nationally and Medellín's fell further without the same programme. Read from a search summary; to verify against the original.",
+  "use_note": "Bogotá case: crime fall and its contested causes.",
+  "topics": [
+   "public_safety"
+  ],
+  "place": "Bogotá",
+  "url": "https://www.lse.ac.uk/international-development/Assets/Documents/PDFs/csrc-working-papers-phase-two/wp44.2-politics-and-security-in-3-colombian-cities.pdf",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "wb_tn_road_safety",
+  "title": "Road safety: how a state in India is leading the way to lower road crash deaths (World Bank blog)",
+  "authors": "World Bank",
+  "year": 2020,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "After the Supreme Court Committee on Road Safety set a target in 2016, Tamil Nadu combined black-spot treatment, GIS-based crash recording (RADMS), trauma-care centres on high-risk corridors and stricter enforcement, including licence suspensions; road deaths fell sharply from 2016. Read from a search summary; to verify against the original.",
+  "use_note": "Tamil Nadu road-safety case.",
+  "topics": [
+   "road_safety"
+  ],
+  "place": "Tamil Nadu",
+  "url": "https://blogs.worldbank.org/en/endpovertyinsouthasia/road-safety-how-state-india-leading-way-lower-road-crash-deaths",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "swaddle_tn_road_2020",
+  "title": "TN road safety policies lower traffic deaths by 54% in 4 years (The Swaddle, 2020)",
+  "authors": "The Swaddle",
+  "year": 2020,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Tamil Nadu recorded 17,218 road deaths in 2016, 16,157 in 2017, 12,216 in 2018 and 10,525 in 2019; some sources give 16,517 for 2017. Accidents fell by nearly 38% over the period. Read from a search summary; to verify against the original.",
+  "use_note": "Tamil Nadu road deaths by year.",
+  "topics": [
+   "road_safety"
+  ],
+  "place": "Tamil Nadu",
+  "url": "https://www.theswaddle.com/tn-road-safety-policies-lower-traffic-deaths-by-54-in-4-years",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "mongabay_green_2026",
+  "title": "Citizens push back infrastructure projects that threaten green cover (Mongabay India, October 2026)",
+  "authors": "Mongabay India",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "A 2025 study by T.V. Ramachandra's group at IISc found that Bengaluru's built-up area grew by 1,078% between 1973 and 2025, while vegetation cover shrank by 88% and water bodies by 79%. Read from a search summary; to verify against the original.",
+  "use_note": "Long-run change in Bengaluru's land cover.",
+  "topics": [
+   "heat_greening",
+   "built_environment",
+   "groundwater_lakes"
+  ],
+  "place": "Bengaluru",
+  "url": "https://india.mongabay.com/2026/10/citizens-push-back-infrastructure-projects-that-threaten-green-cover/",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "tnm_waste_doubled",
+  "title": "Bengaluru's garbage doubled in last five years, city churns almost 6,000 tonnes per day (The News Minute)",
+  "authors": "The News Minute",
+  "year": 2019,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Citing BBMP figures, the city generated about 2,500 to 3,000 tonnes of waste a day in 2014-15 and close to 6,000 tonnes a day five years later. Read from a search summary; to verify against the original.",
+  "use_note": "Waste generation over time.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.thenewsminute.com/karnataka/bengalurus-garbage-doubled-last-five-years-city-churns-almost-6000-tonnes-day-102564",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "iisc_swm_quantity",
+  "title": "Solid waste management in Bangalore: quantity of waste (IISc Energy and Wetlands Research Group)",
+  "authors": "Ramachandra TV et al.",
+  "year": 2000,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "A 1988 study estimated Bengaluru's waste at about 650 tonnes a day, rising to about 1,450 tonnes a day by 2000. Other sources give different figures for 2000. Read from a search summary; to verify against the original.",
+  "use_note": "Waste generation in earlier decades.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "url": "https://wgbis.ces.iisc.ac.in/energy/paper/swmp_bangalore/quantity.htm",
+  "batch": "2026-12-19-sweep"
+ },
+ {
+  "id": "uas_almanac_rain",
+  "title": "Statistical validation of almanac-predicted rainfall (thesis, University of Agricultural Sciences)",
+  "authors": "Krishikosh repository",
+  "year": 2019,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "Using 28 years (1989-2017) of Karnataka rainfall data from KSNDMC, the study found that some rules of the panchanga (almanac) rain calendar agreed with the record, with significant patterns only in a few nakshatra periods; steady rain from Rohini to Hasta. Read from a search summary; to verify against the original.",
+  "use_note": "Test of the traditional rain calendar.",
+  "topics": [
+   "weather_climate",
+   "traditional_knowledge"
+  ],
+  "place": "Karnataka",
+  "url": "https://krishikosh.egranth.ac.in/handle/1/5810151360",
+  "batch": "2026-12-19-sweep"
  }
 ]

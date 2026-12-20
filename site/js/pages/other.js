@@ -1,5 +1,5 @@
 import * as M from "../models.js";
-import { lineChart, statTiles } from "../charts.js";
+import { lineChart, statTiles, SERIES } from "../charts.js";
 import { D, $, $$, esc, node, fmt, vals, inr, rs, icon, tstyle, chip, srcLinks, evLink, issueURL, setNav, crumbs, more } from "../util.js";
 import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS, MODEL_LIST, METHOD_LIST } from "../config.js";
 import { sliderBlock, caseCard, traditionsList, calibrationBlock } from "../widgets.js";
@@ -9,6 +9,7 @@ const MODEL_OF = { water: ["water_balance"], waste: ["waste_fod"], air: ["carbon
   road_safety: ["nilsson"], power: ["dispatch"], buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit"], weather: ["alerts"] };
 import { tryPanel } from "../try.js";
 import { deliveryCard, wireDelivery } from "../delivery.js";
+import { overlapSection, wardCompare, combosSection } from "./combine.js";
 
 const SCALES = { household: "Home", building: "Building", apartment: "Apartment", campus: "Campus", ward: "Ward", city: "City", region: "Region", regional: "Region", state: "State" };
 const topicOfPb = (p) => TOPICS.find((t) => D.byIssue[t.id]?.playbooks.includes(p.id))?.id || TOPICS.find((t) => p.topics.some((x) => D.byIssue[t.id]?.config.topics.includes(x)))?.id || "budget";
@@ -41,16 +42,39 @@ export function pageGuide(app, id) {
 export function pageTrends(app) {
   setNav("trends");
   const Tr = D.trends, keys = Object.keys(Tr).filter((k) => Tr[k].points?.length > 1 && Tr[k].points[0].year != null);
-  const tops = { dogs: "animals", bmtc: "traffic", water_supply: "water", women_crime: "womens_safety", harassment: "womens_safety", total_crime: "crime", property_crime: "crime", cybercrime: "crime", road_accidents: "road_safety", road_rage: "road_safety" };
-  app.innerHTML = `${crumbs("Trends")}<h1>Compare trends</h1><p class="lead">Tick two or more series. When their units differ they are shown as an index: each starts at 100, so you compare how fast they change, not their size.</p>
-    <div class="grid-sim"><div class="card"><div class="pick">${keys.map((k, i) => `<label class="act">${chip(tops[k] || "budget")}<input type="checkbox" value="${k}" ${i < 2 ? "checked" : ""}><span>${esc(Tr[k].title)}</span></label>`).join("")}</div>
-      <label class="row" style="margin-top:8px"><input type="checkbox" class="ix"> Always show as index</label></div><div class="card"><div class="ch"></div><div class="src-l small"></div></div></div>`;
-  const draw = () => { const sel = $$(".pick input:checked", app).map((i) => i.value); if (!sel.length) { $(".ch", app).innerHTML = `<p class="muted">Pick a series.</p>`; return; }
+  const tops = { dogs: "animals", bmtc: "traffic", water_supply: "water", women_crime: "womens_safety", harassment: "womens_safety", total_crime: "crime", property_crime: "crime", cybercrime: "crime",
+    road_accidents: "road_safety", road_rage: "road_safety", tn_road_deaths: "road_safety", waste_generation: "waste" };
+  const PRESETS = [
+    [["women_crime", "total_crime"], "Have registered crimes against women grown faster than crime overall?", "Both series count cases registered by the police, so both rise when reporting becomes easier; the comparison of their growth is more informative than either level."],
+    [["women_crime", "harassment"], "Have sexual assault and harassment cases grown in step with all crimes against women?", "Both are registered cases and are affected by reporting."],
+    [["property_crime", "cybercrime"], "Is crime shifting from physical theft towards fraud committed online?", "Only two years are available for each series, so the comparison is indicative."],
+    [["road_accidents", "tn_road_deaths"], "How does Bengaluru's recent trend compare with that of Tamil Nadu, which set and met a reduction target after 2016?", "The two series measure different things (accidents in one city and deaths across a state) over different years, and are compared only as indices of change."],
+    [["road_rage", "road_accidents"], "Have road-rage cases risen alongside road accidents?", "Road-rage counts are small, so a few cases change the index a great deal."],
+    [["bmtc", "water_supply"], "How have bus ridership and the city's water supply changed over the same decade?", "The series are unrelated in cause and are shown together only to contrast a service that shrank with one that expanded."],
+  ];
+  app.innerHTML = `${crumbs("Trends")}<h1>Compare trends</h1>
+    <p class="lead">Each suggested comparison below poses a question that two series can help answer. Series measured in different units are shown as an index, so that their rates of change rather than their sizes are compared, and both series are indexed to the same year where possible.</p>
+    <div class="card"><h2>Suggested comparisons</h2><div class="presets">${PRESETS.map(([ks, q], i) => `<button type="button" class="preset" data-i="${i}">${ks.map((k) => chip(tops[k] || "budget")).join("")}<span>${esc(q)}</span></button>`).join("")}</div></div>
+    <div class="grid-sim"><div class="card"><h3>Or choose series</h3><div class="pick">${keys.map((k) => `<label class="act">${chip(tops[k] || "budget")}<input type="checkbox" value="${k}" ${PRESETS[0][0].includes(k) ? "checked" : ""}><span>${esc(Tr[k].title)}</span></label>`).join("")}</div>
+      <label class="row" style="margin-top:8px"><input type="checkbox" class="ix"> Always show as an index</label></div>
+      <div class="card"><p class="tq"></p><div class="ch"></div><div class="tab"></div><p class="small muted tcav"></p><div class="src-l small"></div></div></div>`;
+  let cav = PRESETS[0][2], question = PRESETS[0][1];
+  const draw = () => { const sel = $$(".pick input:checked", app).map((i) => i.value); if (!sel.length) { $(".ch", app).innerHTML = `<p class="muted">Select at least one series.</p>`; return; }
     const units = new Set(sel.map((k) => Tr[k].unit)), ix = $(".ix", app).checked || units.size > 1;
-    lineChart($(".ch", app), { series: sel.map((k) => { const p0 = Tr[k].points[0].value; return { name: Tr[k].title, color: T[tops[k]]?.ink, dots: true, points: Tr[k].points.map((p) => [p.year, ix ? 100 * p.value / p0 : p.value]) }; }),
-      unit: ix ? "(index)" : [...units][0], yLabel: ix ? "Index: first year = 100" : [...units][0], height: 320 });
+    const start = Math.max(...sel.map((k) => Tr[k].points[0].year)), common = sel.every((k) => Tr[k].points.some((p) => p.year === start));
+    const base = (k) => (common ? Tr[k].points.find((p) => p.year === start) : Tr[k].points[0]).value;
+    const used = new Set(), colOf = (k, i) => { const c = T[tops[k]]?.ink; if (c && !used.has(c)) { used.add(c); return c; } return SERIES[(i + 1) % SERIES.length]; };
+    lineChart($(".ch", app), { series: sel.map((k, i) => ({ name: Tr[k].title, color: colOf(k, i), dots: true, points: Tr[k].points.map((p) => [p.year, ix ? 100 * p.value / base(k) : p.value]) })),
+      unit: ix ? "(index)" : [...units][0], yLabel: ix ? (common ? `Index: ${start} = 100` : "Index: first year of each series = 100") : [...units][0], height: 320 });
+    $(".tq", app).innerHTML = question ? `<b>${esc(question)}</b>` : "";
+    $(".tab", app).innerHTML = `<table class="ptable"><thead><tr><th>Series</th><th class="num">From</th><th class="num">To</th><th class="num">Change</th><th class="num">Per year</th></tr></thead><tbody>${sel.map((k) => { const P = Tr[k].points, a = P[0], z = P.at(-1), yrs = z.year - a.year;
+      const ch = 100 * (z.value / a.value - 1), py = yrs > 0 ? 100 * ((z.value / a.value) ** (1 / yrs) - 1) : null;
+      return `<tr><td>${esc(Tr[k].title)}</td><td class="num">${fmt(a.value)} (${a.year})</td><td class="num">${fmt(z.value)} (${z.year})</td><td class="num">${ch > 0 ? "+" : ""}${fmt(ch, 0)}%</td><td class="num">${py == null ? "–" : (py > 0 ? "+" : "") + fmt(py, 1) + "%"}</td></tr>`; }).join("")}</tbody></table>`;
+    $(".tcav", app).textContent = (cav ? "Note: " + cav + " " : "") + (ix && !common ? "The series start in different years, so each is indexed to its own first year." : "") + " The per-year figure is the compound annual rate of change between the first and last values.";
     $(".src-l", app).innerHTML = "Sources: " + sel.map((k) => srcLinks(Tr[k].source)).join("; "); };
-  app.querySelectorAll("input").forEach((i) => (i.onchange = draw)); draw();
+  $$(".pick input, .ix", app).forEach((i) => (i.onchange = () => { cav = ""; question = ""; draw(); }));
+  $$(".preset", app).forEach((b) => (b.onclick = () => { const [ks, q, c] = PRESETS[+b.dataset.i]; $$(".pick input", app).forEach((i) => (i.checked = ks.includes(i.value))); question = q; cav = c; draw(); $(".ch", app).scrollIntoView({ behavior: "smooth", block: "center" }); }));
+  draw();
 }
 
 // Search everything on the site; also explains terms.
@@ -81,10 +105,12 @@ export function pageCombine(app) {
   setNav("combine");
   const W = vals("water"), Wa = vals("waste"), Tt = vals("traffic"), Dg = vals("dogs");
   const st = { demand_cut_pct: W.demand_cut_pct, reuse_pct: W.reuse_pct, nrw_pct: W.nrw_pct, segregation_pct: Wa.segregation_pct, wet_processed_pct: Wa.wet_processed_pct, pt_share_pct: Tt.pt_share_pct, pricing_reduction_pct: Tt.pricing_reduction_pct, sterilisations_per_yr: Dg.sterilisations_per_yr, food_link: 0.5 };
-  app.innerHTML = `${crumbs("Combine")}<h1>Combine choices across the city</h1>
-    <div class="card"><h2>Everything linked: people, water, waste, traffic and power</h2><p class="small">One population path drives water, waste and traffic together. Electric two-wheelers and buses add to the evening power peak, and pumping water uses power all day.</p>
+  app.innerHTML = `${crumbs("Combine")}<h1>Combining problems and choices</h1>
+    <p class="lead">This page brings the topics together. It shows where in the city several problems coincide, lets readers test whether two problems tend to occur in the same wards, sets out which problems are better solved together, and models how choices in one sector change outcomes in others.</p>
+    <div class="card ovc"></div><div class="card wcc"></div><div class="card cbc"></div>
+    <div class="card"><h2>Linked city model: population, water, waste, traffic and power</h2><p class="small">A single population projection drives water demand, waste and traffic together. Electric two-wheelers and buses add to the evening peak in electricity demand, and pumping water draws power throughout the day.</p>
       <div class="grid-sim"><div class="lsl"></div><div><div class="out lout"></div><div class="g2"><div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="l4"></div></div></div></div></div>
-    <h2 style="margin-top:20px">Interventions that address several problems</h2><p class="lead">Here, processing more waste also cuts the street food that feeds dogs.</p>
+    <h2 style="margin-top:20px">Choices across sectors, 2035</h2><p class="small">The sliders change water, waste, traffic and dog-sterilisation choices together. They are linked through waste: processing more wet waste reduces the food left on streets for dogs, and the share of their food that comes from waste is an assumption that can be varied.</p>
     <div class="grid-sim"><div class="card"><div class="sl"></div><div class="slider"><label><span>Share of dogs' food that comes from waste (assumption)</span><b><span class="fl">50</span>%</b></label><input class="link" type="range" min="0" max="100" step="5" value="50"></div></div>
       <div><div class="out cout2"></div><div class="g2"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div></div></div></div>`;
   const pick = (m, ids, tp) => { const h = node(`<div><h3>${chip(tp)}</h3></div>`); $(".sl", app).appendChild(h); sliderBlock(h, m, ids, st, draw); };
@@ -105,6 +131,7 @@ export function pageCombine(app) {
   }
   pick("water", ["demand_cut_pct", "reuse_pct", "nrw_pct"], "water"); pick("waste", ["segregation_pct", "wet_processed_pct"], "waste"); pick("traffic", ["pt_share_pct", "pricing_reduction_pct"], "traffic"); pick("dogs", ["sterilisations_per_yr"], "animals");
   linkedCity(app);
+  overlapSection($(".ovc", app)); wardCompare($(".wcc", app)); combosSection($(".cbc", app));
   $(".link", app).oninput = (e) => { st.food_link = +e.target.value / 100; $(".fl", app).textContent = e.target.value; draw(); };
   draw();
 }

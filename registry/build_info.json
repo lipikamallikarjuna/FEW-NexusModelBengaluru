@@ -22,18 +22,19 @@
   "2026-12-08e-school-eggs",
   "2026-12-09-project-timeline",
   "2026-12-09b-population",
-  "2026-12-10-delivery"
+  "2026-12-10-delivery",
+  "2026-12-19-sweep"
  ],
  "counts": {
   "topics": 29,
   "methods": 290,
-  "cases": 237,
-  "evidence": 322,
+  "cases": 242,
+  "evidence": 335,
   "factors": 44,
   "practices": 33,
   "projects": 24,
   "playbooks": 72,
-  "traditions": 27,
+  "traditions": 28,
   "capabilities": 29,
   "city": 1,
   "parameters": 245,

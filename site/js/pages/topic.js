@@ -3,7 +3,7 @@ import { lineChart, barChart } from "../charts.js";
 import { wardMap } from "../map.js";
 import { floodCount } from "../util.js";
 import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, srcLinks, srcNote, issueURL, setNav, crumbs, more, g } from "../util.js";
-import { T, SIMS, CASE_TRY, TECH, LAWS, DIAGRAMS, REPO } from "../config.js";
+import { T, SIMS, CASE_TRY, TECH, LAWS, DIAGRAMS, REPO, INVENTIONS } from "../config.js";
 import { modelsStrip, TOPIC_MODELS, COMMON } from "../explain.js";
 import { calibrationBlock, simulator, sliderBlock, sensitivityChart, optionCard, caseCard, projectsList, traditionsList, factsList, spendBlock, topicTrends, keyTiles, explainModel } from "../widgets.js";
 
@@ -16,7 +16,7 @@ export function pageTopic(app, id) {
   const diag = Object.values(DIAGRAMS).filter((d) => d.topic === id);
   app.innerHTML = `<div style="${tstyle(id)}">${crumbs("Topics", esc(t.name))}
     <section class="hero" style="${tstyle(id)}"><div class="hero-t">${icon(id, 40)}<div><h1>${esc(t.name)}</h1><p>${esc(t.intro || t.blurb)}</p></div></div><div class="tl"></div></section>
-    <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Simulator</a><a href="#s-opt">Interventions</a><a href="#s-else">Other cities</a><a href="#s-now">Current projects</a><a href="#s-money">Budget</a><a href="#s-tech">Tools and services</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Sources</a></nav>
+    <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Simulator</a><a href="#s-opt">Interventions</a><a href="#s-else">Other cities</a><a href="#s-now">Current projects</a><a href="#s-money">Budget</a><a href="#s-inv">Inventions</a><a href="#s-tech">Tools and services</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Sources</a></nav>
     <div class="card" id="s-trend"><h2>Recent trends</h2><div class="trends g2"></div></div>
     <div class="card" id="s-try"><h2>Simulator</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
     ${id === "water" ? `<div class="card" id="s-gw"><h2>Groundwater beneath the city</h2><div class="gw"></div>${modelsStrip(["groundwater"], "How this works")}</div>` : ""}
@@ -31,6 +31,9 @@ export function pageTopic(app, id) {
     <div class="card" id="s-else"><h2>Evidence from other cities</h2><p class="small muted">Cases are ranked by how closely their conditions match Bengaluru's. “Apply here” enters the reported effect into the simulator above, scaled down according to the degree of fit.</p><div class="cases"></div>
       ${more("Interventions that failed elsewhere, and why", `<div class="cases fail"></div>`)}<p class="small"><a href="${issueURL("1_solution_or_case.yml", "Case (" + t.name + "): ")}" target="_blank">+ Add a case</a></p></div>
     <div class="g2"><div class="card" id="s-now"><h2>Current projects in Bengaluru</h2>${projectsList(b)}</div><div class="card" id="s-money"><h2>Budget</h2><div class="sp"></div></div></div>
+    <div class="card" id="s-inv"><h2>Inventions and new technologies</h2><p class="small muted">These are materials, devices and techniques that could replace, remove or repair something rather than merely manage it. Each is labelled by how far it has been developed, from laboratory work to use at scale, and most claims come from the developers or the press.</p>
+      <div class="invs">${(INVENTIONS[id] || []).map(([n, st, what, here, u, s]) => `<div class="inv"><div class="inv-h"><b>${esc(n)}</b><span class="stage st-${st.replace(/ /g, "-")}">${esc(st)}</span></div><p class="small">${esc(what)}</p><p class="small"><b>For Bengaluru.</b> ${esc(here)}</p><p class="src">Source: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(s)} ↗</a></p></div>`).join("") || `<p class="muted">No invention has been recorded for this topic yet.</p>`}</div>
+      <p class="small"><a href="${issueURL("1_solution_or_case.yml", "Invention or technology for " + t.name + ": ")}" target="_blank">+ Suggest an invention, a new material or a technology</a></p></div>
     <div class="card" id="s-tech"><h2>Tools and services</h2><div class="tech">${(TECH[id] || []).map(([n, k, d]) => `<div class="techi"><span class="tk">${KIND_ICON[k] || "•"} ${esc(k)}</span><b>${esc(n)}</b><span class="small">${esc(d)}</span></div>`).join("") || `<p class="muted">None has been listed yet.</p>`}</div>
       <p class="small muted">These are listed for information and are not endorsements. <a href="${issueURL("1_solution_or_case.yml", "Tech or app for " + t.name + ": ")}" target="_blank">Suggest one</a>.</p></div>
     ${LAWS[id] ? `<div class="card" id="s-law"><h2>Laws and rules</h2><div class="laws">${LAWS[id].map(([n, d, s, u]) => `<div class="law"><b>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>` : esc(n)}</b><p class="small">${esc(d)}</p>${s ? srcNote(s) : ""}</div>`).join("")}</div><p class="small muted">These are plain-language summaries and not legal advice.</p></div>` : ""}
@@ -268,7 +271,7 @@ function potholesView(host, t) {
 function lightingCalc(host, t) {
   host.innerHTML = `<div class="grid-sim"><div><div class="slider"><label><span>Length of unlit street to be lit</span><b><span class="v">50</span> km</b></label><input type="range" min="5" max="500" step="5" value="50"></div>
     <div class="slider"><label><span>Bus stops to be upgraded</span><b><span class="v2">100</span></b></label><input type="range" min="0" max="1000" step="10" value="100"></div></div><div class="out"></div></div>
-    <p class="small muted">Note: costs assume one LED pole every 30 m at ₹25,000–40,000 including cabling, and ₹2–5 lakh per bus stop for lighting, a shelter, a help point and cleaning; running costs are about ₹3,000 per pole per year. All costs are indicative.</p>`;
+    <p class="small muted">Note: costs assume one LED pole every 30 m at ₹25,000–40,000 including cabling, and ₹2–5 lakh per bus stop for lighting, a shelter, a help point and cleaning; running costs are about ₹3,000 per pole per year. All costs are indicative. For the likely effect, a randomised experiment in New York found that bright new lighting cut night-time outdoor serious crime by at least 36% (${srcLinks("chalfin_lights_2022")}); permanent street lights may have a smaller effect.</p>`;
   const [a, b] = host.querySelectorAll("input");
   const go = () => { const km = +a.value, n = +b.value; $(".v", host).textContent = km; $(".v2", host).textContent = n; const poles = km * 1000 / 30;
     $(".out", host).innerHTML = `<div class="o"><span>New lamp posts</span><b>${fmt(poles, 0)}</b></div><div class="o"><span>Capital cost</span><b>${inr(poles * 25000 + n * 2e5, true)} – ${inr(poles * 40000 + n * 5e5, true)}</b></div><div class="o"><span>Running cost</span><b>${inr(poles * 3000, true)}</b><em>per year</em></div>`; };

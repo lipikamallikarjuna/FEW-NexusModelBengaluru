@@ -144,6 +144,14 @@ def trends(reg):
         road_accidents=dict(title="Road accidents", unit="accidents", source="hans_road_accidents",
                             points=[dict(year=2022, value=3822), dict(year=2023, value=4974), dict(year=2024, value=4769), dict(year=2025, value=5459)]),
         road_rage=dict(title="Road-rage cases", unit="cases", source="dh_road_rage_2025", points=[dict(year=2023, value=36), dict(year=2024, value=34), dict(year=2025, value=95)]),
+        tn_road_deaths=dict(title="Road deaths in Tamil Nadu", unit="deaths", source="swaddle_tn_road_2020; wb_tn_road_safety",
+                            points=[dict(year=2016, value=17218), dict(year=2017, value=16157), dict(year=2018, value=12216), dict(year=2019, value=10525)],
+                            note="Some sources give 16,517 deaths for 2017. The fall followed the 2016 target set by the Supreme Court Committee on Road Safety."),
+        waste_generation=dict(title="Waste generated in Bengaluru (tonnes per day)", unit="tonnes/day", source="iisc_swm_quantity; tnm_waste_doubled",
+                              points=[dict(year=1988, label="1988", lo=650, hi=650, value=650), dict(year=2000, label="2000", lo=1450, hi=1450, value=1450), dict(year=2015, label="2014-15", lo=2500, hi=3000, value=2750), dict(year=2019, label="About 2019", lo=6000, hi=6000, value=6000)],
+                              note="Where a source gives a range, the bar shows its midpoint and the label shows the range. Sources differ for 2000, and the dates of the most recent figures are approximate."),
+        land_cover=dict(title="Change in Bengaluru's land cover, 1973-2025 (%)", unit="%", source="mongabay_green_2026",
+                        points=[dict(label="Built-up area", value=1078), dict(label="Vegetation", value=-88), dict(label="Water bodies", value=-79)]),
         trees=dict(title="Tree cover and felling", unit="", source="dh_biodiversity_tree_cover", points=[dict(year=2024, value=14.7)], note="Tree cover was 14.7%, and about 19,000 trees were felled in 2023-26."),
     )
     return T

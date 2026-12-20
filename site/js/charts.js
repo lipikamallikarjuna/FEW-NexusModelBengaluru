@@ -102,3 +102,28 @@ export function statTiles(host, tiles) {
   tiles.forEach((t) => { const d = document.createElement("div"); d.className = "tile";
     d.innerHTML = `<div class="tile-v">${t.value}</div><div class="tile-l">${t.label}</div>${t.note ? `<div class="tile-n">${t.note}</div>` : ""}`; host.appendChild(d); });
 }
+
+// points: [{x, y, label, id}]  scatter with an ordinary least-squares line and Pearson's r
+export function scatterChart(host, { points, xLabel = "", yLabel = "", color = "var(--s1)", xFmt = fmt, yFmt = fmt, onClick, height = 340 }) {
+  host.innerHTML = ""; host.classList.add("chart");
+  const W = Math.max(320, Math.round(host.clientWidth || 640)), H = height, m = { l: 56, r: 16, t: 24, b: 40 };
+  const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
+  const xt = niceTicks(Math.min(...xs), Math.max(...xs)), yt = niceTicks(Math.min(...ys), Math.max(...ys));
+  const x0 = xt[0], x1 = xt.at(-1), y0 = yt[0], y1 = yt.at(-1);
+  const X = (v) => m.l + (v - x0) / (x1 - x0 || 1) * (W - m.l - m.r), Y = (v) => H - m.b - (v - y0) / (y1 - y0 || 1) * (H - m.t - m.b);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${yLabel} against ${xLabel}` }, host);
+  yt.forEach((t) => { el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: "grid" }, svg); const tx = el("text", { x: m.l - 6, y: Y(t) + 4, class: "tick", "text-anchor": "end" }, svg); tx.textContent = yFmt(t); });
+  xt.forEach((t) => { const tx = el("text", { x: X(t), y: H - m.b + 16, class: "tick", "text-anchor": "middle" }, svg); tx.textContent = xFmt(t); });
+  const a = el("text", { x: 4, y: 12, class: "axis-label" }, svg); a.textContent = yLabel;
+  const b = el("text", { x: W - m.r, y: H - 4, class: "axis-label", "text-anchor": "end" }, svg); b.textContent = xLabel;
+  const n = points.length, mx = xs.reduce((s, v) => s + v, 0) / n, my = ys.reduce((s, v) => s + v, 0) / n;
+  const sxy = points.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0), sxx = xs.reduce((s, v) => s + (v - mx) ** 2, 0), syy = ys.reduce((s, v) => s + (v - my) ** 2, 0);
+  const r = sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0, slope = sxx ? sxy / sxx : 0;
+  if (sxx) el("line", { x1: X(x0), x2: X(x1), y1: Y(my + slope * (x0 - mx)), y2: Y(my + slope * (x1 - mx)), class: "marker" }, svg);
+  const tip = tooltip(host);
+  points.forEach((p) => { const c = el("circle", { cx: X(p.x), cy: Y(p.y), r: 4, fill: p.color || color, "fill-opacity": 0.7, stroke: "var(--surface)", "stroke-width": 1 }, svg);
+    c.addEventListener("pointermove", (ev) => tip.show(`<div class="tip-h">${p.label}</div><div>${xLabel}: <b>${xFmt(p.x)}</b></div><div>${yLabel}: <b>${yFmt(p.y)}</b></div>`, ev.clientX, ev.clientY));
+    c.addEventListener("pointerleave", () => tip.hide());
+    if (onClick) { c.style.cursor = "pointer"; c.addEventListener("click", () => onClick(p)); } });
+  return { r, n, slope };
+}

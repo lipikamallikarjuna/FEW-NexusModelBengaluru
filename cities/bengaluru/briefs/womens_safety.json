@@ -51,6 +51,11 @@
     "year": 2025
    },
    {
+    "text": "An analysis of about 2.7 to 2.9 crore BMTC trip records from January 2023 to January 2025 found that women's average daily ridership rose by about 150% (2.5 times) after free travel for women began in June 2023, with an initial surge followed by a stable higher level. Reports of women's share of passengers differ (from 40% to 62% in one report, about 60% in another). Eastern and peri-urban neighbourhoods with many migrant women lagged behind. Read from a search summary; to verify against the original.",
+    "source": "apu_shakti_2025",
+    "year": 2025
+   },
+   {
     "text": "City police registered 2,020 FIRs on crimes against women in 2021, 2,630 in 2022 and 3,260 in 2023; 205 murders, 673 robberies and 5,909 vehicle thefts in 2023.",
     "source": "bs_blr_crime_2023",
     "year": 2024
@@ -58,11 +63,6 @@
    {
     "text": "3,260 cases in 2023, 23.9% more than 2022 and 61% more than 2021; police report 95.7% of cases detected.",
     "source": "dh_caw_2023",
-    "year": 2024
-   },
-   {
-    "text": "Molestation cases: 573 (2021), 731 (2022), 1,135 (2023); rape cases 116, 152 and 176.",
-    "source": "tnm_molestation_2023",
     "year": 2024
    }
   ]
@@ -147,6 +147,18 @@
     "verification": "to_verify"
    },
    {
+    "case": "delhi_pink_tickets",
+    "title": "Free bus travel for women (pink tickets)",
+    "place": "Delhi, India",
+    "status": "mixed",
+    "promise": 27.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Free fares bring more women onto buses; safety needs more buses, women conductors, lit stops and enforcement.",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
     "case": "mexico_city_women_transport",
     "title": "Women-only carriages and buses",
     "place": "Mexico City",
@@ -168,6 +180,18 @@
     "missing_here": [],
     "lesson": "Patrols need clear response standards",
     "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "nyc_lighting_experiment",
+    "title": "Street lighting in public housing, tested by random allocation",
+    "place": "New York, USA",
+    "status": "worked",
+    "promise": 46.7,
+    "evidence": "quasi_experimental",
+    "missing_here": [],
+    "lesson": "Lighting is one of the few crime-prevention measures tested by a randomised experiment; permanent lights may have a smaller effect.",
+    "intervention": "infrastructure",
     "verification": "to_verify"
    }
   ],
@@ -200,6 +224,18 @@
     "verification": "to_verify"
    },
    {
+    "case": "delhi_pink_tickets",
+    "title": "Free bus travel for women (pink tickets)",
+    "place": "Delhi, India",
+    "status": "mixed",
+    "promise": 27.9,
+    "evidence": "descriptive",
+    "missing_here": [],
+    "lesson": "Free fares bring more women onto buses; safety needs more buses, women conductors, lit stops and enforcement.",
+    "intervention": "subsidy",
+    "verification": "to_verify"
+   },
+   {
     "case": "mexico_city_women_transport",
     "title": "Women-only carriages and buses",
     "place": "Mexico City",
@@ -221,6 +257,18 @@
     "missing_here": [],
     "lesson": "Patrols need clear response standards",
     "intervention": "programme",
+    "verification": "to_verify"
+   },
+   {
+    "case": "nyc_lighting_experiment",
+    "title": "Street lighting in public housing, tested by random allocation",
+    "place": "New York, USA",
+    "status": "worked",
+    "promise": 46.7,
+    "evidence": "quasi_experimental",
+    "missing_here": [],
+    "lesson": "Lighting is one of the few crime-prevention measures tested by a randomised experiment; permanent lights may have a smaller effect.",
+    "intervention": "infrastructure",
     "verification": "to_verify"
    }
   ],
