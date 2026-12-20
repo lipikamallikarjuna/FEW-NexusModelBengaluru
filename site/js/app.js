@@ -8,6 +8,7 @@ import { pageWards, pageWard } from "./pages/ward.js";
 import { pageYou, pageHousehold } from "./pages/people.js";
 import { pagePathway } from "./pages/pathway.js";
 import { pageTimeline } from "./pages/timeline.js";
+import { pageLife } from "./pages/life.js";
 import "./explain.js";   // "How this model works" pop-ups
 import { pageGuide, pageTrends, pageSearch, pageCombine, pageAbout, pageModels } from "./pages/other.js";
 
@@ -30,7 +31,7 @@ async function load() {
 }
 
 const PAGES = { "": pageHome, city: pageCity, constituencies: pageConstituencies, wards: pageWards, streets: pageStreets, household: pageHousehold, you: pageYou,
-  combine: pageCombine, trends: pageTrends, about: pageAbout, models: pageModels, 2050: pagePathway, timeline: pageTimeline,
+  combine: pageCombine, trends: pageTrends, life: pageLife, about: pageAbout, models: pageModels, 2050: pagePathway, timeline: pageTimeline,
   topic: (x, b) => pageTopic(x, b === "poverty" ? "underserved" : b), ward: (x, b) => pageWard(x, b), constituency: (x, b) => pageConstituency(x, b),
   guide: (x, b) => pageGuide(x, b), search: (x, b) => pageSearch(x, b || "") };
 
@@ -65,7 +66,7 @@ function route() {
   const [a, b] = parts;
   (PAGES[a] || pageHome)(app, b);
   setTimeout(() => { wordsBox(app); suggestBar(app, a, b); }, 400);   // after charts and tables have drawn
-  document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : a === "timeline" ? t("Promises") + " · " : "") + "Bengaluru Nexus Model";
+  document.title = (a === "topic" && b ? `${TOPICS.find((t) => t.id === b)?.name || ""} · ` : a === "timeline" ? t("Promises") + " · " : a === "life" ? t("Living in Bengaluru") + " · " : "") + "Bengaluru Nexus Model";
 }
 
 function header() {

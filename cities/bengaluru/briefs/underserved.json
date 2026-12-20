@@ -51,8 +51,8 @@
     "year": 2026
    },
    {
-    "text": "Shortage of about 45-53% of doctors/specialists in places; buildings worth Rs 228 crore not completed or handed over; health budget averaged about 4.3% of the state budget.",
-    "source": "cag_public_health_2024",
+    "text": "Dengue cases reported in Bengaluru: 44,863 in 2019 (BBMP data, an exceptional year); 14,433 in 2023, the largest outbreak in six years by one report (another gave about 10,468 by December); and 15,565 from 1 January to 20 November 2024, according to a reply in Parliament. Reports differ on whether they cover the BBMP area or the wider city, and only cases that are tested and notified are counted. Read from a search summary of the source; to verify against the primary document.",
+    "source": "bengaluru_dengue_series",
     "year": 2024
    },
    {
@@ -61,14 +61,14 @@
     "year": 2023
    },
    {
+    "text": "Counting public and private hospitals together, Bengaluru had about 3.6 hospital beds for every 1,000 people, the third highest among Indian cities; India as a whole has about 1.3 beds per 1,000 including private hospitals, and about 0.79 in government hospitals, against a target of 2 under the National Health Policy 2017. The year of the Bengaluru count is not stated. Read from a search summary of the source; to verify against the primary document.",
+    "source": "tnm_beds_per_1000",
+    "year": 2021
+   },
+   {
     "text": "The scheme to regularise building violations for a fee, made law in 2013, was stayed by the Supreme Court in January 2017; no applications may be processed until the appeal is heard. Read from a search summary of the article; to verify against the original.",
     "source": "dh_akrama_sakrama_2017",
     "year": 2017
-   },
-   {
-    "text": "Audit of primary schools: infrastructure, teachers, outcomes.",
-    "source": "cag_primary_education_2024",
-    "year": 2024
    }
   ]
  },

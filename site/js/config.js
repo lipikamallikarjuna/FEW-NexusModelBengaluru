@@ -144,6 +144,15 @@ export const WARD_LAYERS = {
 
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
+  "Stunting": "A child is stunted when they are much shorter than is normal for their age, a sign of long-term undernutrition or repeated illness.",
+  "Underweight": "A child is underweight when they weigh much less than is normal for their age.",
+  "Infant mortality rate": "The number of babies who die before their first birthday for every 1,000 born alive in a year.",
+  "Sex ratio": "The number of women for every 1,000 men. A low figure can reflect both migration by men for work and the neglect of girls.",
+  "Per capita income": "The value of everything produced in an area in a year divided by the number of people living there. It is not the income a typical household receives.",
+  "GSDP": "Gross State Domestic Product: the value of all goods and services produced in a state in a year.",
+  "Notified slum": "A settlement that the state has formally declared a slum, which makes it eligible for public housing and service schemes.",
+  "Casual labour": "Work paid by the day or by the task, without a contract or regular wage.",
+  "Literacy rate": "The share of people aged seven or more who can read and write with understanding in any language.",
   "Cost overrun": "How much more a project ends up costing than its budget when it was approved, as a share of that budget. Rs 100 crore planned and Rs 150 crore spent is a 50% overrun. Part of it can be inflation over the years.",
   "First deadline": "The finish date given when a project was announced or approved, before any extension.",
   "Median delay": "The middle value when the late projects are lined up from least to most late: half are later than this, half less.",

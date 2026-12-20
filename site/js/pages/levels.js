@@ -23,7 +23,7 @@ export function pageHome(app) {
 
 export function pageCity(app) {
   setNav("city");
-  app.innerHTML = `${crumbs("City")}<h1>The whole city</h1><p class="lead">Each topic at a glance. Open one for its trends, simulator, options and cases.</p><div class="tl"></div><div class="topics-g big"></div>`;
+  app.innerHTML = `${crumbs("City")}<h1>The whole city</h1><p class="lead">Each topic at a glance. Open one for its trends, simulator, options and cases. For population, health, schooling, income and housing, see <a href="#/life">Living in Bengaluru</a>.</p><div class="tl"></div><div class="topics-g big"></div>`;
   statTiles($(".tl", app), [{ value: fmt(D.params.waste.population_m.value) + " million", label: "people (estimate)", note: `${fmt(D.pop2011 / 1e6, 2)} million in the 2011 Census wards` },
     { value: "198 → 369", label: "wards (2012 map → 2025 map)" }, { value: "5", label: "city corporations since 2025" }, { value: "₹20,217 cr", label: "their budgets for 2026-27" },
     { value: "18.7 million t", label: "greenhouse gas a year (CO₂e, 2019)", note: "1.84 t per person: 68% buildings and industry energy, 21% transport, 11% waste" },
