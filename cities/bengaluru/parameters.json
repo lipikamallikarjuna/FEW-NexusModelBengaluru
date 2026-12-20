@@ -2746,7 +2746,7 @@
  {
   "id": "reach_gap_pts",
   "module": "stress",
-  "label": "Smallest gap between the richest and poorest fifth read as a real difference",
+  "label": "Smallest gap between the highest- and lowest-spending fifths read as a real difference",
   "value": 8,
   "unit": "points",
   "status": "assumption",

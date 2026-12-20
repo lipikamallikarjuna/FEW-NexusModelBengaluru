@@ -115,7 +115,7 @@
   },
   "economic": [
    "Payback is slow where tanker prices are low",
-   "Poorer homes on small plots cannot afford it without help"
+   "Lower-income homes on small plots cannot afford it without help"
   ],
   "effect": {
    "what": "rain caught or recharged",
@@ -1003,7 +1003,7 @@
   },
   "economic": [
    "Large public cost; benefits are spread and slow",
-   "Real-estate value gains near lakes can push out poorer residents"
+   "Real-estate value gains near lakes can push out lower-income residents"
   ],
   "delivery": {
    "kind": "water_civil",
@@ -1589,7 +1589,7 @@
     "detail": "Measure night flows to estimate leakage per zone."
    },
    {
-    "step": "Target worst zones",
+    "step": "Target the zones with the lowest coverage",
     "detail": "Detect and repair leaks; manage pressure."
    },
    {
@@ -2467,7 +2467,7 @@
     "who": "Engineers"
    },
    {
-    "step": "Fix the worst hotspots",
+    "step": "Fix the highest-risk hotspots",
     "detail": "Remove choke points and encroachments at the 372 identified hotspots.",
     "who": "GBA"
    },
@@ -5215,7 +5215,7 @@
       2,
       6
      ],
-     "what": "Who pays what now; options; effect on the poorest"
+     "what": "Who pays what now; options; effect on the lowest-income households"
     },
     {
      "stage": "Consult and approve",
@@ -5320,11 +5320,11 @@
    "risks": [
     "Political reversal",
     "Weak enforcement",
-    "Hurts the poorest if badly designed"
+    "Burdens the lowest-income households if badly designed"
    ],
    "watch": [
     "Money collected and where it went",
-    "Effect on the poorest households"
+    "Effect on the lowest-income households"
    ]
   }
  },
@@ -5978,7 +5978,7 @@
       2,
       6
      ],
-     "what": "Who pays what now; options; effect on the poorest"
+     "what": "Who pays what now; options; effect on the lowest-income households"
     },
     {
      "stage": "Consult and approve",
@@ -6083,11 +6083,11 @@
    "risks": [
     "Political reversal",
     "Weak enforcement",
-    "Hurts the poorest if badly designed"
+    "Burdens the lowest-income households if badly designed"
    ],
    "watch": [
     "Money collected and where it went",
-    "Effect on the poorest households"
+    "Effect on the lowest-income households"
    ]
   }
  },
@@ -8361,7 +8361,7 @@
    "food_security",
    "housing_informal"
   ],
-  "problem": "The poorest households are missed by schemes or cycle in and out of poverty.",
+  "problem": "The lowest-income households are missed by schemes or cycle in and out of poverty.",
   "scale": [
    "ward",
    "city",
@@ -8375,7 +8375,7 @@
   "components": [
    {
     "item": "Targeting",
-    "what": "Find the poorest households using ward data and community mapping"
+    "what": "Find the lowest-income households using ward data and community mapping"
    },
    {
     "item": "Consumption support",
@@ -8934,7 +8934,7 @@
    },
    {
     "step": "Fix stops",
-    "detail": "Light, open and clean the worst stops; add a help point.",
+    "detail": "Light, open and clean the least safe stops; add a help point.",
     "who": "GBA"
    },
    {
@@ -11893,7 +11893,7 @@
    "Less peak demand"
   ],
   "downsides": [
-   "Upfront cost for poorer homes"
+   "Upfront cost for lower-income homes"
   ],
   "preconditions": [],
   "bengaluru_notes": "",
@@ -14371,7 +14371,7 @@
    "poverty_livelihoods",
    "municipal_finance"
   ],
-  "problem": "Flat or low tariffs waste water and starve the utility, while the poorest pay tanker prices.",
+  "problem": "Flat or low tariffs waste water and starve the utility, while the lowest-income households pay tanker prices.",
   "scale": [
    "city"
   ],
@@ -14410,7 +14410,7 @@
     "who": "BWSSB"
    },
    {
-    "step": "Protect the poor",
+    "step": "Protect low-income households",
     "detail": "Enrol eligible households in bill caps.",
     "who": "BWSSB, GBA"
    }
@@ -14481,7 +14481,7 @@
       2,
       6
      ],
-     "what": "Who pays what now; options; effect on the poorest"
+     "what": "Who pays what now; options; effect on the lowest-income households"
     },
     {
      "stage": "Consult and approve",
@@ -14593,11 +14593,11 @@
    "risks": [
     "Political reversal",
     "Weak enforcement",
-    "Hurts the poorest if badly designed"
+    "Burdens the lowest-income households if badly designed"
    ],
    "watch": [
     "Money collected and where it went",
-    "Effect on the poorest households"
+    "Effect on the lowest-income households"
    ]
   }
  },
@@ -14711,7 +14711,7 @@
       2,
       6
      ],
-     "what": "Who pays what now; options; effect on the poorest"
+     "what": "Who pays what now; options; effect on the lowest-income households"
     },
     {
      "stage": "Consult and approve",
@@ -14816,11 +14816,11 @@
    "risks": [
     "Political reversal",
     "Weak enforcement",
-    "Hurts the poorest if badly designed"
+    "Burdens the lowest-income households if badly designed"
    ],
    "watch": [
     "Money collected and where it went",
-    "Effect on the poorest households"
+    "Effect on the lowest-income households"
    ]
   }
  },
@@ -15381,7 +15381,7 @@
       2,
       6
      ],
-     "what": "Who pays what now; options; effect on the poorest"
+     "what": "Who pays what now; options; effect on the lowest-income households"
     },
     {
      "stage": "Consult and approve",
@@ -15486,11 +15486,11 @@
    "risks": [
     "Political reversal",
     "Weak enforcement",
-    "Hurts the poorest if badly designed"
+    "Burdens the lowest-income households if badly designed"
    ],
    "watch": [
     "Money collected and where it went",
-    "Effect on the poorest households"
+    "Effect on the lowest-income households"
    ]
   }
  },

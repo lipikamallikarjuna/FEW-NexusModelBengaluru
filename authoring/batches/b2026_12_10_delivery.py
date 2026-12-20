@@ -271,7 +271,7 @@ KINDS = dict(
    watch=["Monthly numbers delivered, checked by someone independent", "Whether the money is released on time"]),
  rule=dict(label="Rules, prices and fees", build="services",
    direct=[("Staff to design, consult and enforce", 40, 60), ("Meters, IT and records", 25, 45), ("Public information", 5, 15)],
-   stages=[ST("Study and draft", 2, 6, "Who pays what now; options; effect on the poorest"),
+   stages=[ST("Study and draft", 2, 6, "Who pays what now; options; effect on the lowest-income households"),
            ST("Consult and approve", 2, 12, "Public consultation, regulator or council approval, notification"),
            ST("Set up systems", 3, 12, "Meters, billing, registry, enforcement teams"),
            ST("Start and review", 12, 36, "Start, publish results, review each year")],
@@ -279,8 +279,8 @@ KINDS = dict(
                  paid="From the agency's budget; fees collected are ring-fenced where the rule says so",
                  defects="Meter warranty",
                  who_pays=["Agency budget", "Fees collected"]),
-   risks=["Political reversal", "Weak enforcement", "Hurts the poorest if badly designed"],
-   watch=["Money collected and where it went", "Effect on the poorest households"]),
+   risks=["Political reversal", "Weak enforcement", "Burdens the lowest-income households if badly designed"],
+   watch=["Money collected and where it went", "Effect on the lowest-income households"]),
 )
 
 # ---------------------------------------------------------------------------------------------------------------------------

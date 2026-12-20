@@ -41,7 +41,7 @@ export const TOPICS = [
   { id: "flooding", name: "Flooding", tint: "#dde6e1", ink: "#456c66", blurb: "Where streets and homes flood in heavy rain, and why the drains overflow", intro: "This page examines which streets and neighbourhoods flood during heavy rain, and why the drainage network overflows.",
     key: [{ v: "211", l: "Flood-prone locations on the city's official list", s: "dh_211_flood_prone" }, { v: "58", l: "Locations on that list classified as severely flood-prone", s: "dh_211_flood_prone" }, { v: "134", l: "Water-level sensors installed in storm-water drains", s: "iisc_flood_sensors" }] },
   { id: "food", name: "Food", tint: "#efe4cc", ink: "#86672a", blurb: "What households eat and spend on food, and how much is wasted", intro: "This page examines what households eat and spend on food, how affordable an adequate diet is, and how much food is wasted.",
-    key: [{ v: "₹2,556", l: "Monthly consumption expenditure per person among the poorest 5% of urban Karnataka, 2023–24", s: "hces_2023_24_report" }, { v: "8.5×", l: "Expenditure of the richest 5% relative to the poorest 5%", s: "hces_2023_24_report" }, { v: "₹5 / ₹10", l: "Price of a breakfast and of a lunch at an Indira Canteen", s: "" }] },
+    key: [{ v: "₹2,556", l: "Monthly consumption expenditure per person among the lowest-spending 5% of urban Karnataka, 2023–24", s: "hces_2023_24_report" }, { v: "8.5×", l: "Expenditure of the highest-spending 5% relative to the lowest-spending 5%", s: "hces_2023_24_report" }, { v: "₹5 / ₹10", l: "Price of a breakfast and of a lunch at an Indira Canteen", s: "" }] },
   { id: "power", name: "Energy", tint: "#eee6cf", ink: "#8f742c", blurb: "Electricity demand and supply, power cuts and rooftop solar", intro: "This page examines electricity demand and supply, power cuts, and the adoption of rooftop solar.",
     key: [{ v: "6,200 MW", l: "Electricity demand in BESCOM's area at one reading on 28 November 2026", s: "sldc_snapshot_20261128" }, { v: "22,219", l: "Homes and buildings with rooftop solar systems, April 2026", s: "bescom_solar_2026" }, { v: "7%", l: "Share of PM Surya Ghar subsidy applications that led to an installation", s: "bescom_solar_2026" }],
     harm: [{ v: "59%", l: "Electricity use accounts for 59% of the city's greenhouse-gas emissions.", s: "bcap_summary_2023" }, { v: "0.73 kg", l: "Each kilowatt-hour drawn from India's grid emitted about 0.73 kg of carbon dioxide in 2023–24.", s: "cea_v20_weighted_2024" }] },
@@ -62,7 +62,7 @@ export const TOPICS = [
     harm: [{ v: "59%", l: "Electricity accounts for 59% of the city's greenhouse-gas emissions, and most of that electricity is generated from coal.", s: "bcap_summary_2023" }] },
   { id: "animals", name: "Animals", tint: "#eedfd3", ink: "#875a3d", blurb: "Street dogs, dog bites and the control of rabies", intro: "This page examines the city's street dogs and other free-roaming animals, dog bites and the control of rabies.",
     key: [{ v: "2.79 lakh", l: "Street dogs counted in the 2023 survey", s: "bbmp_dog_census_2023" }, { v: "72%", l: "Share of those dogs that had been sterilised", s: "bbmp_dog_census_2023" }, { v: "17,610", l: "Dog bites reported in one year", s: "dh_dog_bites" }] },
-  { id: "underserved", name: "Underserved communities", tint: "#ecdcdc", ink: "#7a4b55", blurb: "The residents and neighbourhoods that public services reach last", intro: "This page examines which residents and neighbourhoods public services reach last, and how the costs of poor service fall unevenly across income groups.",
+  { id: "underserved", name: "Underserved communities", tint: "#ecdcdc", ink: "#7a4b55", blurb: "The residents and neighbourhoods that public services reach last", intro: "This page examines which residents and neighbourhoods public services reach last, and how the costs of inadequate service fall unevenly across income groups.",
     key: [{ v: "₹6,914", l: "Median monthly consumption expenditure per person, urban Karnataka, 2023–24", s: "hces_2023_24_report" }, { v: "45–53%", l: "Shortfall of doctors and specialists in some public health facilities", s: "cag_public_health_2024" }],
     harm: [{ v: "Mavallipura", l: "Residents of Mavallipura, most of them from Scheduled Caste communities, lived beside the city's landfills until dumping was halted in 2012, and the water in their wells, borewells and lakes was found to be contaminated beyond permissible limits.", s: "esg_mavallipura; dte_mavallipura_2012" }] },
   { id: "crime", name: "Crime", tint: "#e5dee3", ink: "#5c4a60", blurb: "Crime reported to the police, how much is solved, and prevention", intro: "This page examines the crime that is reported to the police, how much of it is solved, and approaches to prevention.",
@@ -85,7 +85,7 @@ export const T = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 
 // Issues that are better solved together. Shown on ward pages; anyone can also pick their own pair.
 export const COMBOS = [
-  { ids: ["animals", "underserved"], why: "Street animals and bites hit poorer areas hardest; waste on streets feeds dogs and cattle." },
+  { ids: ["animals", "underserved"], why: "Street animals and bites hit underserved areas hardest; waste on streets feeds dogs and cattle." },
   { ids: ["crime", "underserved"], why: "Jobs, youth spaces and fair services prevent crime better than policing alone." },
   { ids: ["womens_safety", "road_safety"], why: "Lit footpaths, safe crossings and good bus stops make streets safer from both harassment and crashes." },
   { ids: ["womens_safety", "traffic"], why: "Safe, frequent buses keep women in work and out of costly private trips." },
@@ -182,8 +182,8 @@ export const GLOSSARY = {
   "Uptake": "The share of the people offered something who actually take it.",
   "Feed conversion": "How many kg of feed a hen eats to lay 1 kg of eggs. Most of an egg's water, land and carbon comes from growing that feed.",
   "Aquifer": "Rock or soil underground that holds water and lets it move, so wells can draw from it.",
-  Quintile: "One of five equal groups of people ranked from the lowest to the highest household consumption expenditure per person. The poorest quintile is the lowest-spending 20% of people; prose on this site also calls it the poorest fifth.",
-  Fractile: "A group of people defined by their position in a ranking, such as the poorest 5% or the 40–50% band. The national consumption survey reports spending by fractile.",
+  Quintile: "One of five equal groups of people ranked from the lowest to the highest household consumption expenditure per person. The lowest quintile is the lowest-spending 20% of people; prose on this site also calls it the lowest-spending fifth.",
+  Fractile: "A group of people defined by their position in a ranking, such as the lowest-spending 5% or the 40–50% band. The national consumption survey reports spending by fractile.",
   "Consumption expenditure": "What a household spends on goods and services in a month, divided by its members. The National Sample Survey uses it in place of income, which is hard to measure in India.",
   Median: "The middle value when everyone is ranked: half of people are above it and half below. Unlike the average, it is not pulled up by a few very large values.",
   Molestation: "The term police records use for assault or criminal force against a woman intended to outrage her modesty (Section 354 of the Indian Penal Code, now Section 74 of the Bharatiya Nyaya Sanhita). This site calls these sexual assault and harassment cases.",
@@ -290,7 +290,7 @@ export const GLOSSARY = {
   Landsat: "US satellites that have photographed the Earth since 1972; their heat band shows how hot the ground is.",
   OpenAQ: "A free, open archive of air-quality readings from monitors around the world.",
   DOI: "Digital Object Identifier: a permanent link and citation for a paper, dataset or piece of software.",
-  "Class E": "The worst of five water-quality classes: fit only for irrigation or industrial cooling with control.",
+  "Class E": "The lowest of five water-quality classes: fit only for irrigation or industrial cooling with control.",
   GTFS: "General Transit Feed Specification: the standard file format for bus and train timetables.",
 };
 
@@ -418,7 +418,7 @@ export const INVENTIONS = {
   ],
   buildings: [
     ["Compressed stabilised earth blocks", "in use", "Blocks of local soil mixed with a little cement or lime are pressed by machine and cured without firing, an approach developed and tested over decades at the Indian Institute of Science in Bengaluru; recent work finds lower embodied carbon and energy than fired clay bricks.", "Building with earth blocks avoids brick kilns and can use soil excavated on the site, although it needs trained masons and quality control.", "https://cst.iisc.ac.in/cst/uploads/2024/04/30/ba32b1ce1b6df3a893b1f901af3812da.pdf", "IISc Centre for Sustainable Technologies"],
-    ["Ultra-white cooling paint", "laboratory", "Researchers at Purdue University made a barium sulphate paint that reflects 98.1% of sunlight and kept surfaces more than 4.5°C below the air temperature outdoors.", "On the sheet-metal and concrete roofs of crowded wards such paint could lower indoor temperatures, although it must be applied thickly and is not yet sold for buildings.", "https://www.purdue.edu/newsroom/releases/2021/Q2/the-whitest-paint-is-here-and-its-the-coolest.-literally..HTML", "Purdue University (2021)"],
+    ["Ultra-white cooling paint", "laboratory", "Researchers at Purdue University made a barium sulphate paint that reflects 98.1% of sunlight and kept surfaces more than 4.5°C below the air temperature outdoors.", "On the sheet-metal and concrete roofs of densely built wards such paint could lower indoor temperatures, although it must be applied thickly and is not yet sold for buildings.", "https://www.purdue.edu/newsroom/releases/2021/Q2/the-whitest-paint-is-here-and-its-the-coolest.-literally..HTML", "Purdue University (2021)"],
   ],
   power: [
     ["Sand batteries", "in use", "In Finland, surplus wind and solar electricity heats sand or crushed stone to several hundred degrees, and the stored heat is drawn off for months; the first commercial unit (8 MWh) has run since 2022 and a 100 MWh unit followed.", "Bengaluru needs cooling more than heating, so the direct use is for industrial process heat, but the idea of storing cheap daytime solar power as heat could matter for factories around the city.", "https://polarnightenergy.com/reference/case-vatajankoski", "Polar Night Energy"],

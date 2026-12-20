@@ -95,7 +95,7 @@ CASES = [
  C("tamil_nadu_road_deaths", "Halving road deaths through data, black spots and trauma care", ("Tamil Nadu", "India"), "tamil_nadu", "2016-2019", [RS], "programme",
    "Crash records mapped in a GIS system, treatment of black spots with five or more deaths, trauma-care centres on high-risk corridors and stricter enforcement",
    "worked", "Road deaths fell from 17,218 in 2016 to 10,525 in 2019, a fall of about 39% in three years (the state reports larger falls against other baselines).",
-   "A clear target, a single crash database and fixes at the worst locations produced quick results; trauma care converted crashes into survivable injuries.",
+   "A clear target, a single crash database and fixes at the highest-risk locations produced quick results; trauma care converted crashes into survivable injuries.",
    ["wb_tn_road_safety", "swaddle_tn_road_2020"], level="state"),
  C("nyc_lighting_experiment", "Street lighting in public housing, tested by random allocation", ("New York", "USA"), "philadelphia", "2016", [PS, WS], "infrastructure",
    "Bright temporary light towers placed at randomly chosen public housing developments", "worked",

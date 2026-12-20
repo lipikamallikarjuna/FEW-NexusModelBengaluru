@@ -49,7 +49,7 @@
   "family": "economics",
   "kind": "method",
   "origin": "Little & Mirrlees; UK Green Book",
-  "description": "CBA that weights gains to poorer groups more heavily",
+  "description": "CBA that weights gains to lower-income groups more heavily",
   "topics": [
    "water_supply",
    "groundwater_lakes",

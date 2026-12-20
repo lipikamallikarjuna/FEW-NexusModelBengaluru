@@ -48,7 +48,7 @@ function signals(w) {
   else if (fc > 0) S.push({ t: "flooding", lvl: "med", x: `${fc} flood-prone spot${fc > 1 ? "s" : ""} in this ward.` });
   if (w.scst > C.scst * 1.5) S.push({ t: "underserved", lvl: w.covf100 < C.covf100 ? "high" : "med", x: `SC/ST residents are ${pct(w.scst)} of the ward (city ${pct(C.scst)}). Check that services reach them.` });
   if (bs.length) S.push({ t: "road_safety", lvl: "high", x: `Accident black spot here: ${bs.map((b) => b.name).join("; ")}.` });
-  if (w.density > 30000) { S.push({ t: "greening", lvl: "med", x: `Very crowded (${fmt(w.density)} people per km²): hot streets, little shade.` }); S.push({ t: "waste", lvl: "med", x: `About ${fmt(q.wasteTpd, 1)} tonnes of waste a day from a small area.` }); }
+  if (w.density > 30000) { S.push({ t: "greening", lvl: "med", x: `Very densely populated (${fmt(w.density)} people per km²), with hot streets and little shade.` }); S.push({ t: "waste", lvl: "med", x: `About ${fmt(q.wasteTpd, 1)} tonnes of waste a day from a small area.` }); }
   if (w.density < 5000) S.push({ t: "flooding", lvl: "med", x: `Growing edge of the city (${fmt(w.density)} people per km² in 2011): protect lakes, valleys and farmland before they are built over.` });
   S.push({ t: "animals", lvl: "", x: `About ${fmt(dg.dogs)} street dogs (estimate), ${fmt(dg.unneutered)} not yet neutered.` });
   S.push({ t: "water", lvl: "", x: "Shallow wells in Bengaluru often have too much nitrate: test borewell and tanker water." });

@@ -52,7 +52,7 @@ const wps = (w) => wp(w) / D.open.pop.city * D.wards.reduce((t, u) => t + u.pop,
 Object.assign(CHORO, {
   "greening:trees": { topic: "greening", open: "land", tag: "satellite", label: "Tree cover, share of the ward (darker = fewer trees)", v: (w) => land(w) && 1 - land(w).tree, f: (w) => `${pct(land(w).tree)} tree cover, ${pct(land(w).built)} built up (2021)` },
   "greening:heat": { topic: "greening", open: "heat", tag: "satellite", label: "Hot-season ground temperature vs the city (darker = hotter)", v: (w) => hot(w) && hot(w).vs_city, f: (w) => `${fmt(hot(w).lst_c, 1)} °C ground surface, ${hot(w).vs_city >= 0 ? "+" : ""}${fmt(hot(w).vs_city, 1)} °C vs the city` },
-  "underserved:density": { topic: "underserved", open: "pop", tag: "WorldPop", label: "People per km² (darker = more crowded)", v: (w) => wp(w) != null && wps(w) / w.area, f: (w) => `about ${fmt(Math.round(wps(w) / 100) * 100)} people (WorldPop ${D.open.pop.year} pattern scaled to the city), ${fmt(wps(w) / w.area)} per km²` },
+  "underserved:density": { topic: "underserved", open: "pop", tag: "WorldPop", label: "People per km² (darker = more densely populated)", v: (w) => wp(w) != null && wps(w) / w.area, f: (w) => `about ${fmt(Math.round(wps(w) / 100) * 100)} people (WorldPop ${D.open.pop.year} pattern scaled to the city), ${fmt(wps(w) / w.area)} per km²` },
 });
 
 export const LAYERS = {

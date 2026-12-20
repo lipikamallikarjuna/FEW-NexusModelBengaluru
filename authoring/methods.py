@@ -17,7 +17,7 @@ def M(id, name, family, kind, origin, desc, topics, maturity="established", twin
 METHODS = [
  # ---------------- cross-cutting: decision, evaluation, systems, ethics ----------------
  M("cba", "Cost-benefit analysis", "economics", "method", "Welfare economics; Dupuit, US Flood Control Act 1936", "Monetise costs and benefits over time and compare by net present value", ALL),
- M("social_cba", "Social cost-benefit analysis with distributional weights", "economics", "method", "Little & Mirrlees; UK Green Book", "CBA that weights gains to poorer groups more heavily", ALL),
+ M("social_cba", "Social cost-benefit analysis with distributional weights", "economics", "method", "Little & Mirrlees; UK Green Book", "CBA that weights gains to lower-income groups more heavily", ALL),
  M("cea", "Cost-effectiveness analysis", "economics", "method", "Health and environmental economics", "Cost per unit of outcome (per MLD saved, per bite averted, per tonne diverted)", ALL),
  M("ahp", "Analytic Hierarchy Process", "optimisation", "method", "Saaty (1980)", "Multi-criteria weighting by pairwise comparison", ALL),
  M("outranking", "Outranking MCDA (PROMETHEE, ELECTRE)", "optimisation", "method", "Roy; Brans", "Ranks options across criteria without full compensation between them", ALL),

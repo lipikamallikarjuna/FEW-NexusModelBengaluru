@@ -3496,7 +3496,7 @@
   "type": "news",
   "peer_reviewed": false,
   "evidence_grade": "news",
-  "key_points": "KSPCB tested lakes monthly from April to November 2025: none met Class A, B or C (drinkable after treatment or bathing); nearly four in ten were in Class E, the worst, every month; 46.6% in May 2025. Untreated sewage is the main cause.",
+  "key_points": "KSPCB tested lakes monthly from April to November 2025: none met Class A, B or C (drinkable after treatment or bathing); nearly four in ten were in Class E, the lowest, every month; 46.6% in May 2025. Untreated sewage is the main cause.",
   "use_note": "Lake pollution on the water page.",
   "url": "https://newskarnataka.com/bengaluru/nearly-40-bengaluru-lakes-in-worst-water-quality-class/22022026/",
   "topics": [
@@ -4139,7 +4139,7 @@
   "evidence_grade": "news",
   "key_points": "A dataset built from citizen complaints and traffic police inputs: about 9,973 potholes on ward roads and 4,400 on arterial and sub-arterial roads. West Corporation had the most potholes (3,639) and the lowest repair rate; North Corporation fixed 3,057 of 4,870 (62.8%). Read from a search summary; the article could not be opened, so the figures are to verify.",
   "numbers": "Ward roads 9,973; main roads 4,400; West 3,639; North 3,057 of 4,870 fixed",
-  "use_note": "Roads: where potholes are worst.",
+  "use_note": "Roads: where potholes are most numerous.",
   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/outer-bengaluru-in-worst-shape-as-dataset-showsreality-of-pothole-conditions-3739487",
   "topics": [
    "roads_infrastructure"
@@ -4624,8 +4624,8 @@
   "type": "dataset",
   "peer_reviewed": false,
   "evidence_grade": "descriptive",
-  "key_points": "Our tabulation of the public-use data (tools/nss76_water.py), urban Karnataka (2,399 households) and Bengaluru Urban district (840). Share of people whose main water for cooking, washing and bathing is piped to the home or plot: 78% in urban Karnataka and 83% in Bengaluru, about the same in every spending fifth. Borewells are the main source for 20% of Bengaluru's richest fifth and almost none of its poorest. Public taps serve 10% of Bengaluru's poorest fifth and almost no one else. 42% of Bengaluru drinks bottled or can water. Bengaluru fifths have 99-292 households each, so differences under about 8 points are not reliable. Before the 2024-25 Cauvery Stage V extension. Also by fifth, Bengaluru (poorest to richest): city garbage pickup 65, 86, 90, 90, 74%; metal or asbestos sheet roof 16, 1, 4, 1, 0%; owns an independent house 25, 21, 18, 15, 23%. In urban Karnataka owning an independent house falls from 59% (poorest) to 23% (richest).",
-  "numbers": "Bengaluru 2018: piped home water 83% (75-89% across fifths); borewell 0-20%; public tap 10% of poorest fifth",
+  "key_points": "Our tabulation of the public-use data (tools/nss76_water.py), urban Karnataka (2,399 households) and Bengaluru Urban district (840). Share of people whose main water for cooking, washing and bathing is piped to the home or plot: 78% in urban Karnataka and 83% in Bengaluru, about the same in every spending fifth. Borewells are the main source for 20% of Bengaluru's richest fifth and almost none of its lowest-spending. Public taps serve 10% of Bengaluru's lowest-spending fifth and almost no one else. 42% of Bengaluru drinks bottled or can water. Bengaluru fifths have 99-292 households each, so differences under about 8 points are not reliable. Before the 2024-25 Cauvery Stage V extension. Also by fifth, Bengaluru (lowest to highest spending): city garbage pickup 65, 86, 90, 90, 74%; metal or asbestos sheet roof 16, 1, 4, 1, 0%; owns an independent house 25, 21, 18, 15, 23%. In urban Karnataka owning an independent house falls from 59% (poorest) to 23% (richest).",
+  "numbers": "Bengaluru 2018: piped home water 83% (75-89% across fifths); borewell 0-20%; public tap 10% of lowest-spending fifth",
   "use_note": "Who has a piped connection, by spending group.",
   "url": "https://microdata.gov.in/NADA/index.php/catalog/153",
   "topics": [
@@ -5422,7 +5422,7 @@
   "type": "news",
   "peer_reviewed": false,
   "evidence_grade": "news",
-  "key_points": "Announced in the 2017-18 budget (some reports say 2016) to build one lakh flats for the urban poor in Bengaluru Urban; land shortage forced a redesign into G+14 towers; the High Court criticised the state for not finishing and ordered a refund to a buyer. Read from a search summary of the article; to verify against the original.",
+  "key_points": "Announced in the 2017-18 budget (some reports say 2016) to build one lakh flats for low-income urban households in Bengaluru Urban; land shortage forced a redesign into G+14 towers; the High Court criticised the state for not finishing and ordered a refund to a buyer. Read from a search summary of the article; to verify against the original.",
   "numbers": "One lakh flats promised (2017)",
   "use_note": "Timeline: one lakh housing.",
   "url": "https://www.livelaw.in/high-court/karnataka-high-court/karnataka-high-court-raps-state-delayed-1lakh-bengaluru-housing-project-orders-refund-545483",
@@ -5440,7 +5440,7 @@
   "type": "news",
   "peer_reviewed": false,
   "evidence_grade": "news",
-  "key_points": "BBMP signed with Maverick Holdings in 2012: 1,512 homes for the poor on 8 of 15.64 acres, the rest commercial. Over 900 families were evicted in January 2013; building began in 2017 and stopped in March 2020; only 141 flats exist. Year of the article to verify. Read from a search summary of the article; to verify against the original.",
+  "key_points": "BBMP signed with Maverick Holdings in 2012: 1,512 homes for low-income families on 8 of 15.64 acres, the rest commercial. Over 900 families were evicted in January 2013; building began in 2017 and stopped in March 2020; only 141 flats exist. Year of the article to verify. Read from a search summary of the article; to verify against the original.",
   "numbers": "141 of 1,512 flats",
   "use_note": "Timeline: Ejipura housing.",
   "url": "https://citizenmatters.in/status-of-ews-ejipura-quarters-construction-bbmp-maverick-ppp/",

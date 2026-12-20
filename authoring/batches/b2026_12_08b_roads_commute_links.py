@@ -31,7 +31,7 @@ EVIDENCE = [
    "news", "A dataset built from citizen complaints and traffic police inputs: about 9,973 potholes on ward roads and 4,400 on arterial and sub-arterial roads. "
    "West Corporation had the most potholes (3,639) and the lowest repair rate; North Corporation fixed 3,057 of 4,870 (62.8%). Read from a search summary; "
    "the article could not be opened, so the figures are to verify.", "Ward roads 9,973; main roads 4,400; West 3,639; North 3,057 of 4,870 fixed",
-   "Roads: where potholes are worst.",
+   "Roads: where potholes are most numerous.",
    "https://www.deccanherald.com/india/karnataka/bengaluru/outer-bengaluru-in-worst-shape-as-dataset-showsreality-of-pothole-conditions-3739487", [R], "Bengaluru"),
  E("theweek_potholes_2025", "'City of potholes'? Why Bengaluru's road crisis persists (The Week, 27 September 2025)", "The Week", 2025, "news", False, "news",
    "Municipal data in September 2025: 14,795 potholes identified, 8,046 still to be repaired. Attribution to verify.", "14,795 identified; 8,046 unrepaired",

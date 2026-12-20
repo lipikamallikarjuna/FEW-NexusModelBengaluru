@@ -9443,7 +9443,7 @@
   },
   "preconditions": [],
   "mechanism": "",
-  "lessons": "Cheap engineering fixes at the worst 500 m stretches give quick results",
+  "lessons": "Cheap engineering fixes at the highest-risk 500 m stretches give quick results",
   "cost_class": "medium",
   "levers": [],
   "evidence_grade": "descriptive",
@@ -9581,7 +9581,7 @@
  },
  {
   "id": "medellin_social_urbanism",
-  "title": "Social urbanism in Medellín's poorest districts",
+  "title": "Social urbanism in Medellín's lowest-income districts",
   "place": {
    "city": "Medellín",
    "country": "Colombia",
@@ -9859,7 +9859,7 @@
   "description": "Water bills capped at about 2-4% of household income for eligible households",
   "outcome": {
    "status": "worked",
-   "summary": "Keeps poorer households connected while others pay full tariffs (reported)",
+   "summary": "Keeps lower-income households connected while others pay full tariffs (reported)",
    "metrics": []
   },
   "context": {
@@ -9876,7 +9876,7 @@
   },
   "preconditions": [],
   "mechanism": "",
-  "lessons": "Fair tariffs protect the poor without cheap water for all",
+  "lessons": "Fair tariffs protect low-income households without cheap water for all",
   "cost_class": "medium",
   "levers": [],
   "evidence_grade": "descriptive",
@@ -10742,7 +10742,7 @@
   },
   "preconditions": [],
   "mechanism": "",
-  "lessons": "A clear target, a single crash database and fixes at the worst locations produced quick results; trauma care converted crashes into survivable injuries.",
+  "lessons": "A clear target, a single crash database and fixes at the highest-risk locations produced quick results; trauma care converted crashes into survivable injuries.",
   "cost_class": "medium",
   "levers": [],
   "evidence_grade": "descriptive",

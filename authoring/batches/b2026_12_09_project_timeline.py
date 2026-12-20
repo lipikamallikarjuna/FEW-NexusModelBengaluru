@@ -199,12 +199,12 @@ EVIDENCE = [
    "https://www.thenewsminute.com/karnataka/bbmp-seeks-rs-300-crore-revival-indira-canteens-bengaluru-177860", [FS], "Bengaluru"),
  # housing and buildings
  E("one_lakh_housing_reporting", "Chief Minister's one lakh housing scheme for Bengaluru (Deccan Herald 2018; LiveLaw 2026)", "Deccan Herald; LiveLaw", 2026, "news", False, "news",
-   "Announced in the 2017-18 budget (some reports say 2016) to build one lakh flats for the urban poor in Bengaluru Urban; land shortage forced a redesign into "
+   "Announced in the 2017-18 budget (some reports say 2016) to build one lakh flats for low-income urban households in Bengaluru Urban; land shortage forced a redesign into "
    "G+14 towers; the High Court criticised the state for not finishing and ordered a refund to a buyer. " + SUMMARY_NOTE, "One lakh flats promised (2017)",
    "Timeline: one lakh housing.", "https://www.livelaw.in/high-court/karnataka-high-court/karnataka-high-court-raps-state-delayed-1lakh-bengaluru-housing-project-orders-refund-545483",
    [HO], "Bengaluru"),
  E("cm_ejipura_ews", "Ejipura EWS quarters: two decades on, still waiting for a home (Citizen Matters)", "Citizen Matters", 2023, "news", False, "news",
-   "BBMP signed with Maverick Holdings in 2012: 1,512 homes for the poor on 8 of 15.64 acres, the rest commercial. Over 900 families were evicted in January 2013; "
+   "BBMP signed with Maverick Holdings in 2012: 1,512 homes for low-income families on 8 of 15.64 acres, the rest commercial. Over 900 families were evicted in January 2013; "
    "building began in 2017 and stopped in March 2020; only 141 flats exist. Year of the article to verify. " + SUMMARY_NOTE, "141 of 1,512 flats",
    "Timeline: Ejipura housing.", "https://citizenmatters.in/status-of-ews-ejipura-quarters-construction-bbmp-maverick-ppp/", [HO], "Bengaluru"),
  E("dh_akrama_sakrama_2017", "Apex court stays Akrama-Sakrama (Deccan Herald, January 2017)", "Deccan Herald", 2017, "news", False, "news",
@@ -366,7 +366,7 @@ RAW = [
  P("one_lakh_housing", "Chief Minister's one lakh homes for Bengaluru", "housing_buildings", "Rajiv Gandhi Housing Corporation", 2017, None, None, "delayed", None, None,
    "Promised in 2017 for the urban poor; land shortages forced tall towers instead, and in 2026 the High Court rapped the state for delays.",
    ["one_lakh_housing_reporting"], to_find=["budget_cr_then", "cost_cr_now", "first_deadline", "current_deadline"]),
- P("ejipura_ews", "Ejipura homes for the poor (EWS quarters, 1,512 flats)", "housing_buildings", "BBMP with Maverick Holdings", 2012, None, None, "stalled", None, None,
+ P("ejipura_ews", "Ejipura homes for low-income families (EWS quarters, 1,512 flats)", "housing_buildings", "BBMP with Maverick Holdings", 2012, None, None, "stalled", None, None,
    "Over 900 families were evicted in 2013; building stopped in 2020 and only 141 of 1,512 flats stand.",
    ["cm_ejipura_ews", "ejipura_eviction"], stopped_year=2020, to_find=["first_deadline"], not_applicable=["budget_cr_then", "cost_cr_now", "current_deadline"],
    notes="A public-private deal: the builder got land for commercial use instead of payment."),

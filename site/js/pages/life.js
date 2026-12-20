@@ -52,7 +52,7 @@ const SECTIONS = [
     "census2011_blr_district; dh_ka_enrolment_2024_25",
     "Learning outcomes, dropout, teachers per pupil and spending on schools in the city."],
 
-  ["work", "Work, income and inequality", "Bengaluru Urban produces two-fifths of Karnataka's output, and its output per person is six times that of the poorest district. That figure, however, is not what households earn: half of the people in urban Karnataka spend less than ₹6,914 a month, and many workers are paid by the day.",
+  ["work", "Work, income and inequality", "Bengaluru Urban produces two-fifths of Karnataka's output, and its output per person is six times that of the lowest-income district. That figure, however, is not what households earn: half of the people in urban Karnataka spend less than ₹6,914 a month, and many workers are paid by the day.",
     [{ value: "40.4%", label: "Share of Karnataka's output (GSDP) produced in Bengaluru Urban, 2024–25" },
      { value: "₹6,914", label: "Median monthly consumption expenditure per person, urban Karnataka, 2023–24", note: "Half of residents spend less" },
      { value: "₹692.51", label: "Minimum daily wage for unskilled construction work in Bengaluru, 2025–26" },

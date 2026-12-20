@@ -18,7 +18,7 @@ EVIDENCE = [
       url="https://www.sciencedirect.com/science/article/pii/S1309104218304835", topics=["air_quality", "transport_traffic", "solid_waste"], place="Bengaluru", batch=BATCH),
  dict(id="kspcb_lakes_2025", title="Nearly 40% of Bengaluru lakes in worst water quality class (News Karnataka, Feb 2026, from KSPCB monitoring data)",
       authors="News Karnataka", year=2026, type="news", peer_reviewed=False, evidence_grade="news",
-      key_points="KSPCB tested lakes monthly from April to November 2025: none met Class A, B or C (drinkable after treatment or bathing); nearly four in ten were in Class E, the worst, every month; "
+      key_points="KSPCB tested lakes monthly from April to November 2025: none met Class A, B or C (drinkable after treatment or bathing); nearly four in ten were in Class E, the lowest, every month; "
                  "46.6% in May 2025. Untreated sewage is the main cause.",
       use_note="Lake pollution on the water page.", url="https://newskarnataka.com/bengaluru/nearly-40-bengaluru-lakes-in-worst-water-quality-class/22022026/",
       topics=["groundwater_lakes", "wastewater_reuse"], place="Bengaluru", batch=BATCH),
