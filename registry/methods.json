@@ -3784,7 +3784,7 @@
    "public_health"
   ],
   "maturity": "established",
-  "twin_status": "catalogued",
+  "twin_status": "in_twin",
   "access": "",
   "scale": "",
   "verification": "to_verify"
@@ -6421,5 +6421,22 @@
   "scale": "",
   "verification": "to_verify",
   "batch": "2026-12-09-project-timeline"
+ },
+ {
+  "id": "dog_rabies_seiv",
+  "name": "Dog rabies transmission model (susceptible, incubating, infectious, vaccinated)",
+  "family": "health",
+  "kind": "model",
+  "origin": "Compartmental epidemic models (Kermack and McKendrick); rabies form after Hampson 2009 and Fitzpatrick 2016",
+  "description": "Follow rabies through street dogs under vaccination, neutering and sheltering, and estimate human deaths and cost",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "maturity": "established",
+  "twin_status": "in_twin",
+  "access": "open",
+  "scale": "city",
+  "verification": "to_verify"
  }
 ]

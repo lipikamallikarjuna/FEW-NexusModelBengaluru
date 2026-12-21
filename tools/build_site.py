@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from engine.registry import Registry
 from engine import briefs as BR, transfer, links, calibration, pathway, nexus as NX, food, timeline
-from engine.modules import water, waste, traffic, dogs, air, household as H
+from engine.modules import water, waste, traffic, dogs, air, rabies, household as H
 from engine.adapters import flood, groundwater
 
 OUT = os.path.join(HERE, "site", "data")
@@ -161,13 +161,21 @@ def fixtures(reg):
     F = H.factors(reg.factors)
     yrs = list(range(2026, 2036))
     return dict(water=water.run(reg.params("water"), yrs), waste=waste.run(reg.params("waste"), yrs), traffic=traffic.run(reg.params("traffic"), yrs),
-                dogs=dogs.run(reg.params("dogs"), yrs), flood=flood._fallback(reg.params("flood")), household=H.footprint(reg.params("household"), F),
+                dogs=dogs.run(reg.params("dogs"), yrs), rabies=_rabies(reg, yrs), flood=flood._fallback(reg.params("flood")), household=H.footprint(reg.params("household"), F),
                 factors=F, flood_valleys=flood.VALLEYS, kc=_kc(reg.params("flood")),
                 links=links.run(reg.params("links"), reg.params("water"), reg.params("waste"), reg.params("traffic"), yrs),
                 air=air.run(reg.params("air")), groundwater=_gw(reg.params("groundwater")),
                 water_bills=NX.water_bills_by_group(reg.params("stress"), reg.params("household"),
                                                     json.load(open(os.path.join(CITY, "data", "hces_2023_24_karnataka_urban.json")))["fractiles"]),
                 eggs=_eggs(reg, F), timeline=_timeline())
+
+
+def _rabies(reg, yrs):
+    """Rabies fixtures: the model at present values and with levers and uncertain inputs moved, and the strategy comparison."""
+    p, d = reg.params("rabies"), reg.params("dogs"); now = {k: ({**p, **d})[k] for k in rabies.LEVERS}
+    changes = [{}, dict(campaign_pct_per_yr=70), dict(sheltered_pct_per_yr=10, sterilisations_per_yr=60000), dict(campaign_pct_per_yr=0), dict(r0=1.85, immunity_years=2, treated_pct=60)]
+    pick = lambda q, c: {**q, **{k: v for k, v in c.items() if k in q}}
+    return dict(cases=[dict(change=c, rows=rabies.run(pick(p, c), pick(d, c), yrs, now)) for c in changes], compare=rabies.compare(p, d, yrs))
 
 
 def _timeline():

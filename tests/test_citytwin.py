@@ -338,3 +338,45 @@ def test_kc_valley_routing_responds_to_storms_and_lakes(reg, tmp_path):
     path = flood.write_kc_swmm_inp(str(tmp_path / "kc.inp"), p)
     txt = open(path).read()
     assert "[STORAGE]" in txt and "ST_bellandur" in txt and "C_k100 J_k100 ST_bellandur" in txt
+
+
+# ---- rabies in street dogs
+def _rab(reg, **ch):
+    from engine.modules import rabies as R
+    p, d = reg.params("rabies"), reg.params("dogs"); now = {k: ({**p, **d})[k] for k in R.LEVERS}
+    return R.run({**p, **{k: v for k, v in ch.items() if k in p}}, {**d, **{k: v for k, v in ch.items() if k in d}}, now=now)
+
+
+def test_rabies_fades_above_the_herd_threshold_and_spreads_below_it(reg):
+    r0 = reg.params("rabies")["r0"]
+    for rows in (_rab(reg), _rab(reg, campaign_pct_per_yr=70), _rab(reg, campaign_pct_per_yr=0)):
+        for r in rows:
+            if not r["grows"]: assert r["immune_pct"] > 100 * (1 - 1 / r0) - 1
+    assert not any(r["grows"] for r in _rab(reg, campaign_pct_per_yr=70))
+    assert any(r["grows"] for r in _rab(reg, campaign_pct_per_yr=0))
+
+
+def test_rabies_below_threshold_is_sustained_only_by_arrivals(reg):
+    assert sum(r["rabid_dogs"] for r in _rab(reg, imported_rabid_per_yr=0)) < 1e-6
+    one, two = _rab(reg, imported_rabid_per_yr=10), _rab(reg, imported_rabid_per_yr=20)
+    assert two[-1]["rabid_dogs"] == pytest.approx(2 * one[-1]["rabid_dogs"], rel=0.02)
+    # with steady immunity the yearly total is close to arrivals / (1 - Re)
+    r = _rab(reg)[-1]
+    assert r["rabid_dogs"] == pytest.approx(reg.params("rabies")["imported_rabid_per_yr"] / (1 - r["re"]), rel=0.15)
+
+
+def test_rabies_strategies(reg):
+    from engine.modules import rabies as R
+    c = {x["id"]: x for x in R.compare(reg.params("rabies"), reg.params("dogs"))}
+    assert c["mass"]["human_deaths"] < c["present"]["human_deaths"] < c["half"]["human_deaths"]
+    assert c["shelter"]["cost_cr"] > 10 * c["mass"]["cost_cr"]                       # upkeep accumulates with the dogs held
+    assert c["shelter"]["dogs_end"] < c["present"]["dogs_end"] and c["shelter"]["bites"] < c["present"]["bites"]
+    assert c["neuter"]["births"] < c["present"]["births"]
+    assert c["present"]["cost_per_death_averted_cr"] is None
+
+
+def test_rabies_treatment_and_threshold_agree_with_sources(reg):
+    p = reg.params("rabies")
+    assert _rab(reg, treated_pct=90)[0]["human_deaths"] < _rab(reg, treated_pct=50)[0]["human_deaths"]
+    assert 100 * (1 - 1 / p["r0"]) < 30                                              # Fitzpatrick 2016: threshold below 30% for R0 = 1.41
+    assert 0.5 < _rab(reg)[0]["human_deaths"] < 3                                    # same order as the 1.17 a year of the Bengaluru decision tree

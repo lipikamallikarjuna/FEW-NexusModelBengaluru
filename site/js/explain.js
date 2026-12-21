@@ -42,11 +42,18 @@ export const MODELS = {
     origin: "Bureau of Public Roads (US), 1964", code: "engine/modules/traffic.py · site/js/models.js" },
   dogs: { name: "Street dogs (birth and death with a limit)", topic: "animals", q: "How fast does neutering bring the number of street dogs down?",
     plain: "Dogs are born, die and arrive (abandoned pets). Only dogs that are not neutered have puppies, and births slow as an area runs out of food and shelter. Less street food waste lowers that limit.",
-    steps: ["Births come only from dogs not yet neutered", "Births slow as the population nears what the area can feed", "Deaths and abandoned pets each year", "Neutering each year, capped by how many fertile dogs there are", "Rabies stops spreading once 70% are vaccinated (WHO)"],
+    steps: ["Births come only from dogs not yet neutered", "Births slow as the population nears what the area can feed", "Deaths and abandoned pets each year", "Neutering each year, capped by how many fertile dogs there are"],
     formula: "births = b × (N − S) × max(0, 1 − N/K)",
-    inputs: "Dog count (2023 survey), birth and death rates, neutering and vaccination, street food waste", outputs: "Dogs, neutered share, bites",
+    inputs: "Dog count (2023 survey), birth and death rates, neutering, street food waste", outputs: "Dogs, neutered share, bites",
     limits: "City-wide; published rates, not Bengaluru measurements for every input.",
     origin: "Logistic population model (Verhulst); used in dog population management studies", code: "engine/modules/dogs.py · site/js/models.js" },
+  rabies: { name: "Rabies in street dogs", topic: "animals", q: "Which prevents more human deaths for the money: vaccinating, neutering or sheltering dogs?",
+    plain: "The model follows, day by day, the share of street dogs that are unprotected, infected but not yet ill, rabid, or protected by vaccine. Rabies fades when enough dogs are protected that each rabid dog infects fewer than one other.",
+    steps: ["The street-dog model supplies the number of dogs, births and neutering for each year", "Each rabid dog infects others in proportion to the share of dogs that are unprotected", "Vaccine doses reach dogs at random, some doses do not take, and protection wears off over the years", "Pups and abandoned dogs arrive unprotected, and a few rabid dogs arrive from outside the city", "People bitten by rabid dogs and not treated may die; the costs of doses, surgery and shelters are added up"],
+    formula: "dogs infected by one rabid dog = R0 × unprotected share\nhuman deaths = rabid dogs × people bitten per rabid dog × share not treated × chance of rabies",
+    inputs: "R0 and illness periods fitted for Tamil Nadu, doses given in Bengaluru, immunity measured in Bengaluru's dogs, treatment of bitten people, unit costs", outputs: "Immune share, rabid dogs, human deaths, cost, and cost per death prevented",
+    limits: "The city is treated as one evenly mixed population of street dogs; pets, wildlife and differences between wards are left out. Once rabies can spread on its own the model overstates deaths greatly, so no count is shown. People treated with even one dose are counted as protected.",
+    origin: "Compartmental epidemic models (Kermack and McKendrick, 1927); rabies form after Hampson et al. 2009 and Fitzpatrick et al. 2016", code: "engine/modules/rabies.py · site/js/models.js" },
   rational: { name: "Storm flow (rational method)", topic: "flooding", q: "Will the drains hold a big storm?",
     plain: "Peak flow from a valley depends on how hard it rains, how big the valley is and how much of it is paved (paved ground sheds water instead of soaking it up). That peak is compared with what the main drain can carry.",
     steps: ["Rain intensity for a design storm, for the time water takes to cross the valley", "Share of rain that runs off, from the paved share", "Rain caught by harvesting and sponge measures lowers the intensity", "Peak flow compared with drain capacity"],
@@ -240,7 +247,7 @@ export const MODELS = {
 // Which explainers belong to which topic page.
 export const TOPIC_MODELS = {
   water: ["water_balance", "groundwater", "linked_city", "drought", "who_pays"], waste: ["waste_fod", "bioenergy"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr", "commute", "linked_city"],
-  animals: ["dogs"], flooding: ["rational", "kc_valley"], food: ["footprint", "diet_water", "school_eggs", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
+  animals: ["dogs", "rabies"], flooding: ["rational", "kc_valley"], food: ["footprint", "diet_water", "school_eggs", "farms"], road_safety: ["nilsson"], roads: ["potholes"], power: ["dispatch", "linked_city"],
   buildings: ["rules_solar"], budget: ["unit_cost", "project_timeline"], underserved: ["case_fit", "who_pays", "who_gains"], weather: ["alerts"], greening: ["trees_heat"],
 };
 export const COMMON = ["sensitivity", "hindcast", "case_fit"];

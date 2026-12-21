@@ -61,9 +61,63 @@ export function dogs(p, years = YEARS()) {
     const births = p.birth_rate * (N - S) * Math.max(0, 1 - N / K);
     const dN = p.death_rate * N, dS = p.death_rate * S;
     const ster = Math.min(p.sterilisations_per_yr, Math.max(0, N - S));
-    N = Math.max(0, N + births - dN + (p.inflow_per_yr || 0));
-    S = Math.min(N, Math.max(0, S - dS + ster));
-    return { year: y, dog_population: N, sterilised_pct: N ? 100 * S / N : 0, bites_per_yr: N / 1000 * p.bites_per_1000_dogs, rabies_interrupted: p.vaccination_pct >= 70 };
+    const gone = N * (p.removed_pct_per_yr || 0) / 100, goneS = N ? gone * S / N : 0;
+    N = Math.max(0, N + births - dN + (p.inflow_per_yr || 0) - gone);
+    S = Math.min(N, Math.max(0, S - dS + ster - goneS));
+    return { year: y, dog_population: N, sterilised_pct: N ? 100 * S / N : 0, bites_per_yr: N / 1000 * p.bites_per_1000_dogs, rabies_interrupted: p.vaccination_pct >= 70, births, sterilised_in_year: ster, removed_in_year: gone };
+  });
+}
+
+// Dog rabies, human deaths and cost: the same equations as engine/modules/rabies.py. p: rabies parameters, d: dogs parameters,
+// now: present lever values, which set the starting immunity. When "grows" is true the counts are not a forecast.
+export const RABIES_LEVERS = ["campaign_pct_per_yr", "sheltered_pct_per_yr", "sterilisations_per_yr", "inflow_per_yr", "waste_food_cut_pct"];
+export const RABIES_STRATEGIES = [
+  { id: "present", name: "Present programme continues", set: {} },
+  { id: "half", name: "Vaccination campaign halved", set: {}, times: { campaign_pct_per_yr: 0.5 } },
+  { id: "mass", name: "Vaccinate 70% of street dogs every year", set: { campaign_pct_per_yr: 70 } },
+  { id: "neuter", name: "Neuter 60,000 dogs a year", set: { sterilisations_per_yr: 60000 } },
+  { id: "both", name: "Both: vaccinate 70% and neuter 60,000", set: { sterilisations_per_yr: 60000, campaign_pct_per_yr: 70 } },
+  { id: "shelter", name: "Move 10% of street dogs to shelters every year", set: { sheltered_pct_per_yr: 10 } },
+];
+const pick = (base, ch) => { const o = { ...base }; for (const k in ch) if (k in base) o[k] = ch[k]; return o; };
+export const rabiesNow = (p, d) => Object.fromEntries(RABIES_LEVERS.map((k) => [k, k in d ? d[k] : p[k]]));
+function rabiesStart(p, d) {
+  const N = d.dog_population, y1 = dogs(d, [0])[0], enter = (y1.births + d.inflow_per_yr) / N;
+  const gain = p.vaccine_take_pct / 100 * (p.campaign_pct_per_yr / 100 + y1.sterilised_in_year / N);
+  const v = gain / (gain + enter + 1 / p.immunity_years), re = p.r0 * (1 - v);
+  const n = p.imported_rabid_per_yr / N / 365 / Math.max(0.1, 1 - re);
+  return [v, n * p.incubation_days, n * p.infectious_days];
+}
+export function rabies(p, d, years = YEARS(), now = {}) {
+  let [v, e, i] = rabiesStart(pick(p, now), pick(d, now)), s = 1 - v - e - i, prev = +d.dog_population, shelter = 0;
+  const beta = p.r0 / p.infectious_days, sig = 1 / p.incubation_days, alpha = 1 / p.infectious_days, wane = 1 / p.immunity_years / 365, take = p.vaccine_take_pct / 100;
+  return dogs({ ...d, removed_pct_per_yr: p.sheltered_pct_per_yr }, years).map((r) => {
+    const N = Math.max(1, (prev + r.dog_population) / 2), enter = (r.births + d.inflow_per_yr) / N / 365, doses = p.campaign_pct_per_yr / 100 * N;
+    const dose = take * (doses + r.sterilised_in_year) / N / 365, imp = p.imported_rabid_per_yr / N / 365;
+    let rabid = 0, top = 0;
+    for (let k = 0; k < 365; k++) {
+      const nw = beta * s * i, on = sig * e;
+      const s1 = s + enter - nw - dose * s + wane * v, e1 = e + nw - on, i1 = i + on + imp - alpha * i, v1 = v + dose * s - wane * v, t = s1 + e1 + i1 + v1;
+      s = s1 / t; e = e1 / t; i = i1 / t; v = v1 / t; rabid += (on + imp) * N; top = Math.max(top, beta / alpha * s);
+    }
+    const bitten = rabid * p.bitten_per_rabid_dog, entered = shelter; shelter = shelter * (1 - d.death_rate) + r.removed_in_year; prev = r.dog_population;
+    return { year: r.year, dog_population: r.dog_population, births: r.births, immune_pct: 100 * v, re: p.r0 * s, rabid_dogs: rabid, people_bitten: bitten, bites: r.bites_per_yr,
+      human_deaths: bitten * (1 - p.treated_pct / 100) * p.death_untreated_pct / 100, dogs_in_shelters: shelter, doses,
+      cost_cr: (doses * p.cost_dose_rs + r.sterilised_in_year * p.cost_sterilisation_rs + (entered + shelter) / 2 * 12 * p.cost_shelter_month_rs) / 1e7, grows: top >= 1 };
+  });
+}
+export function rabiesTotals(rows) {
+  const sum = (k) => rows.reduce((a, r) => a + r[k], 0), z = rows.at(-1);
+  return { human_deaths: sum("human_deaths"), rabid_dogs: sum("rabid_dogs"), births: sum("births"), bites: sum("bites"), cost_cr: sum("cost_cr"), dogs_end: z.dog_population,
+    re_end: z.re, immune_end: z.immune_pct, shelter_end: z.dogs_in_shelters, grows: rows.some((r) => r.grows) };
+}
+export function rabiesCompare(p, d, years = YEARS(), now = rabiesNow(p, d)) {
+  let b;
+  return RABIES_STRATEGIES.map((st) => {
+    const ch = { ...st.set }; Object.entries(st.times || {}).forEach(([k, f]) => { ch[k] = f * now[k]; });
+    const t = rabiesTotals(rabies(pick(p, ch), pick(d, ch), years, now)); b = b || t;
+    const averted = b.human_deaths - t.human_deaths, extra = t.cost_cr - b.cost_cr;
+    return { id: st.id, name: st.name, ...t, deaths_averted: averted, extra_cost_cr: extra, cost_per_death_averted_cr: averted > 1e-6 && extra > 0 && !t.grows ? extra / averted : null };
   });
 }
 

@@ -4,6 +4,7 @@ import { wardMap } from "../map.js";
 import { floodCount } from "../util.js";
 import { D, $, esc, node, fmt, pct, vals, inr, rs, gl, icon, tstyle, statusChip, srcLinks, srcNote, issueURL, setNav, crumbs, more, g } from "../util.js";
 import { T, SIMS, CASE_TRY, TECH, LAWS, DIAGRAMS, REPO, INVENTIONS } from "../config.js";
+import { rabiesCard } from "../rabies.js";
 import { modelsStrip, TOPIC_MODELS, COMMON } from "../explain.js";
 import { calibrationBlock, simulator, sliderBlock, sensitivityChart, optionCard, caseCard, projectsList, traditionsList, factsList, spendBlock, topicTrends, keyTiles, explainModel } from "../widgets.js";
 
@@ -16,13 +17,14 @@ export function pageTopic(app, id) {
   const diag = Object.values(DIAGRAMS).filter((d) => d.topic === id);
   app.innerHTML = `<div style="${tstyle(id)}">${crumbs("Topics", esc(t.name))}
     <section class="hero" style="${tstyle(id)}"><div class="hero-t">${icon(id, 40)}<div><h1>${esc(t.name)}</h1><p>${esc(t.intro || t.blurb)}</p></div></div><div class="tl"></div></section>
-    <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Simulator</a><a href="#s-opt">Interventions</a><a href="#s-else">Other cities</a><a href="#s-now">Current projects</a><a href="#s-money">Budget</a><a href="#s-inv">Inventions</a><a href="#s-tech">Tools and services</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Sources</a></nav>
+    <nav class="jump"><a href="#s-trend">Trends</a><a href="#s-try">Simulator</a>${id === "animals" ? `<a href="#s-rabies">Rabies</a>` : ""}<a href="#s-opt">Interventions</a><a href="#s-else">Other cities</a><a href="#s-now">Current projects</a><a href="#s-money">Budget</a><a href="#s-inv">Inventions</a><a href="#s-tech">Tools and services</a>${LAWS[id] ? `<a href="#s-law">Laws</a>` : ""}<a href="#s-facts">Sources</a></nav>
     <div class="card" id="s-trend"><h2>Recent trends</h2><div class="trends g2"></div></div>
     <div class="card" id="s-try"><h2>Simulator</h2><div class="sc"></div>${MOD[id] && explainModel(MOD[id] === "household_food" ? "" : MOD[id]) ? more("How this simulator works", explainModel(MOD[id])) : ""}${modelsStrip([...(TOPIC_MODELS[id] || []), ...COMMON])}</div>
     ${id === "water" ? `<div class="card" id="s-gw"><h2>Groundwater beneath the city</h2><div class="gw"></div>${modelsStrip(["groundwater"], "How this works")}</div>` : ""}
     ${id === "flooding" ? `<div class="card" id="s-kc"><h2>A storm routed through one valley: Koramangala–Challaghatta</h2><div class="kc"></div>${modelsStrip(["kc_valley"], "How this works")}</div>` : ""}
     ${id === "food" ? `<div class="card" id="s-eggs"><h2>Eggs in school meals: cost and supply for Bengaluru and its wards</h2><div class="eggs"></div>${modelsStrip(["school_eggs"], "How this works")}</div>` : ""}
     ${id === "traffic" ? `<div class="card" id="s-commute"><h2>Commuting time: why a 5 km trip can take 45 minutes</h2><div class="commute"></div>${modelsStrip(["commute"], "How this works")}</div>` : ""}
+    ${id === "animals" ? `<div class="card" id="s-rabies"><h2>Rabies: vaccination, neutering and sheltering compared</h2><div class="rab"></div>${modelsStrip(["rabies"], "How this works")}</div>` : ""}
     <div class="card"><h2>Validation against past records</h2><p class="small muted">The simulator was run from an earlier year using only the information available at that time, and its results are compared here with what was later recorded.</p><div class="calh"></div></div>
     <div class="card mapc" hidden><h2>Variation across wards</h2><div class="mc"></div></div>
     <div class="card" id="s-opt"><h2>Interventions</h2><p class="small muted">Each intervention links to a guide that sets out the steps, the agencies responsible and an indicative cost. On a ward page, several interventions can be combined into a costed plan for that ward.</p><div class="opts"></div>
@@ -49,12 +51,13 @@ export function pageTopic(app, id) {
   if (id === "water") groundwaterSim($(".gw", app), { ...t, ink: "var(--ink)" });
   if (id === "flooding") kcValleySim($(".kc", app), { ...t, ink: "var(--ink)" });
   if (id === "traffic") commuteCalc($(".commute", app), { ...t, ink: "var(--ink)" });
+  const rab = id === "animals" ? rabiesCard($(".rab", app)) : null;
   if (id === "food") schoolEggsCard($(".eggs", app), { ...t, ink: "var(--ink)" });
   // options
   const oh = $(".opts", app); b.playbooks.map((p) => D.pb[p]).filter(Boolean).forEach((p) => oh.appendChild(optionCard(p, { topic: id })));
   if (!b.playbooks.length) oh.innerHTML = `<p class="muted">No guides have been written yet.</p>`;
   // cases
-  const onTry = sim && sim.apply ? (c, tr) => tryCase(sim, c, tr) : null;
+  const onTry = sim && sim.apply ? (c, tr) => tryCase(tr.module === "rabies" ? rab : sim, c, tr) : null;
   const ch = $(".cases", app); b.elsewhere.transferable.slice(0, 8).forEach((c) => ch.appendChild(caseCard({ ...c, id: c.case }, { onTry: tr0(onTry, id) })));
   if (!b.elsewhere.transferable.length) ch.innerHTML = `<p class="muted">No cases have been recorded yet.</p>`;
   const fh = $(".cases.fail", app); b.elsewhere.failures.forEach((c) => fh.appendChild(caseCard({ ...c, id: c.case })));
@@ -64,12 +67,13 @@ export function pageTopic(app, id) {
   calibrationBlock($(".calh", app), id);
   topicMap($(".mc", app), id, $(".mapc", app));
 }
-const tr0 = (f, id) => f && ((c, tr) => (SIMS[id] && SIMS[id].module === tr.module ? f(c, tr) : null));
+const tr0 = (f, id) => f && ((c, tr) => (SIMS[id] && (SIMS[id].module === tr.module || (id === "animals" && tr.module === "rabies")) ? f(c, tr) : null));
 
 function tryCase(sim, c, tr) {
   if (!sim || !sim.apply) return;
   const share = 0.5 + 0.5 * Math.min(1, (c.promise ?? 50) / 60);  // a better fit transfers more of the effect
-  const p = D.params[tr.module], today = vals(tr.module), set = {};
+  const both = tr.module === "rabies" ? ["dogs", "rabies"] : [tr.module];  // the rabies simulator also moves neutering
+  const p = Object.assign({}, ...both.map((m) => D.params[m])), today = Object.assign({}, ...both.map(vals)), set = {};
   Object.entries(tr.set).forEach(([k, v]) => { set[k] = today[k] + (v - today[k]) * share; });
   const clamp = Object.entries(tr.set).some(([k, v]) => p[k] && (v > p[k].high || v < p[k].low));
   sim.apply(set, `<b>${esc(c.title)}</b>: ${esc(tr.note)}. Set to ${Math.round(share * 100)}% of that change, because Bengaluru is not ${esc(c.place?.city || c.place)}${clamp ? "; some values are capped at the range this simulator was tested on" : ""}.`);

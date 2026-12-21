@@ -107,7 +107,7 @@ export const SIMS = {
   traffic: { module: "traffic", sliders: ["pt_share_pct", "pricing_reduction_pct", "vehicle_growth_pct", "capacity_growth_pct"],
     outputs: [{ k: "peak_speed_kmh", l: "Rush-hour speed", u: "km/h", better: "high" }, { k: "suppressed_peak_trips_pct", l: "Rush-hour trips that cannot fit", u: "%", better: "low" }],
     warn: { capacity_growth_pct: "Widening roads: new roads fill up with new traffic over time, which this simulator does not include, so it shows too much benefit." } },
-  animals: { module: "dogs", sliders: ["sterilisations_per_yr", "vaccination_pct", "waste_food_cut_pct", "inflow_per_yr"],
+  animals: { module: "dogs", sliders: ["sterilisations_per_yr", "waste_food_cut_pct", "inflow_per_yr"],
     outputs: [{ k: "dog_population", l: "Street dogs", u: "dogs", better: "low" }, { k: "sterilised_pct", l: "Neutered", u: "%", better: "high" }, { k: "bites_per_yr", l: "Bites (estimate)", u: "per year", better: "low" }] },
 };
 
@@ -128,9 +128,9 @@ export const CASE_TRY = {
   singapore_erp_coe: { module: "traffic", set: { pricing_reduction_pct: 25, pt_share_pct: 48 }, note: "Road pricing and vehicle quotas with very good transit" },
   bogota_transmilenio: { module: "traffic", set: { pt_share_pct: 44 }, note: "Bus rapid transit carries millions a day" },
   curitiba_brt: { module: "traffic", set: { pt_share_pct: 45 }, note: "Land use planned around bus corridors" },
-  jaipur_abc: { module: "dogs", set: { sterilisations_per_yr: 60000, vaccination_pct: 70 }, note: "Long-running neutering and vaccination" },
-  mission_rabies_goa: { module: "dogs", set: { vaccination_pct: 80 }, note: "Mass dog vaccination; rabies deaths fell to near zero" },
-  sikkim_anti_rabies: { module: "dogs", set: { vaccination_pct: 75, sterilisations_per_yr: 55000 }, note: "State-wide neutering and vaccination" },
+  jaipur_abc: { module: "rabies", set: { sterilisations_per_yr: 60000, campaign_pct_per_yr: 70 }, note: "Long-running neutering and vaccination" },
+  mission_rabies_goa: { module: "rabies", set: { campaign_pct_per_yr: 70 }, note: "Mass dog vaccination; rabies deaths fell to near zero" },
+  sikkim_anti_rabies: { module: "rabies", set: { campaign_pct_per_yr: 75, sterilisations_per_yr: 55000 }, note: "State-wide neutering and vaccination" },
 };
 
 // Ward-map colouring options.
@@ -144,6 +144,9 @@ export const WARD_LAYERS = {
 
 // Plain-language glossary (shown as tooltips and on the search page).
 export const GLOSSARY = {
+  "Reproduction number": "The average number of dogs that one rabid dog infects. Below 1, each outbreak fades; above 1, rabies spreads on its own.",
+  "Immune share": "The percentage of dogs protected against rabies at a given moment. It is lower than the percentage vaccinated in a year, because some doses do not take, protection wears off and unvaccinated pups are born.",
+  "Post-exposure treatment": "Washing the wound and giving rabies vaccine, with immunoglobulin for severe bites, soon after a bite. Rabies is almost always fatal once symptoms begin, but prompt treatment prevents it.",
   "Stunting": "A child is stunted when they are much shorter than is normal for their age, a sign of long-term undernutrition or repeated illness.",
   "Underweight": "A child is underweight when they weigh much less than is normal for their age.",
   "Infant mortality rate": "The number of babies who die before their first birthday for every 1,000 born alive in a year.",
@@ -378,6 +381,7 @@ export const MODEL_LIST = [
   ["air", "Greenhouse-gas pathway + proportional rollback", "City inventory grown by sector with phased cuts; fine dust falls with each source's share"],
   ["traffic", "BPR volume-delay function t = t₀(1 + α(v/c)⁴)", "Rush-hour speed from vehicles against road capacity"],
   ["animals", "Birth-death population model with logistic carrying capacity", "Street dogs, neutered share and bites"],
+  ["animals", "Compartmental epidemic model (susceptible, incubating, infectious, vaccinated) with daily steps", "Rabies in street dogs, human deaths and the cost of vaccination, neutering and sheltering"],
   ["flooding", "Rational method Q = C·i·A with an IDF curve", "Peak storm flow against drain capacity by valley"],
   ["food", "Emission-factor (life-cycle) accounting", "Footprint of diets, travel, electricity and waste"],
   ["road_safety", "Nilsson power model (deaths ∝ speed⁴)", "Lives saved by slower speeds and black-spot fixes"],

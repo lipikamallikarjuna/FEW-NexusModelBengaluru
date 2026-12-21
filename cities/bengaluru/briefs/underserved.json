@@ -421,11 +421,19 @@
  "suggested_package": null,
  "methods": [
   {
+   "name": "Mass dog vaccination (70% coverage)",
+   "status": "in_twin"
+  },
+  {
    "name": "OSMnx network access to GTFS stops",
    "status": "in_twin"
   },
   {
    "name": "Population-weighted ward coverage of transit stops",
+   "status": "in_twin"
+  },
+  {
+   "name": "Dog rabies transmission model (susceptible, incubating, infectious, vaccinated)",
    "status": "in_twin"
   },
   {
@@ -442,14 +450,6 @@
   },
   {
    "name": "Waste-picker integration models",
-   "status": "catalogued"
-  },
-  {
-   "name": "Energy poverty indices (MEPI)",
-   "status": "catalogued"
-  },
-  {
-   "name": "EnergyPlus building simulation",
    "status": "catalogued"
   }
  ],

@@ -58,6 +58,7 @@ The project is an open simulator and public website for Bengaluru's food, energy
 | Waste | Mass balance plus IPCC 2006 first-order decay for landfill methane |
 | Traffic | BPR volume-delay function t = t₀(1 + α(v/c)^β) |
 | Dogs | Birth-death population with logistic carrying capacity and neutering coverage |
+| Rabies | Daily epidemic model of street dogs (unprotected, incubating, rabid, vaccinated) on top of the dog model: human deaths, cost and cost per death prevented under vaccination, neutering and sheltering. Use it to compare strategies; when `grows` is true its counts are not a forecast |
 | Flooding | Rational method Q = CiA per valley against drain capacity; a routed drain-and-lake model of the Koramangala–Challaghatta valley |
 | Household | Emission-factor footprint (food, energy, transport, goods) |
 | Power | Nilsson-style supply mix; linear-programming dispatch adapter |

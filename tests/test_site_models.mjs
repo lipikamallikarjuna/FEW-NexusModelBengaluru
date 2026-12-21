@@ -21,6 +21,11 @@ for (const [m, fn, keys] of [["water", M.water, ["demand_mld", "delivered_mld", 
   const js = fn(vals(m), years);
   fx[m].forEach((row, i) => keys.forEach((k) => close(js[i][k], row[k], `${m} ${row.year} ${k}`)));
 }
+// dog rabies: yearly rows under several changes, and the strategy comparison
+{ const p = vals("rabies"), d = vals("dogs"), now = M.rabiesNow(p, d), put = (q, c) => Object.fromEntries(Object.entries(q).map(([k, v]) => [k, k in c ? c[k] : v]));
+  const same = (a, b, tag) => Object.entries(b).forEach(([k, v]) => { if (typeof v === "number") close(a[k], v, `${tag} ${k}`); else { checks++; if (a[k] !== v) { fails++; console.log("MISMATCH", tag, k, a[k], v); } } });
+  for (const c of fx.rabies.cases) M.rabies(put(p, c.change), put(d, c.change), years, now).forEach((r, i) => same(r, c.rows[i], `rabies ${JSON.stringify(c.change)} ${r.year}`));
+  M.rabiesCompare(p, d, years).forEach((r, i) => same(r, fx.rabies.compare[i], `rabies compare ${r.id}`)); }
 const fl = M.flood(vals("flood"), fx.flood_valleys);
 const near = (a, b, tol, label) => { checks++; if (Math.abs(a - b) > tol) { fails++; console.log("MISMATCH", label, a, b); } };
 for (const [v, o] of Object.entries(fx.flood.valleys)) near(fl[v].overflow_ratio, o.overflow_ratio, 0.005, `flood ${v}`);   // python rounds to 2 dp

@@ -548,13 +548,22 @@
   "id": "vaccination_pct",
   "module": "dogs",
   "label": "Share vaccinated against rabies",
-  "value": 40,
+  "value": 41,
   "unit": "%",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "derived",
+  "source": "dh_bbmp_arv_2024",
+  "notes": "Campaign and neutering doses for April to September 2024, doubled (114,092), divided by 279,335 dogs.",
   "low": 20,
-  "high": 80
+  "high": 80,
+  "history": [
+   {
+    "value": 40,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21-animals-rabies"
  },
  {
   "id": "bites_per_1000_dogs",
@@ -3028,5 +3037,173 @@
   "notes": "HCES 2023-24 item table (eggs, number per 30 days) not found. The household diet's 0.4 kg a month (placeholder) at 50 g an egg is 8. To verify",
   "low": 4,
   "high": 14
+ },
+ {
+  "id": "campaign_pct_per_yr",
+  "module": "rabies",
+  "label": "Street dogs vaccinated each year by the campaign",
+  "value": 31.3,
+  "unit": "%",
+  "status": "derived",
+  "source": "dh_bbmp_arv_2024",
+  "low": 0,
+  "high": 80,
+  "notes": "43,656 doses in April to September 2024, doubled to a year (87,312) and divided by 279,335 dogs; neutered dogs are vaccinated in addition. Earlier years imply 34% to 61%."
+ },
+ {
+  "id": "sheltered_pct_per_yr",
+  "module": "rabies",
+  "label": "Street dogs moved to shelters each year",
+  "value": 0,
+  "unit": "%",
+  "status": "assumption",
+  "source": "sc_stray_judgment_2026",
+  "low": 0,
+  "high": 20,
+  "notes": "The court orders remove dogs from schools, hospitals and stations; officials counted 2,206 dogs on government premises, under 1% of the city's dogs."
+ },
+ {
+  "id": "r0",
+  "module": "rabies",
+  "label": "Dogs infected by one rabid dog when none is immune (R0)",
+  "value": 1.41,
+  "unit": "dogs",
+  "status": "sourced",
+  "source": "fitzpatrick_rabies_tn_2016",
+  "low": 1.05,
+  "high": 1.85,
+  "notes": "Tamil Nadu 1.41; range from outbreaks worldwide (hampson_rabies_2009)"
+ },
+ {
+  "id": "incubation_days",
+  "module": "rabies",
+  "label": "Days from infection to illness in a dog",
+  "value": 22,
+  "unit": "days",
+  "status": "sourced",
+  "source": "fitzpatrick_rabies_tn_2016",
+  "low": 19.9,
+  "high": 24.8,
+  "notes": ""
+ },
+ {
+  "id": "infectious_days",
+  "module": "rabies",
+  "label": "Days a rabid dog can infect others",
+  "value": 3.32,
+  "unit": "days",
+  "status": "sourced",
+  "source": "fitzpatrick_rabies_tn_2016",
+  "low": 2.82,
+  "high": 3.35,
+  "notes": ""
+ },
+ {
+  "id": "immunity_years",
+  "module": "rabies",
+  "label": "Years that a vaccinated dog stays protected",
+  "value": 3,
+  "unit": "years",
+  "status": "assumption",
+  "source": "fitzpatrick_rabies_tn_2016",
+  "low": 1.5,
+  "high": 4,
+  "notes": "Trials cited by the source show at least three years of protection; the range allows for shorter protection in street dogs."
+ },
+ {
+  "id": "vaccine_take_pct",
+  "module": "rabies",
+  "label": "Vaccinated dogs that become protected",
+  "value": 80,
+  "unit": "%",
+  "status": "assumption",
+  "source": "blr_dog_immunity_2023",
+  "low": 65,
+  "high": 100,
+  "notes": "Between the 71% (RFFIT) and 87% (ELISA) measured in Bengaluru; also the lower-efficacy case tested for Tamil Nadu."
+ },
+ {
+  "id": "imported_rabid_per_yr",
+  "module": "rabies",
+  "label": "Rabid dogs arriving from outside the city each year",
+  "value": 15,
+  "unit": "dogs",
+  "status": "assumption",
+  "source": "fitzpatrick_rabies_tn_2016",
+  "low": 5,
+  "high": 60,
+  "notes": "Tamil Nadu assumption of 0.25 a day for 1.65 million dogs, scaled to 279,335 dogs (15.4 a year)."
+ },
+ {
+  "id": "bitten_per_rabid_dog",
+  "module": "rabies",
+  "label": "People bitten by each rabid dog",
+  "value": 0.506,
+  "unit": "people",
+  "status": "sourced",
+  "source": "fitzpatrick_rabies_tn_2016",
+  "low": 0.443,
+  "high": 0.566,
+  "notes": "Taken by the source from rural Tanzania; not measured in a dense city."
+ },
+ {
+  "id": "death_untreated_pct",
+  "module": "rabies",
+  "label": "Chance of rabies in a bitten person who is not treated",
+  "value": 15.9,
+  "unit": "%",
+  "status": "sourced",
+  "source": "fitzpatrick_rabies_tn_2016",
+  "low": 15.6,
+  "high": 16.5,
+  "notes": "Upper value from changalucha_pep_2019"
+ },
+ {
+  "id": "treated_pct",
+  "module": "rabies",
+  "label": "Bitten people who receive rabies vaccine",
+  "value": 79.5,
+  "unit": "%",
+  "status": "sourced",
+  "source": "icmr_bites_theprint_2024",
+  "low": 44.6,
+  "high": 92.1,
+  "notes": "National share with at least one dose, treated here as protective, which is optimistic. Low: Tamil Nadu 2003. High: Bengaluru preprint."
+ },
+ {
+  "id": "cost_dose_rs",
+  "module": "rabies",
+  "label": "Cost to catch and vaccinate one dog",
+  "value": 300,
+  "unit": "Rs",
+  "status": "sourced",
+  "source": "hansindia_shelter_cost_2025",
+  "low": 200,
+  "high": 900,
+  "notes": "Low is an assumption; high is near the $10 per dog implied for Tamil Nadu in 2015."
+ },
+ {
+  "id": "cost_sterilisation_rs",
+  "module": "rabies",
+  "label": "Cost to neuter and vaccinate one dog",
+  "value": 1650,
+  "unit": "Rs",
+  "status": "sourced",
+  "source": "awbi_abc_rate_2025",
+  "low": 976,
+  "high": 2500,
+  "notes": "Low is the 2021 rate; high is an assumption."
+ },
+ {
+  "id": "cost_shelter_month_rs",
+  "module": "rabies",
+  "label": "Cost to keep one dog in a shelter for a month",
+  "value": 3035,
+  "unit": "Rs",
+  "status": "sourced",
+  "source": "hansindia_shelter_cost_2025",
+  "low": 2000,
+  "high": 4500,
+  "notes": "The range is an assumption."
  }
 ]

@@ -6292,5 +6292,290 @@
   ],
   "place": "Karnataka",
   "batch": "2026-12-19b-living"
+ },
+ {
+  "id": "fitzpatrick_rabies_tn_2016",
+  "title": "One Health approach to cost-effective rabies control in India (PNAS, 2016)",
+  "authors": "Fitzpatrick MC, Shah HA, Pandey A, Bilinski AM, and others",
+  "year": 2016,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "A transmission model fitted to Tamil Nadu gave a basic reproduction number of 1.41 (95% interval 1.39 to 1.45), a mean incubation period of 22.0 days, an infectious period of 3.32 days, 0.506 people bitten per rabid dog and a 15.9% chance of rabies in a bitten person who is not treated. Vaccinating as few as 7% of dogs a year was projected to cut human deaths by 70% within five years. Vaccination alone dominated vaccination with neutering on cost at low targets. Yearly operating cost was about $2.06 million for 200,000 dogs caught and vaccinated.",
+  "use_note": "Transmission parameters of the rabies model.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Tamil Nadu",
+  "url": "https://doi.org/10.1073/pnas.1604975113",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "hampson_rabies_2009",
+  "title": "Transmission Dynamics and Prospects for the Elimination of Canine Rabies (PLoS Biology, 2009)",
+  "authors": "Hampson K, Dushoff J, Cleaveland S, Haydon DT, and others",
+  "year": 2009,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Contact tracing in rural Tanzania put the basic reproduction number at about 1.1 to 1.3, and outbreaks elsewhere gave 1.05 to 1.85. The share of dogs that must be immune was 20% to 45%. The authors advise vaccinating 60% of dogs in yearly campaigns so that immunity stays above that level between campaigns.",
+  "use_note": "Range tested for the reproduction number.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Tanzania",
+  "url": "https://doi.org/10.1371/journal.pbio.1000053",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "blr_dog_immunity_2023",
+  "title": "Assessment of Immune Responses to Rabies Vaccination in Free-Ranging Dogs in Bengaluru, India (Vaccines, 2023)",
+  "authors": "Vaccines 11(5), 888",
+  "year": 2023,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Blood from 240 street dogs in vaccinated wards of all eight zones showed adequate antibodies in 171 (71%) by the reference RFFIT test and 209 (87%) by ELISA. By zone the RFFIT share ran from 53.7% in Rajarajeshwari Nagar to 86.4% in Bengaluru West. In two wards without mass vaccination 13 of 20 dogs (65%) had adequate antibodies.",
+  "use_note": "Immune response of Bengaluru's street dogs.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "url": "https://doi.org/10.3390/vaccines11050888",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "blr_pep_preprint_2025",
+  "title": "Assessing the burden of dog bites and utilisation of post-exposure prophylaxis in Bengaluru district (preprint, 2025)",
+  "authors": "Darshan R, Bharti O, John D",
+  "year": 2025,
+  "type": "paper",
+  "peer_reviewed": false,
+  "evidence_grade": "modelled",
+  "key_points": "A survey of 420 households in 30 wards found 38 people bitten; 92.1% started the vaccine and 88.6% of those completed it, while 42.1% of severe exposures received immunoglobulin. A decision-tree model estimated 1.17 human rabies deaths a year in the district. This preprint has not been peer reviewed, and only its abstract was read.",
+  "use_note": "Independent estimate of human rabies deaths in Bengaluru.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "url": "https://doi.org/10.21203/rs.3.rs-7181784/v1",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "icmr_bites_theprint_2024",
+  "title": "Under 50% pet dogs vaccinated against rabies, 60% bite victims don't complete vaccine course: ICMR survey (ThePrint, 2024)",
+  "authors": "ThePrint",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "In a national survey, 1,253 of 1,576 dog-bite victims (79.5%) received at least one dose of rabies vaccine, about 40% completed the course and about 5% received immunoglobulin.",
+  "use_note": "Share of bitten people who are treated.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "India",
+  "url": "https://theprint.in/health/under-50-pet-dogs-vaccinated-against-rabies-60-bite-victims-dont-complete-vaccine-course-icmr-survey/2324991",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "dh_bbmp_arv_2024",
+  "title": "BBMP to roll out Shwana app for dog sterilisation, vaccination (Deccan Herald, September 2024)",
+  "authors": "DHNS",
+  "year": 2024,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "In 2024-25 up to September, 13,390 dogs had been neutered and 43,656 vaccinated against rabies by the BBMP. Read from a search summary; to verify against the original.",
+  "use_note": "Doses given by the present campaign.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-to-roll-out-shwana-app-for-dog-sterilisation-vaccination-3193501",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "dh_challenge_street_dogs_2023",
+  "title": "The challenge of managing street dogs (Deccan Herald)",
+  "authors": "DHNS",
+  "year": 2023,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "The BBMP reported vaccinating 94,192 dogs in 2020-21 and 1.7 lakh in 2021-22. Read from a search summary; to verify against the original.",
+  "use_note": "Range of yearly doses.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fthe-challenge-of-managing-street-dogs-1194927.html",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "hansindia_shelter_cost_2025",
+  "title": "After SC fiat, civic officials to offer street dogs chicken rice twice a day (The Hans India, December 2025)",
+  "authors": "The Hans India",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "City officials put the cost of keeping a dog in a shelter at Rs 3,035 a month, covering food, staff, medicines, cleaning and administration, with a one-time Rs 300 to catch, transport and vaccinate each dog. Officials counted 2,206 street dogs on government premises. Deccan Herald attributes the same monthly figure to the Bengaluru South corporation. Read from a search summary; to verify against the original.",
+  "use_note": "Cost of sheltering and of a caught-and-vaccinated dog.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.thehansindia.com/karnataka/after-sc-fiat-civic-officials-to-offer-street-dogs-chicken-rice-twice-a-day-1030324",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "gibson_goa_2022",
+  "title": "Elimination of human rabies in Goa, India through an integrated One Health approach (Nature Communications, 2022)",
+  "authors": "Gibson AD, Yale G, Corfmat J, and others",
+  "year": 2022,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "before_after",
+  "key_points": "After state-wide dog vaccination, education and surveillance, monthly dog rabies cases in Goa fell by 92%, and recorded human deaths fell from 17 in 2014 to none in 2018 and 2019. Vaccination cost about $3.45 per dog. Read from a search summary; to verify against the original.",
+  "use_note": "Evidence that vaccinating street dogs works at the scale of an Indian state.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Goa",
+  "url": "https://doi.org/10.1038/s41467-022-30371-y",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "changalucha_pep_2019",
+  "title": "The need to improve access to rabies post-exposure vaccines: Lessons from Tanzania (Vaccine, 2019)",
+  "authors": "Changalucha J, Steenson R, Grieve E, Cleaveland S, and others",
+  "year": 2019,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "The chance of developing rabies after a probable exposure was 0.165, with bites to the head carrying the greatest risk. Read from a search summary; to verify against the original.",
+  "use_note": "Upper value for the chance of rabies without treatment.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Tanzania",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6863041",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "morters_density_2013",
+  "title": "Evidence-based control of canine rabies: a critical review of population density reduction (Journal of Animal Ecology, 2013)",
+  "authors": "Morters MK, Restif O, Hampson K, and others",
+  "year": 2013,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "expert_opinion",
+  "key_points": "Field evidence shows that reducing the number of dogs by killing them does not control rabies, while vaccination is the most effective means of control. Read from a search summary; to verify against the original.",
+  "use_note": "Basis for modelling infection by the share of dogs infected and not by their density.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Global",
+  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3579231/",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "bali_rabies_2013",
+  "title": "Rabies control in Bali, 2008 to 2011 (Emerging Infectious Diseases 19(4), 2013)",
+  "authors": "Emerging Infectious Diseases dispatch 12-0380",
+  "year": 2013,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "before_after",
+  "key_points": "Mass vaccination of dogs reduced rabies across the island, whereas killing dogs was ineffective and could be counterproductive, because vaccinated dogs were also killed. Read from a search summary; to verify against the original.",
+  "use_note": "Effect of removing dogs on rabies.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bali",
+  "url": "https://wwwnc.cdc.gov/eid/article/19/4/12-0380",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "paul_pups_2016",
+  "title": "High early life mortality in free-ranging dogs is largely influenced by humans (Scientific Reports, 2016)",
+  "authors": "Paul M, Sen Majumder S, Sau S, Nandi AK, Bhadra A",
+  "year": 2016,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Of 364 pups from 95 litters followed in seven places in West Bengal, about 19% survived to reproductive age, and people influenced 63% of the deaths. Read from a search summary; to verify against the original.",
+  "use_note": "Welfare: survival of pups born on the street.",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "West Bengal",
+  "url": "https://doi.org/10.1038/srep19641",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "abc_secondary_benefits_2014",
+  "title": "Disease control through fertility control: secondary benefits of animal birth control in Indian street dogs (reported by Faunalytics)",
+  "authors": "Yoak AJ, Reece JF, Gehrt SD, Hamilton IM",
+  "year": 2014,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Street dogs in Rajasthan cities with neutering programmes had better body condition and fewer open wounds and fleas than dogs in a city without one, but carried more ticks. Read from a search summary; to verify against the original.",
+  "use_note": "Welfare effect of neutering programmes.",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "Rajasthan",
+  "url": "https://faunalytics.org/disease-control-through-fertility-control-secondary-benefits-of-animal-birth-control-in-indian-street-dogs/",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "goa_neuter_trial_2025",
+  "title": "Small-scale neutering of strays has short-term benefits (University of Edinburgh, 2025)",
+  "authors": "Royal (Dick) School of Veterinary Studies",
+  "year": 2025,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "rct",
+  "key_points": "In a randomised trial in Goa, neutering at first reduced the number of puppies, deaths of young dogs and barking, but it did not reduce the number of dogs. Read from a search summary; to verify against the original.",
+  "use_note": "Welfare effect of neutering, and the limits of small programmes.",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "Goa",
+  "url": "https://vet.ed.ac.uk/news-events/2025/small-scale-neutering-of-strays-has-short-term-benefits",
+  "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "ka_rabies_deaths_2024",
+  "title": "India's stray dog crisis: over 37 lakh bites, 54 rabies deaths in 2024, with district figures from Karnataka reports",
+  "authors": "NewsMobile; News Karnataka",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16 and a state report 6. Nine were reported for January to June 2025. The city's Epidemic Diseases Hospital admits patients from other districts, and another report found no death within BBMP limits in the first half of 2025. Read from a search summary; to verify against the original.",
+  "use_note": "Records set beside the rabies model.",
+  "topics": [
+   "stray_animals_onehealth",
+   "public_health"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.newsmobile.in/nation/indias-stray-dog-crisis-over-37-lakh-bites-54-rabies-deaths-in-2024/",
+  "batch": "2026-12-21-animals-rabies"
  }
 ]

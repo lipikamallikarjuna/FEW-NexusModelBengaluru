@@ -5,7 +5,7 @@ import { T, TOPICS, GLOSSARY, REPO, SITE_TITLE, TECH, LAWS, MODEL_LIST, METHOD_L
 import { sliderBlock, caseCard, traditionsList, calibrationBlock } from "../widgets.js";
 import { linked } from "../links.js";
 import { xbtn, PATHWAY_MODELS } from "../explain.js";
-const MODEL_OF = { water: ["water_balance"], waste: ["waste_fod"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr"], animals: ["dogs"], flooding: ["rational"], food: ["footprint"],
+const MODEL_OF = { water: ["water_balance"], waste: ["waste_fod"], air: ["carbon_pathway", "pm_rollback"], traffic: ["bpr"], animals: ["dogs", "rabies"], flooding: ["rational"], food: ["footprint"],
   road_safety: ["nilsson"], power: ["dispatch"], buildings: ["rules_solar"], budget: ["unit_cost"], underserved: ["case_fit"], weather: ["alerts"] };
 import { tryPanel } from "../try.js";
 import { deliveryCard, wireDelivery } from "../delivery.js";

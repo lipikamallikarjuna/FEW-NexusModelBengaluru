@@ -64,14 +64,29 @@
     "year": 2025
    },
    {
+    "text": "A survey of 420 households in 30 wards found 38 people bitten; 92.1% started the vaccine and 88.6% of those completed it, while 42.1% of severe exposures received immunoglobulin. A decision-tree model estimated 1.17 human rabies deaths a year in the district. This preprint has not been peer reviewed, and only its abstract was read.",
+    "source": "blr_pep_preprint_2025",
+    "year": 2025
+   },
+   {
+    "text": "City officials put the cost of keeping a dog in a shelter at Rs 3,035 a month, covering food, staff, medicines, cleaning and administration, with a one-time Rs 300 to catch, transport and vaccinate each dog. Officials counted 2,206 street dogs on government premises. Deccan Herald attributes the same monthly figure to the Bengaluru South corporation. Read from a search summary; to verify against the original.",
+    "source": "hansindia_shelter_cost_2025",
+    "year": 2025
+   },
+   {
+    "text": "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16 and a state report 6. Nine were reported for January to June 2025. The city's Epidemic Diseases Hospital admits patients from other districts, and another report found no death within BBMP limits in the first half of 2025. Read from a search summary; to verify against the original.",
+    "source": "ka_rabies_deaths_2024",
+    "year": 2025
+   },
+   {
+    "text": "In 2024-25 up to September, 13,390 dogs had been neutered and 43,656 vaccinated against rabies by the BBMP. Read from a search summary; to verify against the original.",
+    "source": "dh_bbmp_arv_2024",
+    "year": 2024
+   },
+   {
     "text": "Sight-resight survey in all wards, 11 July to 2 August 2023: 2,79,335 street dogs, 71.85% neutered, versus about 3.10 lakh and 51.16% in 2019. The 2013 census reported 1.85 lakh.",
     "source": "bbmp_dog_census_2023",
     "year": 2023
-   },
-   {
-    "text": "17,610 people bitten by dogs (strays and pets) in Bengaluru in 2021-22, excluding many private-hospital cases. A later editorial cites about 35,000 bites a year.",
-    "source": "dh_dog_bites",
-    "year": 2022
    }
   ]
  },
@@ -372,6 +387,14 @@
    "status": "in_twin"
   },
   {
+   "name": "Mass dog vaccination (70% coverage)",
+   "status": "in_twin"
+  },
+  {
+   "name": "Dog rabies transmission model (susceptible, incubating, infectious, vaccinated)",
+   "status": "in_twin"
+  },
+  {
    "name": "SEIR epidemic models",
    "status": "catalogued"
   },
@@ -381,10 +404,6 @@
   },
   {
    "name": "Animal birth control (catch-neuter-vaccinate-return)",
-   "status": "catalogued"
-  },
-  {
-   "name": "Mass dog vaccination (70% coverage)",
    "status": "catalogued"
   },
   {
@@ -398,7 +417,7 @@
  ],
  "trust": {
   "parameters": 10,
-  "sourced_or_derived": 5,
+  "sourced_or_derived": 6,
   "strongest_levers": [
    {
     "label": "Cut in street food waste",

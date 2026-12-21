@@ -24,13 +24,14 @@
   "2026-12-09b-population",
   "2026-12-10-delivery",
   "2026-12-19-sweep",
-  "2026-12-19b-living"
+  "2026-12-19b-living",
+  "2026-12-21-animals-rabies"
  ],
  "counts": {
   "topics": 29,
-  "methods": 290,
+  "methods": 291,
   "cases": 242,
-  "evidence": 347,
+  "evidence": 363,
   "factors": 44,
   "practices": 33,
   "projects": 24,
@@ -38,7 +39,7 @@
   "traditions": 28,
   "capabilities": 29,
   "city": 1,
-  "parameters": 245,
+  "parameters": 259,
   "budget_lines": 163,
   "budget_variance": 5,
   "cities/bengaluru/budget_function_variance.json": 13,
