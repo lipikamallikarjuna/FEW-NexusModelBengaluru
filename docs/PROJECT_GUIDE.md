@@ -45,9 +45,9 @@ The project is an open simulator and public website for Bengaluru's food, energy
 | Layer | What | Where |
 |---|---|---|
 | 1. Data | City facts: wards, budgets, census, GTFS, flood list, layers; weekly open data | `cities/bengaluru/`, `cities/bengaluru/data/open/` |
-| 2. Library | Sources (229), cases (235), options (70), methods (288), practices, traditions, parameters (171). Written as Python "batches" and compiled into JSON | `authoring/` → `registry/` |
+| 2. Library | Sources (380), cases (242), options (70), methods (291), practices, traditions, parameters (259). Written as Python "batches" and compiled into JSON | `authoring/` → `registry/` |
 | 3. Models | Small transparent models in Python, each with a JavaScript twin for the website | `engine/modules/`, `engine/links.py`, `site/js/models.js`, `site/js/links.js` |
-| 4. Checks | Hindcasts against records, Monte Carlo bands, Sobol sensitivity, Python ↔ JS parity tests, unit tests | `engine/calibration.py`, `tests/` |
+| 4. Checks | Hindcasts against records, Monte Carlo bands, Sobol sensitivity, Python ↔ JS parity tests, unit tests | `engine/calibration.py` (seven checks), `tests/`; missing records are listed in `docs/DATA_GAPS.md` |
 | 5. Website | Plain ES modules, no build step, Leaflet maps, SVG charts | `site/` |
 
 ### Models (all open; equations short enough to check by hand)

@@ -73,7 +73,7 @@ STRATEGIES = [
          levers=[("water", "reuse_pct", 35), ("water", "rwh_mld", 120), ("water", "nrw_pct", -11.5), ("water", "demand_cut_pct", 5)]),
     dict(id="waste", topic="waste", name="Wet waste back to soil and energy",
          what="Waste sorted at home, wet waste turned into compost and biogas for farms around the city, old dumps cleared.",
-         levers=[("waste", "segregation_pct", 30), ("waste", "wet_processed_pct", 40), ("waste", "dry_recovery_pct", 30), ("waste", "biomining_mt_per_yr", 0.7)]),
+         levers=[("waste", "segregation_pct", 16), ("waste", "wet_processed_pct", 7), ("waste", "dry_recovery_pct", 30), ("waste", "biomining_mt_per_yr", 0.7)]),
     dict(id="energy", topic="power", name="Rooftops first, then electrify",
          what="Solar on roofs, canals and car parks before farmland; more electric two-wheelers and buses, after a grid check.",
          levers=[("solar", "mw_2050", None), ("links", "ev_2w_share_2035", 30), ("links", "ebus_share_2035", 40)]),

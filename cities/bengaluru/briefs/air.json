@@ -291,7 +291,7 @@
   "household": [
    {
     "name": "Install rooftop solar",
-    "saving_kg_month": 19.7,
+    "saving_kg_month": 15.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -303,7 +303,7 @@
    },
    {
     "name": "Choose 5-star appliances and LED lighting",
-    "saving_kg_month": 5.7,
+    "saving_kg_month": 4.5,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -315,7 +315,7 @@
    },
    {
     "name": "Shift a car or two-wheeler commute to bus or metro",
-    "saving_kg_month": 3.8,
+    "saving_kg_month": 3.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -327,7 +327,7 @@
    },
    {
     "name": "Work from home one day a week (where the job allows)",
-    "saving_kg_month": 2.0,
+    "saving_kg_month": 1.9,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -339,7 +339,7 @@
    },
    {
     "name": "Switch off lights and fans in empty rooms",
-    "saving_kg_month": 1.4,
+    "saving_kg_month": 1.1,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -351,7 +351,7 @@
    },
    {
     "name": "Pressure-cook and soak grains and pulses",
-    "saving_kg_month": 1.2,
+    "saving_kg_month": 1.1,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -362,20 +362,8 @@
     "caveat": ""
    },
    {
-    "name": "Dry clothes in the sun and iron less",
-    "saving_kg_month": 0.9,
-    "water_lpcd": 0,
-    "landfill_kg_day": 0.0,
-    "cost": "saves_money",
-    "feasible_low": 0.3,
-    "feasible_mid": 0.6,
-    "feasible_high": 0.9,
-    "traditional": true,
-    "caveat": ""
-   },
-   {
     "name": "Switch to an electric two-wheeler",
-    "saving_kg_month": 0.9,
+    "saving_kg_month": 0.8,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -383,6 +371,18 @@
     "feasible_mid": 0.28,
     "feasible_high": 0.81,
     "traditional": false,
+    "caveat": ""
+   },
+   {
+    "name": "Dry clothes in the sun and iron less",
+    "saving_kg_month": 0.6,
+    "water_lpcd": 0,
+    "landfill_kg_day": 0.0,
+    "cost": "saves_money",
+    "feasible_low": 0.3,
+    "feasible_mid": 0.6,
+    "feasible_high": 0.9,
+    "traditional": true,
     "caveat": ""
    }
   ]

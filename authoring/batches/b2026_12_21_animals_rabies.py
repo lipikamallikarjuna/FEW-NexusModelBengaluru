@@ -44,7 +44,7 @@ EVIDENCE = [
     "Range of yearly doses.", "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fthe-challenge-of-managing-street-dogs-1194927.html"),
  EV("hansindia_shelter_cost_2025", "After SC fiat, civic officials to offer street dogs chicken rice twice a day (The Hans India, December 2025)", "The Hans India", 2025, "news", "news",
     "City officials put the cost of keeping a dog in a shelter at Rs 3,035 a month, covering food, staff, medicines, cleaning and administration, with a one-time Rs 300 to catch, transport and vaccinate each dog. "
-    "Officials counted 2,206 street dogs on government premises. Deccan Herald attributes the same monthly figure to the Bengaluru South corporation." + SUMMARY,
+    "Officials counted 2,206 street dogs on government premises.",
     "Cost of sheltering and of a caught-and-vaccinated dog.", "https://www.thehansindia.com/karnataka/after-sc-fiat-civic-officials-to-offer-street-dogs-chicken-rice-twice-a-day-1030324"),
  EV("gibson_goa_2022", "Elimination of human rabies in Goa, India through an integrated One Health approach (Nature Communications, 2022)", "Gibson AD, Yale G, Corfmat J, and others", 2022, "paper", "before_after",
     "After state-wide dog vaccination, education and surveillance, monthly dog rabies cases in Goa fell by 92%, and recorded human deaths fell from 17 in 2014 to none in 2018 and 2019. "
@@ -56,20 +56,20 @@ EVIDENCE = [
  EV("morters_density_2013", "Evidence-based control of canine rabies: a critical review of population density reduction (Journal of Animal Ecology, 2013)", "Morters MK, Restif O, Hampson K, and others", 2013, "paper", "expert_opinion",
     "Field evidence shows that reducing the number of dogs by killing them does not control rabies, while vaccination is the most effective means of control." + SUMMARY,
     "Basis for modelling infection by the share of dogs infected and not by their density.", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3579231/", place="Global", peer=True),
- EV("bali_rabies_2013", "Rabies control in Bali, 2008 to 2011 (Emerging Infectious Diseases 19(4), 2013)", "Emerging Infectious Diseases dispatch 12-0380", 2013, "paper", "before_after",
-    "Mass vaccination of dogs reduced rabies across the island, whereas killing dogs was ineffective and could be counterproductive, because vaccinated dogs were also killed." + SUMMARY,
+ EV("bali_rabies_2013", "Response to a Rabies Epidemic, Bali, Indonesia, 2008-2011 (Emerging Infectious Diseases, 2013)", "Putra AAG, Hampson K, Girardi J, Hiby E, and others", 2013, "paper", "before_after",
+    "Island-wide vaccination reached about 70% of dogs, and human deaths fell from 4.3 a month before it to 1.1 a month in the second campaign. About 108,000 dogs had been killed first, which the authors found ineffective and possibly counterproductive.",
     "Effect of removing dogs on rabies.", "https://wwwnc.cdc.gov/eid/article/19/4/12-0380", place="Bali", peer=True),
  EV("paul_pups_2016", "High early life mortality in free-ranging dogs is largely influenced by humans (Scientific Reports, 2016)", "Paul M, Sen Majumder S, Sau S, Nandi AK, Bhadra A", 2016, "paper", "descriptive",
-    "Of 364 pups from 95 litters followed in seven places in West Bengal, about 19% survived to reproductive age, and people influenced 63% of the deaths." + SUMMARY,
+    "Of 364 pups from 95 litters followed in seven places in West Bengal, about 19% survived to reproductive age, and people influenced 63% of the deaths. Read from the authors' published dataset description (Zenodo 4968438).",
     "Welfare: survival of pups born on the street.", "https://doi.org/10.1038/srep19641", topics=(AN,), place="West Bengal", peer=True),
  EV("abc_secondary_benefits_2014", "Disease control through fertility control: secondary benefits of animal birth control in Indian street dogs (reported by Faunalytics)", "Yoak AJ, Reece JF, Gehrt SD, Hamilton IM", 2014, "paper", "descriptive",
-    "Street dogs in Rajasthan cities with neutering programmes had better body condition and fewer open wounds and fleas than dogs in a city without one, but carried more ticks." + SUMMARY,
+    "In Jaipur, Jodhpur and Sawai Madhopur, street dogs in cities with neutering programmes had better body condition and fewer open wounds and fleas, but carried more ticks. Read in a summary by Faunalytics.",
     "Welfare effect of neutering programmes.", "https://faunalytics.org/disease-control-through-fertility-control-secondary-benefits-of-animal-birth-control-in-indian-street-dogs/", topics=(AN,), place="Rajasthan", peer=True),
- EV("goa_neuter_trial_2025", "Small-scale neutering of strays has short-term benefits (University of Edinburgh, 2025)", "Royal (Dick) School of Veterinary Studies", 2025, "website", "rct",
-    "In a randomised trial in Goa, neutering at first reduced the number of puppies, deaths of young dogs and barking, but it did not reduce the number of dogs." + SUMMARY,
+ EV("goa_neuter_trial_2025", "Small-scale neutering of strays has short-term benefits (University of Edinburgh, 2025)", "Royal (Dick) School of Veterinary Studies", 2025, "website", "quasi_experimental",
+    "At five paired sites in Goa, neutering half to two-thirds of the females reduced puppies, deaths of young dogs and barking, but the number of adult dogs did not change over two years.",
     "Welfare effect of neutering, and the limits of small programmes.", "https://vet.ed.ac.uk/news-events/2025/small-scale-neutering-of-strays-has-short-term-benefits", topics=(AN,), place="Goa"),
  EV("ka_rabies_deaths_2024", "India's stray dog crisis: over 37 lakh bites, 54 rabies deaths in 2024, with district figures from Karnataka reports", "NewsMobile; News Karnataka", 2025, "news", "news",
-    "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16 and a state report 6. Nine were reported for January to June 2025. "
+    "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16, and News Karnataka gives 6 without naming a source. Nine were reported for January to June 2025. "
     "The city's Epidemic Diseases Hospital admits patients from other districts, and another report found no death within BBMP limits in the first half of 2025." + SUMMARY,
     "Records set beside the rabies model.", "https://www.newsmobile.in/nation/indias-stray-dog-crisis-over-37-lakh-bites-54-rabies-deaths-in-2024/"),
 ]

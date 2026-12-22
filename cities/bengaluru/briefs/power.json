@@ -92,6 +92,11 @@
     "year": 2024
    },
    {
+    "text": "BESCOM records for 2,196 Bengaluru households that joined a savings programme show an average of 120.4 kWh a month before the energy reports and 112.1 kWh afterwards, within 2015 to 2019. The households volunteered, so they may not represent the city.",
+    "source": "tide_wri_her_blr_2021",
+    "year": 2021
+   },
+   {
     "text": "Procedure under the Karnataka Electricity Grid Code 2025 for energising new or modified grid elements.",
     "source": "kptcl_ftc_2026",
     "year": 2026
@@ -99,11 +104,6 @@
    {
     "text": "Forecasting and deviation-settlement rules for wind, solar and hybrid sellers.",
     "source": "kptcl_fsdsm_2026",
-    "year": 2026
-   },
-   {
-    "text": "Karnataka 28 Nov 2026 05:45: demand 12,294 MW, coal 65.8% of modelled in-state mix, 675 gCO2/kWh, importing about 5,450 MW. Free and student keys allow 100 calls a day.",
-    "source": "energy_atlas",
     "year": 2026
    }
   ]
@@ -340,7 +340,7 @@
   "household": [
    {
     "name": "Install rooftop solar",
-    "saving_kg_month": 19.7,
+    "saving_kg_month": 15.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -352,7 +352,7 @@
    },
    {
     "name": "Choose 5-star appliances and LED lighting",
-    "saving_kg_month": 5.7,
+    "saving_kg_month": 4.5,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -364,7 +364,7 @@
    },
    {
     "name": "Switch off lights and fans in empty rooms",
-    "saving_kg_month": 1.4,
+    "saving_kg_month": 1.1,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -376,7 +376,7 @@
    },
    {
     "name": "Pressure-cook and soak grains and pulses",
-    "saving_kg_month": 1.2,
+    "saving_kg_month": 1.1,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -388,7 +388,7 @@
    },
    {
     "name": "Dry clothes in the sun and iron less",
-    "saving_kg_month": 0.9,
+    "saving_kg_month": 0.6,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -402,7 +402,7 @@
  },
  "model": {
   "metric": "Power-system CO2 on a modelled day (t)",
-  "baseline": 146054.0,
+  "baseline": 149810.0,
   "model": "power"
  },
  "suggested_package": null,
@@ -442,43 +442,43 @@
  ],
  "trust": {
   "parameters": 17,
-  "sourced_or_derived": 7,
+  "sourced_or_derived": 9,
   "strongest_levers": [],
   "most_influential_unknowns": [
    {
     "label": "Peak demand",
     "share_of_variance": 0.46,
-    "status": "placeholder",
-    "value": 18000,
+    "status": "sourced",
+    "value": 18655,
     "range": [
      15000,
      21000
     ],
-    "get_from": "SLDC/KPTCL daily reports",
+    "get_from": "hawk_ka_peak_2026",
     "kind": "unknown"
    },
    {
     "label": "Hydro availability (reservoir-limited)",
     "share_of_variance": 0.29,
-    "status": "placeholder",
+    "status": "assumption",
     "value": 0.5,
     "range": [
      0.2,
      0.9
     ],
-    "get_from": "KPCL reservoir levels",
+    "get_from": "mnre_re_stats_2025; hansindia_kpcl_hydro_2026",
     "kind": "unknown"
    },
    {
     "label": "Mean wind capacity factor (day)",
     "share_of_variance": 0.26,
-    "status": "placeholder",
-    "value": 0.2,
+    "status": "derived",
+    "value": 0.23,
     "range": [
      0.08,
      0.45
     ],
-    "get_from": "NIWE / SLDC",
+    "get_from": "mnre_re_stats_2025",
     "kind": "unknown"
    },
    {
@@ -507,9 +507,7 @@
    }
   ],
   "needs_data": [
-   "Peak demand",
    "Hydro availability (reservoir-limited)",
-   "Mean wind capacity factor (day)",
    "Thermal minimum stable load"
   ]
  }

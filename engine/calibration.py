@@ -44,4 +44,22 @@ def run(reg):
                     extra=f"Model slows by {drop:.1f} km/h in a year; TomTom recorded about 1 km/h slower in 2025 than 2024.",
                     note="TomTom (13.9 km/h) and the traffic police (18.2 km/h) measure differently; the model's base speed sits at the police figure.",
                     source="tomtom_index_2025; dh_btp_speed_2025"))
+    # 5. Waste sent to landfill: sorting and plant capacity (inputs) against the tonnage reported at the landfills.
+    lf = waste.run(Wa, years=[2026])[0]["landfilled_tpd"]
+    out.append(dict(id="waste_landfilled", topic="waste", what="Waste sent to landfill each day",
+                    model=round(lf), observed=4000, unit="t/day", verdict=verdict(lf, 4000),
+                    note="Records disagree. Official processing figures would leave only about 1,570 t/day for landfill, while reports from the landfills give about 4,000 t/day.",
+                    source="dh_kannur_3500; dh_waste_processed_2025"))
+    # 6. Groundwater: what the model must pump to meet demand, against two published estimates.
+    gw = water.run(W, years=[2026])[0]["groundwater_mld"]
+    out.append(dict(id="water_groundwater", topic="water", what="Groundwater pumped each day",
+                    model=round(gw), observed="800-1,372", unit="MLD", verdict=verdict(gw, 800, 1372),
+                    note="BWSSB estimates 800 MLD and WELL Labs 1,372 MLD, before Stage V brought more Cauvery water. The range is wide, so this is a weak test.",
+                    source="well_labs_water_balance_2023"))
+    # 7. Dogs neutered a year: the number the two counts imply, against the city's yearly target.
+    st = p["sterilisations_per_yr"]
+    out.append(dict(id="dogs_neutered", topic="animals", what="Dogs neutered each year, against the city's target",
+                    model=round(st), observed=45000, unit="dogs/yr", verdict=verdict(st, 45000),
+                    note="The model figure is what the 2019 and 2023 counts imply. The recorded figure is the city's target, and the completed number may be lower.",
+                    source="dh_abc_targets_2026"))
     return out

@@ -25,13 +25,14 @@
   "2026-12-10-delivery",
   "2026-12-19-sweep",
   "2026-12-19b-living",
-  "2026-12-21-animals-rabies"
+  "2026-12-21-animals-rabies",
+  "2026-12-21b-better-inputs"
  ],
  "counts": {
   "topics": 29,
   "methods": 291,
   "cases": 242,
-  "evidence": 363,
+  "evidence": 380,
   "factors": 44,
   "practices": 33,
   "projects": 24,

@@ -121,11 +121,20 @@
   "label": "Treated wastewater reused",
   "value": 5,
   "unit": "% of sewage",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "assumption",
+  "source": "hansindia_reuse_2026",
+  "notes": "No record gives treated water that replaces fresh water in the city. About 80 of 1,348 MLD (6%) fills lakes within the city; most of the rest leaves it.",
   "low": 0,
-  "high": 50
+  "high": 50,
+  "history": [
+   {
+    "value": 5,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "rwh_mld",
@@ -209,13 +218,22 @@
   "id": "segregation_pct",
   "module": "waste",
   "label": "Segregated at source",
-  "value": 40,
+  "value": 54,
   "unit": "%",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "sourced",
+  "source": "nk_segregation_2026",
+  "notes": "Share of households that sort, used here as the share of waste sorted.",
   "low": 20,
-  "high": 70
+  "high": 70,
+  "history": [
+   {
+    "value": 40,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "wet_share_pct",
@@ -233,13 +251,22 @@
   "id": "wet_processed_pct",
   "module": "waste",
   "label": "Segregated wet waste processed",
-  "value": 50,
+  "value": 83,
   "unit": "%",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "derived",
+  "source": "nk_segregation_2026",
+  "notes": "Plant capacity of 1,550 t/day divided by about 1,860 t/day of sorted wet waste (5,740 x 54% x 60%). It assumes the plants run full, so it is an upper estimate.",
   "low": 20,
-  "high": 90
+  "high": 90,
+  "history": [
+   {
+    "value": 50,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "dry_recovery_pct",
@@ -247,11 +274,20 @@
   "label": "Segregated dry waste recovered",
   "value": 40,
   "unit": "%",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "assumption",
+  "source": "dh_waste_processed_2025",
+  "notes": "Officials report 1,200 of 1,925 t/day processed, which does not fit with the tonnage reaching landfill; the assumption is kept.",
   "low": 20,
-  "high": 70
+  "high": 70,
+  "history": [
+   {
+    "value": 40,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "legacy_mt",
@@ -329,13 +365,22 @@
   "id": "peak_speed_obs_kmh",
   "module": "traffic",
   "label": "Observed average peak speed (calibration target)",
-  "value": 18,
+  "value": 18.2,
   "unit": "km/h",
-  "status": "placeholder",
-  "source": "Source from TomTom Traffic Index or city traffic police",
-  "notes": "",
-  "low": 14,
-  "high": 24
+  "status": "sourced",
+  "source": "dh_btp_speed_2025",
+  "notes": "Traffic police, 2025. TomTom gives 13.9 km/h (tomtom_index_2025).",
+  "low": 13.9,
+  "high": 24,
+  "history": [
+   {
+    "value": 18,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "Source from TomTom Traffic Index or city traffic police"
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "vc_max",
@@ -365,13 +410,22 @@
   "id": "vehicle_growth_pct",
   "module": "traffic",
   "label": "Vehicle-trip growth",
-  "value": 5,
+  "value": 5.3,
   "unit": "%/yr",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "derived",
+  "source": "dh_vehicles_2025",
+  "notes": "About 1.00 to 1.23 crore registered vehicles over four years. Registered vehicles include some no longer in use, and trips may grow at another rate.",
   "low": 2,
-  "high": 8
+  "high": 8,
+  "history": [
+   {
+    "value": 5,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "pt_share_pct",
@@ -484,11 +538,20 @@
   "label": "Abandoned or strayed pets joining the street population",
   "value": 5000,
   "unit": "dogs/yr",
-  "status": "placeholder",
+  "status": "assumption",
   "source": "",
-  "notes": "",
+  "notes": "No count of abandoned pets exists for the city; see docs/DATA_GAPS.md.",
   "low": 0,
-  "high": 20000
+  "high": 20000,
+  "history": [
+   {
+    "value": 5000,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "death_rate",
@@ -496,11 +559,20 @@
   "label": "Death and removal rate",
   "value": 0.2,
   "unit": "1/yr",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "derived",
+  "source": "dh_abc_targets_2026; reece_jaipur_dogs_2008",
+  "notes": "With 0.20 the 2019 and 2023 counts imply about 46,000 dogs neutered a year, close to the city's target of 45,000. The Jaipur rate of 0.30 would imply about 64,000.",
   "low": 0.15,
-  "high": 0.3
+  "high": 0.3,
+  "history": [
+   {
+    "value": 0.2,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "sterilised_pct",
@@ -604,11 +676,20 @@
   "label": "Persons per household",
   "value": 3.6,
   "unit": "persons",
-  "status": "placeholder",
+  "status": "assumption",
   "source": "Census / NFHS-5 Bengaluru Urban",
-  "notes": "",
+  "notes": "The 2011 census gives about 4.0 for Bengaluru Urban; a smaller size is assumed for today.",
   "low": 3,
-  "high": 4.5
+  "high": 4.5,
+  "history": [
+   {
+    "value": 3.6,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "Census / NFHS-5 Bengaluru Urban"
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "rice_kg",
@@ -775,11 +856,20 @@
   "label": "Edible food wasted at home",
   "value": 10,
   "unit": "%",
-  "status": "placeholder",
-  "source": "",
-  "notes": "",
+  "status": "assumption",
+  "source": "unep_fwi_2024",
+  "notes": "55 kg a person a year is about 18% of the food in this model, but it includes peel, bones and other parts not eaten.",
   "low": 3,
-  "high": 20
+  "high": 20,
+  "history": [
+   {
+    "value": 10,
+    "date": "initial",
+    "status": "placeholder",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "local_share",
@@ -797,13 +887,22 @@
   "id": "electricity_kwh",
   "module": "household",
   "label": "Household electricity use",
-  "value": 150,
+  "value": 120,
   "unit": "kWh/household/month",
-  "status": "placeholder",
-  "source": "BESCOM domestic consumption data",
-  "notes": "",
+  "status": "sourced",
+  "source": "tide_wri_her_blr_2021",
+  "notes": "Mean of 2,196 volunteer households before the programme, 2015 to 2019; not a city sample.",
   "low": 60,
-  "high": 400
+  "high": 400,
+  "history": [
+   {
+    "value": 150,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "BESCOM domestic consumption data"
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "lpg_kg",
@@ -1271,11 +1370,20 @@
   "label": "Cost per dog sterilisation and vaccination",
   "value": 1650,
   "unit": "Rs/dog",
-  "status": "placeholder",
-  "source": "AWBI/ABC Rules rate or city tenders",
+  "status": "sourced",
+  "source": "awbi_abc_rate_2025",
   "notes": "",
   "low": 1000,
-  "high": 2500
+  "high": 2500,
+  "history": [
+   {
+    "value": 1650,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "AWBI/ABC Rules rate or city tenders"
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "bncc_population_m",
@@ -1388,12 +1496,22 @@
   "id": "peak_demand_mw",
   "module": "power",
   "label": "Peak demand",
-  "value": 18000,
+  "value": 18655,
   "unit": "MW",
-  "status": "placeholder",
-  "source": "SLDC/KPTCL daily reports",
+  "status": "sourced",
+  "source": "hawk_ka_peak_2026",
   "low": 15000,
-  "high": 21000
+  "high": 21000,
+  "history": [
+   {
+    "value": 18000,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "SLDC/KPTCL daily reports"
+   }
+  ],
+  "notes": "Highest demand of 2025-26. Demand reached 20,094 MW on 11 September 2026 (nk_ka_peak_sept_2026).",
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "solar_cf_peak",
@@ -1410,12 +1528,22 @@
   "id": "wind_cf_mean",
   "module": "power",
   "label": "Mean wind capacity factor (day)",
-  "value": 0.2,
+  "value": 0.23,
   "unit": "fraction",
-  "status": "placeholder",
-  "source": "NIWE / SLDC",
+  "status": "derived",
+  "source": "mnre_re_stats_2025",
   "low": 0.08,
-  "high": 0.45
+  "high": 0.45,
+  "history": [
+   {
+    "value": 0.2,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "NIWE / SLDC"
+   }
+  ],
+  "notes": "13,620 million units from an average of 6,685 MW in 2024-25. Output is far higher in the monsoon than in the dry season.",
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "thermal_avail",
@@ -1434,10 +1562,20 @@
   "label": "Hydro availability (reservoir-limited)",
   "value": 0.5,
   "unit": "fraction",
-  "status": "placeholder",
-  "source": "KPCL reservoir levels",
+  "status": "assumption",
+  "source": "mnre_re_stats_2025; hansindia_kpcl_hydro_2026",
   "low": 0.2,
-  "high": 0.9
+  "high": 0.9,
+  "history": [
+   {
+    "value": 0.5,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "KPCL reservoir levels"
+   }
+  ],
+  "notes": "The yearly average was 0.43 in 2024-25; a little more is assumed to be available on a peak day.",
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "thermal_min_load",
@@ -1562,10 +1700,20 @@
   "label": "Design storm intensity (1-hour)",
   "value": 60,
   "unit": "mm/h",
-  "status": "placeholder",
-  "source": "IMD / KSNDMC IDF curves for Bengaluru",
+  "status": "derived",
+  "source": "blr_idf_nonstationary_2023",
   "low": 20,
-  "high": 130
+  "high": 130,
+  "history": [
+   {
+    "value": 60,
+    "date": "initial",
+    "status": "placeholder",
+    "source": "IMD / KSNDMC IDF curves for Bengaluru"
+   }
+  ],
+  "notes": "Between the 57 and 62.9 mm/h reported for one-hour storms with return periods of two to five years.",
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "areal_reduction_factor",
@@ -1736,10 +1884,20 @@
   "label": "IDF duration exponent",
   "value": 0.67,
   "unit": "-",
-  "status": "assumption",
-  "source": "Typical Indian IDF relations; fit from IMD data",
+  "status": "derived",
+  "source": "arkavathi_idf_2025",
   "low": 0.5,
-  "high": 0.8
+  "high": 0.8,
+  "history": [
+   {
+    "value": 0.67,
+    "date": "initial",
+    "status": "assumption",
+    "source": "Typical Indian IDF relations; fit from IMD data"
+   }
+  ],
+  "notes": "The Meteorological Department rule gives 2/3.",
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "pop_within_500m_any_stop",
@@ -1795,10 +1953,19 @@
   "value": 2.0,
   "unit": "%/yr",
   "status": "assumption",
-  "source": "",
-  "notes": "Shared by water, waste and traffic in the linked model",
-  "low": 1.0,
-  "high": 3.5
+  "source": "un_wup2025_blr; un_wup2018_blr",
+  "notes": "Shared by water, waste and traffic in the linked model. UN revisions give 0.6% (2025) and about 3.2% (2018) a year.",
+  "low": 0.5,
+  "high": 3.5,
+  "history": [
+   {
+    "value": 2.0,
+    "date": "initial",
+    "status": "assumption",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "water_percap_growth_pct",
@@ -1831,22 +1998,40 @@
   "value": 0.5,
   "unit": "per person",
   "status": "assumption",
-  "source": "",
-  "notes": "Bengaluru has roughly 75 lakh two-wheelers for about 1.4 crore people (to verify)",
+  "source": "autopunditz_blr_ev_2026",
+  "notes": "88.5 lakh registered for about 1.4 crore people is 0.63; the lower value allows for vehicles no longer in use.",
   "low": 0.4,
-  "high": 0.6
+  "high": 0.65,
+  "history": [
+   {
+    "value": 0.5,
+    "date": "initial",
+    "status": "assumption",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "ev_2w_share_now",
   "module": "links",
   "label": "Electric share of two-wheelers today",
-  "value": 6,
+  "value": 4.3,
   "unit": "%",
-  "status": "assumption",
-  "source": "",
-  "notes": "",
+  "status": "derived",
+  "source": "autopunditz_blr_ev_2026",
+  "notes": "3.8 lakh of 88.5 lakh registered two-wheelers, August 2026.",
   "low": 3,
-  "high": 10
+  "high": 10,
+  "history": [
+   {
+    "value": 6,
+    "date": "initial",
+    "status": "assumption",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "ev_2w_share_2035",
@@ -1874,13 +2059,22 @@
   "id": "ebus_share_now",
   "module": "links",
   "label": "Electric share of city buses today",
-  "value": 20,
+  "value": 25,
   "unit": "%",
-  "status": "assumption",
-  "source": "",
-  "notes": "",
+  "status": "derived",
+  "source": "wiki_bmtc_fleet_2026",
+  "notes": "1,799 of 7,067 buses, October 2025.",
   "low": 10,
-  "high": 30
+  "high": 30,
+  "history": [
+   {
+    "value": 20,
+    "date": "initial",
+    "status": "assumption",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "ebus_share_2035",
@@ -1981,10 +2175,19 @@
   "value": 2.0,
   "unit": "%/yr",
   "status": "assumption",
-  "source": "",
-  "notes": "",
-  "low": 1.0,
-  "high": 3.5
+  "source": "un_wup2025_blr; un_wup2018_blr",
+  "notes": "UN revisions give 0.6% (2025) and about 3.2% (2018) a year; there has been no census since 2011.",
+  "low": 0.5,
+  "high": 3.5,
+  "history": [
+   {
+    "value": 2.0,
+    "date": "initial",
+    "status": "assumption",
+    "source": ""
+   }
+  ],
+  "last_updated": "2026-12-21b-better-inputs"
  },
  {
   "id": "ghg_2019_mt",

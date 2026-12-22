@@ -83,9 +83,9 @@
     "year": 2023
    },
    {
-    "text": "KSNDMC has installed 134 water-level sensors in flood-prone areas; Rs 1,500 crore granted to remodel 158 km of peripheral storm drains on top of Rs 972 crore.",
-    "source": "iisc_flood_sensors",
-    "year": 2022
+    "text": "For 100 automated rain gauges in Bengaluru, a one-hour storm is reported as 62.9 mm/h for a two-year return period when change over time is allowed for, and 57 mm/h for a five-year return period when it is not. Read from a search summary; to verify against the original.",
+    "source": "blr_idf_nonstationary_2023",
+    "year": 2023
    }
   ]
  },
@@ -374,7 +374,7 @@
   "household": [
    {
     "name": "Turn taps off while washing, brushing and soaping",
-    "saving_kg_month": 0.7,
+    "saving_kg_month": 0.6,
     "water_lpcd": 13.5,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",
@@ -386,7 +386,7 @@
    },
    {
     "name": "Bucket bath or shorter shower",
-    "saving_kg_month": 0.7,
+    "saving_kg_month": 0.6,
     "water_lpcd": 13.5,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",
@@ -398,7 +398,7 @@
    },
    {
     "name": "Harvest rooftop rain into a recharge well or sump",
-    "saving_kg_month": 0.7,
+    "saving_kg_month": 0.6,
     "water_lpcd": 13.5,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -410,7 +410,7 @@
    },
    {
     "name": "Fix leaks and stop overhead-tank overflow",
-    "saving_kg_month": 0.4,
+    "saving_kg_month": 0.3,
     "water_lpcd": 6.8,
     "landfill_kg_day": 0.0,
     "cost": "small_cost",
@@ -422,7 +422,7 @@
    },
    {
     "name": "Reuse RO reject and rinse water for plants and floors",
-    "saving_kg_month": 0.4,
+    "saving_kg_month": 0.3,
     "water_lpcd": 6.8,
     "landfill_kg_day": 0.0,
     "cost": "no_cost",
@@ -498,11 +498,11 @@
  ],
  "trust": {
   "parameters": 9,
-  "sourced_or_derived": 0,
+  "sourced_or_derived": 2,
   "strongest_levers": [
    {
     "label": "Increase in primary drain capacity",
-    "share_of_variance": 0.1,
+    "share_of_variance": 0.07,
     "status": "assumption",
     "value": 0.0,
     "range": [
@@ -514,7 +514,7 @@
    },
    {
     "label": "Share of storm captured by rainwater harvesting and sponge measures",
-    "share_of_variance": 0.08,
+    "share_of_variance": 0.04,
     "status": "assumption",
     "value": 0.0,
     "range": [
@@ -528,19 +528,19 @@
   "most_influential_unknowns": [
    {
     "label": "Design storm intensity (1-hour)",
-    "share_of_variance": 0.45,
-    "status": "placeholder",
+    "share_of_variance": 0.7,
+    "status": "derived",
     "value": 60,
     "range": [
-     40,
-     100
+     20,
+     130
     ],
-    "get_from": "IMD / KSNDMC IDF curves for Bengaluru",
+    "get_from": "blr_idf_nonstationary_2023",
     "kind": "unknown"
    },
    {
     "label": "Areal reduction and routing attenuation",
-    "share_of_variance": 0.28,
+    "share_of_variance": 0.15,
     "status": "assumption",
     "value": 0.6,
     "range": [
@@ -552,21 +552,43 @@
    },
    {
     "label": "IDF duration exponent",
-    "share_of_variance": 0.11,
-    "status": "assumption",
+    "share_of_variance": 0.07,
+    "status": "derived",
     "value": 0.67,
     "range": [
      0.5,
      0.8
     ],
-    "get_from": "Typical Indian IDF relations; fit from IMD data",
+    "get_from": "arkavathi_idf_2025",
+    "kind": "unknown"
+   },
+   {
+    "label": "How long the storm lasts",
+    "share_of_variance": 0.0,
+    "status": "assumption",
+    "value": 2,
+    "range": [
+     1,
+     6
+    ],
+    "get_from": "",
+    "kind": "unknown"
+   },
+   {
+    "label": "How far a lake can rise before it spills onto land around it",
+    "share_of_variance": 0.0,
+    "status": "placeholder",
+    "value": 1.0,
+    "range": [
+     0.5,
+     2
+    ],
+    "get_from": "",
     "kind": "unknown"
    }
   ],
   "needs_data": [
-   "Design storm intensity (1-hour)",
-   "Areal reduction and routing attenuation",
-   "IDF duration exponent"
+   "Areal reduction and routing attenuation"
   ]
  }
 }

@@ -74,8 +74,13 @@
     "year": 2026
    },
    {
-    "text": "About 6,000 tonnes of waste a day go to six landfill sites: Bellahalli, Mittaganahalli, Kannur, Chikkanagamangala, Kannahalli and Doddabidarakallu; Bellahalli has about a year of space left.",
+    "text": "The city makes about 6,000 tonnes of waste a day and has six landfill sites: Bellahalli, Mittaganahalli, Kannur, Chikkanagamangala, Kannahalli and Doddabidarakallu; Bellahalli has about a year of space left.",
     "source": "tnm_landfills_six",
+    "year": 2026
+   },
+   {
+    "text": "About 54% of households sort their waste. The city makes nearly 5,000 tonnes a day, and seven wet-waste plants can together take 1,550 tonnes a day. The article names no agency for these figures.",
+    "source": "nk_segregation_2026",
     "year": 2026
    },
    {
@@ -84,13 +89,8 @@
     "year": 2025
    },
    {
-    "text": "Kannur landfill receives about 3,500 tonnes a day (about 400 truckloads), 20 km from the city centre.",
+    "text": "The city sends about 4,000 tonnes a day to landfill (read from a search summary; to verify). Kannur landfill receives about 3,500 tonnes a day (about 400 truckloads), 20 km from the city centre.",
     "source": "dh_kannur_3500",
-    "year": 2025
-   },
-   {
-    "text": "Biomining of the Mandur landfill was first announced in 2016 (the city then wanted a golf course on the land); the work began only in 2022, and a second phase is under way. Cost figures of Rs 89, 90 and 95 crore appear in different reports. Read from a search summary of the article; to verify against the original.",
-    "source": "dh_mandur_saga_2025",
     "year": 2025
    }
   ]
@@ -406,7 +406,7 @@
    },
    {
     "name": "Segregate wet, dry and sanitary waste",
-    "saving_kg_month": 4.0,
+    "saving_kg_month": 3.9,
     "water_lpcd": 0,
     "landfill_kg_day": 0.135,
     "cost": "no_cost",
@@ -418,7 +418,7 @@
    },
    {
     "name": "Wear clothes longer and use the local tailor for repairs",
-    "saving_kg_month": 2.8,
+    "saving_kg_month": 2.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -430,7 +430,7 @@
    },
    {
     "name": "Buy second-hand or swap clothes",
-    "saving_kg_month": 2.7,
+    "saving_kg_month": 2.6,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -468,35 +468,35 @@
  },
  "model": {
   "metric": "Waste landfilled per day in 2035 (t)",
-  "baseline": 5597.62,
+  "baseline": 4422.4,
   "model": "waste"
  },
  "suggested_package": {
   "metric": "Waste landfilled per day in 2035 (t)",
-  "baseline": 5597.62,
+  "baseline": 4422.4,
   "with_package": 2922.29,
-  "change_pct": -47.8,
+  "change_pct": -33.9,
   "moves": [
    {
     "id": "segregation_pct",
     "label": "Segregated at source",
-    "current": 40,
+    "current": 54,
     "target": 70,
-    "status": "placeholder"
+    "status": "sourced"
    },
    {
     "id": "wet_processed_pct",
     "label": "Segregated wet waste processed",
-    "current": 50,
+    "current": 83,
     "target": 90,
-    "status": "placeholder"
+    "status": "derived"
    },
    {
     "id": "dry_recovery_pct",
     "label": "Segregated dry waste recovered",
     "current": 40,
     "target": 70,
-    "status": "placeholder"
+    "status": "assumption"
    }
   ],
   "left_out": []
@@ -537,111 +537,108 @@
  ],
  "trust": {
   "parameters": 12,
-  "sourced_or_derived": 3,
+  "sourced_or_derived": 5,
   "strongest_levers": [
    {
     "label": "Segregated at source",
-    "share_of_variance": 0.39,
-    "status": "placeholder",
-    "value": 40,
+    "share_of_variance": 0.36,
+    "status": "sourced",
+    "value": 54,
     "range": [
      20,
      70
     ],
-    "get_from": "",
+    "get_from": "nk_segregation_2026",
     "kind": "both"
    },
    {
     "label": "Segregated wet waste processed",
-    "share_of_variance": 0.22,
-    "status": "placeholder",
-    "value": 50,
+    "share_of_variance": 0.2,
+    "status": "derived",
+    "value": 83,
     "range": [
      20,
      90
     ],
-    "get_from": "",
+    "get_from": "nk_segregation_2026",
     "kind": "both"
    },
    {
     "label": "Segregated dry waste recovered",
     "share_of_variance": 0.04,
-    "status": "placeholder",
+    "status": "assumption",
     "value": 40,
     "range": [
      20,
      70
     ],
-    "get_from": "",
+    "get_from": "dh_waste_processed_2025",
     "kind": "both"
    }
   ],
   "most_influential_unknowns": [
    {
     "label": "Segregated at source",
-    "share_of_variance": 0.39,
-    "status": "placeholder",
-    "value": 40,
+    "share_of_variance": 0.36,
+    "status": "sourced",
+    "value": 54,
     "range": [
      20,
      70
     ],
-    "get_from": "",
+    "get_from": "nk_segregation_2026",
     "kind": "both"
    },
    {
+    "label": "Population growth",
+    "share_of_variance": 0.2,
+    "status": "assumption",
+    "value": 2.0,
+    "range": [
+     0.5,
+     3.5
+    ],
+    "get_from": "un_wup2025_blr; un_wup2018_blr",
+    "kind": "unknown"
+   },
+   {
     "label": "Segregated wet waste processed",
-    "share_of_variance": 0.22,
-    "status": "placeholder",
-    "value": 50,
+    "share_of_variance": 0.2,
+    "status": "derived",
+    "value": 83,
     "range": [
      20,
      90
     ],
-    "get_from": "",
+    "get_from": "nk_segregation_2026",
     "kind": "both"
    },
    {
     "label": "Population",
-    "share_of_variance": 0.16,
-    "status": "placeholder",
+    "share_of_variance": 0.15,
+    "status": "derived",
     "value": 14.0,
     "range": [
      12,
      15
     ],
-    "get_from": "Census projection to be sourced",
-    "kind": "unknown"
-   },
-   {
-    "label": "Population growth",
-    "share_of_variance": 0.15,
-    "status": "assumption",
-    "value": 2.0,
-    "range": [
-     1.0,
-     3.5
-    ],
-    "get_from": "",
+    "get_from": "un_wup2018_blr: 10 million (2015) to 16 million (2030), about 3.2% a year, gives about 14.1 million in 2026 (urban agglomeration); macrotrends_blr_2026: 14.77 million in 2026 (metro area); census_bbmp_2001_2011: 84.4 lakh in the BBMP area in 2011",
     "kind": "unknown"
    },
    {
     "label": "Segregated dry waste recovered",
     "share_of_variance": 0.04,
-    "status": "placeholder",
+    "status": "assumption",
     "value": 40,
     "range": [
      20,
      70
     ],
-    "get_from": "",
+    "get_from": "dh_waste_processed_2025",
     "kind": "both"
    }
   ],
   "needs_data": [
-   "Segregated at source",
-   "Segregated wet waste processed",
-   "Population",
    "Population growth"
   ]
  }

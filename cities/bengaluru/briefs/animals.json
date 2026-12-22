@@ -59,6 +59,11 @@
     "source": "bbmp_dog_survey_report_2023"
    },
    {
+    "text": "The minister asked for the yearly neutering target to be doubled from 45,000 to 90,000. The editorial says that records may be inflated and monitoring is weak. Read from a search summary; to verify against the original.",
+    "source": "dh_abc_targets_2026",
+    "year": 2026
+   },
+   {
     "text": "Under the Karnataka Cattle Trespass Act 1966, pound staff can impound stray cattle for up to seven days; owners pay Rs 600 to reclaim; 1,211 cows and 323 calves impounded in 2022-23 (77% more than the year before).",
     "source": "dh_stray_cattle_2025",
     "year": 2025
@@ -69,12 +74,12 @@
     "year": 2025
    },
    {
-    "text": "City officials put the cost of keeping a dog in a shelter at Rs 3,035 a month, covering food, staff, medicines, cleaning and administration, with a one-time Rs 300 to catch, transport and vaccinate each dog. Officials counted 2,206 street dogs on government premises. Deccan Herald attributes the same monthly figure to the Bengaluru South corporation. Read from a search summary; to verify against the original.",
+    "text": "City officials put the cost of keeping a dog in a shelter at Rs 3,035 a month, covering food, staff, medicines, cleaning and administration, with a one-time Rs 300 to catch, transport and vaccinate each dog. Officials counted 2,206 street dogs on government premises.",
     "source": "hansindia_shelter_cost_2025",
     "year": 2025
    },
    {
-    "text": "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16 and a state report 6. Nine were reported for January to June 2025. The city's Epidemic Diseases Hospital admits patients from other districts, and another report found no death within BBMP limits in the first half of 2025. Read from a search summary; to verify against the original.",
+    "text": "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16, and News Karnataka gives 6 without naming a source. Nine were reported for January to June 2025. The city's Epidemic Diseases Hospital admits patients from other districts, and another report found no death within BBMP limits in the first half of 2025. Read from a search summary; to verify against the original.",
     "source": "ka_rabies_deaths_2024",
     "year": 2025
    },
@@ -82,11 +87,6 @@
     "text": "In 2024-25 up to September, 13,390 dogs had been neutered and 43,656 vaccinated against rabies by the BBMP. Read from a search summary; to verify against the original.",
     "source": "dh_bbmp_arv_2024",
     "year": 2024
-   },
-   {
-    "text": "Sight-resight survey in all wards, 11 July to 2 August 2023: 2,79,335 street dogs, 71.85% neutered, versus about 3.10 lakh and 51.16% in 2019. The 2013 census reported 1.85 lakh.",
-    "source": "bbmp_dog_census_2023",
-    "year": 2023
    }
   ]
  },
@@ -417,7 +417,7 @@
  ],
  "trust": {
   "parameters": 10,
-  "sourced_or_derived": 6,
+  "sourced_or_derived": 7,
   "strongest_levers": [
    {
     "label": "Cut in street food waste",
@@ -448,7 +448,7 @@
    {
     "label": "Abandoned or strayed pets joining the street population",
     "share_of_variance": 0.44,
-    "status": "placeholder",
+    "status": "assumption",
     "value": 5000,
     "range": [
      0,
@@ -472,13 +472,13 @@
    {
     "label": "Death and removal rate",
     "share_of_variance": 0.14,
-    "status": "placeholder",
+    "status": "derived",
     "value": 0.2,
     "range": [
      0.15,
      0.3
     ],
-    "get_from": "",
+    "get_from": "dh_abc_targets_2026; reece_jaipur_dogs_2008",
     "kind": "unknown"
    },
    {
@@ -508,8 +508,7 @@
   ],
   "needs_data": [
    "Abandoned or strayed pets joining the street population",
-   "Carrying capacity (food and shelter)",
-   "Death and removal rate"
+   "Carrying capacity (food and shelter)"
   ]
  }
 }

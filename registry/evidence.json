@@ -2777,7 +2777,7 @@
   "type": "news",
   "peer_reviewed": false,
   "evidence_grade": "news",
-  "key_points": "About 6,000 tonnes of waste a day go to six landfill sites: Bellahalli, Mittaganahalli, Kannur, Chikkanagamangala, Kannahalli and Doddabidarakallu; Bellahalli has about a year of space left.",
+  "key_points": "The city makes about 6,000 tonnes of waste a day and has six landfill sites: Bellahalli, Mittaganahalli, Kannur, Chikkanagamangala, Kannahalli and Doddabidarakallu; Bellahalli has about a year of space left.",
   "use_note": "Current landfill list.",
   "topics": [
    "solid_waste"
@@ -2794,7 +2794,7 @@
   "type": "news",
   "peer_reviewed": false,
   "evidence_grade": "news",
-  "key_points": "Kannur landfill receives about 3,500 tonnes a day (about 400 truckloads), 20 km from the city centre.",
+  "key_points": "The city sends about 4,000 tonnes a day to landfill (read from a search summary; to verify). Kannur landfill receives about 3,500 tonnes a day (about 400 truckloads), 20 km from the city centre.",
   "use_note": "Landfill load and neighbour impacts.",
   "topics": [
    "solid_waste"
@@ -6427,7 +6427,7 @@
   "type": "news",
   "peer_reviewed": false,
   "evidence_grade": "news",
-  "key_points": "City officials put the cost of keeping a dog in a shelter at Rs 3,035 a month, covering food, staff, medicines, cleaning and administration, with a one-time Rs 300 to catch, transport and vaccinate each dog. Officials counted 2,206 street dogs on government premises. Deccan Herald attributes the same monthly figure to the Bengaluru South corporation. Read from a search summary; to verify against the original.",
+  "key_points": "City officials put the cost of keeping a dog in a shelter at Rs 3,035 a month, covering food, staff, medicines, cleaning and administration, with a one-time Rs 300 to catch, transport and vaccinate each dog. Officials counted 2,206 street dogs on government premises.",
   "use_note": "Cost of sheltering and of a caught-and-vaccinated dog.",
   "topics": [
    "stray_animals_onehealth",
@@ -6493,13 +6493,13 @@
  },
  {
   "id": "bali_rabies_2013",
-  "title": "Rabies control in Bali, 2008 to 2011 (Emerging Infectious Diseases 19(4), 2013)",
-  "authors": "Emerging Infectious Diseases dispatch 12-0380",
+  "title": "Response to a Rabies Epidemic, Bali, Indonesia, 2008-2011 (Emerging Infectious Diseases, 2013)",
+  "authors": "Putra AAG, Hampson K, Girardi J, Hiby E, and others",
   "year": 2013,
   "type": "paper",
   "peer_reviewed": true,
   "evidence_grade": "before_after",
-  "key_points": "Mass vaccination of dogs reduced rabies across the island, whereas killing dogs was ineffective and could be counterproductive, because vaccinated dogs were also killed. Read from a search summary; to verify against the original.",
+  "key_points": "Island-wide vaccination reached about 70% of dogs, and human deaths fell from 4.3 a month before it to 1.1 a month in the second campaign. About 108,000 dogs had been killed first, which the authors found ineffective and possibly counterproductive.",
   "use_note": "Effect of removing dogs on rabies.",
   "topics": [
    "stray_animals_onehealth",
@@ -6517,7 +6517,7 @@
   "type": "paper",
   "peer_reviewed": true,
   "evidence_grade": "descriptive",
-  "key_points": "Of 364 pups from 95 litters followed in seven places in West Bengal, about 19% survived to reproductive age, and people influenced 63% of the deaths. Read from a search summary; to verify against the original.",
+  "key_points": "Of 364 pups from 95 litters followed in seven places in West Bengal, about 19% survived to reproductive age, and people influenced 63% of the deaths. Read from the authors' published dataset description (Zenodo 4968438).",
   "use_note": "Welfare: survival of pups born on the street.",
   "topics": [
    "stray_animals_onehealth"
@@ -6534,7 +6534,7 @@
   "type": "paper",
   "peer_reviewed": true,
   "evidence_grade": "descriptive",
-  "key_points": "Street dogs in Rajasthan cities with neutering programmes had better body condition and fewer open wounds and fleas than dogs in a city without one, but carried more ticks. Read from a search summary; to verify against the original.",
+  "key_points": "In Jaipur, Jodhpur and Sawai Madhopur, street dogs in cities with neutering programmes had better body condition and fewer open wounds and fleas, but carried more ticks. Read in a summary by Faunalytics.",
   "use_note": "Welfare effect of neutering programmes.",
   "topics": [
    "stray_animals_onehealth"
@@ -6550,8 +6550,8 @@
   "year": 2025,
   "type": "website",
   "peer_reviewed": false,
-  "evidence_grade": "rct",
-  "key_points": "In a randomised trial in Goa, neutering at first reduced the number of puppies, deaths of young dogs and barking, but it did not reduce the number of dogs. Read from a search summary; to verify against the original.",
+  "evidence_grade": "quasi_experimental",
+  "key_points": "At five paired sites in Goa, neutering half to two-thirds of the females reduced puppies, deaths of young dogs and barking, but the number of adult dogs did not change over two years.",
   "use_note": "Welfare effect of neutering, and the limits of small programmes.",
   "topics": [
    "stray_animals_onehealth"
@@ -6568,7 +6568,7 @@
   "type": "news",
   "peer_reviewed": false,
   "evidence_grade": "news",
-  "key_points": "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16 and a state report 6. Nine were reported for January to June 2025. The city's Epidemic Diseases Hospital admits patients from other districts, and another report found no death within BBMP limits in the first half of 2025. Read from a search summary; to verify against the original.",
+  "key_points": "Reports of human rabies deaths in Bengaluru Urban district in 2024 conflict: a Lok Sabha reply is quoted as giving 16, and News Karnataka gives 6 without naming a source. Nine were reported for January to June 2025. The city's Epidemic Diseases Hospital admits patients from other districts, and another report found no death within BBMP limits in the first half of 2025. Read from a search summary; to verify against the original.",
   "use_note": "Records set beside the rabies model.",
   "topics": [
    "stray_animals_onehealth",
@@ -6577,5 +6577,298 @@
   "place": "Bengaluru",
   "url": "https://www.newsmobile.in/nation/indias-stray-dog-crisis-over-37-lakh-bites-54-rabies-deaths-in-2024/",
   "batch": "2026-12-21-animals-rabies"
+ },
+ {
+  "id": "nk_segregation_2026",
+  "title": "Bengaluru's waste segregation stalls despite stricter new rules (News Karnataka, July 2026)",
+  "authors": "News Karnataka",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "About 54% of households sort their waste. The city makes nearly 5,000 tonnes a day, and seven wet-waste plants can together take 1,550 tonnes a day. The article names no agency for these figures.",
+  "use_note": "Share of waste sorted and the capacity of the wet-waste plants.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "url": "https://newskarnataka.com/bengaluru/bengalurus-waste-segregation-stalls-despite-stricter-new-rules/27072026/",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "dh_waste_processed_2025",
+  "title": "Garbage collection taken from BSWML after low ranking (Deccan Herald)",
+  "authors": "DHNS",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Official figures give 3,025 tonnes of wet waste a day, of which 2,180 are processed, and 1,925 tonnes of dry waste, of which 1,200 are processed. That leaves about 1,570 tonnes a day, far less than the 4,000 tonnes reported as reaching landfill. Read from a search summary; to verify against the original.",
+  "use_note": "Shows that official processing figures and landfill tonnage disagree.",
+  "topics": [
+   "solid_waste"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/poor-ranking-govt-strips-bswml-of-garbage-collection-3683325",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "hansindia_reuse_2026",
+  "title": "Better treated wastewater reuse to tackle summer crisis in capital (The Hans India, February 2026)",
+  "authors": "The Hans India",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "BWSSB says 34 plants treat about 1,348 MLD of sewage. About 950 MLD is sent to fill lakes, most of it in Kolar, Chikkaballapur and Anekal, and about 80 MLD fills 23 lakes within the city. The article gives no figure for treated water that replaces fresh water in the city.",
+  "use_note": "Context for the share of sewage reused in the city.",
+  "topics": [
+   "water_supply",
+   "wastewater_reuse"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.thehansindia.com/karnataka/better-treated-wastewater-reuse-to-tackle-summer-crisis-in-capital-1050589",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "well_labs_water_balance_2023",
+  "title": "How Water Flows Through Bengaluru: Urban Water Balance Report (WELL Labs, 2023)",
+  "authors": "Kulranjan R, Palur S, Nesi M",
+  "year": 2023,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "modelled",
+  "key_points": "The city was estimated to use 1,372 MLD of groundwater beside 1,460 MLD of Cauvery water. BWSSB's own groundwater outlook puts extraction at 800 MLD, and the report says the true amount is uncertain. Read from a search summary; to verify against the original.",
+  "use_note": "Record set beside the groundwater part of the water model.",
+  "topics": [
+   "water_supply",
+   "groundwater_lakes"
+  ],
+  "place": "Bengaluru",
+  "url": "https://data.opencity.in/dataset/how-water-flows-through-bengaluru",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "dh_vehicles_2025",
+  "title": "Vehicles registered in Bengaluru, 2020-21 to 2024-25 (Deccan Herald, 2025)",
+  "authors": "DHNS",
+  "year": 2025,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Registered vehicles rose from about 1 crore in 2020-21 to 1.16 crore in 2023-24 and 1.23 crore in 2024-25. Another report gives 1.03 crore at March 2024, so the series is uncertain. Read from a search summary; to verify against the original.",
+  "use_note": "Growth in vehicles.",
+  "topics": [
+   "transport_traffic"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-adds-722l-new-vehicles-total-hits-123-cr-3484861",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "autopunditz_blr_ev_2026",
+  "title": "Bengaluru drives Karnataka's EV growth (AutoPunditz, September 2026)",
+  "authors": "AutoPunditz, from transport department data",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "At the end of August 2026 the city had about 3.8 lakh electric two-wheelers among more than 88.5 lakh registered two-wheelers and about 1.3 crore vehicles in all. In August 17.5% of newly registered vehicles were electric.",
+  "use_note": "Share of two-wheelers that are electric.",
+  "topics": [
+   "transport_traffic",
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.autopunditz.com/post/bengaluru-ev-registrations-august-2026-karnataka",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "wiki_bmtc_fleet_2026",
+  "title": "Bengaluru Metropolitan Transport Corporation: fleet (Wikipedia, read December 2026)",
+  "authors": "Wikipedia contributors",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "The transport minister put the fleet at 7,067 buses in October 2025, of which 1,799 were electric. A July 2026 figure on the same page is over 1,700 of 6,955.",
+  "use_note": "Share of city buses that are electric.",
+  "topics": [
+   "transport_traffic",
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "url": "https://en.wikipedia.org/wiki/Bengaluru_Metropolitan_Transport_Corporation",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "tide_wri_her_blr_2021",
+  "title": "Shifting Household Energy Use in Bangalore, India: Using Behaviorally Informed Energy Reports (WRI and TIDE working paper)",
+  "authors": "Hernandez M, Bhagavatula K, Cibi S, Ravichandran K, Krishnan S, Malaviya S, Jairaj B",
+  "year": 2021,
+  "type": "report",
+  "peer_reviewed": false,
+  "evidence_grade": "before_after",
+  "key_points": "BESCOM records for 2,196 Bengaluru households that joined a savings programme show an average of 120.4 kWh a month before the energy reports and 112.1 kWh afterwards, within 2015 to 2019. The households volunteered, so they may not represent the city.",
+  "use_note": "Average household electricity use.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Bengaluru",
+  "url": "https://tide-india.org/wp-content/uploads/2023/10/shifting-household-energy-use-bangalore-india.pdf",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "mnre_re_stats_2025",
+  "title": "Renewable Energy Statistics 2024-25 (Ministry of New and Renewable Energy)",
+  "authors": "Government of India",
+  "year": 2025,
+  "type": "dataset",
+  "peer_reviewed": false,
+  "evidence_grade": "descriptive",
+  "key_points": "In 2024-25 Karnataka generated 13,620 million units from wind and 14,056 from large hydro. Installed capacity was 6,020 MW (March 2024) and 7,351 MW (March 2025) for wind, and 3,689 MW for large hydro.",
+  "use_note": "Yearly average output of wind and hydro.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "url": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2025/11/202511061627678782.pdf",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "hansindia_kpcl_hydro_2026",
+  "title": "Karnataka sets record in hydropower generation (The Hans India, April 2026)",
+  "authors": "The Hans India",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "KPCL generated 15,509 million units of hydropower in 2025-26, a record, against 13,853 in 2024-25.",
+  "use_note": "Year-to-year change in hydropower.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "url": "https://www.thehansindia.com/karnataka/karnataka-sets-record-in-hydropower-generation-as-kpcl-produces-15509-million-units-1064463",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "hawk_ka_peak_2026",
+  "title": "Karnataka earns Rs 423 crore from surplus power sales (The Hawk, 2026)",
+  "authors": "The Hawk",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Karnataka's highest demand in 2025-26 was 18,655 MW, and the state used 96,383 million units in the year. Read from a search summary; to verify against the original.",
+  "use_note": "Peak demand of a full recent year.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "url": "https://www.thehawk.in/news/economy-and-business/ktaka-earns-rs-423-crore-from-surplus-power-sales-minister-kj-george",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "nk_ka_peak_sept_2026",
+  "title": "Karnataka prepares for summer power demand amid outages (News Karnataka, October 2026)",
+  "authors": "News Karnataka",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "news",
+  "key_points": "Demand reached 20,094 MW on 11 September 2026, the highest of the year so far, and fell by about a quarter by 1 October after rain.",
+  "use_note": "Upper part of the range for peak demand.",
+  "topics": [
+   "energy_power"
+  ],
+  "place": "Karnataka",
+  "url": "https://newskarnataka.com/bengaluru/karnataka-prepares-for-summer-power-demand-amid-outages/02102026/",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "blr_idf_nonstationary_2023",
+  "title": "Rainfall intensity-duration-frequency curves for Bengaluru under changing climate (Journal of Hydrology, 2023)",
+  "authors": "Rastogi and others",
+  "year": 2023,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "modelled",
+  "key_points": "For 100 automated rain gauges in Bengaluru, a one-hour storm is reported as 62.9 mm/h for a two-year return period when change over time is allowed for, and 57 mm/h for a five-year return period when it is not. Read from a search summary; to verify against the original.",
+  "use_note": "Design storm of the flood model.",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022169423000781",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "arkavathi_idf_2025",
+  "title": "Intensity Duration Frequency Curves of Arkavathi River (TIJER, 2025)",
+  "authors": "Keerthana H, Nyamathi SJ",
+  "year": 2025,
+  "type": "paper",
+  "peer_reviewed": false,
+  "evidence_grade": "modelled",
+  "key_points": "Uses the India Meteorological Department rule in which rainfall depth grows with the cube root of duration, at ten gauges of the Arkavathi basin west of Bengaluru. The rule means that intensity falls with duration to the power 2/3.",
+  "use_note": "Shape of the storm curve.",
+  "topics": [
+   "flooding_drainage"
+  ],
+  "place": "Arkavathi basin",
+  "url": "https://tijer.org/tijer/papers/TIJER2506289.pdf",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "un_wup2025_blr",
+  "title": "Population of Indian cities in 2026, from the UN 2025 revision (StatisticsTimes)",
+  "authors": "StatisticsTimes, from UN World Urbanization Prospects 2025",
+  "year": 2026,
+  "type": "website",
+  "peer_reviewed": false,
+  "evidence_grade": "modelled",
+  "key_points": "The UN 2025 revision gives 13.26 million people in the built-up area in 2026, growing 0.56% a year. The 2018 revision, which draws the city differently, gives 14.77 million. Read from a search summary; to verify against the original.",
+  "use_note": "Lower end of the range for population growth.",
+  "topics": [
+   "governance_data"
+  ],
+  "place": "Bengaluru",
+  "url": "https://m.statisticstimes.com/demographics/city/india-cities-population.php",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "reece_jaipur_dogs_2008",
+  "title": "Fecundity and longevity of roaming dogs in Jaipur, India (BMC Veterinary Research, 2008)",
+  "authors": "Reece JF, Chawla SK, Hiby EF, Hiby LR",
+  "year": 2008,
+  "type": "paper",
+  "peer_reviewed": true,
+  "evidence_grade": "descriptive",
+  "key_points": "Yearly survival of neutered females was 0.70 (95% interval 0.62 to 0.78), which means about 30% die each year. Read from a search summary; to verify against the original.",
+  "use_note": "Upper end of the range for dog deaths.",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "Jaipur",
+  "url": "https://doi.org/10.1186/1746-6148-4-6",
+  "batch": "2026-12-21b-better-inputs"
+ },
+ {
+  "id": "dh_abc_targets_2026",
+  "title": "ABC programme reset needed before Bengaluru raises targets (Deccan Herald editorial, 2026)",
+  "authors": "Deccan Herald",
+  "year": 2026,
+  "type": "news",
+  "peer_reviewed": false,
+  "evidence_grade": "expert_opinion",
+  "key_points": "The minister asked for the yearly neutering target to be doubled from 45,000 to 90,000. The editorial says that records may be inflated and monitoring is weak. Read from a search summary; to verify against the original.",
+  "use_note": "Record set beside the number of dogs neutered in the model.",
+  "topics": [
+   "stray_animals_onehealth"
+  ],
+  "place": "Bengaluru",
+  "url": "https://www.deccanherald.com/amp/story/opinion/editorial/abc-reset-before-raising-targets-4059131",
+  "batch": "2026-12-21b-better-inputs"
  }
 ]

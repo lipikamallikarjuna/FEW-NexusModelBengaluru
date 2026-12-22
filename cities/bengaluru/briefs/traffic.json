@@ -496,7 +496,7 @@
   "household": [
    {
     "name": "Shift a car or two-wheeler commute to bus or metro",
-    "saving_kg_month": 3.8,
+    "saving_kg_month": 3.7,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -508,7 +508,7 @@
    },
    {
     "name": "Work from home one day a week (where the job allows)",
-    "saving_kg_month": 2.0,
+    "saving_kg_month": 1.9,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -520,7 +520,7 @@
    },
    {
     "name": "Switch to an electric two-wheeler",
-    "saving_kg_month": 0.9,
+    "saving_kg_month": 0.8,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "large_cost",
@@ -532,7 +532,7 @@
    },
    {
     "name": "Walk or cycle trips under 2 km",
-    "saving_kg_month": 0.4,
+    "saving_kg_month": 0.3,
     "water_lpcd": 0,
     "landfill_kg_day": 0.0,
     "cost": "saves_money",
@@ -546,14 +546,14 @@
  },
  "model": {
   "metric": "Peak-hour speed in 2035 (km/h)",
-  "baseline": 7.17,
+  "baseline": 7.29,
   "model": "traffic"
  },
  "suggested_package": {
   "metric": "Peak-hour speed in 2035 (km/h)",
-  "baseline": 7.17,
-  "with_package": 26.05,
-  "change_pct": 263.4,
+  "baseline": 7.29,
+  "with_package": 25.29,
+  "change_pct": 247.1,
   "moves": [
    {
     "id": "pricing_reduction_pct",
@@ -610,7 +610,7 @@
  ],
  "trust": {
   "parameters": 9,
-  "sourced_or_derived": 2,
+  "sourced_or_derived": 4,
   "strongest_levers": [
    {
     "label": "Peak car-trip reduction from pricing",
@@ -653,25 +653,25 @@
    {
     "label": "Vehicle-trip growth",
     "share_of_variance": 0.47,
-    "status": "placeholder",
-    "value": 5,
+    "status": "derived",
+    "value": 5.3,
     "range": [
      2,
      8
     ],
-    "get_from": "",
+    "get_from": "dh_vehicles_2025",
     "kind": "unknown"
    },
    {
     "label": "Observed average peak speed (calibration target)",
     "share_of_variance": 0.14,
-    "status": "placeholder",
-    "value": 18,
+    "status": "sourced",
+    "value": 18.2,
     "range": [
-     14,
+     13.9,
      24
     ],
-    "get_from": "Source from TomTom Traffic Index or city traffic police",
+    "get_from": "dh_btp_speed_2025",
     "kind": "unknown"
    },
    {
@@ -711,9 +711,6 @@
     "kind": "unknown"
    }
   ],
-  "needs_data": [
-   "Vehicle-trip growth",
-   "Observed average peak speed (calibration target)"
-  ]
+  "needs_data": []
  }
 }
