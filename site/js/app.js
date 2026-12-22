@@ -1,5 +1,6 @@
 // Loads the data, draws the header and sends each address (#/…) to its page.
 import { D, $, esc, icon, tstyle, issueURL } from "./util.js";
+import { getJSON } from "./fetch.js";
 import { TOPICS, REPO, DEFAULT_PALETTE, GLOSSARY } from "./config.js";
 import { t, lang, loadLang, watch, setLang, showSwitch } from "./i18n.js?v=2";
 import { pageHome, pageCity, pageConstituencies, pageConstituency, pageStreets } from "./pages/levels.js";
@@ -14,12 +15,12 @@ import { pageGuide, pageTrends, pageSearch, pageCombine, pageAbout, pageModels }
 
 async function load() {
   const files = ["wards", "constituencies", "stops", "content", "params", "sensitivity", "trends", "city", "model_fixtures", "layers", "calibration"];
-  const res = await Promise.all(files.map((f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
+  const res = await Promise.all(files.map((f) => getJSON(`data/${f}.json`)));
   files.forEach((f, i) => (D[f] = res[i]));
-  D.linkcheck = await fetch("data/linkcheck.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // filled weekly by the link check
-  D.pathway = await fetch("data/pathway.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);   // 2026 -> 2050 (engine/pathway.py)
-  D.timeline = await fetch("data/timeline.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);   // projects planned against actual (engine/timeline.py)
-  D.open = await fetch("data/open.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // filled weekly by the open-data job; may be empty
+  D.linkcheck = await getJSON("data/linkcheck.json").catch(() => ({}));   // filled weekly by the link check
+  D.pathway = await getJSON("data/pathway.json").catch(() => null);   // 2026 -> 2050 (engine/pathway.py)
+  D.timeline = await getJSON("data/timeline.json").catch(() => null);   // projects planned against actual (engine/timeline.py)
+  D.open = await getJSON("data/open.json").catch(() => ({}));   // filled weekly by the open-data job; may be empty
   D.byIssue = Object.fromEntries(D.content.issues.map((b) => [b.id, b]));
   D.pb = Object.fromEntries(D.content.playbooks.map((p) => [p.id, p]));
   D.tr = Object.fromEntries(D.content.traditions.map((t) => [t.id, t]));
@@ -87,4 +88,4 @@ await loadLang();
 if (lang() !== "en") TOPICS.forEach((x) => { x.name = t(x.name); x.blurb = t(x.blurb); if (x.intro) x.intro = t(x.intro); });   // topic names and one-line descriptions
 header();
 watch();
-load().then(() => { window.addEventListener("hashchange", route); route(); }).catch((e) => { $("#app").innerHTML = `<p>Could not load the simulator's data (${esc(e.message)}).</p>`; });
+load().then(() => { window.addEventListener("hashchange", route); route(); }).catch((e) => { $("#app").innerHTML = `<p>Could not load the simulator's data (${esc(e.message)}). Please reload the page in a moment.</p>`; });

@@ -7,6 +7,7 @@
 //     as pages draw. Missing translations stay in English, so a page is never broken or half-empty.
 // The ಕನ್ನಡ / English button is in the header for everyone (KN_PUBLIC); ?lang=kn or ?lang=en in a link also picks the language.
 // The choice lasts for the browser tab, and Kannada pages say the translation is still being reviewed.
+import { getJSON } from "./fetch.js";
 const KEY = "bnm-lang";
 export const KN_PUBLIC = true;
 let LANG = "en", DICT = {}, PATTERNS = [];
@@ -26,7 +27,7 @@ const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export async function loadLang() {
   document.documentElement.lang = LANG;
   if (LANG === "en") return;
-  try { DICT = await fetch(`i18n/${LANG}.json`).then((r) => (r.ok ? r.json() : {})); } catch { DICT = {}; }
+  try { DICT = await getJSON(`i18n/${LANG}.json`); } catch { DICT = {}; }
   PATTERNS = Object.keys(DICT).filter((k) => /\{\w+\}/.test(k) && !k.startsWith("#")).map((k) => {
     const names = [...k.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
     return { re: new RegExp("^" + escRe(k).replace(/\\\{\w+\\\}/g, "(.+?)") + "$"), names, out: DICT[k] };

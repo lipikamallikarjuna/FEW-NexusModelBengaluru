@@ -15,4 +15,5 @@ jobs:
       - run: python citytwin.py validate
       - run: python -m pytest -q tests
       - run: node tests/test_site_models.mjs
+      - run: node tests/test_fetch.mjs
       - run: node tests/test_pathway.mjs
